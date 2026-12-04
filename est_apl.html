@@ -8,8 +8,8 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Chart.js para crear los gráficos -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
-    <!-- PapaParse para leer el archivo CSV desde la URL -->
-    <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+    <!-- Los recursos del repositorio (datos/recursos.json, ADR 0003) -->
+    <script src="recursos.js?v=1.14.0"></script>
     <style>
         /* Estilos personalizados para mejorar la apariencia (Tema Claro) */
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
@@ -230,11 +230,9 @@
         </div>
 
 	    <script>
-        // Se utiliza window.onload para asegurar que todos los scripts externos (como PapaParse)
+        // Se utiliza window.onload para asegurar que todos los scripts externos (como recursos.js)
         // se hayan cargado completamente antes de ejecutar nuestro código.
         window.onload = () => {
-            // URL del CSV publicado desde Google Sheets
-            const csvUrl = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSj_hltRI4Q0QolINWJVcKxCMMjfpdiCkKzSdgp9d8RlGTdUU1UIKvaj-TBSkq0JQGneDhfUkSQuFzy/pub?output=csv';
 
             // Elementos del DOM
             const loadingSpinner = document.getElementById('loading-spinner');
@@ -555,10 +553,7 @@
 	            });
 
 	            // Cargar y procesar los datos
-	            Papa.parse(csvUrl, {
-                download: true,
-                header: true,
-                skipEmptyLines: true,
+	            cargarFilas({
                 complete: (results) => {
                     // --- INICIO DE LA LÓGICA DE FILTRADO DE APPS ACTIVAS ---
                     const allData = results.data;
@@ -597,7 +592,7 @@
 	                    // Actualizar estadísticas clave con los datos filtrados
 	                    document.getElementById('total-apps').textContent = data.length;
 
-	                    // Procesar datos para cada gráfico usando los nombres exactos de las columnas del CSV
+	                    // Procesar datos para cada gráfico con los nombres de columna de recursoComoFila (recursos.js)
 	                    const plataformaData = countMultiValueItems(data, 'Idiomas de la aplicación');
 	                    const tipoRecursoData = countMultiValueItems(data, 'Tipo de recurso');
 	                    const areasData = countMultiValueItems(data, 'Área o áreas de conocimiento');
@@ -620,7 +615,7 @@
                     dashboardContent.classList.remove('hidden');
                 },
                 error: (error) => {
-                    console.error("Error al cargar o procesar el archivo CSV:", error);
+                    console.error("Error al cargar o procesar los recursos:", error);
                     loadingSpinner.style.display = 'none';
                     dashboardContent.innerHTML = `<p class="text-center text-red-500">No se pudieron cargar los datos. Por favor, inténtalo de nuevo más tarde.</p>`;
                     dashboardContent.classList.remove('hidden');

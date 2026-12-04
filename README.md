@@ -36,8 +36,7 @@ Este es un proyecto colaborativo. Si has creado una aplicación educativa y quie
 * **Frontend**: HTML5, CSS3, JavaScript.
 * **Frameworks y librerías**:
     * [TailwindCSS](https://tailwindcss.com/): Para el diseño de la interfaz.
-    * [PapaParse](https://www.papaparse.com/): Para leer y procesar los datos desde un archivo CSV.
-* **Base de datos**: Los datos de las aplicaciones se gestionan a través de una hoja de cálculo de Google Sheets publicada como archivo CSV. El bot escribe en ella a través de la API de Apps Script de `api.gs` ([ADR 0001](docs/adr/0001-api-para-el-bot.md)).
+* **Datos**: Los recursos están en [`datos/recursos.json`](datos/recursos.json), en este mismo repositorio, con el historial de cada alta, cambio y baja. Los escriben el Bot de IA Educativa y el semáforo de privacidad, con un commit por cambio; la web y las estadísticas los leen con `recursos.js` ([ADR 0003](docs/adr/0003-el-repositorio-en-un-json.md)). Hasta el 04-12-2026 estaban en una hoja de cálculo de Google, que queda como archivo; `api.gs` solo manda los correos a quienes usaron el antiguo formulario.
 
 ## Licencia
 

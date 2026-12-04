@@ -15,19 +15,19 @@ Este es un repositorio de recursos educativos digitales creado por la comunidad 
 - `est_apl.html`: Vista de estadísticas de las aplicaciones
 - `ayuda.html`: Página de ayuda y documentación para usuarios
 - `stats.html`: Página embebida con iframe para estadísticas
-- `limpieza.gs`: Script de Google Apps Script para limpieza de datos
+- `recursos.js`: carga `datos/recursos.json` para la web y las estadísticas
+- `datos/recursos.json`: los recursos (ADR 0003)
+- `limpieza.gs`: limpieza de la antigua hoja de cálculo, que queda como archivo
 
 ## Arquitectura Técnica
 
 ### Frontend Stack:
 - **HTML5 + CSS3 + JavaScript vanilla**: Sin frameworks, código nativo
 - **TailwindCSS**: Framework CSS utilizado via CDN (`https://cdn.tailwindcss.com`)
-- **PapaParse**: Librería para parsing de CSV (`https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js`)
 - **Tipografía**: Google Fonts Inter
 
 ### Fuente de datos:
-- Google Sheets publicado como CSV: URL definida en `CSV_URL` variable en `script.js`
-- Los datos se cargan dinámicamente desde Google Sheets vía PapaParse
+- `datos/recursos.json`, en este repositorio (ADR 0003). Lo escriben el Bot de IA Educativa y el semáforo de privacidad desde el NAS, con un commit por cambio; `recursos.js` lo carga para `script.js` y las estadísticas
 
 ### Funcionalidades clave:
 - **Gestión de temas**: Sistema de modo claro/oscuro/automático con localStorage
@@ -60,13 +60,12 @@ No hay tests automatizados configurados. Las pruebas se realizan manualmente en 
 
 ## Gestión de datos
 
-### Google Apps Script (`limpieza.gs`):
-- Script para automatizar limpieza de datos duplicados
-- Incluye función `runDailyCleanup()` para ejecución con triggers
-- Función `runManualCleanup()` para limpieza manual desde el menú de Google Sheets
+### Google Apps Script:
+- `gas/api.js` (copia en `api.gs`): solo manda correos a quienes usaron el antiguo formulario (ADR 0003)
+- `limpieza.gs` (`gas/Código.js`): sigue con su activador diario, pero solo trabaja sobre la antigua hoja, archivada
 
-### Campos requeridos en CSV:
-- `nombre_autor`, `titulo_app`, `url_app`. El correo ya no: desde el 27-10-2026 la columna va vacía en la hoja publicada (los correos están en el almacén privado del Apps Script, docs/adr/0001). Antes de tocar la hoja, comprobar qué campos exige `REQUIRED_FIELDS` en `script.js`: si una ficha no los tiene, la web la descarta.
+### Campos requeridos:
+- `autor`, `titulo` y `url` en `datos/recursos.json` (`REQUIRED_FIELDS` en `script.js`: `nombre_autor`, `titulo_app`, `url_app`), y la URL tiene que ser válida: si no, la web descarta la ficha. El correo no está: no se publica (ADR 0001 y 0003).
 
 ### Estructura de colores por plataforma:
 Las tarjetas tienen bordes de color según la plataforma (definido en `estilos.css` con clases específicas).

@@ -2,8 +2,6 @@ document.addEventListener('DOMContentLoaded', () => {
     // La clave del arreglo: Se mueven la inicialización de los elementos
     // y toda la lógica principal DENTRO del listener 'DOMContentLoaded'.
 
-    const CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSj_hltRI4Q0QolINWJVcKxCMMjfpdiCkKzSdgp9d8RlGTdUU1UIKvaj-TBSkq0JQGneDhfUkSQuFzy/pub?output=csv';
-
     // --- State Variables ---
     let allApps = [];
     let favorites = { "General": [] };
@@ -23,7 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let categoryToDelete = null;
     let allAppKeys = new Set();
 
-    // Sin el correo: ya no se publica en la hoja (ADR 0001); la columna sigue, vacía.
+    // El correo no se publica (ADR 0001 y 0003).
     const REQUIRED_FIELDS = ['nombre_autor', 'titulo_app', 'url_app'];
 
     // --- i18n ---
@@ -744,115 +742,37 @@ document.addEventListener('DOMContentLoaded', () => {
     function confirmDeleteCategory() { if (categoryToDelete && categoryToDelete !== 'General') { delete favorites[categoryToDelete]; if (activeFavoriteTab === categoryToDelete) { activeFavoriteTab = 'General'; } finishFavoriteUpdate(); } closeDeleteCategoryModal(); }
     function finishFavoriteUpdate() { saveFavorites(); applyAndDisplay(); closeCategoryModal(); }
     
-    function processData(data) {
-        const HEADER_MAPPING = {
-            timestamp: ['marca temporal'],
-            correo_autor: ['direccion de correo electronico', 'dirección de correo electrónico'],
-            nombre_autor: ['tu nombre'],
-            titulo_app: ['titulo de la aplicacion', 'título de la aplicación'],
-            url_app: ['enlace (url) a la aplicacion', 'enlace (url) a la aplicación', 'enlace (url)'],
-            descripcion_app: ['descripcion breve', 'descripción breve'],
-            plataforma: ['plataforma de creacion', 'plataforma de creación'],
-            tipo_recurso: ['tipo de recurso'],
-            nivel_educativo: ['nivel o niveles educativos'],
-            area_conocimiento: ['area o areas de conocimiento', 'área o áreas de conocimiento'],
-            palabras_clave: ['palabras clave'],
-            licencia: ['licencia de uso'],
-            semaforo: ['semaforo de privacidad'],
-            motivo_semaforo: ['motivo del semaforo'],
-            fecha_semaforo: ['fecha del semaforo'],
-            idiomas_app: ['idiomas', 'idioma'],
-            eliminar_registro: ['quieres eliminar un registro', '¿quieres eliminar un registro?']
-        };
-
-        const headers = data?.[0] || [];
-        const normalizedHeaders = headers.map(h => normalizeString(h));
-
-        const findColumn = (candidates) => {
-            for (const cand of candidates) {
-                const needle = normalizeString(cand);
-                const idx = normalizedHeaders.findIndex(h => h.startsWith(needle));
-                if (idx !== -1) return idx;
-            }
-            return -1;
-        };
-
-        const colIdx = Object.fromEntries(
-            Object.entries(HEADER_MAPPING).map(([key, candidates]) => [key, findColumn(candidates)])
-        );
-
-        const fallbackToFixedOrder = (idiomasIdx = -1) => {
-            const FULL_COLUMN_KEYS = [
-                'timestamp', 'correo_autor', 'nombre_autor', 'titulo_app', 'url_app',
-                'descripcion_app', 'plataforma', 'tipo_recurso', 'nivel_educativo',
-                'area_conocimiento', 'palabras_clave', 'licencia', 'eliminar_registro'
-            ];
-
-            return (data || []).slice(1).map(rowArray => {
-                const newRow = {};
-                FULL_COLUMN_KEYS.forEach((key, index) => {
-                    newRow[key] = rowArray?.[index] ? String(rowArray[index]).trim() : '';
-                });
-                newRow.idiomas_app = idiomasIdx >= 0 && rowArray?.[idiomasIdx] ? String(rowArray[idiomasIdx]).trim() : '';
-                return newRow;
-            });
-        };
-
-        const hasRequiredHeaderMapping =
-            colIdx.correo_autor !== -1 &&
-            colIdx.nombre_autor !== -1 &&
-            colIdx.titulo_app !== -1 &&
-            colIdx.url_app !== -1;
-
-        const mappedData = hasRequiredHeaderMapping
-            ? (data || []).slice(1).map(rowArray => {
-                const newRow = {};
-                Object.keys(HEADER_MAPPING).forEach(key => {
-                    const idx = colIdx[key];
-                    newRow[key] = idx >= 0 && rowArray?.[idx] ? String(rowArray[idx]).trim() : '';
-                });
-                return newRow;
-            })
-            : fallbackToFixedOrder(colIdx.idiomas_app);
-
-        const deleteCutoff = new Map();
-        mappedData.forEach(app => {
-            if (normalizeString(app.eliminar_registro) === 'si' && app.url_app) {
-                const url = app.url_app.trim();
-                const ts = new Date(app.timestamp).getTime();
-                const prev = deleteCutoff.get(url) ?? -Infinity;
-                if (ts > prev) deleteCutoff.set(url, ts);
-            }
-        });
-
-        const appsWithoutDeleted = mappedData.filter(app => {
-            if (!app.url_app) return true;
-            const cut = deleteCutoff.get(app.url_app.trim());
-            if (cut === undefined) return true;
-            return new Date(app.timestamp).getTime() > cut;
-        });
-
-        const validApps = appsWithoutDeleted.filter(app => {
-            if (REQUIRED_FIELDS.some(field => !app[field])) return false;
-            try {
-                new URL(app.url_app);
-                return true;
-            } catch (_) {
-                return false;
-            }
-        });
-
-        const seenUrls = new Set();
+    // Los recursos de datos/recursos.json (recursos.js, ADR 0003), con los nombres que usa la web. El más nuevo,
+    // primero; si dos llevan el mismo enlace, solo el más nuevo.
+    function processData(recursos) {
         const finalData = [];
-        for (let i = validApps.length - 1; i >= 0; i--) {
-            const app = validApps[i];
-            const url = app.url_app.trim();
-            if (!seenUrls.has(url)) {
-                seenUrls.add(url);
-                app.key = url;
-                app.privacidad = codigosSemaforo(app.semaforo).join(',');
-                finalData.push(app);
-            }
+        const seenUrls = new Set();
+        for (let i = recursos.length - 1; i >= 0; i--) {
+            const r = recursos[i] || {};
+            const app = {
+                timestamp: textoDeLista(r.fecha),
+                nombre_autor: textoDeLista(r.autor),
+                titulo_app: textoDeLista(r.titulo),
+                url_app: textoDeLista(r.url),
+                descripcion_app: textoDeLista(r.descripcion),
+                plataforma: textoDeLista(r.plataforma),
+                tipo_recurso: textoDeLista(r.tipo),
+                nivel_educativo: textoDeLista(r.niveles),
+                area_conocimiento: textoDeLista(r.areas),
+                palabras_clave: textoDeLista(r.palabras_clave),
+                licencia: textoDeLista(r.licencia),
+                idiomas_app: textoDeLista(r.idiomas),
+                semaforo: textoDeLista(r.semaforo),
+                motivo_semaforo: textoDeLista(r.motivo_semaforo),
+                fecha_semaforo: textoDeLista(r.fecha_semaforo),
+            };
+            if (REQUIRED_FIELDS.some(field => !app[field])) continue;
+            try { new URL(app.url_app); } catch (_) { continue; }
+            if (seenUrls.has(app.url_app)) continue;
+            seenUrls.add(app.url_app);
+            app.key = app.url_app;
+            app.privacidad = codigosSemaforo(app.semaforo).join(',');
+            finalData.push(app);
         }
         return finalData;
     }
@@ -1059,11 +979,10 @@ document.addEventListener('DOMContentLoaded', () => {
     // Aplicar idioma a elementos estáticos y enlazar selector
     setupLanguageManager();
 
-    Papa.parse(CSV_URL, {
-        download: true, header: false, skipEmptyLines: true,
-        complete: (results) => {
+    cargarRecursos()
+        .then((recursos) => {
             elements.loadingMsg.style.display = 'none';
-            allApps = processData(results.data);
+            allApps = processData(recursos);
             allAppKeys = new Set(allApps.map(app => app.key));
             if(allApps.length > 0) {
                 const savedItemsPerPage = localStorage.getItem('itemsPerPagePref') || '25';
@@ -1075,13 +994,12 @@ document.addEventListener('DOMContentLoaded', () => {
             } else {
                 elements.noResultsMsg.classList.remove('hidden');
             }
-        },
-        error: (error) => {
-            console.error("Error al cargar o parsear el CSV:", error);
+        })
+        .catch((error) => {
+            console.error("Error al cargar los recursos:", error);
             elements.loadingMsg.style.display = 'none';
             elements.errorMsg.classList.remove('hidden');
-        }
-    });
+        });
 
     const INTERVAL_MIN = 15; const lastPing = Number(localStorage.getItem('visit_ping') || 0); const now = Date.now(); if (now - lastPing > INTERVAL_MIN * 60 * 1000) { const img = new Image(); img.src = 'https://bilateria.org/vce/stats/contador.php?' + now; img.style.display = 'none'; document.body.appendChild(img); localStorage.setItem('visit_ping', now.toString()); } fetch('https://bilateria.org/vce/stats/total.php?' + now) .then(response => response.text()) .then(totalVisitas => { const visitBox = document.getElementById('visit-box'); if (!visitBox) return; const modal = document.getElementById('stats-modal'); const closeModalBtn = document.getElementById('modal-close-btn'); const modalIframe = document.getElementById('modal-iframe'); if (!modal || !closeModalBtn || !modalIframe) return; visitBox.innerHTML = ''; const statsLink = document.createElement('a'); statsLink.href = '#'; statsLink.textContent = t('visits_since', { count: totalVisitas.trim() }); visitBox.appendChild(statsLink); statsLink.addEventListener('click', (event) => { event.preventDefault(); modalIframe.src = 'https://bilateria.org/vce/stats/stats.html'; modal.style.display = 'flex'; }); const closeModal = () => { modal.style.display = 'none'; modalIframe.src = 'about:blank'; }; closeModalBtn.addEventListener('click', closeModal); modal.addEventListener('click', (event) => { if (event.target === modal) { closeModal(); } }); }) .catch(() => { const visitBox = document.getElementById('visit-box'); if (visitBox) { visitBox.innerHTML = '–'; } });
 });

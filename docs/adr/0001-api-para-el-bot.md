@@ -1,6 +1,10 @@
 # 1. API de la hoja para el Bot de IA Educativa
 
-Fecha: 2026-10-27 · Estado: aceptado
+Fecha: 2026-10-27 · Estado: sustituido en parte por el ADR 0003
+
+> Desde el 04-12-2026 los recursos están en `datos/recursos.json` y el bot los escribe en GitHub (ADR 0003). De
+> esta API solo queda la acción `correo`, que escribe a las direcciones del antiguo formulario; los correos ligados
+> a cada enlace los guarda ahora el bot.
 
 ## Contexto
 
