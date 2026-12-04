@@ -13692,7 +13692,7 @@
    "autor": "Mercè Feu",
    "titulo": "Màquina de Rube Goldberg (amb màquines simples)",
    "url": "https://mfeu-edu.github.io/simulador-maquines-simples/",
-   "descripcion": "Simulador 2D/3D en el que el alumnado construye una máquina de Rube Goldberg colocando piezas (palancas de distintos tipos, rampas, poleas y ruedas, entre otros) sobre un tablero con física para cumplir un objetivo. Permite analizar qué máquinas simples se han usado y señalar el punto de apoyo, la carga y la fuerza aplicada en cada pieza. Incluye retos iniciales, guardado y carga mediante enlace y trabajo colaborativo por tramos.",
+   "descripcion": "Taller en tres pantallas para trabajar las palancas y las máquinas simples. En la primera, el alumnado identifica el punto de apoyo, la carga y la fuerza aplicada en cada palanca y distingue sus tres grados. En la segunda, construye en equipo una máquina de Rube Goldberg que encadena palancas, rampas, poleas y ruedas para realizar una tarea útil, con física simulada. En la tercera, descubre la ley de la palanca (Fa · Da = Fc · Dc) y calcula la fuerza de una palanca de su máquina. Se usa en el orden de las pantallas, con guardado y carga de máquinas mediante enlace.",
    "plataforma": "",
    "tipo": [
     "Simulador / Laboratorio virtual",
@@ -13715,7 +13715,7 @@
     "simulador",
     "fuerzas"
    ],
-   "licencia": "AGPL v3",
+   "licencia": "AGPL v3 (código) · CC BY-SA 4.0 (contenidos)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
    "fecha_semaforo": "2026-12-04"
