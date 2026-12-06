@@ -13970,6 +13970,51 @@
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga recursos estáticos de terceros (mirrors.creativecommons.org).",
    "fecha_semaforo": "2026-12-06"
+  },
+  {
+   "fecha": "2026-12-06T16:26:42.790Z",
+   "autor": "Felip Sarroca i Gil",
+   "titulo": "Captura",
+   "url": "https://ja.cat/captura",
+   "descripcion": "Extensión gratuita de Chrome que captura páginas web enteras, conversaciones de IA y paneles, y las convierte en PDF (A4, A3, A5 o continuo), imágenes o documentos limpios para imprimir. Permite recortar, tapar datos personales y añadir flechas, recuadros y textos para preparar fichas o explicaciones paso a paso. Se instala desde un .zip en modo desarrollador y todo se hace en local, sin cuenta ni servidor.",
+   "plataforma": "",
+   "tipo": [
+    "Herramienta de creación"
+   ],
+   "niveles": [
+    "Primaria",
+    "Secundaria",
+    "Bachillerato",
+    "Formación Profesional",
+    "Universidad",
+    "Formación para Adultos / Autoaprendizaje",
+    "Formación del profesorado"
+   ],
+   "areas": [
+    "Recursos para la docencia y la organización"
+   ],
+   "idiomas": [
+    "Català",
+    "Español",
+    "Euskara",
+    "Galego",
+    "English",
+    "Français",
+    "Italiano",
+    "Português"
+   ],
+   "palabras_clave": [
+    "captura de pantalla",
+    "PDF",
+    "extensión Chrome",
+    "página web completa",
+    "anotaciones",
+    "materiales docentes"
+   ],
+   "licencia": "AGPL v3 (código) · CC BY-NC-SA 4.0 (contenidos)",
+   "semaforo": "VERDE",
+   "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga recursos estáticos de terceros (ja.cat).",
+   "fecha_semaforo": "2026-12-06"
   }
  ]
 }
