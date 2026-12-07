@@ -11298,7 +11298,7 @@
    "autor": "Luis Vilela Acuña",
    "titulo": "Edumind: MiClase",
    "url": "https://miclase.edumind.es",
-   "descripcion": "Plataforma educativa diseñada para que los docentes integren la inteligencia artificial en el aula mediante la creación de entornos de aprendizaje personalizados. Permite gestionar actividades, realizar un seguimiento del progreso del alumnado y optimizar la práctica docente con herramientas de tutoría inteligente.",
+   "descripcion": "Cuaderno digital del profesorado que funciona sin conexión, con evaluación competencial LOMLOE, asistencia y programación de aula. Permite gestionar actividades y seguir el progreso del alumnado, y con su asistente de IA local ayuda a preparar materiales y tutorías. Desde la versión 2.9.0 también permite subir un modelo documental del centro para generar actas de evaluación, informes de tutoría y otros documentos oficiales a partir de los datos del alumnado.",
    "plataforma": "",
    "tipo": [
     "Asistente / Tutor con IA",
@@ -11319,7 +11319,9 @@
    ],
    "palabras_clave": [
     "Gestor de aula",
-    "ia local"
+    "IA local",
+    "actas de evaluación",
+    "informes de tutoría"
    ],
    "licencia": "AGPL v3",
    "semaforo": "VERDE",
