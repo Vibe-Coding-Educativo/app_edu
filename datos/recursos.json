@@ -14015,6 +14015,53 @@
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga recursos estáticos de terceros (ja.cat).",
    "fecha_semaforo": "2026-12-07"
+  },
+  {
+   "fecha": "2026-12-07T08:17:14.067Z",
+   "autor": "Juanjo de Haro",
+   "titulo": "Cronografía",
+   "url": "https://cronografia.github.io/",
+   "descripcion": "Aplicación web libre para crear líneas de tiempo, a mano o con ayuda de una IA, y compartirlas sin servidor ni cuentas. El visor ofrece eje con zoom (de millones de años a días), presentación hecho a hecho y lista accesible por eras. Sirve para trabajar historia, ciencias u otros temas cronológicos; las líneas se guardan en el navegador, se comparten por enlace, se incrustan o se descargan como paquete zip que funciona sin conexión.",
+   "plataforma": "",
+   "tipo": [
+    "Herramienta de creación",
+    "Presentación / Infografía interactiva",
+    "Visualización de datos / Mapa interactivo"
+   ],
+   "niveles": [
+    "Primaria",
+    "Secundaria",
+    "Bachillerato",
+    "Formación Profesional",
+    "Universidad",
+    "Formación para Adultos / Autoaprendizaje",
+    "Formación del profesorado"
+   ],
+   "areas": [
+    "Ciencias Sociales y Cívicas",
+    "Artes y Humanidades",
+    "Ciencia y Tecnología",
+    "Recursos para la docencia y la organización"
+   ],
+   "idiomas": [
+    "Español",
+    "Català",
+    "Galego",
+    "Euskara",
+    "English"
+   ],
+   "palabras_clave": [
+    "líneas de tiempo",
+    "cronología",
+    "historia",
+    "presentación",
+    "IA",
+    "sin servidor"
+   ],
+   "licencia": "AGPL v3 (código) · CC BY-SA 4.0 (contenidos)",
+   "semaforo": "VERDE",
+   "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
+   "fecha_semaforo": "2026-12-07"
   }
  ]
 }
