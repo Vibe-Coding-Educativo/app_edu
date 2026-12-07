@@ -3066,9 +3066,9 @@
   {
    "fecha": "2025-06-30T08:19:02.503Z",
    "autor": "Juanjo de Haro",
-   "titulo": "Diagrama de Voronoi Interactivo",
-   "url": "https://bilateria.org/app/mat/voronoi.html",
-   "descripcion": "Aplicación web interactiva para visualizar diagramas de Voronoi. Permite al usuario añadir puntos haciendo clic en un lienzo y observar cómo se generan y actualizan las regiones de Voronoi en tiempo real, explicando el concepto y sus aplicaciones.",
+   "titulo": "Diagrama de Voronoi interactivo",
+   "url": "https://jjdeharo.github.io/voronoi/",
+   "descripcion": "Permite entender qué es un diagrama de Voronoi: al hacer clic en un lienzo se añaden puntos y la aplicación colorea cada zona del plano que queda más cerca de cada uno, actualizando el diagrama en cada clic. Un modal explica la definición y aplicaciones prácticas como áreas de influencia de servicios, territorios de especies, distribución de antenas o texturas por ordenador. Se usa abriendo la página en el navegador, sin registro ni envío de datos.",
    "plataforma": "Claude",
    "tipo": [
     "Visualización de datos / Mapa interactivo"
@@ -3091,7 +3091,7 @@
     "visualización",
     "interactivo"
    ],
-   "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
+   "licencia": "AGPL v3 (código) · CC BY-SA 4.0 (contenidos)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
    "fecha_semaforo": "2026-12-07"
