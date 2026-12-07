@@ -14101,6 +14101,38 @@
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
    "fecha_semaforo": "2026-12-07"
+  },
+  {
+   "fecha": "2026-12-07T09:08:05.855Z",
+   "autor": "Raül Torres",
+   "titulo": "La calculadora espatllada",
+   "url": "https://raultorres-ia.github.io/apps/calculadora_espatllada/",
+   "descripcion": "Juego de cálculo para 4.º de primaria en el que algunas teclas de la calculadora están estropeadas y hay que llegar a un número objetivo combinando las operaciones disponibles. Fomenta el cálculo mental, la descomposición de números y la búsqueda de estrategias alternativas. Ofrece varios niveles, modo libre o contrarreloj, pistas, solución y un historial de pasos, además de opciones de accesibilidad (letra grande, alto contraste, silencio).",
+   "plataforma": "",
+   "tipo": [
+    "Juego / Gamificación"
+   ],
+   "niveles": [
+    "Primaria"
+   ],
+   "areas": [
+    "Pensamiento Lógico-Matemático"
+   ],
+   "idiomas": [
+    "Català"
+   ],
+   "palabras_clave": [
+    "cálculo mental",
+    "operaciones",
+    "calculadora",
+    "primaria",
+    "resolución de problemas",
+    "juego"
+   ],
+   "licencia": "AGPL v3 (código) · CC BY-SA 4.0 (contenidos)",
+   "semaforo": "VERDE",
+   "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
+   "fecha_semaforo": "2026-12-07"
   }
  ]
 }
