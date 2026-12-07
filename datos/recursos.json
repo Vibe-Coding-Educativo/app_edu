@@ -14062,6 +14062,45 @@
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
    "fecha_semaforo": "2026-12-07"
+  },
+  {
+   "fecha": "2026-12-07T08:20:43.545Z",
+   "autor": "Juanjo de Haro",
+   "titulo": "Memoria expandida",
+   "url": "https://jjdeharo.github.io/memoria-expandida/",
+   "descripcion": "Sistema que da una memoria compartida a los agentes de IA instalados en el ordenador del docente (Claude Code, Codex, Antigravity). Organiza el conocimiento en cuatro capas (perfil, notas, wiki de proyectos y conversaciones) que un repaso diario mantiene al día, de modo que una corrección hecha a un agente sirva a los demás. Se monta o actualiza pegando un prompt en el agente, que descarga el paquete y sigue las instrucciones; sirve al profesorado que trabaja con agentes de IA para preparar materiales y proyectos.",
+   "plataforma": "",
+   "tipo": [
+    "Herramienta de creación",
+    "Tutorial / Guía paso a paso"
+   ],
+   "niveles": [
+    "Formación del profesorado",
+    "Formación para Adultos / Autoaprendizaje"
+   ],
+   "areas": [
+    "Recursos para la docencia y la organización",
+    "Ciencia y Tecnología"
+   ],
+   "idiomas": [
+    "Español",
+    "Català",
+    "Galego",
+    "Euskara",
+    "English"
+   ],
+   "palabras_clave": [
+    "agentes de IA",
+    "memoria compartida",
+    "Claude Code",
+    "Codex",
+    "vibe coding",
+    "automatización"
+   ],
+   "licencia": "AGPL v3 (código) · CC BY-SA 4.0 (contenidos)",
+   "semaforo": "VERDE",
+   "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
+   "fecha_semaforo": "2026-12-07"
   }
  ]
 }
