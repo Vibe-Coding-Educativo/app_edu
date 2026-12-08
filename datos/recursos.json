@@ -14177,6 +14177,39 @@
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
    "fecha_semaforo": "2026-12-08"
+  },
+  {
+   "fecha": "2026-12-08T23:50:07.279Z",
+   "autor": "FiQuiPedia",
+   "titulo": "TrazO - Trazador Óptico",
+   "url": "https://trazo.fiquipedia.es/",
+   "descripcion": "Simulador de óptica geométrica que traza los rayos principales en lentes convergentes y divergentes y en espejos cóncavos, convexos y planos. El alumnado modifica la distancia focal, la posición y altura del objeto, o bien los datos de la imagen o el aumento, y ve cómo cambian la imagen y los rayos. Indica si la imagen es real o virtual, derecha o invertida, mayor o menor, y si la aproximación paraxial es válida. Permite exportar el diagrama en SVG.",
+   "plataforma": "",
+   "tipo": [
+    "Simulador / Laboratorio virtual"
+   ],
+   "niveles": [
+    "Bachillerato",
+    "Universidad"
+   ],
+   "areas": [
+    "Ciencia y Tecnología"
+   ],
+   "idiomas": [
+    "Español"
+   ],
+   "palabras_clave": [
+    "óptica geométrica",
+    "lentes",
+    "espejos",
+    "trazado de rayos",
+    "física",
+    "simulador"
+   ],
+   "licencia": "AGPL v3 (código) · CC BY-SA 4.0 (contenidos)",
+   "semaforo": "VERDE",
+   "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
+   "fecha_semaforo": "2026-12-09"
   }
  ]
 }
