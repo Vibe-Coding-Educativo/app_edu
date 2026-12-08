@@ -112,6 +112,7 @@ cristal) y el tejado dos; se pierden el degradado del cristal y el filete oscuro
 todos lisos; no se ha medido lo que cuestan al mover la escena en un móvil. Además, al cambiar de nivel desde el
 selector la calle se vacía y se deja pasar dos fotogramas antes de montar la nueva, para que el navegador suelte lo
 anterior. Lo que más reserva ahora son los árboles y los muebles (9 MB) y los carteles (3 MB).
+Comprobado el 08-12-2026 en el móvil donde fallaba: con la 1.15.2 ya no desaparecen.
 
 En esa misma pantalla la cabecera, los mandos y la lista de categorías no cabían. Ahora, por debajo de 520 píxeles de
 ancho, el título baja a su propia línea cuando hay botón de volver; los mandos de moverse van abajo, sobre la barra
