@@ -77,3 +77,28 @@ aplicación es cambiar su clave de pared. Una pared con muchas más de 15 aplica
 - **Probado** en Chromium y Firefox, en ordenador, móvil y tableta, en claro y en oscuro. En Safari no se ha podido
   comprobar. El Firefox de pruebas, sin tarjeta gráfica, gira a saltos; el resultado final es correcto.
 - La calle crece con cada edificio: con muchos más de 12 habría que agruparlos por zonas.
+
+### La memoria gráfica (1.15.1)
+
+El mismo día de publicarlo, en un móvil con la pantalla densa y la letra ampliada (unos 317 × 566 píxeles de página,
+3,4 de densidad) las fachadas cercanas de la calle desaparecían al avanzar. El navegador reserva memoria gráfica para
+cada plano que se dibuja y, cuando no le llega, deja planos sin pintar. Medido en Chromium con esa pantalla
+(`cc/resource_memory`, con el seguimiento de memoria de las herramientas de desarrollo): la calle pedía 154 MB, 70 del
+suelo y 60 de las fachadas; con el límite puesto en 128 MB se reproducía el fallo.
+
+**Decisión**: todo lo grande se dibuja con planos de un solo color, que el navegador pinta sin reservar memoria: el
+camino y el bordillo de la calle (la hierba la pone el terreno), el muro, el contorno y el zócalo de cada cara de un
+edificio, y el suelo, el techo y las paredes del pasillo. Solo se dibujan como imagen las piezas pequeñas (ventanas,
+tejado, toldo, puertas, carteles), cada una en su plano, a 1-3 píxeles por delante del muro. La calle queda en 54 MB
+y el pasillo en 20 (antes 55); con el límite en 96 MB ya no falta nada. Un plano deja de ser «de un solo color» en
+cuanto lleva un degradado, un borde, una sombra o algo dentro: por eso no se vuelve a dibujar una fachada o un tramo
+de suelo con franjas.
+
+Se descartó partir las fachadas en tiras (medido: gasta más, 301 MB) y fijar la resolución con `will-change` (también
+más). Las ventanas siguen siendo lo más caro (27 MB): si hiciera falta bajar más, serían lo siguiente.
+
+En esa misma pantalla la cabecera, los mandos y la lista de categorías no cabían. Ahora, por debajo de 520 píxeles de
+ancho, el título baja a su propia línea cuando hay botón de volver; los mandos de moverse van abajo, sobre la barra
+de categorías, y el nivel, bajo los botones de la cabecera; las categorías caben en tres columnas de 317 a 430
+píxeles, y la vista desde lejos se encaja entre la cabecera y el botón de bajar, con rótulos de solo el nombre.
+Probado en Chromium y Firefox a 317, 390, 820 y 1313 píxeles de ancho; falta verlo en el móvil donde falló.

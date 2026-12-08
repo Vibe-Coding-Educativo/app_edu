@@ -196,8 +196,8 @@
       for (const a of adornos) a.remove();
       tramos = []; adornos = [];
       const n = Math.ceil(largo / T);
-      for (let k = -Math.ceil(ATRAS / T); k < n; k++) for (const clase of exterior ? ['suelo'] : ['suelo', 'techo', 'lado izq', 'lado der']) {
-        const e = crea('div', { class: `plano ${clase}${k % 2 ? ' par' : ''}${clase === 'techo' && k % 3 === 1 ? ' luz' : ''}` });
+      for (let k = -Math.ceil(ATRAS / T); k < n; k++) for (const clase of exterior ? ['suelo bordillo', 'suelo'] : ['suelo', 'techo', 'lado izq', 'lado der']) {
+        const e = crea('div', { class: `plano ${clase}${k % 2 && clase !== 'suelo bordillo' ? ' par' : ''}${clase === 'techo' && k % 3 === 1 ? ' luz' : ''}` });
         e.style.setProperty('--zc', k * T + T / 2 + 'px'); e.style.setProperty('--osc', (Math.max(0, k) / n * (exterior ? 0.12 : 0.36)).toFixed(3));
         mundo.prepend(e); tramos.push({ e, cerca: k * T });
       }
@@ -239,8 +239,11 @@
       const V = lienzo.clientWidth, Vh = lienzo.clientHeight, apaisado = V >= Vh, { Cw = 700, Ch = 500 } = c.medidas;
       const fh = Ch * 1.7, z1 = zDe(0) - FRENTE / 2, z2 = zDe(c.items.length - 1) + FRENTE / 2, xm = Cw / 2 + 5 + FONDO;
       const a = apaisado ? 50 : 66, g = junto(apaisado ? -90 : 0), y = -(Ch / 2 - fh * 0.35), z = (z1 + z2) / 2;
-      const arriba = apaisado ? 84 : $('#mandos').getBoundingClientRect().bottom - lienzo.getBoundingClientRect().top + 8;
-      const ancho = apaisado ? V - 28 : V * 0.3, alto = Vh - arriba - guia.offsetHeight - 14;
+      // En un móvil los mandos no van arriba sino sobre la barra de abajo: el hueco queda entre la cabecera y el botón de bajar
+      const tope = lienzo.getBoundingClientRect().top, m = $('#mandos').getBoundingClientRect(), bl = $('#lejos').getBoundingClientRect();
+      const arriba = apaisado ? 84 : (m.height ? m.bottom : $('header').getBoundingClientRect().bottom) - tope + 8;
+      const abajo = !m.height && bl.height && bl.top - tope > Vh / 2 ? Vh - (bl.top - tope) : guia.offsetHeight;
+      const ancho = apaisado ? V - 28 : V * 0.3, alto = Vh - arriba - abajo - 14;
       const caja = (d) => {
         const m = new DOMMatrix(`translateZ(${-d}px) rotateX(${-a}deg) rotateY(${g}deg) translate3d(0px, ${y}px, ${z}px)`);
         let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
@@ -456,6 +459,8 @@
   };
   // Lo que ocupa la barra de abajo, para que el aviso quede siempre encima de ella
   new ResizeObserver(() => lienzo.style.setProperty('--pie', guia.offsetHeight + 'px')).observe(guia);
+  // Y lo que ocupa la cabecera, para que en un móvil los mandos queden siempre debajo de ella
+  new ResizeObserver(() => lienzo.style.setProperty('--cab', $('header').offsetHeight + 'px')).observe($('header'));
   // El botón de ver el campus desde lejos, solo en la calle
   const botonLejos = $('#lejos');
   const ponLejos = () => {

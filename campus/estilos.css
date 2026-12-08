@@ -61,13 +61,20 @@ main { position: fixed; inset: 0; }
 #pasillo { --pared-baja: color-mix(in srgb, var(--color, #a9cdf2) 46%, var(--muro-base)); --zocalo: color-mix(in srgb, var(--color, #6c8db6) 60%, #1d2b4a); }
 /* El suelo, el techo y las paredes van por tramos, para poder quitar los que quedan detrás de quien mira */
 .corredor .suelo, .corredor .techo { width: var(--Cw); height: calc(var(--T) + 1px); left: calc(var(--Cw) / -2); top: calc(var(--T) / -2); }
-.corredor .suelo { transform: translate3d(0, calc(var(--Ch) / 2), calc(var(--zc) * -1)) rotateX(90deg);
-  background: linear-gradient(rgb(10 18 48 / var(--osc)) 0 0), linear-gradient(90deg, var(--suelo-a) 33.33%, var(--suelo-b) 0 66.66%, var(--suelo-a) 0); }
-.corredor .suelo.par { background: linear-gradient(rgb(10 18 48 / var(--osc)) 0 0), linear-gradient(90deg, var(--suelo-b) 33.33%, var(--suelo-a) 0 66.66%, var(--suelo-b) 0); }
-.corredor .techo { transform: translate3d(0, calc(var(--Ch) / -2), calc(var(--zc) * -1)) rotateX(-90deg); background: linear-gradient(rgb(10 18 48 / var(--osc)) 0 0), var(--techo); }
-.corredor .techo.luz { background: radial-gradient(ellipse 24% 40% at 50% 50%, var(--luz-techo) 0 96%, #0000), var(--techo); }
-.lado { width: calc(var(--T) + 1px); height: var(--Ch); left: calc(var(--T) / -2); top: calc(var(--Ch) / -2);
-  background: linear-gradient(rgb(10 18 48 / var(--osc)) 0 0), linear-gradient(var(--pared) 0 56%, var(--pared-baja) 56% calc(100% - 20px), var(--zocalo) 0); }
+/* Suelo, techo y paredes del pasillo: planos de un solo color, con lo que cambia (la franja del centro, la mitad baja de la pared,
+   el zócalo, la luz) en otro plano liso un poco por delante. Un plano liso no gasta memoria gráfica; dibujados con franjas, sí */
+.corredor .suelo, .corredor .techo, .lado { --o: calc(var(--osc) * 100%); }
+.corredor .suelo { transform: translate3d(0, calc(var(--Ch) / 2), calc(var(--zc) * -1)) rotateX(90deg); }
+#pasillo .suelo, .corredor .techo, .lado { transform-style: preserve-3d; }
+#pasillo .suelo::before, .corredor .techo.luz::before, .lado::before, .lado::after { content: ''; position: absolute; transform: translateZ(1px); }
+#pasillo .suelo { --f1: var(--suelo-a); --f2: var(--suelo-b); background: color-mix(in srgb, rgb(10 18 48) var(--o), var(--f1)); }
+#pasillo .suelo.par { --f1: var(--suelo-b); --f2: var(--suelo-a); }
+#pasillo .suelo::before { left: 33.33%; right: 33.33%; top: 0; bottom: 0; background: color-mix(in srgb, rgb(10 18 48) var(--o), var(--f2)); }
+.corredor .techo { transform: translate3d(0, calc(var(--Ch) / -2), calc(var(--zc) * -1)) rotateX(-90deg); background: color-mix(in srgb, rgb(10 18 48) var(--o), var(--techo)); }
+.corredor .techo.luz::before { left: 26%; top: 10%; width: 48%; height: 80%; border-radius: 50%; background: var(--luz-techo); }
+.lado { width: calc(var(--T) + 1px); height: var(--Ch); left: calc(var(--T) / -2); top: calc(var(--Ch) / -2); background: color-mix(in srgb, rgb(10 18 48) var(--o), var(--pared)); }
+.lado::before { left: 0; right: 0; top: 56%; bottom: 20px; background: color-mix(in srgb, rgb(10 18 48) var(--o), var(--pared-baja)); }
+.lado::after { left: 0; right: 0; bottom: 0; height: 20px; background: color-mix(in srgb, rgb(10 18 48) var(--o), var(--zocalo)); }
 .lado.izq { transform: translate3d(calc(var(--Cw) / -2), 0, calc(var(--zc) * -1)) rotateY(90deg); }
 .lado.der { transform: translate3d(calc(var(--Cw) / 2), 0, calc(var(--zc) * -1)) rotateY(-90deg); }
 .oculto { visibility: hidden; }
@@ -103,20 +110,29 @@ main { position: fixed; inset: 0; }
 /* ───── La calle del campus: al aire libre, con la fachada de cada edificio ───── */
 #campus { background: radial-gradient(ellipse 16% 9% at 22% 20%, #fffc 0 60%, #fff0), radial-gradient(ellipse 12% 7% at 30% 23%, #fffc 0 60%, #fff0), radial-gradient(ellipse 15% 8% at 76% 14%, #fffc 0 60%, #fff0), linear-gradient(var(--cielo-a) 0, var(--cielo-b) 50%, var(--hierba) 50%); }
 @media (prefers-color-scheme: dark) { #campus { background: radial-gradient(circle 26px at 78% 16%, #fdf6d8 0 96%, #fdf6d800), linear-gradient(var(--cielo-a) 0, var(--cielo-b) 50%, var(--hierba) 50%); } }
-#campus .suelo { width: calc(var(--Cw) * 3.4); left: calc(var(--Cw) * -1.7);
-  background: linear-gradient(rgb(10 18 48 / var(--osc)) 0 0), linear-gradient(90deg, var(--hierba) 33%, var(--bordillo) 0 35.3%, var(--camino-a) 0 64.7%, var(--bordillo) 0 67%, var(--hierba) 0); }
-#campus .suelo.par { background: linear-gradient(rgb(10 18 48 / var(--osc)) 0 0), linear-gradient(90deg, var(--hierba) 33%, var(--bordillo) 0 35.3%, var(--camino-b) 0 64.7%, var(--bordillo) 0 67%, var(--hierba) 0); }
+/* El suelo de la calle va en planos de un solo color (el camino y, debajo y algo más ancho, el bordillo; la hierba la pone el terreno):
+   el navegador no gasta memoria gráfica en un plano liso, y con franjas dibujadas la calle no cabía en la de un móvil */
+#campus .suelo { --base: var(--camino-a); background: color-mix(in srgb, rgb(10 18 48) calc(var(--osc) * 100%), var(--base)); }
+#campus .suelo.par { --base: var(--camino-b); }
+#campus .suelo.bordillo { --base: var(--bordillo); width: calc(var(--Cw) * 1.156); left: calc(var(--Cw) * -.578); transform: translate3d(0, calc(var(--Ch) / 2 + 1px), calc(var(--zc) * -1)) rotateX(90deg); }
 #campus .fondo { width: calc(var(--Cw) * 3.4); left: calc(var(--Cw) * -1.7); padding-top: 12%; background: linear-gradient(#0000 0 68%, var(--seto) 0); }
 #campus .fondo .ventana { display: none; }
 #campus .cartel-fondo { font-size: calc(var(--Cw) / 15); box-shadow: 0 6px 0 #1d2b4a33; }
 /* Cada edificio es un bloque: fachada, parte de atrás, dos flancos y azotea. Cada cara mira hacia fuera y solo se dibuja de frente */
-.cara { left: 0; top: 0; transform-origin: 0 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; width: var(--fw); height: var(--fh); border: 3px solid #1d2b4a;
+/* El muro, su contorno y su zócalo son planos de un solo color, que no gastan memoria gráfica; solo se dibujan las piezas
+   pequeñas (ventanas, tejado, toldo), cada una en su plano, un poco por delante del muro */
+.cara { left: 0; top: 0; transform-origin: 0 0; transform-style: preserve-3d; backface-visibility: hidden; -webkit-backface-visibility: hidden; width: var(--fw); height: var(--fh);
   --muro-ed: color-mix(in srgb, var(--color) 34%, var(--muro-base)); --x0: calc(var(--Cw) / 2 + 5px); --x1: calc(var(--Cw) / 2 + 5px + var(--fd)); --y0: calc(var(--Ch) / 2 - var(--fh));
   --zn: calc((var(--zc) - var(--fw) / 2) * -1); --zl: calc((var(--zc) + var(--fw) / 2) * -1);
-  background: linear-gradient(#0000 0 calc(100% - 20px), #1d2b4a55 0), var(--muro-ed); }
-.cara.trasera { background: linear-gradient(#1d2b4a33 0 0), linear-gradient(#0000 0 calc(100% - 20px), #1d2b4a55 0), var(--muro-ed); }
-.cara.flanco { width: var(--fd); background: linear-gradient(#1d2b4a22 0 0), linear-gradient(#0000 0 calc(100% - 20px), #1d2b4a55 0), var(--muro-ed); }
-.cara.azotea { width: var(--fd); height: var(--fw); background: color-mix(in srgb, var(--color) 55%, #e9e4d6); box-shadow: inset 0 0 0 16px color-mix(in srgb, var(--color) 82%, #1d2b4a); }
+  --tono: var(--muro-ed); background: #1d2b4a; }
+.cara::before, .cara::after, .cara > * { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.cara::before { content: ''; position: absolute; inset: 3px; background: var(--tono); transform: translateZ(1px); }
+.cara::after { content: ''; position: absolute; left: 3px; right: 3px; bottom: 3px; height: 20px; background: color-mix(in srgb, #1d2b4a 33%, var(--tono)); transform: translateZ(2px); }
+.cara > * { transform: translateZ(3px); }
+.cara.trasera { --tono: color-mix(in srgb, #1d2b4a 20%, var(--muro-ed)); }
+.cara.flanco { width: var(--fd); --tono: color-mix(in srgb, #1d2b4a 13%, var(--muro-ed)); }
+.cara.azotea { width: var(--fd); height: var(--fw); --tono: color-mix(in srgb, var(--color) 82%, #1d2b4a); }
+.cara.azotea::after { top: 19px; left: 19px; right: 19px; bottom: 19px; height: auto; background: color-mix(in srgb, var(--color) 55%, #e9e4d6); }
 .cara.izq.fachada { transform: translate3d(calc(var(--x0) * -1), var(--y0), var(--zn)) rotateY(90deg); }
 .cara.izq.trasera { transform: translate3d(calc(var(--x1) * -1), var(--y0), var(--zl)) rotateY(-90deg); }
 .cara.izq.cercano { transform: translate3d(calc(var(--x1) * -1), var(--y0), var(--zn)); }
@@ -167,10 +183,10 @@ main { position: fixed; inset: 0; }
 .puerta-campus.abierta i:first-child { transform: rotateY(-80deg); } .puerta-campus.abierta i:last-child { transform: rotateY(80deg); }
 .puerta-campus:hover i { filter: brightness(1.15); }
 /* Nada sobresale de su cara: Firefox ordena mal una cara con algo que se sale de ella */
-.fachada .tejado { position: absolute; left: -3px; right: -3px; top: -3px; height: 8%; border: 3px solid #1d2b4a; background: var(--color); }
+.fachada .tejado { position: absolute; left: 0; right: 0; top: 0; height: 8%; border: 3px solid #1d2b4a; background: var(--color); }
 .cara .ventanas { position: absolute; left: 7%; right: 7%; top: 15%; display: grid; grid-template-columns: repeat(5, 1fr); gap: calc(var(--fh) * .035) 5%; }
 .cara .ventanas i { aspect-ratio: 3 / 4; border: 5px solid #fffdf4; background: linear-gradient(135deg, var(--cristal-a), var(--cristal-b)); box-shadow: 0 0 0 2px #1d2b4a66; }
-.fachada .toldo { position: absolute; left: calc(50% - var(--dw) * .75); width: calc(var(--dw) * 1.5); bottom: calc(20px + var(--dh) + 6px); height: calc(var(--dh) * .11); border: 3px solid #1d2b4a; border-radius: 4px 4px 0 0;
+.fachada .toldo { position: absolute; left: calc(50% - var(--dw) * .75); width: calc(var(--dw) * 1.5); bottom: calc(23px + var(--dh) + 6px); height: calc(var(--dh) * .11); border: 3px solid #1d2b4a; border-radius: 4px 4px 0 0;
   background: repeating-linear-gradient(90deg, var(--color) 0 16px, #fffdf4 16px 32px); }
 
 /* ───── El mobiliario ───── */
@@ -268,16 +284,50 @@ main { position: fixed; inset: 0; }
   .cuadro span { font-size: .78rem; }
   .gira { width: 46px; height: 46px; top: auto; bottom: 74px; }
   #pista { bottom: calc(var(--pie, 70px) + 62px); font-size: .86rem; }
-  #mandos { top: 88px; right: 8px; }
+  /* En un móvil, los mandos de moverse van abajo, a mano y sobre el suelo: arriba tapaban los primeros carteles.
+     El nivel se queda arriba, bajo los botones de la cabecera; con botón de volver, bajo el título, que ocupa su propia línea */
+  #mandos { display: contents; }
+  #nivel, #lejos, #vuelta { position: absolute; z-index: 3; min-height: 40px; font-size: .82rem; }
+  #nivel { top: 58px; right: 8px; width: 144px; padding: 0 4px 0 6px; font-size: .78rem; }
+  header:has(#volver:not([hidden])) ~ main #nivel { top: calc(var(--cab, 110px) + 2px); }
+  #lejos, #vuelta { bottom: calc(var(--pie, 70px) + 8px); padding: 0 10px 0 7px; gap: 4px; }
+  #lejos { left: 8px; } #vuelta { right: 8px; }
+  .zoom { top: auto; right: auto; left: 50%; bottom: 75px; transform: translateX(-50%); grid-auto-flow: column; }
+  .zoom .mas { order: 2; } .zoom button + button { border-top: 0; } .zoom .mas { border-left: 2px solid var(--borde); }
   #buscar { width: 48px; padding: 0; justify-content: center; } #buscar span { display: none; }
   #buscador { margin-top: 8px; max-height: calc(100% - 16px); } .resultado img, .resultado .sin-foto, .resultado .puerta { width: 52px; }
   #campus.aerea ~ #mandos #nivel { display: none; }
-  main:has(#guia.entera) #pista { bottom: calc(var(--pie, 70px) + 10px); }
-  #guia.entera { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; padding: 8px; }
-  #guia.entera button { min-height: 40px; padding: 4px 7px; gap: 5px; border-radius: 10px; font-size: .74rem; line-height: 1.12; text-align: left; white-space: normal; }
+  main:has(#guia.entera) #pista { bottom: calc(var(--pie, 70px) + 56px); }
+  #guia.entera { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; padding: 8px; }
+  #guia.entera button { min-width: 0; min-height: 40px; padding: 4px 7px; gap: 5px; border-radius: 10px; font-size: .74rem; line-height: 1.12; text-align: left; white-space: normal; overflow-wrap: break-word; }
   #guia.entera button i { flex: none; width: 10px; height: 10px; border-radius: 3px; }
-  #guia.entera button small { margin-left: auto; }
+  #guia.entera button small { flex: none; margin-left: auto; white-space: nowrap; }
   header { padding: 8px; gap: 6px; } .titulo { padding: 5px 12px 6px; } #volver { padding: 0 10px 0 6px; }
+}
+/* Pantallas estrechas, también las de un móvil con la letra ampliada: el título cede el sitio a los botones y, si hay botón de volver, baja a su propia línea */
+@media (max-width: 520px) {
+  header { flex-wrap: wrap; }
+  h1 { font-size: 1.02rem; }
+  .titulo { flex: 1 1 0; padding: 5px 10px 6px; } .titulo p { white-space: normal; font-size: .76rem; line-height: 1.25; }
+  #volver, #buscar, #acerca, #completa { min-height: 44px; } #buscar, #acerca, #completa { width: 44px; }
+  header:has(#volver:not([hidden])) #volver { margin-right: auto; }
+  header:has(#volver:not([hidden])) .titulo { order: 1; flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 10px; }
+}
+/* En un móvil, las categorías caben enteras en tres columnas tan anchas como pida cada una, con el color en el borde */
+@media (max-width: 429px) {
+  #guia.entera { grid-template-columns: repeat(3, auto); gap: 4px; padding: 6px; }
+  #guia.entera button { padding: 3px 5px 3px 6px; gap: 4px; font-size: clamp(.66rem, 3.1vw, .78rem); border-left: 5px solid var(--color); }
+  #guia.entera button i { display: none; }
+}
+/* Desde lejos, en un móvil cada edificio queda a poca altura: el rótulo lleva solo el nombre (las cifras están en la lista de abajo) */
+@media (max-width: 520px) {
+  .rotulo-aereo.al-lado { font-size: .68rem; line-height: 1.1; padding: 2px 5px 3px; border-top-width: 5px; overflow-wrap: anywhere; }
+  .rotulo-aereo.al-lado span { display: none; }
+}
+@media (max-width: 369px) { .rotulo-aereo.al-lado b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } }
+@media (max-width: 369px) {
+  #guia.entera { gap: 3px; padding: 4px; }
+  #guia.entera button { padding: 3px 3px 3px 4px; gap: 2px; border-left-width: 4px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
 
