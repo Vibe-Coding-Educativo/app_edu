@@ -64,6 +64,11 @@ haya dado de baja. Cada cambio es un commit («Campus: …»).
 La estructura (qué edificios, aulas y paredes hay) no la toca el bot: se cambia a mano en el archivo. Mover una
 aplicación es cambiar su clave de pared. Una pared con muchas más de 15 aplicaciones pide partirla.
 
+Un aula no se llena: si las aplicaciones de una pared no caben en ella con los cuadros a un tamaño legible, el campus
+la parte en varias paredes seguidas («Cálculo mental 1 de 2») y el aula pasa a tener más lados. Cuántas caben depende
+de la pantalla: unas 8 en un ordenador, 4-6 en un móvil. Desde la 1.15.2, el tamaño mínimo del cuadro en el móvil
+deja dos columnas a partir de 300 píxeles de ancho; antes, a 317 cada pared se quedaba en un solo cuadro.
+
 ## Evidencia y riesgos
 
 - **El reparto inicial lo hizo una IA** (Claude) a partir de la ficha de cada recurso, y Juanjo no lo ha revisado
@@ -95,7 +100,18 @@ cuanto lleva un degradado, un borde, una sombra o algo dentro: por eso no se vue
 de suelo con franjas.
 
 Se descartó partir las fachadas en tiras (medido: gasta más, 301 MB) y fijar la resolución con `will-change` (también
-más). Las ventanas siguen siendo lo más caro (27 MB): si hiciera falta bajar más, serían lo siguiente.
+más).
+
+**1.15.2.** No bastó: en ese móvil, al elegir un nivel desaparecían los carteles de la calle hasta tocar la pantalla.
+Lo que limita no es la memoria en uso sino la que el navegador reserva contando lo que queda cerca de la vista
+(`cc/tile_memory`): 98 MB en la calle, 49 de las ventanas, 23 de las puertas y 13 del tejado y el toldo. Con el límite
+en 88 MB o menos, lo recién puesto tras cambiar de nivel se quedaba sin pintar hasta el siguiente movimiento. Ahora
+cada ventana son dos planos lisos (marco y cristal), cada puerta cinco (marco, hueco, hoja, marco del cristal y
+cristal) y el tejado dos; se pierden el degradado del cristal y el filete oscuro de las ventanas. La calle reserva
+24 MB (11 en uso) y seis cambios de nivel seguidos salen completos con el límite en 40 MB. Son unos 800 planos más,
+todos lisos; no se ha medido lo que cuestan al mover la escena en un móvil. Además, al cambiar de nivel desde el
+selector la calle se vacía y se deja pasar dos fotogramas antes de montar la nueva, para que el navegador suelte lo
+anterior. Lo que más reserva ahora son los árboles y los muebles (9 MB) y los carteles (3 MB).
 
 En esa misma pantalla la cabecera, los mandos y la lista de categorías no cabían. Ahora, por debajo de 520 píxeles de
 ancho, el título baja a su propia línea cuando hay botón de volver; los mandos de moverse van abajo, sobre la barra

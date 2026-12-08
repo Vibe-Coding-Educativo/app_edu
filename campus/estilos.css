@@ -86,16 +86,19 @@ main { position: fixed; inset: 0; }
 @media (prefers-color-scheme: dark) { .fondo .ventana { background: linear-gradient(#0a1230, #2b3d78); } }
 
 /* Las puertas, en las paredes de los lados */
-.puerta-aula { position: absolute; left: calc(var(--dw) / -2); top: calc(var(--dh) / -2); width: var(--dw); height: var(--dh); padding: 0; border: 9px solid #fffdf4; border-bottom: 0; background: linear-gradient(var(--hueco), color-mix(in srgb, var(--color) 45%, var(--hueco))); transform-style: preserve-3d; cursor: pointer; }
+.puerta-aula { position: absolute; left: calc(var(--dw) / -2); top: calc(var(--dh) / -2); width: var(--dw); height: var(--dh); padding: 0; border: 0; background: #fffdf4; transform-style: preserve-3d; cursor: pointer; }
+/* Cada pieza de la puerta es un plano de un solo color, un píxel por delante del anterior: marco, hueco, hoja, marco del cristal y cristal (ADR 0004, «La memoria gráfica») */
+.puerta-aula::before { content: ''; position: absolute; inset: 9px 9px 0; background: color-mix(in srgb, var(--color) 22%, var(--hueco)); transform: translateZ(1px); }
 .puerta-aula.izq { transform: translate3d(calc(var(--Cw) / -2 + 2px), calc(var(--Ch) / 2 - 20px - var(--dh) / 2), calc(var(--zc) * -1)) rotateY(90deg); }
 .puerta-aula.der { transform: translate3d(calc(var(--Cw) / 2 - 2px), calc(var(--Ch) / 2 - 20px - var(--dh) / 2), calc(var(--zc) * -1)) rotateY(-90deg); }
-.hoja { position: absolute; inset: 0; background: var(--color); box-shadow: inset 0 0 0 3px #1d2b4a33; transition: transform .6s .3s; }
+.hoja { position: absolute; inset: 9px 9px 0; background: var(--color); transform: translateZ(2px); transform-style: preserve-3d; transition: transform .6s .3s; }
 .izq .hoja { transform-origin: 100% 50%; } .der .hoja { transform-origin: 0 50%; }
-.izq.abierta .hoja { transform: rotateY(-78deg); } .der.abierta .hoja { transform: rotateY(78deg); }
-.hoja::before { content: ''; position: absolute; left: 24%; right: 24%; top: 9%; height: 26%; border: 5px solid #fffdf4; background: var(--hueco); opacity: .92; }
-.hoja::after { content: ''; position: absolute; top: 54%; width: 12%; aspect-ratio: 1; border-radius: 50%; background: #1d2b4a; }
+.izq.abierta .hoja { transform: translateZ(2px) rotateY(-78deg); } .der.abierta .hoja { transform: translateZ(2px) rotateY(78deg); }
+.hoja::before { content: ''; position: absolute; left: 24%; right: 24%; top: 9%; height: 26%; background: #fffdf4; transform: translateZ(1px); }
+.hoja i { position: absolute; left: calc(24% + 5px); right: calc(24% + 5px); top: calc(9% + 5px); height: calc(26% - 10px); background: var(--hueco); transform: translateZ(2px); }
+.hoja::after { content: ''; position: absolute; top: 54%; width: 12%; aspect-ratio: 1; border-radius: 50%; background: #1d2b4a; transform: translateZ(1px); }
 .izq .hoja::after { left: 9%; } .der .hoja::after { right: 9%; }
-.puerta-aula:hover .hoja, .puerta-aula.marcada .hoja { filter: brightness(1.15); }
+.puerta-aula:hover .hoja, .puerta-aula.marcada .hoja { background: color-mix(in srgb, var(--color) 80%, #fff); }
 
 /* El cartel de cada aula sale de la pared y mira al pasillo, para que se lea */
 .cartel { position: absolute; left: calc(var(--sw) / -2); top: 0; width: var(--sw); padding: .45em .6em .55em; border: 3px solid #1d2b4a; border-top: .7em solid var(--color); border-radius: 8px; background: var(--cartel); color: var(--tinta-cartel);
@@ -183,9 +186,13 @@ main { position: fixed; inset: 0; }
 .puerta-campus.abierta i:first-child { transform: rotateY(-80deg); } .puerta-campus.abierta i:last-child { transform: rotateY(80deg); }
 .puerta-campus:hover i { filter: brightness(1.15); }
 /* Nada sobresale de su cara: Firefox ordena mal una cara con algo que se sale de ella */
-.fachada .tejado { position: absolute; left: 0; right: 0; top: 0; height: 8%; border: 3px solid #1d2b4a; background: var(--color); }
-.cara .ventanas { position: absolute; left: 7%; right: 7%; top: 15%; display: grid; grid-template-columns: repeat(5, 1fr); gap: calc(var(--fh) * .035) 5%; }
-.cara .ventanas i { aspect-ratio: 3 / 4; border: 5px solid #fffdf4; background: linear-gradient(135deg, var(--cristal-a), var(--cristal-b)); box-shadow: 0 0 0 2px #1d2b4a66; }
+.fachada .tejado { position: absolute; left: 0; right: 0; top: 0; height: 8%; background: #1d2b4a; transform-style: preserve-3d; }
+.fachada .tejado::before { content: ''; position: absolute; inset: 3px; background: var(--color); transform: translateZ(1px); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.cara .ventanas { position: absolute; left: 7%; right: 7%; top: 15%; display: grid; grid-template-columns: repeat(5, 1fr); gap: calc(var(--fh) * .035) 5%; transform-style: preserve-3d; }
+/* Cada ventana, dos planos de un solo color: el marco y, un píxel por delante, el cristal */
+.cara .ventanas i { position: relative; aspect-ratio: 3 / 4; background: #fffdf4; transform: translateZ(1px); transform-style: preserve-3d; }
+.cara .ventanas i::before { content: ''; position: absolute; inset: 5px; background: color-mix(in srgb, var(--cristal-a), var(--cristal-b)); transform: translateZ(1px); }
+.cara .ventanas i, .cara .ventanas i::before { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .fachada .toldo { position: absolute; left: calc(50% - var(--dw) * .75); width: calc(var(--dw) * 1.5); bottom: calc(23px + var(--dh) + 6px); height: calc(var(--dh) * .11); border: 3px solid #1d2b4a; border-radius: 4px 4px 0 0;
   background: repeating-linear-gradient(90deg, var(--color) 0 16px, #fffdf4 16px 32px); }
 

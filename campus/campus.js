@@ -349,6 +349,7 @@
     };
 
     // Montar el corredor con sus puertas: cada elemento es { nombre, sub, color }
+    c.vacia = () => { mundo.replaceChildren(); capa?.replaceChildren(); c.carteles = []; c.puertas = []; c.rotulos = []; c.azoteas = []; };
     c.monta = (items, titulo, sub) => {
       mundo.replaceChildren(); tramos = []; adornos = [];
       c.items = items; c.carteles = []; c.puertas = []; c.rotulos = []; c.azoteas = []; c.aerea = false; c.espaldas = false;
@@ -384,7 +385,7 @@
           mundo.append(...caras); capa.append(rotulo); c.rotulos.push(rotulo); c.azoteas.push(azotea);
         }
         // La puerta se ve de lado; quien la nombra, también para el teclado y los lectores de pantalla, es el cartel
-        const puerta = crea('button', { type: 'button', class: `puerta-aula ${lado}`, tabIndex: -1 }, crea('span', { class: 'hoja' }));
+        const puerta = crea('button', { type: 'button', class: `puerta-aula ${lado}`, tabIndex: -1 }, crea('span', { class: 'hoja' }, crea('i')));
         puerta.setAttribute('aria-hidden', 'true');
         puerta.style.setProperty('--color', it.color); puerta.style.setProperty('--zc', zDe(i) + 'px');
         const cartel = crea('button', { type: 'button', class: 'cartel' }, crea('b', {}, it.nombre), crea('span', {}, it.sub));
@@ -481,7 +482,14 @@
     muestraEscena(calle.seccion); montaCalle(); ponTitulo(); guiaCorredor();
     if (!deDireccion) ponDireccion();
   };
-  selector.addEventListener('change', () => { if (ocupado) selector.value = nivel; else { ponNivel(selector.value); selector.blur(); } });
+  // Desde el selector, primero se vacía la calle y se deja pasar un par de fotogramas: así el navegador suelta la memoria gráfica
+  // de lo que había antes de pintar lo nuevo. Si no, en un móvil que va justo se quedan sin pintar los carteles recién puestos
+  const cambiaNivel = (n) => {
+    ocupado = true; calle.vacia(); guia.replaceChildren();
+    const sigue = () => { ocupado = false; ponNivel(n); };
+    requestAnimationFrame(() => requestAnimationFrame(sigue));
+  };
+  selector.addEventListener('change', () => { if (ocupado) selector.value = nivel; else { const n = selector.value; selector.value = nivel; cambiaNivel(n); selector.blur(); } });
   // El botón de darse la vuelta, en la calle y en los pasillos
   const botonVuelta = $('#vuelta');
   const ponVuelta = () => {
@@ -544,7 +552,8 @@
       const cw = Math.floor(Math.min((ancho - hueco * (cols - 1)) / cols, ((alto - hueco * (filas - 1)) / filas - placa) / 0.625, 250));
       if (!mejor || cw > mejor.cw) mejor = { cols, cw };
     }
-    return mejor.cw >= (movil ? 124 : 140) ? mejor : null;
+    // En un móvil, el mínimo deja dos columnas desde 300 píxeles de ancho de pantalla: con una sola, cada pared se queda en un cuadro
+    return mejor.cw >= (movil ? 112 : 140) ? mejor : null;
   };
   const reparte = (apps, W, H, movil) => {
     if (encaja(apps.length, W, H, movil)) return [apps];
