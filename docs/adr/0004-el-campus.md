@@ -82,6 +82,9 @@ deja dos columnas a partir de 300 píxeles de ancho; antes, a 317 cada pared se 
 - **Probado** en Chromium y Firefox, en ordenador, móvil y tableta, en claro y en oscuro. En Safari no se ha podido
   comprobar. El Firefox de pruebas, sin tarjeta gráfica, gira a saltos; el resultado final es correcto.
 - La calle crece con cada edificio: con muchos más de 12 habría que agruparlos por zonas.
+- **La calle, estrecha y alta.** En el móvil mide menos de la mitad que la altura de los edificios y da sensación de
+  agobio. El 08-12-2026 se probó en local ensancharla (casi el doble), bajar los edificios y subir un poco el punto
+  de vista, en dos grados; a Juanjo no le gustó ninguna de las dos y se deja como está.
 
 ### La memoria gráfica (1.15.1)
 
