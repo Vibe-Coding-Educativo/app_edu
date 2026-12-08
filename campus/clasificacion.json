@@ -1,0 +1,377 @@
+{
+ "edificios": [
+  {"id": "organizar", "nombre": "Organizar la clase", "zona": "Para dar clase", "color": "#f2b632", "frase": "Relojes, diarios, grupos, rúbricas, horarios y gestión del centro.", "aulas": [
+   {"id": "dia", "nombre": "El día a día", "paredes": [
+    {"rotulo": "Relojes y avisos", "apps": ["20250629044442083", "20260317100942587", "20261111202818263"]},
+    {"rotulo": "Escritorios, diarios y planos", "apps": ["20250709085314895", "20250808233554738", "20250716172726274", "20260126162815120", "20260829115011952", "20250715005727767", "20260916091419931", "20260906183743375"]}
+   ]},
+   {"id": "grupos", "nombre": "Grupos y sorteos", "paredes": [
+    {"rotulo": "Formar grupos", "apps": ["20250629044747193", "20250629044928155", "20250629045422064", "20260414121534027", "20261129144940476"]},
+    {"rotulo": "Sorteos, ruletas y dados", "apps": ["20250629050010678", "20250629045117462", "20261023062521573", "20261024063322554"]}
+   ]},
+   {"id": "evaluar", "nombre": "Evaluar", "paredes": [
+    {"rotulo": "Rúbricas", "apps": ["20250629045843289", "20250703223023961", "20250804103652999", "20251101112149684", "20250704001753968"]},
+    {"rotulo": "Exámenes, notas y seguimiento", "apps": ["20250930164039756", "20251003133700371", "20251127105528053", "20260611095048813", "20261101064237858", "20261129105901352", "20250628060423700"]}
+   ]},
+   {"id": "planificar", "nombre": "Planificar", "paredes": [
+    {"rotulo": "Programación y currículo", "apps": ["20251216190727807", "20250925121533216", "20260624115043218", "20260601080946010", "20250629040632097"]},
+    {"rotulo": "Competencia digital y calidad", "apps": ["20250731041107996", "20260202183538363", "20261107175409584", "20261107175523489"]}
+   ]},
+   {"id": "centro", "nombre": "Gestión del centro", "paredes": [
+    {"rotulo": "Guardias, horarios y espacios", "apps": ["20260202185250325", "20260430185332325", "20260202203023300", "20261107171302308", "20260921180245885", "20261117074845188"]},
+    {"rotulo": "Conservatorios", "apps": ["20261107171410105", "20261107182227743", "20261107175635517", "20261107171517319", "20261107171554169", "20261107182121263", "20261107182451182", "20261107171726885", "20251228212812938", "20261107171808075"]}
+   ]}
+  ]},
+  {"id": "participar", "nombre": "Jugar y participar", "zona": "Para dar clase", "color": "#7b5cc4", "frase": "Concursos, pizarras compartidas, retos y técnicas cooperativas para toda la clase.", "aulas": [
+   {"id": "directo", "nombre": "En directo", "paredes": [
+    {"rotulo": "Concursos y pulsadores", "apps": ["20250802061834755", "20260109140215376", "20250726061148722", "20261107183242066"]},
+    {"rotulo": "Pizarras y participación", "apps": ["20250727160801411", "20251029090705257", "20251106202805233", "20260504021518619"]}
+   ]},
+   {"id": "retos", "nombre": "Preguntas y retos", "paredes": [
+    {"rotulo": "Juegos de preguntas", "apps": ["20250629124109730", "20250630075832812", "20250630081249796", "20250628145448534", "20250630071347201", "20250919174120712"]},
+    {"rotulo": "Aventuras y coleccionables", "apps": ["20260329160618723", "20260208153411638", "20250711063942763", "20250628171315045"]}
+   ]},
+   {"id": "cooperar", "nombre": "Técnicas cooperativas", "paredes": [
+    {"rotulo": "Técnicas cooperativas", "apps": ["20261027092738735", "20261027093004397", "20260427104633766", "20250629044928155", "20260414121534027"]}
+   ]}
+  ]},
+  {"id": "crear", "nombre": "Crear materiales", "zona": "Para dar clase", "color": "#e8734a", "frase": "Fichas, cuestionarios, diagramas, textos, audio y complementos para Moodle, Canvas y eXeLearning.", "aulas": [
+   {"id": "actividades", "nombre": "Fichas y actividades", "paredes": [
+    {"rotulo": "Actividades interactivas", "apps": ["20260612120642559", "20250628060423700", "20260525171027689", "20260409101421690", "20251012075605866", "20261104190414937", "20251003133700371"]},
+    {"rotulo": "Piezas para los materiales", "apps": ["20250629050153915", "20250906151700438", "20260920182824866", "20261207081714067", "20250629050643383", "20250629044128992"]}
+   ]},
+   {"id": "plataformas", "nombre": "Moodle, Canvas y eXeLearning", "paredes": [
+    {"rotulo": "eXeLearning", "apps": ["20260128070303373", "20260316161949825", "20260316162309528", "20260325162911415", "20261023230828681", "20261031201411983"]},
+    {"rotulo": "Moodle y SCORM", "apps": ["20250704223443866", "20251211144201170", "20251012075605866"]},
+    {"rotulo": "Canvas", "apps": ["20250703235121424", "20250704000917887", "20250704213706385", "20260609000554323", "20250704001753968"]}
+   ]},
+   {"id": "textos", "nombre": "Textos y archivos", "paredes": [
+    {"rotulo": "Escribir", "apps": ["20250628101709341", "20250628152112418", "20251211083556165"]},
+    {"rotulo": "Convertir y capturar", "apps": ["20251003074757189", "20251010101224761", "20261206162642790"]}
+   ]},
+   {"id": "medios", "nombre": "Audio, vídeo y libros", "paredes": [
+    {"rotulo": "Audio, vídeo y libros", "apps": ["20260407094548228", "20251214213208636", "20260501073758166", "20260718084913878", "20251227142606791"]}
+   ]}
+  ]},
+  {"id": "ia", "nombre": "Inteligencia artificial", "zona": "Para dar clase", "color": "#4f56b8", "frase": "Prompts, comparadores, guías para elegir y tutores que usan IA.", "aulas": [
+   {"id": "prompts", "nombre": "Prompts", "paredes": [
+    {"rotulo": "Escribir y comparar prompts", "apps": ["20250629043350016", "20250825142600336", "20251018064705935", "20251102181518657", "20250801181408706"]},
+    {"rotulo": "Prompts para una herramienta", "apps": ["20251006185229758", "20251016172354007", "20250704201151500", "20250707210920770"]}
+   ]},
+   {"id": "entender", "nombre": "Elegir y entender la IA", "paredes": [
+    {"rotulo": "Elegir y montar", "apps": ["20250629041502733", "20260626215423585", "20260318231313935", "20261207082043545", "20251020141608192"]},
+    {"rotulo": "Pensar sobre la IA", "apps": ["20250628171810364", "20250628173348835", "20251102181202918"]}
+   ]},
+   {"id": "tutores", "nombre": "Tutores y asistentes", "paredes": [
+    {"rotulo": "Para estudiar", "apps": ["20250628143437274", "20250628144743794", "20250628144546086", "20250629032636597", "20250628100216486", "20250720153112351"]},
+    {"rotulo": "Para preparar clases", "apps": ["20250702092430649", "20250702094310638", "20250703175647618", "20250703180413677", "20250825023501970", "20261107171808075", "20250703223023961"]}
+   ]}
+  ]},
+  {"id": "biblioteca", "nombre": "Biblioteca", "zona": "Para dar clase", "color": "#8c5733", "frase": "Guías, boletines, colecciones y buscadores de artículos.", "aulas": [
+   {"id": "guias", "nombre": "Guías y boletines", "paredes": [
+    {"rotulo": "Guías", "apps": ["20261027093936853", "20261123170843928", "20260626215423585", "20260601224635245"]},
+    {"rotulo": "Boletines y colecciones", "apps": ["20250704095716485", "20250706052058643", "20250928100631148", "20261208045626728"]}
+   ]},
+   {"id": "investigar", "nombre": "Investigar", "paredes": [
+    {"rotulo": "Buscar artículos", "apps": ["20260330032933151", "20260331004546626", "20260401190536895"]}
+   ]}
+  ]},
+  {"id": "matematicas", "nombre": "Matemáticas", "zona": "Materias", "color": "#3f7fd1", "frase": "Cálculo, geometría, funciones, probabilidad y juegos de lógica.", "aulas": [
+   {"id": "numeros", "nombre": "Números y cálculo", "paredes": [
+    {"rotulo": "Cálculo mental", "apps": ["20251210195649238", "20260624115433371", "20250711071438461", "20261207090805855", "20261109091618528", "20251221163128454", "20251221163708785", "20260131183435829"]},
+    {"rotulo": "Operaciones y números enteros", "apps": ["20251204230258387", "20251205122458124", "20251206114133290", "20261129134006876", "20251002140640179", "20251221163522652"]},
+    {"rotulo": "Divisibilidad, recta y problemas", "apps": ["20250630201822070", "20250704085113848", "20251017175142023", "20261011175539091", "20261104190414937", "20261126043131475"]}
+   ]},
+   {"id": "geometria", "nombre": "Geometría y medida", "paredes": [
+    {"rotulo": "Figuras y cuerpos", "apps": ["20261023135605225", "20260411175030794", "20260313203333937", "20250630081902503"]},
+    {"rotulo": "Medida", "apps": ["20250704115017340", "20251224152956085"]}
+   ]},
+   {"id": "funciones", "nombre": "Ecuaciones y funciones", "paredes": [
+    {"rotulo": "Ecuaciones", "apps": ["20250629033903955", "20250629034058745", "20261019052937081"]},
+    {"rotulo": "Gráficas, dominio y asíntotas", "apps": ["20251012052140203", "20250630204007353", "20250628152315575", "20250628152408814", "20250628152454626"]},
+    {"rotulo": "Monotonía y signo", "apps": ["20250628152542938", "20250628152652352", "20250628152729316", "20250628153953720", "20250628154106932", "20250628154147184", "20250628154240731", "20250628154353083"]}
+   ]},
+   {"id": "derivadas", "nombre": "Derivadas", "paredes": [
+    {"rotulo": "Derivadas", "apps": ["20250628151159549", "20250628151345139", "20250628151436204", "20250628151642479", "20250628151921611"]}
+   ]},
+   {"id": "probabilidad", "nombre": "Probabilidad y estadística", "paredes": [
+    {"rotulo": "Probabilidad", "apps": ["20250628152222333", "20250629032920073", "20250629033050543", "20251219055709632", "20250629033425632", "20250629033251308", "20250629032636597", "20260711112257480", "20250629045117462"]},
+    {"rotulo": "Combinatoria", "apps": ["20260626155225890", "20251204130726102"]},
+    {"rotulo": "Estadística", "apps": ["20250628091946519", "20250628092425047", "20251023225352315", "20261107175523489"]}
+   ]},
+   {"id": "logica", "nombre": "Lógica y rompecabezas", "paredes": [
+    {"rotulo": "Sudokus y números", "apps": ["20250629144835109", "20250629145611478", "20251023144647302", "20251001174753232", "20250628172205241"]},
+    {"rotulo": "Piezas y tableros", "apps": ["20251206100628010", "20251221163914090", "20260820154636989", "20261120194431772", "20250630222736040", "20261115082935552", "20250725030610391", "20250628145100180"]},
+    {"rotulo": "Memoria y reflejos", "apps": ["20251106201742929", "20250629145216202", "20250629143926029"]}
+   ]}
+  ]},
+  {"id": "ciencias", "nombre": "Ciencias", "zona": "Materias", "color": "#4aa86b", "frase": "Biología, física, química, astronomía y método científico.", "aulas": [
+   {"id": "biologia", "nombre": "Biología", "paredes": [
+    {"rotulo": "Genética y evolución", "apps": ["20250628093351165", "20260504085537099", "20251008150357083"]},
+    {"rotulo": "Seres vivos y células", "apps": ["20250628094135365", "20250628181957127", "20250628093714101", "20250703170408851", "20250629111253956", "20250629045638838"]}
+   ]},
+   {"id": "fisica", "nombre": "Física", "paredes": [
+    {"rotulo": "Movimiento y fuerzas", "apps": ["20251109191353826", "20251108202248735", "20260412181743633", "20250712173357964", "20250825073536566", "20250825102638035", "20250703171309430", "20251130182312208", "20261121193203368"]},
+    {"rotulo": "Campos", "apps": ["20250725185615431", "20261031074958396", "20261103131023006"]}
+   ]},
+   {"id": "sonido", "nombre": "Sonido y ondas", "paredes": [
+    {"rotulo": "Sonido y ondas", "apps": ["20250709112508889", "20250709112818000", "20250703190735193", "20250703194415394", "20250628094509530", "20260310175808726"]}
+   ]},
+   {"id": "astronomia", "nombre": "Astronomía", "paredes": [
+    {"rotulo": "El sistema solar", "apps": ["20250628092907398", "20251002150322002", "20260208173337304", "20260517010732373", "20250725030610391"]}
+   ]},
+   {"id": "quimica", "nombre": "Química", "paredes": [
+    {"rotulo": "La tabla periódica", "apps": ["20250917044654597", "20250726174432007", "20251125105707949", "20250629105032211", "20250926175351868", "20250912043222605", "20250920061417551", "20260125105947817"]},
+    {"rotulo": "Formulación", "apps": ["20261027193534125", "20261030192549637", "20261030192401205", "20260721210926520"]},
+    {"rotulo": "Reacciones y materia", "apps": ["20250628180945380", "20251024204506318", "20250629113058207", "20261027193657856", "20261117135528207", "20261117135625294"]}
+   ]},
+   {"id": "metodo", "nombre": "Método y medida", "paredes": [
+    {"rotulo": "Método científico y medida", "apps": ["20250628100216486", "20250720153112351", "20251023224450114", "20250704115017340", "20251023225352315"]}
+   ]}
+  ]},
+  {"id": "tecnologia", "nombre": "Tecnología y programación", "zona": "Materias", "color": "#2f8f9d", "frase": "Pensamiento computacional, webs y código, impresión 3D y teclado.", "aulas": [
+   {"id": "computacional", "nombre": "Pensamiento computacional", "paredes": [
+    {"rotulo": "Programar jugando", "apps": ["20250628180904852", "20250629151004998", "20250629183000779", "20250914050058902"]},
+    {"rotulo": "Bloques, robots y algoritmos", "apps": ["20261031193331492", "20260829115145976", "20260202183821695"]}
+   ]},
+   {"id": "web", "nombre": "Webs y código", "paredes": [
+    {"rotulo": "Aprender", "apps": ["20250717000036294", "20250731040731878", "20250731041352672", "20261027093936853"]},
+    {"rotulo": "Herramientas", "apps": ["20250628081358292", "20250629043830013", "20250629043959742", "20250704214021722", "20260402022258593", "20260601224635245"]},
+    {"rotulo": "Prompts para programar", "apps": ["20250704201151500", "20250707210920770"]}
+   ]},
+   {"id": "fabricar", "nombre": "Diseñar y fabricar", "paredes": [
+    {"rotulo": "Impresión 3D y control", "apps": ["20261128194215654", "20260205165519894", "20261112212401912", "20251002201433893", "20260313203333937"]}
+   ]},
+   {"id": "teclado", "nombre": "Teclado", "paredes": [
+    {"rotulo": "Mecanografía", "apps": ["20250628145219078", "20250629035338942", "20261031211139082"]}
+   ]}
+  ]},
+  {"id": "lengua", "nombre": "Lengua e idiomas", "zona": "Materias", "color": "#d1568a", "frase": "Ortografía, juegos de palabras, lectura, escritura y lenguas.", "aulas": [
+   {"id": "ortografia", "nombre": "Ortografía y gramática", "paredes": [
+    {"rotulo": "Ortografía", "apps": ["20250714223819347", "20260530174704984", "20260613190452170", "20261028124245191"]},
+    {"rotulo": "Gramática y uso", "apps": ["20250729184455636", "20261107183522908", "20250825023501970"]}
+   ]},
+   {"id": "palabras", "nombre": "Juegos de palabras", "paredes": [
+    {"rotulo": "Juegos de palabras", "apps": ["20250704215304867", "20251215181343291", "20250919165121252", "20251001174559121", "20251001174305023", "20251221162917057", "20260507235723115", "20261109091618528"]}
+   ]},
+   {"id": "leer", "nombre": "Leer y escribir", "paredes": [
+    {"rotulo": "Comprensión lectora y oral", "apps": ["20261116074117273", "20261127134637157", "20260203151355442", "20251016182423184", "20260202183658545"]},
+    {"rotulo": "Contar historias", "apps": ["20250628192549333", "20250918045457503", "20251102180723287", "20260304141725717", "20261107182836578", "20261031201411983", "20251208172233683"]},
+    {"rotulo": "Analizar textos", "apps": ["20250629050310824", "20250629050427962", "20250629050539426", "20250629050643383"]}
+   ]},
+   {"id": "lenguas", "nombre": "Lenguas", "paredes": [
+    {"rotulo": "Aprender lenguas", "apps": ["20260424062947504", "20261109091954393", "20250714074327315"]},
+    {"rotulo": "Listas de palabras", "apps": ["20260518224347337", "20260518224748892", "20260518230214098"]}
+   ]}
+  ]},
+  {"id": "sociales", "nombre": "Geografía, historia y sociedad", "zona": "Materias", "color": "#c98a2b", "frase": "Mapas, viajes, épocas, economía y valores.", "aulas": [
+   {"id": "geografia", "nombre": "Mapas y geografía", "paredes": [
+    {"rotulo": "Mapas y geografía", "apps": ["20260502203605020", "20261113202859998", "20261018184847411", "20250702122517261", "20250702160250238", "20261112212401912", "20260205165519894"]}
+   ]},
+   {"id": "historia", "nombre": "Historia", "paredes": [
+    {"rotulo": "Viajes y exploraciones", "apps": ["20250712144624726", "20251008042301151", "20251010082427998", "20261112192853892", "20251008150357083"]},
+    {"rotulo": "Épocas", "apps": ["20261013164349056", "20261114145652276", "20250904051442501", "20250628171315045", "20261207081714067"]}
+   ]},
+   {"id": "economia", "nombre": "Economía y trabajo", "paredes": [
+    {"rotulo": "Dinero y consumo", "apps": ["20260916143540829", "20250817190742252", "20261117135432225", "20250628171633926"]},
+    {"rotulo": "Trabajo", "apps": ["20260118182034538", "20260128170115692", "20260131172647373", "20251102182901053"]}
+   ]},
+   {"id": "valores", "nombre": "Sociedad y valores", "paredes": [
+    {"rotulo": "Sociedad y valores", "apps": ["20250629040632097", "20250711063942763", "20260307172039136", "20251029104859132"]}
+   ]}
+  ]},
+  {"id": "artes", "nombre": "Música y arte", "zona": "Materias", "color": "#b0553f", "frase": "Lenguaje musical, instrumentos, escucha, pintura e imagen.", "aulas": [
+   {"id": "lenguaje", "nombre": "Lenguaje musical", "paredes": [
+    {"rotulo": "Notas, escalas y acordes", "apps": ["20261110190235537", "20250701173150032", "20250701190648217", "20250702101227757", "20250704084254112", "20261031201113069"]},
+    {"rotulo": "Juegos de música", "apps": ["20250702103354978", "20250704104947520", "20250704112918671", "20260504021121649"]}
+   ]},
+   {"id": "tocar", "nombre": "Tocar y componer", "paredes": [
+    {"rotulo": "Tocar y componer", "apps": ["20260520203512067", "20250702101946781", "20261107182608160", "20261018125620386", "20260127205344076"]}
+   ]},
+   {"id": "escuchar", "nombre": "Escuchar y entender", "paredes": [
+    {"rotulo": "Escucha y vanguardias", "apps": ["20250703175647618", "20260201165748277", "20260201170234077", "20261107182721482"]},
+    {"rotulo": "Asistentes para la clase de música", "apps": ["20250702092430649", "20250702094310638", "20250703180413677"]}
+   ]},
+   {"id": "arte", "nombre": "Arte e imagen", "paredes": [
+    {"rotulo": "Arte e imagen", "apps": ["20260208150539418", "20260419180448622", "20260201170031179", "20250813080855391", "20251227142606791", "20250629044128992"]}
+   ]}
+  ]},
+  {"id": "estudiar", "nombre": "Estudiar y crecer", "zona": "Materias", "color": "#5aa3a0", "frase": "Tiempo de estudio, tutores, memoria, calma y educación física.", "aulas": [
+   {"id": "estudio", "nombre": "Estudiar mejor", "paredes": [
+    {"rotulo": "Tiempo y tutores", "apps": ["20250628142807695", "20250628144918334", "20250628143437274", "20250628144743794", "20250628144546086"]},
+    {"rotulo": "Aprender a aprender", "apps": ["20260125105424026", "20260424133440917", "20261107183406993", "20260624115155147", "20250914050632070"]}
+   ]},
+   {"id": "mente", "nombre": "Mente y memoria", "paredes": [
+    {"rotulo": "Psicología de la memoria", "apps": ["20251026071814555", "20251026094844960", "20251026111409740"]},
+    {"rotulo": "Calma", "apps": ["20251212070935810"]}
+   ]},
+   {"id": "ef", "nombre": "Educación física", "paredes": [
+    {"rotulo": "Educación física", "apps": ["20250730203139494", "20260125105052693", "20260424224502509", "20260829115259615"]}
+   ]}
+  ]}
+ ],
+ "nombres": {
+  "20250628060423700": "Formularios de Google con IA",
+  "20250628081358292": "Navegador de repositorios de GitHub",
+  "20250628091946519": "Intervalo de confianza de una media",
+  "20250628092425047": "Intervalo de confianza de una proporción",
+  "20250628092907398": "Órbitas planetarias",
+  "20250628093714101": "Tipos metabólicos",
+  "20250628094135365": "Clave de órdenes de insectos",
+  "20250628100216486": "Tutor de diseño experimental",
+  "20250628142807695": "Pomodoro",
+  "20250628144546086": "Asistente de estudio inteligente",
+  "20250628144743794": "Tutor socrático",
+  "20250628144918334": "Temporizador de estudio",
+  "20250628145100180": "Ajedrez",
+  "20250628145219078": "KeyBlitz",
+  "20250628145448534": "Ruleta de preguntas con IA",
+  "20250628151159549": "Derivadas compuestas",
+  "20250628151345139": "Derivadas simples",
+  "20250628151436204": "Derivadas de productos y cocientes",
+  "20250628151642479": "Tabla de derivadas",
+  "20250628151921611": "Tasa de variación media",
+  "20250628152112418": "EdiCuaTeX",
+  "20250628152222333": "Ley de los grandes números",
+  "20250628152315575": "Asíntotas",
+  "20250628152408814": "Dominio de funciones logarítmicas",
+  "20250628152454626": "Dominio de funciones racionales",
+  "20250628152542938": "Monotonía de funciones exponenciales",
+  "20250628152652352": "Monotonía de funciones logarítmicas",
+  "20250628152729316": "Monotonía de funciones polinómicas",
+  "20250628153953720": "Monotonía de funciones racionales",
+  "20250628154106932": "Signo de funciones exponenciales",
+  "20250628154147184": "Signo de funciones logarítmicas",
+  "20250628154240731": "Signo de funciones polinómicas",
+  "20250628154353083": "Signo de funciones racionales",
+  "20250628171315045": "Escape room: la ermita",
+  "20250628171810364": "4x15: Joc de la IA",
+  "20250628172205241": "SlitherLink",
+  "20250628173348835": "Juego de los marcos de la IA",
+  "20250628181957127": "Biología espacial",
+  "20250629032636597": "Tutor del teorema de Bayes",
+  "20250629032920073": "Distribución binomial",
+  "20250629033050543": "Distribución normal",
+  "20250629033251308": "Teorema de Bayes",
+  "20250629033425632": "Probabilidad total",
+  "20250629033903955": "Práctica de sistemas de ecuaciones",
+  "20250629034058745": "Resolución de sistemas de ecuaciones",
+  "20250629041502733": "Comparativa de chatbots gratuitos",
+  "20250629043830013": "Editor JSON",
+  "20250629043959742": "Enlaces de Google Drive",
+  "20250629044128992": "Selector de colores",
+  "20250629044442083": "TempoCero",
+  "20250629044747193": "GAG, grupos al azar",
+  "20250629045422064": "Parejas al azar",
+  "20250629045638838": "Presión osmótica",
+  "20250629050010678": "Selector de nombres",
+  "20250629050153915": "Generador de códigos QR",
+  "20250629050310824": "Riqueza léxica de un texto",
+  "20250629050427962": "Legibilidad de un texto",
+  "20250629050539426": "Contador de palabras",
+  "20250629050643383": "Nube de palabras",
+  "20250629143926029": "Limpia el tablero",
+  "20250629144835109": "Sudoku divertido",
+  "20250629145611478": "Generador de sudokus",
+  "20250630071347201": "Rueda de palabras con IA",
+  "20250630075832812": "El gran reto con IA",
+  "20250630081902503": "Diagrama de Voronoi",
+  "20250630201822070": "Mínimo común múltiplo",
+  "20250630204007353": "Millonario: función lineal",
+  "20250630222736040": "Puzle deslizante",
+  "20250702160250238": "Planificador de rutas",
+  "20250703180413677": "Unidades LOMLOE de Música",
+  "20250704085113848": "MCD y mcm",
+  "20250704095716485": "Boletín de Vibe Coding Educativo",
+  "20250704115017340": "Factores de conversión",
+  "20250704223443866": "Certificado de finalización SCORM",
+  "20250711071438461": "Calculadora rota",
+  "20250720153112351": "Asistente de diseño experimental",
+  "20250731040731878": "Tutoriales de GitHub",
+  "20250731041107996": "Mapa de la competencia digital",
+  "20250906151700438": "Generador de licencias",
+  "20250925121533216": "Currículum de Catalunya",
+  "20250930164039756": "Plantilla correctora digital",
+  "20251001174753232": "2048",
+  "20251008150357083": "El viaje del Beagle",
+  "20251010101224761": "Conversor de Telegram a Markdown",
+  "20251012052140203": "Graficadora de funcions",
+  "20251016172354007": "Divisor de prompts",
+  "20251017175142023": "MCD y mcm: guía interactiva",
+  "20251020141608192": "Creador de bots para Poe",
+  "20251023224450114": "Sistema Internacional de Unidades",
+  "20251023225352315": "Gráficas de datos experimentales",
+  "20251102181202918": "Tendencias clave 2025",
+  "20251127105528053": "Evaluador de situaciones de aprendizaje",
+  "20251130182312208": "El péndulo simple",
+  "20251204230258387": "Suma y resta de enteros",
+  "20251205122458124": "Operaciones combinadas con enteros",
+  "20251206100628010": "Klotski",
+  "20251206114133290": "Práctica de operaciones combinadas",
+  "20251219055709632": "Máquina de Galton",
+  "20251221163128454": "Sumas hasta 20",
+  "20251221163708785": "Dibujos con operaciones",
+  "20260118182034538": "Finiquito e indemnización",
+  "20260128170115692": "Indemnización laboral",
+  "20260131172647373": "Prestación por desempleo",
+  "20260325162911415": "ELPX Translator",
+  "20260411175030794": "Dictat de figures geomètriques",
+  "20260427104633766": "Reloj de citas",
+  "20260518224347337": "Palabras en euskera",
+  "20260518224748892": "Palabras en gallego",
+  "20260518230214098": "Palabras en catalán",
+  "20260525171027689": "Recursos adaptativos bayesianos",
+  "20260601080946010": "Metaceval",
+  "20260626155225890": "Laboratorio de combinatoria",
+  "20261023135605225": "Càlcul de volums",
+  "20261023230828681": "De $$ a \\(…\\) en eXeLearning",
+  "20261027092738735": "Rompecabezas (Jigsaw)",
+  "20261129134006876": "Operacions combinades"
+ },
+ "sin_captura": {
+  "20250628060423700": "revisada",
+  "20250628100216486": "revisada",
+  "20250628143437274": "revisada",
+  "20250628144546086": "revisada",
+  "20250628144743794": "revisada",
+  "20250628145448534": "revisada",
+  "20250628192549333": "cuenta",
+  "20250629032636597": "revisada",
+  "20250629124109730": "cuenta",
+  "20250630071347201": "revisada",
+  "20250630075832812": "revisada",
+  "20250701173150032": "cuenta",
+  "20250701190648217": "cuenta",
+  "20250702103354978": "cuenta",
+  "20250703190735193": "cuenta",
+  "20250703194415394": "cuenta",
+  "20250703223023961": "cuenta",
+  "20250704104947520": "cuenta",
+  "20250704112918671": "cuenta",
+  "20250720153112351": "revisada",
+  "20250801181408706": "revisada",
+  "20250804103652999": "cuenta",
+  "20250813080855391": "cuenta",
+  "20250825023501970": "revisada",
+  "20250825142600336": "revisada",
+  "20250914050058902": "cuenta",
+  "20250914050632070": "revisada",
+  "20250918045457503": "cuenta",
+  "20250919165121252": "cuenta",
+  "20250919174120712": "cuenta",
+  "20251016182423184": "revisada",
+  "20251026111409740": "cuenta",
+  "20251029104859132": "cuenta",
+  "20251101112149684": "revisada",
+  "20251102181202918": "cuenta",
+  "20251127105528053": "revisada",
+  "20251208172233683": "cuenta",
+  "20251214213208636": "cuenta",
+  "20251215181343291": "cuenta",
+  "20260330032933151": "revisada",
+  "20260331004546626": "revisada",
+  "20260501073758166": "revisada",
+  "20260626215423585": "revisada",
+  "20260721210926520": "revisada"
+ }
+}

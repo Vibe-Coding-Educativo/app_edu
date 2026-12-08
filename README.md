@@ -8,6 +8,7 @@ Este proyecto es un repositorio de recursos educativos digitales (aplicaciones, 
 * **Filtrado avanzado**: Ofrece la posibilidad de filtrar las aplicaciones por múltiples criterios como área de conocimiento, nivel educativo, tipo de recurso o plataforma.
 * **Gestión de favoritos**: Los usuarios pueden marcar sus aplicaciones preferidas para acceder a ellas fácilmente. Los favoritos se guardan localmente en el navegador.
 * **Compartir vistas**: Permite generar y compartir una URL con los filtros aplicados o una lista de favoritos.
+* **El campus**: La misma colección para recorrerla andando, en [`campus/`](https://vibe-coding-educativo.github.io/app_edu/campus/): una calle con un edificio por tema, aulas por apartado y un cuadro por aplicación, con buscador, entrada por nivel educativo y el semáforo de privacidad ([ADR 0004](docs/adr/0004-el-campus.md)).
 * **Interfaz clara y adaptable**: El diseño es intuitivo y se adapta a diferentes tamaños de pantalla.
 
 ## ¿Cómo usar el repositorio?

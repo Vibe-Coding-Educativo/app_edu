@@ -1,0 +1,336 @@
+/* Maqueta del campus de Vibe Coding Educativo. Las medidas de las escenas (--Cw, --Ch, --L, --W, --H, --a…) las pone campus.js */
+@font-face { font-family: Lexend; font-weight: 100 900; src: url(fuentes/lexend-latin.woff2) format('woff2'); font-display: swap; }
+
+:root {
+  color-scheme: light;
+  --tinta: #1d2b4a; --tinta-suave: #475573; --papel: #fff; --borde: #1d2b4a; --fondo: #cfe6f5;
+  --pared: #e6f0fb; --pared-baja: #a9cdf2; --zocalo: #6c8db6; --techo: #f8f5ee; --luz-techo: #fff;
+  --suelo-a: #eadfc8; --suelo-b: #dccfb0; --madera-a: #dcab70; --madera-b: #c8975c;
+  --muro-base: #fff; --fondo-pasillo: #c9dcf0; --hueco: #fff6d8;
+  --cartel: #fffdf4; --tinta-cartel: #1d2b4a; --foco: #1d2b4a;
+  --cielo-a: #8fc9f2; --cielo-b: #e6f5fd; --hierba: #8fc77a; --camino-a: #e9dcc0; --camino-b: #dfd0b0; --bordillo: #b9ad93; --seto: #4f9d62;
+  --taquilla: #7fb0dd; --taquilla-b: #5f93c4; --madera-mueble: #d9a465; --cristal-a: #bfe3f7; --cristal-b: #e8f7fc;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --tinta: #eef2ff; --tinta-suave: #b8c3e4; --papel: #131d3d; --borde: #4a5b92; --fondo: #0a1230;
+    --pared: #2c3a6b; --pared-baja: #223060; --zocalo: #141d3f; --techo: #1a2346; --luz-techo: #ffe9a0;
+    --suelo-a: #4b4538; --suelo-b: #403b30; --madera-a: #6a4f35; --madera-b: #5a422c;
+    --muro-base: #1c2850; --fondo-pasillo: #1c2752; --hueco: #ffe08a;
+    --foco: #ffd24d;
+    --cielo-a: #060b22; --cielo-b: #27356b; --hierba: #23422f; --camino-a: #4b4538; --camino-b: #403b30; --bordillo: #2c2a25; --seto: #1f4a30;
+    --taquilla: #3d5f8c; --taquilla-b: #2c4a73; --madera-mueble: #7a5a3a; --cristal-a: #ffe9a0; --cristal-b: #ffd24d;
+  }
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; height: 100svh; overflow: hidden; font: 400 1rem/1.4 Lexend, system-ui, sans-serif; color: var(--tinta); background: var(--fondo); }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--foco); outline-offset: 3px; }
+button { font: inherit; }
+
+/* La escena ocupa toda la ventana; el título y los botones flotan encima */
+header { position: absolute; left: 0; right: 0; top: 0; z-index: 3; display: flex; align-items: flex-start; gap: 10px; padding: 12px clamp(10px, 2vw, 28px); pointer-events: none; }
+header > * { pointer-events: auto; }
+.titulo { min-width: 0; margin-right: auto; padding: 7px 18px 8px; border: 2px solid var(--borde); border-radius: 12px; background: color-mix(in srgb, var(--papel) 92%, #0000); box-shadow: 0 4px 12px #0003; }
+h1 { margin: 0; font-size: clamp(1.2rem, 2.1vw, 1.8rem); line-height: 1.1; letter-spacing: -.02em; }
+.titulo p { margin: 2px 0 0; font-size: .88rem; color: var(--tinta-suave); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#volver, #completa, #buscar { flex: none; display: flex; align-items: center; gap: 6px; min-height: 48px; padding: 0 16px 0 10px; border: 2px solid var(--borde); border-radius: 12px; background: var(--papel); color: var(--tinta); font-weight: 600; cursor: pointer; box-shadow: 0 4px 12px #0003; }
+#completa { width: 48px; padding: 0; justify-content: center; }
+#volver:hover, #completa:hover, #buscar:hover, #guia button:hover, .gira:hover { background: #ffe08a; color: #1d2b4a; }
+svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+#acerca { flex: none; width: 48px; min-height: 48px; padding: 0; display: flex; align-items: center; justify-content: center; border: 2px solid var(--borde); border-radius: 12px; background: var(--papel); color: var(--tinta); cursor: pointer; box-shadow: 0 4px 12px #0003; }
+#acerca:hover { background: #ffe08a; color: #1d2b4a; }
+
+main { position: fixed; inset: 0; }
+.escena { position: absolute; inset: 0; overflow: hidden; touch-action: pinch-zoom; transition: opacity .4s, transform .5s; user-select: none; -webkit-user-select: none; }
+.escena.fuera { opacity: 0; }
+.cabeza { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; transform: translateZ(var(--ojo)) rotateX(var(--mx, 0deg)) rotateY(var(--my, 0deg)); transition: transform .3s ease-out; }
+.mundo { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; transition: transform .9s cubic-bezier(.45, .05, .25, 1); }
+#aula .mundo { transition-duration: .7s; }
+#aula .mundo.anda { transition-duration: .28s; }
+#aula { touch-action: none; }
+#aula.cerca { cursor: grab; }
+.mundo.anda { transition: transform .28s ease-out; }
+.mundo.suelta { transition: none; }
+.plano { position: absolute; }
+
+/* ───── El pasillo ───── */
+.corredor { perspective: 700px; --ojo: 700px; background: var(--fondo-pasillo); }
+#pasillo { --pared-baja: color-mix(in srgb, var(--color, #a9cdf2) 46%, var(--muro-base)); --zocalo: color-mix(in srgb, var(--color, #6c8db6) 60%, #1d2b4a); }
+/* El suelo, el techo y las paredes van por tramos, para poder quitar los que quedan detrás de quien mira */
+.corredor .suelo, .corredor .techo { width: var(--Cw); height: calc(var(--T) + 1px); left: calc(var(--Cw) / -2); top: calc(var(--T) / -2); }
+.corredor .suelo { transform: translate3d(0, calc(var(--Ch) / 2), calc(var(--zc) * -1)) rotateX(90deg);
+  background: linear-gradient(rgb(10 18 48 / var(--osc)) 0 0), linear-gradient(90deg, var(--suelo-a) 33.33%, var(--suelo-b) 0 66.66%, var(--suelo-a) 0); }
+.corredor .suelo.par { background: linear-gradient(rgb(10 18 48 / var(--osc)) 0 0), linear-gradient(90deg, var(--suelo-b) 33.33%, var(--suelo-a) 0 66.66%, var(--suelo-b) 0); }
+.corredor .techo { transform: translate3d(0, calc(var(--Ch) / -2), calc(var(--zc) * -1)) rotateX(-90deg); background: linear-gradient(rgb(10 18 48 / var(--osc)) 0 0), var(--techo); }
+.corredor .techo.luz { background: radial-gradient(ellipse 24% 40% at 50% 50%, var(--luz-techo) 0 96%, #0000), var(--techo); }
+.lado { width: calc(var(--T) + 1px); height: var(--Ch); left: calc(var(--T) / -2); top: calc(var(--Ch) / -2);
+  background: linear-gradient(rgb(10 18 48 / var(--osc)) 0 0), linear-gradient(var(--pared) 0 56%, var(--pared-baja) 56% calc(100% - 20px), var(--zocalo) 0); }
+.lado.izq { transform: translate3d(calc(var(--Cw) / -2), 0, calc(var(--zc) * -1)) rotateY(90deg); }
+.lado.der { transform: translate3d(calc(var(--Cw) / 2), 0, calc(var(--zc) * -1)) rotateY(-90deg); }
+.oculto { visibility: hidden; }
+.fondo { width: var(--Cw); height: var(--Ch); left: calc(var(--Cw) / -2); top: calc(var(--Ch) / -2); transform: translateZ(calc(var(--L) * -1));
+  background: linear-gradient(#0a123040, #0a123040), linear-gradient(var(--pared) 0 56%, var(--pared-baja) 56% calc(100% - 20px), var(--zocalo) 0);
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 6%; padding-top: 5%; }
+.fondo .ventana { width: 42%; height: 40%; border: 10px solid #fffdf4; background: linear-gradient(#8fd0ef, #e8f7fc); box-shadow: inset 0 0 0 3px #1d2b4a33; position: relative; }
+.fondo .ventana::before { content: ''; position: absolute; left: calc(50% - 4px); top: 0; bottom: 0; width: 8px; background: #fffdf4; }
+@media (prefers-color-scheme: dark) { .fondo .ventana { background: linear-gradient(#0a1230, #2b3d78); } }
+
+/* Las puertas, en las paredes de los lados */
+.puerta-aula { position: absolute; left: calc(var(--dw) / -2); top: calc(var(--dh) / -2); width: var(--dw); height: var(--dh); padding: 0; border: 9px solid #fffdf4; border-bottom: 0; background: linear-gradient(var(--hueco), color-mix(in srgb, var(--color) 45%, var(--hueco))); transform-style: preserve-3d; cursor: pointer; }
+.puerta-aula.izq { transform: translate3d(calc(var(--Cw) / -2 + 2px), calc(var(--Ch) / 2 - 20px - var(--dh) / 2), calc(var(--zc) * -1)) rotateY(90deg); }
+.puerta-aula.der { transform: translate3d(calc(var(--Cw) / 2 - 2px), calc(var(--Ch) / 2 - 20px - var(--dh) / 2), calc(var(--zc) * -1)) rotateY(-90deg); }
+.hoja { position: absolute; inset: 0; background: var(--color); box-shadow: inset 0 0 0 3px #1d2b4a33; transition: transform .6s .3s; }
+.izq .hoja { transform-origin: 100% 50%; } .der .hoja { transform-origin: 0 50%; }
+.izq.abierta .hoja { transform: rotateY(-78deg); } .der.abierta .hoja { transform: rotateY(78deg); }
+.hoja::before { content: ''; position: absolute; left: 24%; right: 24%; top: 9%; height: 26%; border: 5px solid #fffdf4; background: var(--hueco); opacity: .92; }
+.hoja::after { content: ''; position: absolute; top: 54%; width: 12%; aspect-ratio: 1; border-radius: 50%; background: #1d2b4a; }
+.izq .hoja::after { left: 9%; } .der .hoja::after { right: 9%; }
+.puerta-aula:hover .hoja, .puerta-aula.marcada .hoja { filter: brightness(1.15); }
+
+/* El cartel de cada aula sale de la pared y mira al pasillo, para que se lea */
+.cartel { position: absolute; left: calc(var(--sw) / -2); top: 0; width: var(--sw); padding: .45em .6em .55em; border: 3px solid #1d2b4a; border-top: .7em solid var(--color); border-radius: 8px; background: var(--cartel); color: var(--tinta-cartel);
+  font-size: var(--fs); line-height: 1.15; text-align: left; cursor: pointer; transition: opacity .3s, background .15s; }
+.cartel b { display: block; font-weight: 700; text-wrap: balance; }
+.cartel span { display: block; margin-top: .25em; font-size: .74em; }
+.cartel:hover, .cartel.marcada { background: #ffe08a; }
+.cartel.pasado { opacity: 0; pointer-events: none; }
+.cartel-fondo { padding: .5em 1.2em; border: 4px solid #1d2b4a; border-radius: 8px; background: var(--cartel); color: var(--tinta-cartel); font-size: calc(var(--Cw) / 13); font-weight: 700; text-align: center; line-height: 1.1; }
+.cartel-fondo small { display: block; font-size: .42em; font-weight: 400; margin-top: .3em; }
+
+/* ───── La calle del campus: al aire libre, con la fachada de cada edificio ───── */
+#campus { background: radial-gradient(ellipse 16% 9% at 22% 20%, #fffc 0 60%, #fff0), radial-gradient(ellipse 12% 7% at 30% 23%, #fffc 0 60%, #fff0), radial-gradient(ellipse 15% 8% at 76% 14%, #fffc 0 60%, #fff0), linear-gradient(var(--cielo-a) 0, var(--cielo-b) 50%, var(--hierba) 50%); }
+@media (prefers-color-scheme: dark) { #campus { background: radial-gradient(circle 26px at 78% 16%, #fdf6d8 0 96%, #fdf6d800), linear-gradient(var(--cielo-a) 0, var(--cielo-b) 50%, var(--hierba) 50%); } }
+#campus .suelo { width: calc(var(--Cw) * 3.4); left: calc(var(--Cw) * -1.7);
+  background: linear-gradient(rgb(10 18 48 / var(--osc)) 0 0), linear-gradient(90deg, var(--hierba) 33%, var(--bordillo) 0 35.3%, var(--camino-a) 0 64.7%, var(--bordillo) 0 67%, var(--hierba) 0); }
+#campus .suelo.par { background: linear-gradient(rgb(10 18 48 / var(--osc)) 0 0), linear-gradient(90deg, var(--hierba) 33%, var(--bordillo) 0 35.3%, var(--camino-b) 0 64.7%, var(--bordillo) 0 67%, var(--hierba) 0); }
+#campus .fondo { width: calc(var(--Cw) * 3.4); left: calc(var(--Cw) * -1.7); padding-top: 12%; background: linear-gradient(#0000 0 68%, var(--seto) 0); }
+#campus .fondo .ventana { display: none; }
+#campus .cartel-fondo { font-size: calc(var(--Cw) / 15); box-shadow: 0 6px 0 #1d2b4a33; }
+/* Cada edificio es un bloque: fachada, parte de atrás, dos flancos y azotea. Cada cara mira hacia fuera y solo se dibuja de frente */
+.cara { left: 0; top: 0; transform-origin: 0 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; width: var(--fw); height: var(--fh); border: 3px solid #1d2b4a;
+  --muro-ed: color-mix(in srgb, var(--color) 34%, var(--muro-base)); --x0: calc(var(--Cw) / 2 + 5px); --x1: calc(var(--Cw) / 2 + 5px + var(--fd)); --y0: calc(var(--Ch) / 2 - var(--fh));
+  --zn: calc((var(--zc) - var(--fw) / 2) * -1); --zl: calc((var(--zc) + var(--fw) / 2) * -1);
+  background: linear-gradient(#0000 0 calc(100% - 20px), #1d2b4a55 0), var(--muro-ed); }
+.cara.trasera { background: linear-gradient(#1d2b4a33 0 0), linear-gradient(#0000 0 calc(100% - 20px), #1d2b4a55 0), var(--muro-ed); }
+.cara.flanco { width: var(--fd); background: linear-gradient(#1d2b4a22 0 0), linear-gradient(#0000 0 calc(100% - 20px), #1d2b4a55 0), var(--muro-ed); }
+.cara.azotea { width: var(--fd); height: var(--fw); background: color-mix(in srgb, var(--color) 55%, #e9e4d6); box-shadow: inset 0 0 0 16px color-mix(in srgb, var(--color) 82%, #1d2b4a); }
+.cara.izq.fachada { transform: translate3d(calc(var(--x0) * -1), var(--y0), var(--zn)) rotateY(90deg); }
+.cara.izq.trasera { transform: translate3d(calc(var(--x1) * -1), var(--y0), var(--zl)) rotateY(-90deg); }
+.cara.izq.cercano { transform: translate3d(calc(var(--x1) * -1), var(--y0), var(--zn)); }
+.cara.izq.lejano { transform: translate3d(calc(var(--x0) * -1), var(--y0), var(--zl)) rotateY(180deg); }
+.cara.izq.azotea { transform: translate3d(calc(var(--x1) * -1), var(--y0), var(--zl)) rotateX(90deg); }
+.cara.der.fachada { transform: translate3d(var(--x0), var(--y0), var(--zl)) rotateY(-90deg); }
+.cara.der.trasera { transform: translate3d(var(--x1), var(--y0), var(--zn)) rotateY(90deg); }
+.cara.der.cercano { transform: translate3d(var(--x0), var(--y0), var(--zn)); }
+.cara.der.lejano { transform: translate3d(var(--x1), var(--y0), var(--zl)) rotateY(180deg); }
+.cara.der.azotea { transform: translate3d(var(--x0), var(--y0), var(--zl)) rotateX(90deg); }
+.azotea i { position: absolute; border: 3px solid #1d2b4a; background: #c9cfdb; }
+.azotea i:first-child { left: 22%; top: 14%; width: 24%; height: 16%; } .azotea i:last-child { right: 20%; bottom: 16%; width: 18%; aspect-ratio: 1; border-radius: 50%; }
+.cara.flanco .ventanas { left: 13%; right: 13%; grid-template-columns: repeat(3, 1fr); }
+.terreno { width: 600px; height: 600px; left: -300px; top: -300px; background: var(--hierba); transform: translate3d(0, calc(var(--Ch) / 2 + 3px), calc(var(--L) / -2)) rotateX(90deg) scale(44); }
+/* La vista desde lejos: el nombre de cada edificio, encima de su azotea */
+@property --oy { syntax: '<length>'; inherits: true; initial-value: 0px; }
+.exterior { perspective-origin: 50% calc(50% + var(--oy, 0px)); transition: opacity .4s, transform .5s, --oy 1.5s cubic-bezier(.5, 0, .2, 1); }
+.exterior .cabeza { top: calc(50% + var(--oy, 0px)); }
+.rotulos-aereos { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.rotulo-aereo { position: absolute; transform: translate(-50%, -50%); width: max-content; max-width: 150px; padding: 4px 9px 5px; border: 2px solid #1d2b4a; border-top: 7px solid var(--color); border-radius: 8px; background: var(--cartel); color: var(--tinta-cartel);
+  font-size: .8rem; line-height: 1.15; text-align: left; cursor: pointer; opacity: 0; visibility: hidden; transition: opacity .35s, visibility .35s, background .15s; box-shadow: 0 3px 8px #0004; }
+.rotulo-aereo b { display: block; font-weight: 700; text-wrap: balance; } .rotulo-aereo span { display: block; margin-top: 2px; font-size: .72rem; }
+.rotulada .rotulo-aereo { opacity: 1; visibility: visible; pointer-events: auto; }
+.rotulo-aereo:hover { background: #ffe08a; }
+.aerea .cartel, .aerea .cartel-fondo { opacity: 0; pointer-events: none; }
+.cartel-fondo { transition: opacity .3s; }
+.rotulo-aereo.al-lado { transform: translate(0, -50%); font-size: .76rem; padding: 3px 7px 4px; } .rotulo-aereo.al-lado.izq { transform: translate(-100%, -50%); }
+#campus .fondo.atras .cartel-fondo { font-size: calc(var(--Cw) / 9); }
+.aerea .cara { cursor: pointer; }
+.mundo.vuelo { transition: transform 1.5s cubic-bezier(.5, 0, .2, 1); }
+#mandos { position: absolute; right: clamp(10px, 2vw, 28px); top: 76px; z-index: 3; display: grid; justify-items: end; gap: 8px; pointer-events: none; }
+#lejos, #vuelta { pointer-events: auto; display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px 0 10px; border: 2px solid var(--borde); border-radius: 12px; background: var(--papel); color: var(--tinta); font-weight: 600; cursor: pointer; box-shadow: 0 4px 12px #0003; }
+#lejos[hidden], #vuelta[hidden] { display: none; }
+#nivel { pointer-events: auto; min-height: 44px; max-width: 100%; padding: 0 10px; border: 2px solid var(--borde); border-radius: 12px; background: var(--papel); color: var(--tinta); font: inherit; font-weight: 600; cursor: pointer; box-shadow: 0 4px 12px #0003; }
+#nivel[hidden] { display: none; }
+#lejos:hover, #vuelta:hover { background: #ffe08a; color: #1d2b4a; }
+#lejos.abajo svg { transform: rotate(180deg); }
+/* Detrás de donde se empieza: la pared de la entrada, con la puerta por la que se sale del edificio */
+.fondo.atras { transform: translateZ(var(--A)) rotateY(180deg); }
+#pasillo .fondo.atras { justify-content: flex-end; gap: 5%; padding: 0 0 20px; }
+.cartel-fondo.salida { padding: .3em 1em; border-color: #fffdf4; background: #2f9e62; color: #fff; font-size: calc(var(--Cw) / 22); }
+.puerta-campus { display: flex; width: min(var(--dw) * 1.8, var(--Cw) * .7); height: var(--dh); padding: 0; border: 9px solid #fffdf4; border-bottom: 0; background: linear-gradient(var(--cielo-a), var(--cielo-b) 64%, var(--hierba) 64%); cursor: pointer; perspective: 700px; }
+.puerta-campus i { flex: 1; position: relative; background: color-mix(in srgb, var(--color, #6c8db6) 78%, #1d2b4a); box-shadow: inset 0 0 0 3px #1d2b4a44; transition: transform .6s, filter .15s; }
+.puerta-campus i::before { content: ''; position: absolute; left: 18%; right: 18%; top: 9%; height: 44%; border: 5px solid #fffdf4; background: linear-gradient(135deg, var(--cristal-a), var(--cristal-b)); }
+.puerta-campus i::after { content: ''; position: absolute; top: 60%; width: 9%; height: 12%; border-radius: 4px; background: #fffdf4; }
+.puerta-campus i:first-child { transform-origin: 0 50%; } .puerta-campus i:first-child::after { right: 8%; }
+.puerta-campus i:last-child { transform-origin: 100% 50%; } .puerta-campus i:last-child::after { left: 8%; }
+.puerta-campus.abierta i:first-child { transform: rotateY(-80deg); } .puerta-campus.abierta i:last-child { transform: rotateY(80deg); }
+.puerta-campus:hover i { filter: brightness(1.15); }
+/* Nada sobresale de su cara: Firefox ordena mal una cara con algo que se sale de ella */
+.fachada .tejado { position: absolute; left: -3px; right: -3px; top: -3px; height: 8%; border: 3px solid #1d2b4a; background: var(--color); }
+.cara .ventanas { position: absolute; left: 7%; right: 7%; top: 15%; display: grid; grid-template-columns: repeat(5, 1fr); gap: calc(var(--fh) * .035) 5%; }
+.cara .ventanas i { aspect-ratio: 3 / 4; border: 5px solid #fffdf4; background: linear-gradient(135deg, var(--cristal-a), var(--cristal-b)); box-shadow: 0 0 0 2px #1d2b4a66; }
+.fachada .toldo { position: absolute; left: calc(50% - var(--dw) * .75); width: calc(var(--dw) * 1.5); bottom: calc(20px + var(--dh) + 6px); height: calc(var(--dh) * .11); border: 3px solid #1d2b4a; border-radius: 4px 4px 0 0;
+  background: repeating-linear-gradient(90deg, var(--color) 0 16px, #fffdf4 16px 32px); }
+
+/* ───── El mobiliario ───── */
+.mueble, .de-pie { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; pointer-events: none; }
+.mueble > div { position: absolute; left: 0; top: 0; transform-origin: 0 0; border: 2px solid #1d2b4a; }
+.adorno, .hoja-plana, .rincon { position: absolute; pointer-events: none; }
+.adorno svg, .hoja-plana svg, .rincon svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.taquillas .frente { background: radial-gradient(circle 4px at 44px 56%, #1d2b4a 0 96%, #0000) 0 0 / 58px 100%, linear-gradient(#0000 0 12%, #1d2b4a33 12% 13%, #0000 13% 16%, #1d2b4a33 16% 17%, #0000 17%) 0 0 / 58px 100%,
+  repeating-linear-gradient(90deg, var(--taquilla) 0 55px, #1d2b4a 55px 58px); }
+.taquillas .tapa, .taquillas .costado { background: var(--taquilla-b); }
+.banco .frente { background: linear-gradient(var(--madera-mueble) 0 34%, #0000 0), linear-gradient(90deg, #1d2b4a 0 9px, #0000 9px calc(100% - 9px), #1d2b4a 0); border-color: #0000; }
+.banco .tapa { background: repeating-linear-gradient(0deg, var(--madera-mueble) 0 12px, #1d2b4a66 12px 14px); }
+.banco .costado { background: linear-gradient(var(--madera-mueble) 0 34%, #0000 0); border-color: #0000; }
+
+/* ───── El aula ───── */
+#aula { perspective: var(--P); --ojo: var(--P); background: var(--muro); --muro: color-mix(in srgb, var(--color) 24%, var(--muro-base)); --muro-bajo: color-mix(in srgb, var(--color) 60%, var(--muro-base)); }
+.pared { backface-visibility: hidden; -webkit-backface-visibility: hidden; width: var(--W); height: var(--H); left: calc(var(--W) / -2); top: calc(var(--H) / -2); display: flex; flex-direction: column; align-items: center;
+  background: radial-gradient(ellipse 70% 80% at 50% 40%, #fff3, #0000), linear-gradient(var(--muro) 0 calc(100% - 24px), var(--muro-bajo) 0); outline: 1px solid #1d2b4a22; }
+.rotulo-pared { flex: none; margin: 16px 0 0; padding: 6px 22px 7px; border: 3px solid #1d2b4a; border-radius: 7px; background: var(--cartel); color: var(--tinta-cartel); font-size: clamp(1rem, calc(var(--W) / 42), 1.45rem); font-weight: 700; line-height: 1.15; text-align: center; }
+.rotulo-pared small { font-weight: 400; font-size: .72em; margin-left: .5em; }
+.cuadros { flex: 1; display: grid; grid-template-columns: repeat(var(--cols), var(--cw)); gap: 14px; place-content: center; padding-bottom: 26px; }
+.cuadro { width: var(--cw); padding: 0; border: 0; background: none; color: var(--tinta); text-align: center; cursor: pointer; border-radius: 4px; }
+.cuadro img, .lamina { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border: 5px solid #fffdf4; border-radius: 3px; background: #fff; box-shadow: 0 0 0 2px #1d2b4a55, 0 8px 12px #0000003a; transition: transform .15s, box-shadow .15s; }
+.lamina { display: grid; place-items: center; padding: 8px; background: var(--color); color: #1d2b4a; font-weight: 700; font-size: .85rem; line-height: 1.15; }
+.cuadro span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; height: 2.5em; margin-top: 7px; font-size: .84rem; font-weight: 600; line-height: 1.25; }
+.cuadro:hover img, .cuadro:hover .lamina, .cuadro:focus-visible img { transform: translateY(-3px); box-shadow: 0 0 0 4px #ffd24d, 0 12px 16px #00000050; }
+#aula .suelo, #aula .techo { width: calc(var(--R) * 2); height: calc(var(--R) * 2); left: calc(var(--R) * -1); top: calc(var(--R) * -1); }
+#aula .suelo { transform: translateY(calc(var(--H) / 2)) rotateX(90deg); background: repeating-linear-gradient(90deg, var(--madera-a) 0 76px, var(--madera-b) 76px 80px); }
+#aula .techo { transform: translateY(calc(var(--H) / -2)) rotateX(-90deg); background: radial-gradient(circle at 50% 50%, var(--luz-techo) 0 7%, #0000 7.4%), var(--techo); }
+
+/* La pared de la puerta: la puerta al pasillo y una pizarra con lo que hay en el aula */
+.pared.salida { flex-direction: row; align-items: flex-end; justify-content: center; gap: 6%; padding-bottom: 24px; }
+.puerta-salida { flex: none; position: relative; height: 74%; aspect-ratio: 1 / 2; padding: 0; border: 9px solid #fffdf4; border-bottom: 0; background: var(--color); box-shadow: inset 0 0 0 3px #1d2b4a33; color: #1d2b4a; cursor: pointer; }
+.puerta-salida::before { content: ''; position: absolute; left: 24%; right: 24%; top: 9%; height: 26%; border: 5px solid #fffdf4; background: var(--hueco); }
+.puerta-salida::after { content: ''; position: absolute; left: 9%; top: 54%; width: 12%; aspect-ratio: 1; border-radius: 50%; background: #1d2b4a; }
+.puerta-salida b { position: absolute; left: 0; right: 0; bottom: 14%; font-size: clamp(.8rem, calc(var(--W) / 50), 1.1rem); }
+.puerta-salida:hover { filter: brightness(1.15); }
+.pizarra { align-self: center; width: min(52%, 420px); padding: 16px 20px 18px; border: 9px solid #a9753f; border-radius: 4px; background: #2f5d4b; color: #f6f3e7; font-size: clamp(.8rem, calc(var(--W) / 58), 1rem); line-height: 1.35; box-shadow: 0 8px 12px #0000003a; }
+.pizarra b { display: block; font-size: 1.3em; line-height: 1.15; margin-bottom: .35em; }
+.pizarra ul { margin: .4em 0 0; padding: 0; list-style: none; }
+.pizarra li { display: flex; justify-content: space-between; gap: 1em; border-top: 1px dashed #f6f3e755; padding: .22em 0; }
+.pared.con-ventana { justify-content: center; }
+.pared.con-ventana .ventana { width: 62%; height: 50%; border: 10px solid #fffdf4; background: linear-gradient(#8fd0ef, #e8f7fc); box-shadow: inset 0 0 0 3px #1d2b4a33, 0 8px 12px #0000002a; position: relative; margin-bottom: 6%; }
+.pared.con-ventana .ventana::before { content: ''; position: absolute; left: calc(50% - 4px); top: 0; bottom: 0; width: 8px; background: #fffdf4; }
+.pared.con-ventana .ventana::after { content: ''; position: absolute; top: calc(50% - 4px); left: 0; right: 0; height: 8px; background: #fffdf4; }
+@media (prefers-color-scheme: dark) { .pared.con-ventana .ventana { background: linear-gradient(#0a1230, #2b3d78); } }
+
+.gira { position: absolute; top: calc(50% - 28px); z-index: 2; width: 56px; height: 56px; display: grid; place-items: center; border: 2px solid var(--borde); border-radius: 50%; background: var(--papel); color: var(--tinta); cursor: pointer; box-shadow: 0 4px 10px #0003; }
+.gira svg { width: 28px; height: 28px; }
+/* Acercarse y alejarse */
+.zoom { position: absolute; right: clamp(8px, 1.6vw, 24px); top: 78px; z-index: 2; display: grid; border: 2px solid var(--borde); border-radius: 12px; background: var(--papel); box-shadow: 0 4px 10px #0003; overflow: hidden; }
+.zoom button { width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; background: none; color: var(--tinta); cursor: pointer; }
+.zoom button + button { border-top: 2px solid var(--borde); }
+.zoom button:hover:not(:disabled) { background: #ffe08a; color: #1d2b4a; }
+.zoom button:disabled { opacity: .35; cursor: default; }
+.zoom svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+.gira.izq { left: clamp(8px, 1.6vw, 24px); } .gira.der { right: clamp(8px, 1.6vw, 24px); }
+
+#pista { position: absolute; left: 50%; bottom: calc(var(--pie, 70px) + 12px); z-index: 2; transform: translateX(-50%); width: max-content; max-width: calc(100% - 24px); margin: 0; padding: 9px 16px; border-radius: 22px; background: #1d2b4aee; color: #fff; font-size: .92rem; text-align: center; cursor: pointer; transition: opacity .6s; }
+#pista.fuera { opacity: 0; }
+
+/* La fila de abajo: las aulas del pasillo o las paredes del aula */
+#guia { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; display: flex; justify-content: safe center; align-items: center; gap: 8px; padding: 12px clamp(10px, 2vw, 28px); overflow-x: auto; scrollbar-width: none; pointer-events: none; }
+#guia button { pointer-events: auto; flex: none; display: flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 16px; border: 2px solid var(--borde); border-radius: 23px; background: var(--papel); color: var(--tinta); font-size: .92rem; font-weight: 500; cursor: pointer; white-space: nowrap; box-shadow: 0 4px 12px #0003; }
+#guia button i { width: 14px; height: 14px; border-radius: 4px; background: var(--color); box-shadow: 0 0 0 1.5px #1d2b4a66; }
+#guia button small { font-size: .82em; opacity: .75; }
+/* En la calle y en los pasillos caben todas: en las filas que haga falta. En el aula, una fila que se desplaza con las paredes */
+#guia.entera { flex-wrap: wrap; justify-content: center; gap: 6px; padding-block: 10px; overflow: visible; }
+#guia.entera button { min-height: 38px; padding: 0 12px; gap: 7px; font-size: .86rem; }
+#guia button[aria-current=true] { background: var(--tinta); color: var(--papel); }
+
+/* La ficha de una aplicación */
+#ficha { width: min(560px, calc(100% - 28px)); max-height: calc(100% - 28px); padding: 0; border: 3px solid var(--borde); border-radius: 12px; background: var(--papel); color: var(--tinta); overflow: auto; }
+#ficha { transform-origin: 0 0; }
+#ficha::backdrop { background: #0a123000; transition: background .45s; }
+#ficha.abierta::backdrop { background: #0a1230a0; }
+/* Mientras su ficha está fuera, el cuadro queda apagado en la pared */
+.cuadro img, .cuadro .lamina { transition: transform .15s, box-shadow .15s, opacity .3s; }
+.cuadro .descolgado { opacity: .3; }
+#ficha img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-bottom: 2px solid var(--borde); }
+#ficha .texto { padding: 16px 20px 20px; }
+#ficha h2 { margin: 0 0 4px; font-size: 1.25rem; line-height: 1.2; text-wrap: balance; }
+#ficha .autor { margin: 0 0 10px; color: var(--tinta-suave); font-size: .92rem; }
+#ficha p { margin: 0 0 12px; }
+#ficha dl { display: grid; grid-template-columns: max-content 1fr; gap: 3px 12px; margin: 0 0 16px; font-size: .9rem; }
+#ficha dt { color: var(--tinta-suave); } #ficha dd { margin: 0; }
+#ficha .acciones { display: flex; gap: 10px; flex-wrap: wrap; }
+#ficha .abrir, #ficha .cerrar { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 18px; border: 2px solid var(--borde); border-radius: 10px; font-weight: 600; text-decoration: none; cursor: pointer; }
+#ficha .abrir { background: #1d2b4a; color: #fff; border-color: #1d2b4a; } #ficha .abrir:hover { background: #ffe08a; color: #1d2b4a; }
+@media (prefers-color-scheme: dark) { #ficha .abrir { background: #ffe08a; color: #1d2b4a; border-color: #ffe08a; } }
+#ficha .cerrar { background: var(--papel); color: var(--tinta); }
+
+@media (max-width: 640px) {
+  .cuadros { gap: 12px; }
+  .cuadro span { font-size: .78rem; }
+  .gira { width: 46px; height: 46px; top: auto; bottom: 74px; }
+  #pista { bottom: calc(var(--pie, 70px) + 62px); font-size: .86rem; }
+  #mandos { top: 88px; right: 8px; }
+  #buscar { width: 48px; padding: 0; justify-content: center; } #buscar span { display: none; }
+  #buscador { margin-top: 8px; max-height: calc(100% - 16px); } .resultado img, .resultado .sin-foto, .resultado .puerta { width: 52px; }
+  #campus.aerea ~ #mandos #nivel { display: none; }
+  main:has(#guia.entera) #pista { bottom: calc(var(--pie, 70px) + 10px); }
+  #guia.entera { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; padding: 8px; }
+  #guia.entera button { min-height: 40px; padding: 4px 7px; gap: 5px; border-radius: 10px; font-size: .74rem; line-height: 1.12; text-align: left; white-space: normal; }
+  #guia.entera button i { flex: none; width: 10px; height: 10px; border-radius: 3px; }
+  #guia.entera button small { margin-left: auto; }
+  header { padding: 8px; gap: 6px; } .titulo { padding: 5px 12px 6px; } #volver { padding: 0 10px 0 6px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+
+/* ───── El semáforo de privacidad: un punto en cada cuadro y su explicación en la ficha ───── */
+.verde { --sem: #16a34a; } .amarillo { --sem: #eab308; } .rojo { --sem: #dc2626; } .gris { --sem: #9ca3af; }
+.y-amarillo { --sem2: #eab308; }
+.cuadro { position: relative; }
+.luz { position: absolute; right: -6px; top: -6px; width: 17px; height: 17px; border: 2.5px solid #fffdf4; border-radius: 50%; background: linear-gradient(90deg, var(--sem) 50%, var(--sem2, var(--sem)) 50%); box-shadow: 0 0 0 1.5px #1d2b4a, 0 2px 4px #0005; }
+#ficha .privacidad { margin: 0 0 16px; padding: 10px 12px 10px 22px; border: 2px solid color-mix(in srgb, var(--sem) 55%, var(--borde)); border-radius: 10px; font-size: .9rem;
+  background: linear-gradient(var(--sem) 50%, var(--sem2, var(--sem)) 50%) 0 0 / 10px 100% no-repeat, color-mix(in srgb, var(--sem) 11%, var(--papel)); }
+#ficha .privacidad p { margin: 0 0 6px; } #ficha .privacidad > :last-child { margin-bottom: 0; }
+.semaforo { display: inline-flex; align-items: center; gap: 6px; padding: 1px 9px 1px 6px; border: 1.5px solid var(--borde); border-radius: 12px; background: var(--papel); font-weight: 600; white-space: nowrap; }
+.semaforo i { width: 12px; height: 12px; border-radius: 50%; background: linear-gradient(90deg, var(--sem) 50%, var(--sem2, var(--sem)) 50%); box-shadow: 0 0 0 1px #1d2b4a88; }
+#ficha details summary { cursor: pointer; color: var(--tinta-suave); padding: 3px 0; } #ficha details[open] summary { margin-bottom: 4px; }
+#ficha details a, #ficha .nota a { color: inherit; }
+#ficha .nota { margin: 10px 0 0; color: var(--tinta-suave); font-size: .86rem; }
+#ficha .privacidad .nota { margin-top: 0; }
+#ficha .abrir.desactivado { background: #9ca3af55; border-color: #9ca3af; color: var(--tinta-suave); cursor: not-allowed; }
+#ficha .abrir.desactivado:hover { background: #9ca3af55; color: var(--tinta-suave); }
+
+/* ───── El buscador ───── */
+#buscador { width: min(600px, calc(100% - 20px)); max-height: min(640px, calc(100% - 90px)); margin-top: 64px; padding: 0; border: 3px solid var(--borde); border-radius: 14px; background: var(--papel); color: var(--tinta); box-shadow: 0 18px 40px #0006; overflow: hidden; }
+#buscador[open] { display: flex; flex-direction: column; }
+#buscador::backdrop { background: #0a123070; }
+#buscador .barra { display: flex; align-items: center; gap: 8px; padding: 10px 10px 10px 14px; border-bottom: 2px solid var(--borde); }
+#buscador .barra svg { flex: none; }
+#buscador input { flex: 1; min-width: 0; min-height: 44px; padding: 0 6px; border: 0; background: none; color: inherit; font: inherit; font-size: 1.05rem; }
+#buscador input:focus { outline: none; } #buscador .barra:focus-within { box-shadow: inset 0 -3px 0 var(--foco); }
+#buscador .cerrar { flex: none; min-height: 40px; padding: 0 14px; border: 2px solid var(--borde); border-radius: 10px; background: var(--papel); color: var(--tinta); font: inherit; font-weight: 600; cursor: pointer; }
+#buscador .aviso { margin: 0; padding: 9px 16px; color: var(--tinta-suave); font-size: .9rem; }
+#buscador .enlace { padding: 0; border: 0; background: none; color: var(--tinta); font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; }
+.resultados { overflow-y: auto; overscroll-behavior: contain; padding: 0 8px 8px; }
+.resultado { display: flex; align-items: center; gap: 12px; width: 100%; padding: 6px 8px; border: 0; border-radius: 10px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.resultado:hover, .resultado:focus-visible { background: #ffe08a; color: #1d2b4a; }
+.resultado img, .resultado .sin-foto, .resultado .puerta { flex: none; width: 64px; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border: 2px solid #1d2b4a55; border-radius: 4px; background: #fff; }
+.resultado .sin-foto { background: repeating-linear-gradient(135deg, #9ca3af33 0 6px, #0000 6px 12px); }
+.resultado .puerta { border: 0; background: linear-gradient(90deg, #0000 30%, var(--color) 30% 70%, #0000 70%); border-radius: 0; box-shadow: inset 0 -3px 0 #1d2b4a55; }
+.resultado .que { min-width: 0; display: grid; gap: 2px; }
+.resultado b { font-weight: 600; line-height: 1.2; }
+.resultado small { font-size: .82rem; opacity: .78; line-height: 1.25; }
+.punto { display: inline-block; width: 11px; height: 11px; margin-left: 2px; border-radius: 50%; background: linear-gradient(90deg, var(--sem) 50%, var(--sem2, var(--sem)) 50%); box-shadow: 0 0 0 1px #1d2b4a88; vertical-align: baseline; }
+
+/* ───── Qué es el campus, y el aviso de que no se ha podido abrir ───── */
+#creditos { width: min(560px, calc(100% - 28px)); max-height: calc(100% - 28px); padding: 20px 22px 18px; border: 3px solid var(--borde); border-radius: 12px; background: var(--papel); color: var(--tinta); overflow: auto; }
+#creditos::backdrop { background: #0a123070; }
+#creditos h2 { margin: 0 0 10px; font-size: 1.3rem; }
+#creditos p { margin: 0 0 12px; line-height: 1.5; }
+#creditos .menudo { font-size: .85rem; color: var(--tinta-suave); }
+#creditos a { color: inherit; font-weight: 600; }
+#creditos .botones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+#creditos .abrir, #creditos .cerrar { min-height: 44px; padding: 0 16px; display: inline-flex; align-items: center; border: 2px solid var(--borde); border-radius: 10px; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }
+#creditos .abrir { background: #1d2b4a; color: #fff; border-color: #1d2b4a; } #creditos .abrir:hover { background: #ffe08a; color: #1d2b4a; }
+@media (prefers-color-scheme: dark) { #creditos .abrir { background: #ffe08a; color: #1d2b4a; border-color: #ffe08a; } }
+#creditos .cerrar { background: var(--papel); color: var(--tinta); }
+#fallo { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 4; width: min(440px, calc(100% - 40px)); margin: 0; padding: 18px 20px; border: 3px solid var(--borde); border-radius: 12px; background: var(--papel); color: var(--tinta); line-height: 1.5; text-align: center; box-shadow: 0 10px 30px #0005; }
+#fallo a { color: inherit; font-weight: 600; }

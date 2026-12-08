@@ -1,0 +1,79 @@
+# 4. El campus: el repositorio para recorrerlo andando
+
+Fecha: 2026-12-08 · Estado: aceptado
+
+## Contexto
+
+El repositorio enseña sus recursos (388 el 08-12-2026) en una lista de fichas con buscador y filtros. Sirve a quien
+sabe lo que busca, pero no invita a mirar: todas las fichas son iguales y las áreas de conocimiento, que son las del
+formulario, no dicen qué hay dentro. Juanjo pidió otra forma de verlo, como un campus que se recorre, sin quitar la
+que hay.
+
+## Decisión
+
+`campus/` es una segunda vista del mismo repositorio, en
+<https://vibe-coding-educativo.github.io/app_edu/campus/>. La lista sigue igual y cada una enlaza a la otra.
+
+- **Una calle, edificios, pasillos y aulas.** Cada edificio es un tema, cada aula un apartado y cada pared un grupo
+  de aplicaciones parecidas; cada aplicación es un cuadro con su captura. Los temas son los que busca la gente
+  («Organizar la clase», «Jugar y participar», «Matemáticas»…), no las áreas del formulario.
+- **Se anda como en un sitio real**: se avanza, se gira, se da la vuelta y se sale por la puerta. La calle se puede
+  ver desde lejos, con el rótulo de cada edificio. Los edificios tienen volumen y los espacios, mobiliario.
+- **Tres formas de llegar a una aplicación**: andando; por la lista de edificios o de aulas, que está siempre a la
+  vista; y con el buscador, que dice de cada resultado en qué edificio y aula está y lleva hasta su cuadro. Se puede
+  entrar por un nivel educativo, que deja solo lo de ese nivel.
+- **El semáforo de privacidad** (ADR 0002) es un punto de color en cada cuadro y un apartado en la ficha, con los
+  mismos textos que en la lista. Una aplicación en rojo no tiene enlace, salvo las admitidas tras revisión manual.
+- **Cada sitio tiene su dirección** (`?nivel=primaria#matematicas/numeros/<clave>`), para compartir un edificio, un
+  aula o una aplicación.
+- **Sin motor gráfico ni bibliotecas**: elementos normales de la página colocados con las transformaciones 3D de CSS.
+  Así los rótulos son texto, se llega a todo con el teclado y no hay nada que descargar de terceros. La letra
+  (Lexend, licencia OFL) va en `campus/fuentes/`.
+- **Solo en castellano**, de momento: los nombres de edificios, aulas y paredes son datos y habría que traducirlos.
+
+### Los datos
+
+El campus lee `datos/recursos.json` (ADR 0003), el mismo archivo que la lista, y `campus/clasificacion.json`:
+
+```json
+{
+ "edificios": [{"id": "…", "nombre": "…", "zona": "…", "color": "#…", "frase": "…",
+                "aulas": [{"id": "…", "nombre": "…", "paredes": [{"rotulo": "…", "apps": ["20251210195649238"]}]}]}],
+ "nombres": {"20251210195649238": "Bingo Mates"},
+ "sin_captura": {"20250709085314895": "cuenta"}
+}
+```
+
+- La **clave** de un recurso son las cifras de su fecha de alta, que no cambia aunque cambie su enlace.
+- `nombres` trae el nombre corto del cuadro cuando no vale el que sale del título (el título hasta el primer
+  «:», «-» o paréntesis).
+- La captura de un recurso es `campus/capturas/<clave>.webp`, de 640 × 400. La tiene todo recurso colocado que no
+  esté en `sin_captura`, que dice por qué no: `cuenta` (solo se ve con una cuenta), `revisada` (se decidió a mano que
+  no la tenga) o `pendiente` (está por hacer).
+- Lo que esté en el repositorio y no en la clasificación sale en un edificio de **«Novedades»**, al principio de la
+  calle, y lo que esté en la clasificación y ya no en el repositorio no se dibuja. Así el campus no se rompe si los
+  dos archivos no van a la par.
+
+### Quién coloca lo nuevo
+
+El Bot de IA Educativa (su ADR 0067), como decidió Juanjo el 08-12-2026 («que lo haga el bot»): al dar de alta un
+recurso, el modelo que hace la ficha elige su pared y su nombre corto, y el contenedor del semáforo, que tiene
+navegador, le hace la captura. Cada noche hace las que falten y quita de la clasificación y de las capturas lo que se
+haya dado de baja. Cada cambio es un commit («Campus: …»).
+
+La estructura (qué edificios, aulas y paredes hay) no la toca el bot: se cambia a mano en el archivo. Mover una
+aplicación es cambiar su clave de pared. Una pared con muchas más de 15 aplicaciones pide partirla.
+
+## Evidencia y riesgos
+
+- **El reparto inicial lo hizo una IA** (Claude) a partir de la ficha de cada recurso, y Juanjo no lo ha revisado
+  entero: habrá aplicaciones que estarían mejor en otra aula.
+- **Cómo coloca el bot**, medido el 08-12-2026 con 30 recursos ya colocados, quitando cada uno y pidiéndole su
+  sitio: lo puso en la misma aula en 25 (el modelo de las fichas) y en 22 (el modelo de las consultas, más barato);
+  los demás quedaron en sitios defendibles (un lanzador de dados, en «Sorteos» y no en «Probabilidad»). Se usa el
+  primero: unos 0,03 USD por alta.
+- **44 recursos sin captura** al empezar: los de Gemini y AI Studio, que piden cuenta, y otros que no se capturaron.
+  Enseñan una lámina con su nombre.
+- **Probado** en Chromium y Firefox, en ordenador, móvil y tableta, en claro y en oscuro. En Safari no se ha podido
+  comprobar. El Firefox de pruebas, sin tarjeta gráfica, gira a saltos; el resultado final es correcto.
+- La calle crece con cada edificio: con muchos más de 12 habría que agruparlos por zonas.

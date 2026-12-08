@@ -1,0 +1,71 @@
+<!doctype html>
+<!--
+  SPDX-License-Identifier: AGPL-3.0-or-later
+  El campus de Vibe Coding Educativo (ADR 0004): el repositorio de aplicaciones como una calle con un edificio por tema,
+  un pasillo en cada edificio y aulas que se giran. Lee los recursos de ../datos/recursos.json y su sitio de clasificacion.json.
+-->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campus de Vibe Coding Educativo</title>
+<meta name="description" content="El repositorio de aplicaciones educativas de Vibe Coding Educativo, para recorrerlo como un campus: un edificio por tema y un aula por apartado.">
+<link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="estilos.css?v=1.15.0">
+</head>
+<body>
+<main>
+<header>
+  <button type="button" id="volver" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7M19 12H5"/></svg><span>Pasillo</span></button>
+  <div class="titulo">
+    <h1 id="rotulo">Campus de Vibe Coding Educativo</h1>
+    <p id="sub">Abriendo el campus…</p>
+  </div>
+  <button type="button" id="buscar" title="Buscar (tecla /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><span>Buscar</span></button>
+  <button type="button" id="acerca" aria-label="Qué es el campus" title="Qué es el campus"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.2v.1"/></svg></button>
+  <button type="button" id="completa" aria-label="Ver a pantalla completa" title="Ver a pantalla completa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button>
+</header>
+
+  <section id="campus" class="escena corredor exterior" aria-label="Calle del campus"><div class="cabeza"><div class="mundo"></div></div></section>
+  <section id="pasillo" class="escena corredor" aria-label="Pasillo del edificio" hidden><div class="cabeza"><div class="mundo"></div></div></section>
+  <section id="aula" class="escena" hidden>
+    <div class="cabeza"><div class="mundo"></div></div>
+    <button type="button" class="gira izq" aria-label="Girar a la izquierda" title="Girar a la izquierda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+    <button type="button" class="gira der" aria-label="Girar a la derecha" title="Girar a la derecha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+    <div class="zoom">
+      <button type="button" class="mas" aria-label="Acercarse" title="Acercarse"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+      <button type="button" class="menos" aria-label="Alejarse" title="Alejarse" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+    </div>
+  </section>
+  <div id="mandos">
+    <select id="nivel" aria-label="Nivel educativo" title="Entrar por un nivel educativo"></select>
+    <button type="button" id="lejos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span>Ver desde lejos</span></button>
+    <button type="button" id="vuelta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20V10a5 5 0 0 1 10 0v6M13 13l4 4 4-4"/></svg><span>Dar la vuelta</span></button>
+  </div>
+  <p id="fallo" hidden>No se han podido leer las aplicaciones. Prueba a recargar la página o mira <a href="../">el repositorio en forma de lista</a>.</p>
+  <p id="pista" role="status" hidden></p>
+  <nav id="guia"></nav>
+</main>
+
+<dialog id="ficha" aria-labelledby="ficha-titulo"></dialog>
+<dialog id="buscador" aria-label="Buscar en el campus">
+  <div class="barra">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+    <input type="search" placeholder="Una aplicación, un tema o quien la hizo" aria-label="Qué buscas" autocomplete="off" enterkeyhint="search">
+    <button type="button" class="cerrar">Cerrar</button>
+  </div>
+  <p class="aviso" role="status"></p>
+  <div class="resultados"></div>
+</dialog>
+
+<dialog id="creditos" aria-labelledby="creditos-titulo">
+  <h2 id="creditos-titulo">Campus de Vibe Coding Educativo</h2>
+  <p>Es el <a href="../">repositorio de aplicaciones educativas</a> de Vibe Coding Educativo, para recorrerlo andando: cada edificio es un tema, cada aula un apartado y cada cuadro una aplicación hecha por docentes. Las aplicaciones son las mismas que en el repositorio en forma de lista.</p>
+  <p>El punto de color de cada cuadro es su semáforo de privacidad. Cada aplicación nueva la coloca en su aula el Bot de IA Educativa al darla de alta: si alguna está fuera de sitio, se puede decir en el grupo.</p>
+  <p class="menudo">Una iniciativa del grupo <a href="https://t.me/vceduca" target="_blank" rel="noopener">Vibe Coding Educativo</a>. Hecho con IA (Claude Code), con la dirección y la revisión de Juan José de Haro. Versión 1.15.0 · <a href="https://github.com/Vibe-Coding-Educativo/app_edu/" target="_blank" rel="noopener">Código</a> con licencia <a href="../LICENSE.txt" target="_blank">GNU AGPL v3</a> · Contenidos: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a> · Las capturas son de cada aplicación · Letra Lexend (<a href="fuentes/OFL.txt" target="_blank">OFL</a>).</p>
+  <div class="botones"><a class="abrir" href="../">Verlo en forma de lista</a><button type="button" class="cerrar">Cerrar</button></div>
+</dialog>
+
+<script src="campus.js?v=1.15.0"></script>
+</body>
+</html>

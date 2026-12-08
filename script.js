@@ -39,6 +39,8 @@ document.addEventListener('DOMContentLoaded', () => {
             btn_filters: 'Filtros',
             btn_filters_title: 'Mostrar/ocultar filtros',
             btn_help_title: 'Ayuda',
+            btn_campus: 'Campus',
+            btn_campus_title: 'Recorrer el repositorio como un campus',
             reset_filters: 'Limpiar Filtros',
             apply_filters: 'Aplicar filtros',
             items_per_page_label: 'Mostrar:',
@@ -104,6 +106,8 @@ document.addEventListener('DOMContentLoaded', () => {
             btn_filters: 'Filtres',
             btn_filters_title: 'Mostra/amaga filtres',
             btn_help_title: 'Ajuda',
+            btn_campus: 'Campus',
+            btn_campus_title: 'Recórrer el repositori com un campus (en castellà)',
             reset_filters: 'Neteja filtres',
             apply_filters: 'Aplica filtres',
             items_per_page_label: 'Mostra:',
@@ -169,6 +173,8 @@ document.addEventListener('DOMContentLoaded', () => {
             btn_filters: 'Filtros',
             btn_filters_title: 'Amosar/agochar filtros',
             btn_help_title: 'Axuda',
+            btn_campus: 'Campus',
+            btn_campus_title: 'Percorrer o repositorio como un campus (en castelán)',
             reset_filters: 'Limpar filtros',
             apply_filters: 'Aplicar filtros',
             items_per_page_label: 'Amosar:',
@@ -234,6 +240,8 @@ document.addEventListener('DOMContentLoaded', () => {
             btn_filters: 'Iragazkiak',
             btn_filters_title: 'Iragazkiak erakutsi/ezkutatu',
             btn_help_title: 'Laguntza',
+            btn_campus: 'Campusa',
+            btn_campus_title: 'Biltegia campus baten moduan ibili (gaztelaniaz)',
             reset_filters: 'Iragazkiak garbitu',
             apply_filters: 'Iragazkiak aplikatu',
             items_per_page_label: 'Erakutsi:',
@@ -299,6 +307,8 @@ document.addEventListener('DOMContentLoaded', () => {
             btn_filters: 'Filters',
             btn_filters_title: 'Show/hide filters',
             btn_help_title: 'Help',
+            btn_campus: 'Campus',
+            btn_campus_title: 'Walk through the repository as a campus (in Spanish)',
             reset_filters: 'Clear Filters',
             apply_filters: 'Apply Filters',
             items_per_page_label: 'Show:',
@@ -377,6 +387,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (elements.toggleFavoritesBtn) elements.toggleFavoritesBtn.title = t('btn_favorites_title');
         const btnFiltersText = document.getElementById('btn-filters-text'); if (btnFiltersText) btnFiltersText.textContent = t('btn_filters');
         if (elements.toggleFiltersBtn) elements.toggleFiltersBtn.title = t('btn_filters_title');
+        const campusLink = document.getElementById('campus-link');
+        if (campusLink) { campusLink.title = t('btn_campus_title'); document.getElementById('btn-campus-text').textContent = t('btn_campus'); }
         const helpBtn = document.getElementById('help-btn');
         if (helpBtn) {
             const helpLabel = t('btn_help_title');

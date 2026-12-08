@@ -1,0 +1,981 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// El campus de Vibe Coding Educativo (ADR 0004): el repositorio de aplicaciones como una calle con un edificio por tema, un pasillo en cada edificio con una
+// puerta por aula, y aulas cuyas paredes se giran y a las que uno se puede acercar.
+// Todo son elementos normales de la página colocados en perspectiva (transformaciones 3D de CSS), sin motor gráfico.
+// En cada escena, «cabeza» pone el ojo y sigue un poco al ratón, y «mundo» se mueve y gira al revés que quien mira.
+(async () => {
+  'use strict';
+  const $ = (s, r = document) => r.querySelector(s);
+  const crea = (etiqueta, props = {}, ...hijos) => {
+    const e = document.createElement(etiqueta);
+    for (const [k, v] of Object.entries(props)) { if (k === 'class') e.className = v; else if (k in e) e[k] = v; else e.setAttribute(k, v); }
+    e.append(...hijos);
+    return e;
+  };
+  const dibujo = (clase, svg) => { const e = crea('div', { class: clase }); e.innerHTML = svg; e.setAttribute('aria-hidden', 'true'); return e; };
+
+  // ───── Los datos: los recursos del repositorio (../datos/recursos.json, que escribe el bot) y su sitio en el campus
+  // (clasificacion.json: edificios, aulas y paredes, con cada recurso señalado por los números de su fecha de alta) ─────
+  const NIVEL = { 'Formación para Adultos / Autoaprendizaje': 'Personas adultas', 'Formación del profesorado': 'Profesorado', 'Formación Profesional': 'FP' };
+  const TIPO = { 'Herramienta de creación': 'Herramienta', 'Juego / Gamificación': 'Juego', 'Simulador / Laboratorio virtual': 'Simulador', 'Cuestionario / Test / Evaluación': 'Cuestionario',
+    'Visualización de datos / Mapa interactivo': 'Visualización', 'Tutorial / Guía paso a paso': 'Guía', 'Asistente / Tutor con IA': 'Asistente con IA',
+    'Colección / Repositorio / Biblioteca': 'Colección', 'Presentación / Infografía interactiva': 'Presentación' };
+  const llano = (t) => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const lista = (v) => (Array.isArray(v) ? v : String(v ?? '').split(',')).map((x) => String(x).trim()).filter(Boolean);
+  const limpio = (t) => String(t ?? '').replace(/\s+/g, ' ').trim();
+  const corta = (t, n) => (t.length <= n ? t : t.slice(0, n - 3).replace(/\s+\S*$/, '') + '…');
+  // El nombre de una aplicación en su cuadro: el título sin el subtítulo, si en la clasificación no hay otro
+  const nombreCorto = (titulo) => {
+    let t = limpio(titulo);
+    for (const sep of [': ', ' - ', ' – ', ' — ', ' · ', ' | ', ' (', '. ']) { const k = t.indexOf(sep); if (k >= 4) { t = t.slice(0, k); break; } }
+    return t.length <= 46 ? t : t.slice(0, 44).replace(/\s+\S*$/, '') + '…';
+  };
+  const pide = async (ruta) => { const r = await fetch(ruta, { cache: 'no-cache' }); if (!r.ok) throw new Error(`${ruta}: ${r.status}`); return r.json(); };
+  const junta = (datos, clas) => {
+    const recursos = {}, puestos = new Set(), nombres = clas.nombres || {}, sinCaptura = clas.sin_captura || {};
+    for (const r of datos.recursos || []) {
+      const id = String(r.fecha || '').replace(/\D/g, ''), url = limpio(r.url);
+      if (!id || !/^https?:\/\//i.test(url)) continue;
+      recursos[id] = { nombre: nombres[id] || nombreCorto(r.titulo), titulo: limpio(r.titulo), url, autor: limpio(r.autor), texto: corta(limpio(r.descripcion), 230),
+        niveles: lista(r.niveles).map((n) => NIVEL[n] || n), tipos: lista(r.tipo).map((t) => TIPO[t] || t), idiomas: lista(r.idiomas), licencia: limpio(r.licencia),
+        semaforo: limpio(r.semaforo), motivo: limpio(r.motivo_semaforo), fsem: limpio(r.fecha_semaforo), img: false,
+        busca: llano([r.titulo, r.autor, r.descripcion, lista(r.palabras_clave), lista(r.tipo), lista(r.areas), r.plataforma].flat().join(' ')) };
+    }
+    // De la clasificación solo vale lo que sigue en el repositorio; lo que quede vacío no se dibuja
+    const edificios = (clas.edificios || []).map((e) => ({ ...e, aulas: (e.aulas || []).map((a) => ({ ...a, paredes: (a.paredes || [])
+      .map((p) => ({ ...p, apps: (p.apps || []).filter((id) => recursos[id] && (puestos.add(id), recursos[id].img = !(id in sinCaptura), true)) })).filter((p) => p.apps.length) }))
+      .filter((a) => a.paredes.length) })).filter((e) => e.aulas.length);
+    // Lo que el bot todavía no ha colocado espera en su propio edificio, al principio de la calle
+    const nuevas = Object.keys(recursos).filter((id) => !puestos.has(id));
+    if (nuevas.length) edificios.unshift({ id: 'novedades', nombre: 'Novedades', zona: 'Para dar clase', color: '#e0457b', frase: 'Lo último que ha llegado, todavía sin colocar en su aula.',
+      aulas: [{ id: 'recien', nombre: 'Recién llegadas', paredes: [{ rotulo: 'Recién llegadas', apps: nuevas }] }] });
+    return { edificios, recursos };
+  };
+  let CAMPUS;
+  try {
+    CAMPUS = junta(...await Promise.all([pide('../datos/recursos.json'), pide('clasificacion.json')]));
+    if (!CAMPUS.edificios.length) throw new Error('sin recursos');
+  } catch (error) {
+    console.error(error);
+    $('#sub').textContent = 'No se ha podido abrir';
+    $('#fallo').hidden = false;
+    for (const e of document.querySelectorAll('#buscar, #mandos, #completa')) e.hidden = true;
+    return;
+  }
+  const TODO = CAMPUS.edificios, REC = CAMPUS.recursos;
+  let E = TODO, TOTAL = 0, nivel = ''; // «nivel»: el nivel educativo por el que se ha entrado; vacío, todos
+  // El semáforo de privacidad, con los textos y los colores del repositorio tradicional (su ADR 2)
+  const SEM = {
+    VERDE: { nombre: 'Verde', que: 'No trata datos personales.', alumnado: 'se puede usar sin introducir datos personales, siguiendo las advertencias del INTEF.' },
+    AMARILLO: { nombre: 'Amarillo', que: 'Trata datos personales.', alumnado: 'solo con permiso del centro y sin introducir datos personales reales del alumnado.' },
+    ROJO: { nombre: 'Rojo', que: 'Sigue a quien la usa con analítica comercial: su enlace está desactivado.', alumnado: 'no debe usarse.' },
+    GRIS: { nombre: 'Sin evaluar', que: 'No es una aplicación web, su enlace no funciona o aún no se ha revisado.' },
+  };
+  const luces = (app) => { const v = String(app.semaforo || '').toUpperCase().split('/').map((x) => x.trim()).filter((x) => SEM[x]); return v.length ? v : ['GRIS']; };
+  const nombreLuces = (app) => !app.semaforo ? 'Pendiente de evaluar' : luces(app).map((l) => SEM[l].nombre).join(' o ').replace(/ o A/, ' o a');
+  const desactivada = (app) => luces(app).includes('ROJO') && !String(app.motivo || '').startsWith('Admitida tras revisión manual');
+  const clasesLuz = (app) => { const l = luces(app).map((x) => x.toLowerCase()); return l.length > 1 ? `${l[0]} y-${l[1]}` : l[0]; };
+  const privacidad = (app) => {
+    const l = luces(app), doble = l.length > 1, pendiente = !app.semaforo;
+    const pastilla = crea('span', { class: 'semaforo' }, crea('i'), nombreLuces(app));
+    const que = pendiente ? 'Se evalúa cada noche: aparecerá mañana.' : doble ? 'Depende de cómo se use: sin registrarse no trata datos personales; con registro, sí.' : SEM[l[0]].que;
+    const alumnado = doble ? 'sin registrarse, como una verde; con registro, hace falta el permiso del centro.' : SEM[l[0]].alumnado;
+    const caja = crea('div', { class: 'privacidad ' + clasesLuz(app) }, crea('p', {}, crea('strong', {}, 'Privacidad: '), pastilla, ' ', que));
+    if (alumnado && !pendiente) caja.append(crea('p', {}, crea('strong', {}, 'Con alumnado: '), alumnado));
+    if (!pendiente) {
+      const nota = crea('p', { class: 'nota' }, 'Evaluación técnica orientativa con el ',
+        crea('a', { href: 'https://intef.es/wp-content/uploads/2026/07/Orientaciones_sobre_el_uso_de_herramientas_digital.pdf', target: '_blank', rel: 'noopener' }, 'anexo I del INTEF'), ', no oficial.');
+      const fecha = app.fsem ? new Date(app.fsem + 'T12:00').toLocaleDateString('es', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+      caja.append(crea('details', {}, crea('summary', {}, 'Por qué tiene este color'),
+        ...(app.motivo ? [crea('p', {}, app.motivo)] : []), ...(fecha ? [crea('p', {}, `Evaluada el ${fecha}.`)] : []), nota));
+    }
+    return caja;
+  };
+  const PALETA = ['#f2b632', '#58b89a', '#e8695d', '#a48be0', '#f08a4b', '#5aa3dc', '#d1568a', '#7fb24a'];
+  const NIVELES = ['Infantil', 'Primaria', 'Secundaria', 'Bachillerato', 'FP', 'Universidad', 'Personas adultas', 'Profesorado'];
+  const clave = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, '-');
+  // El campus de un nivel es el mismo, solo con lo que sirve para ese nivel: las paredes, aulas y edificios que se quedan vacíos no se montan
+  const filtra = () => {
+    const vale = (id) => !nivel || REC[id].niveles.includes(nivel), unicas = (aulas) => new Set(aulas.flatMap((a) => a.paredes.flatMap((p) => p.apps))).size;
+    E = TODO.map((e) => {
+      const aulas = e.aulas.map((a, i) => ({ ...a, color: PALETA[i % PALETA.length], paredes: a.paredes.map((p) => ({ ...p, apps: p.apps.filter(vale) })).filter((p) => p.apps.length) }))
+        .filter((a) => a.paredes.length);
+      const ed = { ...e, aulas, n: unicas(aulas) };
+      for (const a of aulas) { a.edificio = ed; a.n = unicas([a]); }
+      return ed;
+    }).filter((e) => e.n);
+    TOTAL = new Set(E.flatMap((e) => e.aulas.flatMap((a) => a.paredes.flatMap((p) => p.apps)))).size;
+  };
+  filtra();
+  const apl = (n) => (n === 1 ? '1 aplicación' : `${n} aplicaciones`);
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const tactil = matchMedia('(pointer: coarse)').matches;
+  const espera = (ms) => new Promise((ok) => setTimeout(ok, quieto ? 0 : ms));
+  // Modo de reserva, con «?seguro» en la dirección: se quita lo que queda detrás de quien mira, no se gira la cabeza en el
+  // pasillo y el aula se ve desde fuera de la pared de atrás. Es para un navegador que dibujase mal lo que queda detrás
+  const seguro = /[?&]seguro/.test(location.search);
+  const cuadro = () => new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok)));
+
+  const lienzo = $('main'), aula = $('#aula'), guia = $('#guia'), pista = $('#pista');
+  const mundoA = $('.mundo', aula);
+  let edificio = null; // el edificio en el que se está, o null en la calle del campus
+  let dentro = null;   // el aula en la que se está, o null en un pasillo o en la calle
+  let ocupado = false; // mientras dura la animación de entrar o salir
+
+  // ───── Dibujos del mobiliario (SVG planos, con el mismo trazo que el resto) ─────
+  const T = 'stroke="#1d2b4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
+  const MUEBLE = {
+    planta: `<svg viewBox="0 0 120 220"><g ${T}><path d="M60 150C40 110 14 96 8 60c22 6 40 26 52 60M60 150c-6-50 0-98 4-140 20 40 16 96-4 140M60 150c20-40 46-54 52-90-22 6-40 26-52 60" fill="#5fae6b"/><path d="M60 150C52 120 30 110 22 92M60 150c10-34 30-44 40-62" fill="none"/><path d="M28 150h64l-9 62H37z" fill="#c8734a"/><path d="M22 138h76v16H22z" fill="#de8a5c"/></g></svg>`,
+    planta2: `<svg viewBox="0 0 120 220"><g ${T}><circle cx="60" cy="74" r="44" fill="#4f9d62"/><circle cx="34" cy="104" r="26" fill="#6dbb78"/><circle cx="88" cy="106" r="24" fill="#6dbb78"/><path d="M60 110v44" fill="none" stroke-width="6"/><path d="M30 152h60l-8 60H38z" fill="#7a8fb8"/><path d="M24 140h72v16H24z" fill="#93a8cf"/></g></svg>`,
+    estanteria: `<svg viewBox="0 0 170 300"><g ${T}><rect x="6" y="6" width="158" height="288" rx="4" fill="#b98350"/><rect x="18" y="18" width="134" height="58" fill="#7c5330"/><rect x="18" y="88" width="134" height="58" fill="#7c5330"/><rect x="18" y="158" width="134" height="58" fill="#7c5330"/><rect x="18" y="228" width="134" height="54" fill="#7c5330"/><g stroke-width="2"><rect x="24" y="28" width="14" height="48" fill="#e8695d"/><rect x="38" y="34" width="12" height="42" fill="#f2b632"/><rect x="50" y="24" width="16" height="52" fill="#5aa3dc"/><rect x="66" y="32" width="12" height="44" fill="#58b89a"/><rect x="84" y="40" width="40" height="12" fill="#a48be0"/><rect x="88" y="52" width="44" height="12" fill="#fffdf4"/><rect x="82" y="64" width="50" height="12" fill="#f08a4b"/><rect x="24" y="100" width="18" height="46" fill="#58b89a"/><rect x="42" y="96" width="12" height="50" fill="#d1568a"/><rect x="54" y="104" width="14" height="42" fill="#fffdf4"/><circle cx="112" cy="124" r="20" fill="#5aa3dc"/><path d="M98 118c8-8 16 4 24-4M100 132c10 6 18-6 26 0" fill="none" stroke="#58b89a" stroke-width="4"/><rect x="26" y="170" width="52" height="46" rx="3" fill="#f2b632"/><rect x="90" y="176" width="14" height="40" fill="#e8695d"/><rect x="104" y="168" width="12" height="48" fill="#a48be0"/><rect x="116" y="172" width="16" height="44" fill="#5aa3dc"/><rect x="26" y="240" width="116" height="42" rx="3" fill="#d8c3a0"/><path d="M70 256h28" fill="none"/></g></g></svg>`,
+    globo: `<svg viewBox="0 0 130 250"><g ${T}><path d="M65 150v70M30 232c10-16 60-16 70 0z" fill="#b98350"/><path d="M24 40a58 58 0 1 0 84 78" fill="none" stroke-width="5"/><circle cx="62" cy="80" r="50" fill="#6db8e6"/><path d="M30 60c14-14 30-4 34 8s-10 18-22 14-18-12-12-22zM70 94c12-4 26 4 24 16s-18 14-26 6-6-18 2-22zM78 40c8 0 16 6 18 14-8 4-18 0-18-14z" fill="#6dbb78" stroke-width="2"/></g></svg>`,
+    perchero: `<svg viewBox="0 0 130 280"><g ${T}><path d="M65 14v246M30 268c10-14 60-14 70 0z" fill="#b98350" stroke-width="5"/><path d="M65 34c-18 0-30-8-36-18M65 34c18 0 30-8 36-18M65 60c-16 0-24-6-30-12M65 60c16 0 24-6 30-12" fill="none" stroke-width="5"/><path d="M22 60h34v70c0 10-34 10-34 0z" fill="#e8695d"/><path d="M28 60c0-16 22-16 22 0" fill="none"/><rect x="28" y="92" width="22" height="20" rx="3" fill="#fffdf4" stroke-width="2"/><path d="M78 52l28 10-4 84H76z" fill="#5aa3dc"/><path d="M90 58v84" fill="none" stroke-width="2"/></g></svg>`,
+    pupitre: `<svg viewBox="0 0 200 170"><g ${T}><path d="M150 60h36v18h-36zM156 78v84M180 78v84M150 116h36" fill="#58b89a"/><path d="M10 64h126v16H10z" fill="#d9a465"/><path d="M20 80v82M126 80v82" fill="none" stroke-width="6"/><path d="M26 92h94v26H26z" fill="#b98350"/><path d="M48 52h44l6 12H42z" fill="#fffdf4" stroke-width="2"/><rect x="100" y="48" width="8" height="16" fill="#e8695d" stroke-width="2"/></g></svg>`,
+    arbol: `<svg viewBox="0 0 220 360"><g ${T}><path d="M100 220h24l8 134H92z" fill="#8a5a36"/><circle cx="110" cy="96" r="78" fill="#4f9d62"/><circle cx="58" cy="158" r="50" fill="#63b274"/><circle cx="166" cy="162" r="48" fill="#63b274"/><circle cx="112" cy="186" r="46" fill="#57a868"/></g></svg>`,
+    abeto: `<svg viewBox="0 0 200 360"><g ${T}><path d="M90 290h20v64H90z" fill="#8a5a36"/><path d="M100 8l52 96h-28l44 86h-30l46 104H16l46-104H32l44-86H48z" fill="#3f8f5f"/></g></svg>`,
+    farola: `<svg viewBox="0 0 80 360"><g ${T}><path d="M36 70h8v278h-8z" fill="#3b4a6b"/><path d="M24 352h32" stroke-width="8"/><path d="M18 30h44l-8 40H26z" fill="#ffe9a0"/><path d="M12 30h56M30 14h20l6 16H24z" fill="#3b4a6b"/></g></svg>`,
+    tablon: `<svg viewBox="0 0 240 160"><g ${T}><rect x="4" y="4" width="232" height="152" rx="6" fill="#c99a62" stroke-width="6" stroke="#8a5a36"/><g stroke-width="2"><rect x="20" y="20" width="56" height="70" fill="#fffdf4" transform="rotate(-4 48 55)"/><rect x="92" y="18" width="60" height="44" fill="#ffe08a"/><rect x="166" y="24" width="52" height="64" fill="#bfe3f7" transform="rotate(5 192 56)"/><rect x="88" y="76" width="66" height="62" fill="#f9c7d4" transform="rotate(-3 121 107)"/><rect x="24" y="104" width="50" height="38" fill="#c9eac0"/><rect x="170" y="102" width="46" height="40" fill="#fffdf4"/><path d="M30 36h34M30 46h28M30 56h34M100 30h42M100 40h30M174 40h34M174 50h26M98 92h44M98 102h36M98 112h44" fill="none" stroke="#47557388"/></g><g stroke-width="2"><circle cx="48" cy="24" r="5" fill="#e8695d"/><circle cx="122" cy="22" r="5" fill="#5aa3dc"/><circle cx="192" cy="28" r="5" fill="#58b89a"/><circle cx="121" cy="80" r="5" fill="#f2b632"/></g></g></svg>`,
+    reloj: `<svg viewBox="0 0 100 100"><g ${T}><circle cx="50" cy="50" r="44" fill="#fffdf4" stroke-width="7"/><path d="M50 50V22M50 50l18 10" fill="none" stroke-width="5"/><g stroke-width="2"><path d="M50 10v8M50 82v8M10 50h8M82 50h8"/></g></g></svg>`,
+    extintor: `<svg viewBox="0 0 70 150"><g ${T}><path d="M30 20h10v16H30zM18 14h30l-4 10H24z" fill="#3b4a6b"/><path d="M48 18c12 0 14 10 14 22" fill="none"/><rect x="16" y="34" width="38" height="110" rx="14" fill="#e0453f"/><rect x="22" y="62" width="26" height="32" rx="3" fill="#fffdf4" stroke-width="2"/></g></svg>`,
+  };
+
+  // ───── Los corredores: la calle del campus (al aire libre) y el pasillo de cada edificio ─────
+  // Una puerta por elemento, alternando los lados, con su cartel. Las distancias son píxeles desde quien mira
+  const hazCorredor = (seccion, exterior) => {
+    const mundo = $('.mundo', seccion);
+    const Z0 = exterior ? 640 : 520, PASO = exterior ? 440 : 300;
+    const zDe = (i) => Z0 + i * PASO;
+    const c = { seccion, exterior, PASO, zDe, camara: { z: 0, x: 0, giro: 0 }, items: [], carteles: [], puertas: [], rotulos: [], azoteas: [], medidas: {}, alEntrar: null, alSalir: null, aerea: false, espaldas: false };
+    const FONDO = PASO * 0.95, FRENTE = PASO * 1.4; // lo que mide cada edificio hacia atrás y a lo largo de la calle
+    const ATRAS = exterior ? 1300 : 640, ZMIN = -200; // detrás de donde se empieza: a qué distancia queda la pared de la entrada y hasta dónde se puede retroceder
+    // Los rótulos de la vista desde lejos van encima de la escena, no dentro de ella: así tienen todos el mismo tamaño y nada los tapa
+    const capa = exterior ? crea('div', { class: 'rotulos-aereos' }) : null;
+    if (capa) seccion.append(capa);
+    let salida = null, trasVuelo = 0, trasGiro = 0;
+    // Hacia dónde se mira: de espaldas es hacia la entrada. «junto» da el ángulo equivalente más cercano al actual, para no girar de más
+    c.deEspaldas = () => Math.cos(c.camara.giro * Math.PI / 180) < 0;
+    const junto = (g, actual = c.camara.giro) => g + 360 * Math.round((actual - g) / 360);
+    let tramos = [], adornos = [], animacion = 0, largo = 0;
+    c.tope = () => Math.max(0, zDe(c.items.length - 1) - Z0);
+
+    // Una caja apoyada en el suelo contra una de las paredes: frente, tapa y los dos costados
+    const caja = (lado, z, w, h, d, clase) => {
+      const { Cw, Ch } = c.medidas;
+      const g = crea('div', { class: `mueble ${clase}` });
+      g.style.transform = `translate3d(${lado * Cw / 2}px, ${Ch / 2}px, ${-z}px) rotateY(${lado < 0 ? 90 : -90}deg)`;
+      const cara = (cl, ancho, alto, t) => { const e = crea('div', { class: cl }); e.style.cssText = `width:${ancho}px;height:${alto}px;transform:${t}`; return e; };
+      g.append(cara('tapa', w, d, `translate3d(${-w / 2}px, ${-h}px, 0) rotateX(90deg)`), cara('costado', d, h, `translate3d(${-w / 2}px, ${-h}px, 0) rotateY(-90deg)`),
+        cara('costado', d, h, `translate3d(${w / 2}px, ${-h}px, 0) rotateY(-90deg)`), cara('frente', w, h, `translate3d(${-w / 2}px, ${-h}px, ${d}px)`));
+      return g;
+    };
+    // Un dibujo plano pegado a una pared (un tablón, un reloj), a la altura «y» de su borde de abajo sobre el suelo
+    const enPared = (lado, z, w, h, y, nombre) => {
+      const { Cw, Ch } = c.medidas, e = dibujo('adorno', MUEBLE[nombre]);
+      e.style.cssText = `width:${w}px;height:${h}px;left:${-w / 2}px;top:${-h}px;transform:translate3d(${lado * (Cw / 2 - 3)}px, ${Ch / 2 - y}px, ${-z}px) rotateY(${lado < 0 ? 90 : -90}deg)`;
+      return e;
+    };
+    // Un dibujo plano de pie en el suelo, de cara a quien camina (una planta, un árbol), a «x» del centro
+    const dePie = (x, z, w, h, nombre, cruzado) => {
+      const { Ch } = c.medidas, g = crea('div', { class: 'adorno de-pie' });
+      g.style.transform = `translate3d(${x}px, ${Ch / 2}px, ${-z}px)`;
+      for (const giro of cruzado ? [0, 90] : [0]) { const e = dibujo('hoja-plana', MUEBLE[nombre]); e.style.cssText = `width:${w}px;height:${h}px;left:${-w / 2}px;top:${-h}px;transform:rotateY(${giro}deg)`; g.append(e); }
+      return g;
+    };
+
+    c.mide = () => {
+      const V = lienzo.clientWidth, Vh = lienzo.clientHeight;
+      const Cw = Math.round(Math.max(250, Math.min(exterior ? 980 : 900, V * (exterior ? 0.7 : 0.64))));
+      const Ch = Math.round(Math.min(Vh * 0.64, 560));
+      const sw = Math.round(Math.min(270, Cw * 0.56));
+      const dh = Math.round(Ch * 0.74), T = Math.round(Cw / 3);
+      c.medidas = { Cw, Ch, sw, dh, dw: Math.round(dh * 0.5) };
+      for (const [k, v] of Object.entries({ Cw, Ch, L: largo, T, sw, dh, dw: c.medidas.dw, fw: FRENTE, fh: Ch * 1.7, fd: FONDO, A: ATRAS, fs: Math.max(12, sw / 11.5) })) seccion.style.setProperty('--' + k, v + 'px');
+      c.colocaCarteles();
+      // El suelo, el techo y las paredes van por tramos del tamaño de una baldosa: el que queda junto a quien mira ya está fuera de la pantalla
+      for (const t of tramos) t.e.remove();
+      for (const a of adornos) a.remove();
+      tramos = []; adornos = [];
+      const n = Math.ceil(largo / T);
+      for (let k = -Math.ceil(ATRAS / T); k < n; k++) for (const clase of exterior ? ['suelo'] : ['suelo', 'techo', 'lado izq', 'lado der']) {
+        const e = crea('div', { class: `plano ${clase}${k % 2 ? ' par' : ''}${clase === 'techo' && k % 3 === 1 ? ' luz' : ''}` });
+        e.style.setProperty('--zc', k * T + T / 2 + 'px'); e.style.setProperty('--osc', (Math.max(0, k) / n * (exterior ? 0.12 : 0.36)).toFixed(3));
+        mundo.prepend(e); tramos.push({ e, cerca: k * T });
+      }
+      // El mobiliario: frente a cada puerta, en la pared de enfrente
+      const pon = (...es) => { for (const e of es) { mundo.append(e); adornos.push(e); } };
+      const alto = (f) => Math.round(Ch * f);
+      c.items.forEach((_, i) => {
+        const lado = i % 2 ? -1 : 1, z = zDe(i);
+        if (exterior) {
+          // Los árboles, al borde de la calle y a su escala: en una pantalla estrecha la calle lo es también
+          // Los árboles van en la acera, delante de la línea de los edificios y por debajo de los carteles: así nunca quedan detrás
+          // de un edificio (Chrome no ordena bien lo que queda tapado) ni tapan un cartel
+          const k = Math.max(0.5, Math.min(1, Cw / 760)), ah = alto(0.6 * k), aw = ah * 0.6;
+          pon(dePie(lado * (Cw / 2 - aw * 0.3), z, aw, ah, i % 3 === 1 ? 'abeto' : 'arbol', true));
+          if (i % 2) pon(dePie(lado * (Cw / 2 - 22 * k), z + PASO * 0.36, alto(0.16 * k), alto(0.7 * k), 'farola'));
+          else pon(caja(lado, z - PASO * 0.36, 150 * k, alto(0.12), 44 * k, 'banco'));
+        } else if (i % 3 === 0) {
+          pon(caja(lado, z, 230, alto(0.6), 30, 'taquillas'), dePie(lado * (Cw / 2 - 40), z + 170, alto(0.17), alto(0.31), 'planta'));
+        } else if (i % 3 === 1) {
+          pon(enPared(lado, z, alto(0.42), alto(0.28), alto(0.42), 'tablon'), caja(lado, z, 170, alto(0.13), 46, 'banco'));
+        } else {
+          pon(enPared(lado, z - 40, alto(0.14), alto(0.14), alto(0.66), 'reloj'), enPared(lado, z + 110, alto(0.085), alto(0.18), alto(0.2), 'extintor'), dePie(lado * (Cw / 2 - 44), z - 40, alto(0.18), alto(0.33), 'planta2'));
+        }
+      });
+      if (!exterior) pon(dePie(-(Cw / 2 - 44), 250, alto(0.18), alto(0.33), 'planta2'), dePie(Cw / 2 - 44, 330, alto(0.17), alto(0.31), 'planta'));
+      if (c.aerea) { seccion.classList.remove('rotulada'); clearTimeout(trasVuelo); trasVuelo = setTimeout(c.rotula, 1000); }
+    };
+    // Los carteles miran a quien viene: de cara a la entrada o, si se ha dado la vuelta, de cara al fondo
+    c.colocaCarteles = () => {
+      const { Cw, Ch, sw } = c.medidas;
+      c.carteles.forEach((el, i) => {
+        const lado = i % 2 ? 1 : -1;
+        el.style.transform = `translate3d(${lado * (Cw / 2 - sw / 2 - 4)}px, ${-Ch / 2 + Ch * 0.1}px, ${-zDe(i)}px)${c.espaldas ? ' rotateY(180deg)' : ''}`;
+      });
+    };
+    // La vista desde lejos: la cámara sube, se aparta y mira hacia abajo, con la calle a lo largo del lado largo de la pantalla.
+    // La distancia se busca probando: la justa para que el campus entero quepa entre el título y la barra de abajo
+    c.vista = () => {
+      const V = lienzo.clientWidth, Vh = lienzo.clientHeight, apaisado = V >= Vh, { Cw = 700, Ch = 500 } = c.medidas;
+      const fh = Ch * 1.7, z1 = zDe(0) - FRENTE / 2, z2 = zDe(c.items.length - 1) + FRENTE / 2, xm = Cw / 2 + 5 + FONDO;
+      const a = apaisado ? 50 : 66, g = junto(apaisado ? -90 : 0), y = -(Ch / 2 - fh * 0.35), z = (z1 + z2) / 2;
+      const arriba = apaisado ? 84 : $('#mandos').getBoundingClientRect().bottom - lienzo.getBoundingClientRect().top + 8;
+      const ancho = apaisado ? V - 28 : V * 0.3, alto = Vh - arriba - guia.offsetHeight - 14;
+      const caja = (d) => {
+        const m = new DOMMatrix(`translateZ(${-d}px) rotateX(${-a}deg) rotateY(${g}deg) translate3d(0px, ${y}px, ${z}px)`);
+        let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+        for (const px of [-xm, xm]) for (const py of [Ch / 2, Ch / 2 - fh]) for (const pz of [-z1, -z2]) {
+          const p = m.transformPoint({ x: px, y: py, z: pz }), k = 700 / Math.max(1, -p.z);
+          x0 = Math.min(x0, p.x * k); x1 = Math.max(x1, p.x * k); y0 = Math.min(y0, p.y * k); y1 = Math.max(y1, p.y * k);
+        }
+        return { x0, x1, y0, y1 };
+      };
+      let cerca = 600, lejos = 60000;
+      for (let k = 0; k < 26; k++) { const d = (cerca + lejos) / 2, b = caja(d); if (b.x1 - b.x0 > ancho || b.y1 - b.y0 > alto) cerca = d; else lejos = d; }
+      const b = caja(lejos);
+      return { d: lejos, a, g, y, z, oy: arriba + alto / 2 - Vh / 2 - (b.y0 + b.y1) / 2 };
+    };
+    // Poner cada rótulo encima de su azotea, cuando la cámara ya está quieta
+    c.rotula = () => {
+      if (!c.aerea) return;
+      const s = seccion.getBoundingClientRect(), alLado = s.width < s.height;
+      c.rotulos.forEach((el, i) => {
+        const r = c.azoteas[i].getBoundingClientRect(), izq = i % 2 === 0;
+        el.classList.toggle('al-lado', alLado); el.classList.toggle('izq', izq);
+        el.style.top = r.top + r.height / 2 - s.top + 'px';
+        // En una pantalla alta la calle queda de arriba abajo y cada rótulo va al lado de su edificio, hacia fuera
+        if (alLado) { el.style.left = (izq ? r.left - 5 : r.right + 5) - s.left + 'px'; el.style.maxWidth = Math.max(70, (izq ? r.left - s.left : s.right - r.right) - 11) + 'px'; }
+        else { el.style.left = r.left + r.width / 2 - s.left + 'px'; el.style.maxWidth = Math.max(84, r.width - 4) + 'px'; }
+      });
+      seccion.classList.add('rotulada');
+    };
+    c.pinta = (modo) => {
+      mundo.classList.toggle('anda', modo === 'anda'); mundo.classList.toggle('suelta', modo === 'suelta'); mundo.classList.toggle('vuelo', modo === 'vuelo');
+      // Siempre las mismas funciones y en el mismo orden, para que el paso de la calle a la vista desde lejos sea un vuelo continuo
+      const v = c.aerea ? c.vista() : null;
+      if (v) c.gAereo = v.g;
+      mundo.style.transform = v ? `translateZ(${-v.d}px) rotateX(${-v.a}deg) rotateY(${v.g}deg) translate3d(0px, ${v.y}px, ${v.z}px)`
+        : `translateZ(0px) rotateX(0deg) rotateY(${c.camara.giro}deg) translate3d(${-c.camara.x}px, 0px, ${c.camara.z}px)`;
+      seccion.style.setProperty('--oy', (v ? v.oy : 0) + 'px');
+      seccion.classList.toggle('aerea', c.aerea);
+      for (const r of c.rotulos) r.tabIndex = c.aerea ? 0 : -1;
+      // Al darse la vuelta, los carteles se giran para leerse desde el otro lado: a mitad del giro, cuando no se ven
+      const esp = c.deEspaldas();
+      if (esp !== c.espaldas) {
+        c.espaldas = esp; clearTimeout(trasGiro);
+        if (modo === 'suelta' || quieto) c.colocaCarteles(); else trasGiro = setTimeout(c.colocaCarteles, modo === 'anda' ? 140 : 450);
+        ponVuelta();
+      }
+      // Un cartel que queda pegado a la cara o detrás no se ve
+      c.carteles.forEach((el, i) => el.classList.toggle('pasado', (zDe(i) - c.camara.z) * (esp ? -1 : 1) < 240));
+      if (seguro) {
+        for (const t of tramos) t.e.classList.toggle('oculto', t.cerca - c.camara.z < 12);
+        c.puertas.forEach((p, i) => p.classList.toggle('oculto', zDe(i) - c.medidas.dw / 2 - c.camara.z < 12));
+      }
+    };
+    // Llevar la cámara a un sitio. En el modo de reserva se mueve fotograma a fotograma, para ir quitando lo que queda atrás
+    c.lleva = (destino, ms = 900) => new Promise((ok) => {
+      if (!seguro) { if ('giro' in destino) destino.giro = junto(destino.giro); Object.assign(c.camara, destino); c.pinta(ms < 400 ? 'anda' : undefined); setTimeout(ok, quieto ? 0 : ms); return; }
+      cancelAnimationFrame(animacion);
+      const z0 = c.camara.z, z1 = destino.z ?? c.camara.z, t0 = performance.now();
+      c.camara.giro = 0; c.camara.x = 0;
+      if (quieto || !ms) { c.camara.z = z1; c.pinta('suelta'); ok(); return; }
+      const paso = (t) => {
+        const p = Math.min(1, Math.max(0, (t - t0) / ms));
+        c.camara.z = z0 + (z1 - z0) * (p < 0.5 ? 2 * p * p : 1 - (2 - 2 * p) ** 2 / 2); c.pinta('suelta');
+        if (p < 1) animacion = requestAnimationFrame(paso); else ok();
+      };
+      animacion = requestAnimationFrame(paso);
+    });
+    // Esperar a que la cámara termine de moverse: lo dice la propia transición, que en un equipo lento tarda más de lo previsto
+    const finDeVuelo = () => new Promise((ok) => {
+      if (quieto) { setTimeout(ok, 50); return; }
+      const fin = (e) => { if (e && (e.target !== mundo || e.propertyName !== 'transform')) return; mundo.removeEventListener('transitionend', fin); clearTimeout(tope); ok(); };
+      const tope = setTimeout(fin, 5000);
+      mundo.addEventListener('transitionend', fin);
+    });
+    // Subir a ver el campus desde lejos y bajar otra vez a la calle (delante de la puerta «i», si se dice)
+    c.sube = async () => { if (ocupado || c.aerea) return; ocultaPista(); c.aerea = true; c.pinta('vuelo'); ponLejos(); await finDeVuelo(); c.rotula(); };
+    c.baja = async (i) => {
+      if (!c.aerea) return;
+      clearTimeout(trasVuelo); seccion.classList.remove('rotulada');
+      c.aerea = false; Object.assign(c.camara, { z: i == null ? Math.max(0, c.camara.z) : Math.max(0, zDe(i) - Z0), x: 0, giro: junto(0, c.gAereo ?? 0) });
+      c.pinta('vuelo'); ponLejos(); await espera(quieto ? 0 : 1500);
+    };
+    // Darse la vuelta: de mirar al fondo a mirar a la entrada, y al revés
+    c.daLaVuelta = async () => {
+      if (ocupado || c.aerea || seguro) return;
+      ocultaPista();
+      await c.lleva({ giro: c.deEspaldas() ? 0 : 180 }, 900);
+    };
+    // Salir por la puerta de la entrada: se va hasta ella, se abre y se pasa
+    c.sale = async () => {
+      if (ocupado || !c.alSalir) return;
+      ocupado = true; ocultaPista();
+      if (!seguro && !quieto) { salida?.classList.add('abierta'); await c.lleva({ z: ZMIN, x: 0, giro: 180 }, 750); }
+      ocupado = false;
+      await c.alSalir();
+      salida?.classList.remove('abierta');
+    };
+    c.anda = (z, modo = 'anda') => {
+      if (c.aerea) return;
+      // Quien sigue andando de cara a la puerta de la entrada, sale por ella
+      if (z < ZMIN - 30 && modo !== 'suelta' && c.alSalir && c.deEspaldas()) { c.sale(); return; }
+      z = Math.max(seguro ? 0 : ZMIN, Math.min(c.tope(), z));
+      if (seguro && modo !== 'suelta') c.lleva({ z }, 280); else { cancelAnimationFrame(animacion); c.camara.z = z; c.pinta(modo); }
+    };
+
+    // Montar el corredor con sus puertas: cada elemento es { nombre, sub, color }
+    c.monta = (items, titulo, sub) => {
+      mundo.replaceChildren(); tramos = []; adornos = [];
+      c.items = items; c.carteles = []; c.puertas = []; c.rotulos = []; c.azoteas = []; c.aerea = false; c.espaldas = false;
+      capa?.replaceChildren(); seccion.classList.remove('rotulada', 'aerea');
+      if (exterior) mundo.append(crea('div', { class: 'plano terreno' }));
+      largo = zDe(items.length - 1) + (exterior ? 700 : 560);
+      mundo.append(crea('div', { class: 'plano fondo' }, crea('div', { class: 'cartel-fondo' }, titulo, crea('small', {}, sub)), crea('div', { class: 'ventana' })));
+      // Detrás de donde se empieza: en la calle, el seto que cierra el campus; en un pasillo, la pared de la entrada con la puerta de salir
+      if (exterior) { salida = null; mundo.append(crea('div', { class: 'plano fondo atras' }, crea('div', { class: 'cartel-fondo' }, titulo, crea('small', {}, sub)))); }
+      else {
+        salida = crea('button', { type: 'button', class: 'puerta-campus', tabIndex: -1 }, crea('i'), crea('i'));
+        salida.setAttribute('aria-label', 'Salir al campus');
+        salida.addEventListener('click', () => c.sale());
+        mundo.append(crea('div', { class: 'plano fondo atras' }, crea('div', { class: 'cartel-fondo salida' }, 'Salida', crea('small', {}, 'al campus')), salida));
+      }
+      items.forEach((it, i) => {
+        const lado = i % 2 ? 'der' : 'izq';
+        if (exterior) {
+          // El edificio es un bloque: fachada, parte de atrás, dos flancos y azotea. Cada cara va suelta y solo se dibuja
+          // si mira a la cámara: Chrome no ordena bien las que quedan detrás
+          const ventanas = (n) => crea('div', { class: 'ventanas' }, ...Array.from({ length: n }, () => crea('i')));
+          const azotea = crea('div', { class: `plano cara azotea ${lado}` }, crea('i'), crea('i'));
+          const caras = [crea('div', { class: `plano cara trasera ${lado}` }, ventanas(10)), crea('div', { class: `plano cara flanco cercano ${lado}` }, ventanas(6)),
+            crea('div', { class: `plano cara flanco lejano ${lado}` }, ventanas(6)), azotea,
+            crea('div', { class: `plano cara fachada ${lado}` }, crea('div', { class: 'tejado' }), ventanas(10), crea('div', { class: 'toldo' }))];
+          for (const cara of caras) {
+            cara.style.setProperty('--color', it.color); cara.style.setProperty('--zc', zDe(i) + 'px');
+            cara.addEventListener('click', () => { if (c.aerea) c.entra(i); });
+          }
+          const rotulo = crea('button', { type: 'button', class: 'rotulo-aereo', tabIndex: -1 }, crea('b', {}, it.nombre), crea('span', {}, it.sub));
+          rotulo.style.setProperty('--color', it.color);
+          rotulo.addEventListener('click', () => c.entra(i));
+          mundo.append(...caras); capa.append(rotulo); c.rotulos.push(rotulo); c.azoteas.push(azotea);
+        }
+        // La puerta se ve de lado; quien la nombra, también para el teclado y los lectores de pantalla, es el cartel
+        const puerta = crea('button', { type: 'button', class: `puerta-aula ${lado}`, tabIndex: -1 }, crea('span', { class: 'hoja' }));
+        puerta.setAttribute('aria-hidden', 'true');
+        puerta.style.setProperty('--color', it.color); puerta.style.setProperty('--zc', zDe(i) + 'px');
+        const cartel = crea('button', { type: 'button', class: 'cartel' }, crea('b', {}, it.nombre), crea('span', {}, it.sub));
+        cartel.style.setProperty('--color', it.color);
+        mundo.append(puerta, cartel);
+        c.puertas.push(puerta); c.carteles.push(cartel);
+        for (const e of [puerta, cartel]) {
+          e.addEventListener('click', () => c.entra(i));
+          e.addEventListener('pointerenter', () => { puerta.classList.add('marcada'); cartel.classList.add('marcada'); });
+          e.addEventListener('pointerleave', () => { puerta.classList.remove('marcada'); cartel.classList.remove('marcada'); });
+        }
+        // Con el tabulador, se avanza hasta el cartel que tiene el foco
+        cartel.addEventListener('focus', () => { if (!ocupado && cartel.matches(':focus-visible')) { c.camara.giro = junto(0); c.anda(zDe(i) - Z0); } });
+      });
+      Object.assign(c.camara, { z: 0, x: 0, giro: 0 });
+      c.mide(); c.pinta('suelta');
+    };
+
+    // Entrar: se camina hasta la puerta, se gira hacia ella, se abre y se pasa
+    c.entra = async (i) => {
+      if (ocupado || seccion.hidden) return;
+      ocupado = true; ocultaPista();
+      const lado = i % 2 ? 1 : -1;
+      await c.baja(i);
+      if (seguro) { await c.lleva({ z: zDe(i) - Z0 }, 700); c.puertas[i].classList.add('abierta'); await espera(950); }
+      else {
+        c.puertas[i].classList.add('abierta');
+        await c.lleva({ z: zDe(i), x: 0, giro: 90 * lado }, 1000);
+        await c.lleva({ x: lado * (c.medidas.Cw / 2 - 30) }, 380);
+      }
+      seccion.classList.add('fuera');
+      await espera(300);
+      await c.alEntrar(i);
+      seccion.classList.remove('fuera');
+      ponDireccion();
+      ocupado = false;
+    };
+    // Volver a aparecer delante de la puerta «i», de espaldas a ella, y girarse hacia el corredor
+    c.reaparece = async (i, andando) => {
+      const lado = i % 2 ? 1 : -1, pie = Math.max(0, zDe(i) - Z0), animado = andando !== false && !quieto;
+      c.aerea = false; c.puertas[i]?.classList.remove('abierta'); c.mide();
+      if (animado) {
+        Object.assign(c.camara, seguro ? { z: pie, x: 0, giro: 0 } : { z: zDe(i), x: 0, giro: -90 * lado }); c.pinta('suelta');
+        seccion.classList.add('fuera');
+        await cuadro();
+        seccion.classList.remove('fuera');
+      }
+      Object.assign(c.camara, { z: pie, x: 0, giro: 0 }); c.pinta(animado ? undefined : 'suelta');
+      c.carteles[i]?.focus({ preventScroll: true });
+      await espera(animado ? 900 : 0);
+    };
+    return c;
+  };
+  const calle = hazCorredor($('#campus'), true), pas = hazCorredor($('#pasillo'), false);
+  const corredor = () => (edificio ? pas : calle);
+  const muestraEscena = (cual) => { for (const s of [calle.seccion, pas.seccion, aula]) s.hidden = s !== cual; };
+
+  // El título de arriba, el botón de volver y la dirección dicen dónde se está
+  const ponTitulo = () => {
+    const [t, s, v] = dentro ? [dentro.nombre, `${edificio.nombre} · ${apl(dentro.n)}`, 'Pasillo']
+      : edificio ? [edificio.nombre, `${edificio.aulas.length} aulas · ${apl(edificio.n)}`, 'Campus']
+        : ['Campus de Vibe Coding Educativo', `${nivel ? nivel + ' · ' : ''}${E.length} edificios · ${apl(TOTAL)}`, ''];
+    $('#rotulo').textContent = t; $('#sub').textContent = s;
+    $('#volver').hidden = !v; $('#volver span').textContent = v;
+    ponLejos();
+    document.title = `${t} · Maqueta`;
+  };
+  const ponDireccion = (recurso, sustituye) => {
+    const h = edificio ? '#' + edificio.id + (dentro ? '/' + dentro.id + (recurso ? '/' + recurso : '') : '') : '', q = nivel ? '?nivel=' + clave(nivel) : '';
+    if (location.hash === h && location.search === q) return;
+    history[sustituye ? 'replaceState' : 'pushState'](null, '', location.pathname + q + h);
+  };
+  // Lo que ocupa la barra de abajo, para que el aviso quede siempre encima de ella
+  new ResizeObserver(() => lienzo.style.setProperty('--pie', guia.offsetHeight + 'px')).observe(guia);
+  // El botón de ver el campus desde lejos, solo en la calle
+  const botonLejos = $('#lejos');
+  const ponLejos = () => {
+    botonLejos.hidden = !!edificio || !!dentro; selector.hidden = !!dentro;
+    botonLejos.querySelector('span').textContent = calle.aerea ? 'Bajar a la calle' : 'Ver desde lejos';
+    botonLejos.classList.toggle('abajo', calle.aerea);
+    ponVuelta();
+  };
+  // Entrar por un nivel educativo: el desplegable deja el campus solo con lo de ese nivel y lleva a la calle
+  const selector = $('#nivel');
+  selector.append(crea('option', { value: '' }, 'Todos los niveles'), ...NIVELES.map((n) => crea('option', { value: n }, `${n} (${Object.values(REC).filter((r) => r.niveles.includes(n)).length})`)));
+  const montaCalle = () => calle.monta(E.map((e) => ({ nombre: e.nombre, sub: apl(e.n), n: e.n, color: e.color })), 'Vibe Coding Educativo', `${nivel ? nivel + ' · ' : ''}${E.length} edificios · ${apl(TOTAL)}`);
+  const ponNivel = (n, deDireccion) => {
+    if (n === nivel) return;
+    nivel = n; filtra(); selector.value = n;
+    if (ficha.open) { porDireccion = true; ficha.close(); porDireccion = false; }
+    ocupado = false; edificio = null; dentro = null;
+    muestraEscena(calle.seccion); montaCalle(); ponTitulo(); guiaCorredor();
+    if (!deDireccion) ponDireccion();
+  };
+  selector.addEventListener('change', () => { if (ocupado) selector.value = nivel; else { ponNivel(selector.value); selector.blur(); } });
+  // El botón de darse la vuelta, en la calle y en los pasillos
+  const botonVuelta = $('#vuelta');
+  const ponVuelta = () => {
+    const c = corredor();
+    botonVuelta.hidden = !!dentro || seguro || c.aerea;
+    botonVuelta.querySelector('span').textContent = c.espaldas ? 'Mirar al fondo' : edificio ? 'Mirar a la salida' : 'Dar la vuelta';
+  };
+  botonVuelta.addEventListener('click', () => corredor().daLaVuelta());
+  botonLejos.addEventListener('click', async () => {
+    if (ocupado) return;
+    if (calle.aerea) await calle.baja(); else { await calle.sube(); diPista('lejos', tactil ? 'Toca un edificio para bajar hasta su puerta' : 'Pulsa un edificio para bajar hasta su puerta'); }
+  });
+  // Abajo, una pastilla por puerta del corredor en el que se está
+  const guiaCorredor = () => {
+    const c = corredor();
+    guia.setAttribute('aria-label', edificio ? 'Aulas del edificio' : 'Edificios del campus');
+    guia.replaceChildren(...c.items.map((it, i) => {
+      const b = crea('button', { type: 'button' }, crea('i'), it.nombre, crea('small', {}, String(it.n)));
+      b.style.setProperty('--color', it.color);
+      b.addEventListener('click', () => c.entra(i));
+      return b;
+    }));
+    guia.scrollLeft = 0; guia.classList.add('entera');
+  };
+  const abreEdificio = async (e, andando) => {
+    edificio = e; dentro = null;
+    muestraEscena(pas.seccion);
+    pas.monta(e.aulas.map((a) => ({ nombre: a.nombre, sub: apl(a.n), n: a.n, color: a.color })), e.nombre, `${e.aulas.length} aulas · ${apl(e.n)}`);
+    pas.seccion.style.setProperty('--color', e.color);
+    ponTitulo(); guiaCorredor();
+    if (andando && !quieto) { pas.seccion.classList.add('fuera'); await cuadro(); pas.seccion.classList.remove('fuera'); await espera(350); }
+    diPista('pasillo', tactil ? 'Toca un cartel para entrar en su aula. Para avanzar, desliza el dedo hacia abajo' : 'Pulsa un cartel para entrar en su aula. Para avanzar por el pasillo, usa la rueda del ratón');
+  };
+  calle.alEntrar = (i) => abreEdificio(E[i], true);
+  pas.alEntrar = (i) => muestraAula(edificio.aulas[i], true);
+  pas.alSalir = () => salEdificio();
+  // Salir del edificio a la calle
+  const salEdificio = async (andando = true) => {
+    if (!edificio || dentro || ocupado) return;
+    ocupado = true; ocultaPista();
+    const i = E.indexOf(edificio);
+    if (andando !== false && !quieto) { pas.seccion.classList.add('fuera'); await espera(380); }
+    edificio = null;
+    muestraEscena(calle.seccion); pas.seccion.classList.remove('fuera');
+    ponTitulo(); guiaCorredor(); ponDireccion();
+    await calle.reaparece(i, andando);
+    ocupado = false;
+  };
+
+  // ───── El aula ─────
+  let N = 4, alfa = 90, cara = 1, apotema = 500, paredesAula = [], medidaA = { W: 1000, H: 600 };
+  // Lo cerca que se está de la pared que se mira: «s» es el aumento (1, desde el centro del aula) y «x», «y», el punto de la pared al que se mira
+  const cerca = { s: 1, x: 0, y: 0 }, SMAX = 3;
+  // Cuántas columnas y qué ancho de cuadro caben en una pared; null si no caben
+  const encaja = (n, W, H, movil) => {
+    const hueco = movil ? 12 : 14, ancho = W - (movil ? 28 : Math.max(64, W * 0.2)), alto = H - 132, placa = 44;
+    let mejor = null;
+    for (let cols = 1; cols <= 7; cols++) {
+      const filas = Math.ceil(n / cols);
+      const cw = Math.floor(Math.min((ancho - hueco * (cols - 1)) / cols, ((alto - hueco * (filas - 1)) / filas - placa) / 0.625, 250));
+      if (!mejor || cw > mejor.cw) mejor = { cols, cw };
+    }
+    return mejor.cw >= (movil ? 124 : 140) ? mejor : null;
+  };
+  const reparte = (apps, W, H, movil) => {
+    if (encaja(apps.length, W, H, movil)) return [apps];
+    let cabe = apps.length; while (cabe > 1 && !encaja(cabe, W, H, movil)) cabe--;
+    const trozos = Math.ceil(apps.length / cabe), por = Math.ceil(apps.length / trozos);
+    return Array.from({ length: trozos }, (_, k) => apps.slice(k * por, (k + 1) * por));
+  };
+
+  const montaAula = (a) => {
+    const V = aula.clientWidth, Vh = aula.clientHeight, movil = V < 700;
+    const W = Math.round(Math.min(movil ? V * 0.9 : V * 0.72, 1300));
+    const H = Math.round(Math.min(Vh * (movil ? 0.68 : 0.66), 640));
+    medidaA = { W, H };
+    paredesAula = [{ tipo: 'salida', nombre: 'Puerta' }];
+    for (const g of a.paredes) {
+      const trozos = reparte(g.apps, W, H, movil);
+      trozos.forEach((apps, k) => paredesAula.push({ tipo: 'cuadros', nombre: g.rotulo, parte: trozos.length > 1 ? `${k + 1} de ${trozos.length}` : '', apps }));
+    }
+    while (paredesAula.length < 4) paredesAula.push({ tipo: 'ventana' });
+    N = paredesAula.length; alfa = 360 / N;
+    apotema = W / (2 * Math.tan(Math.PI / N));
+    const R = apotema / Math.cos(Math.PI / N);
+    lejos = seguro ? R + apotema * 0.12 : 0;
+    for (const [k, v] of Object.entries({ W, H, P: apotema + lejos, R })) aula.style.setProperty('--' + k, v + 'px');
+    aula.style.setProperty('--color', a.color);
+    mundoA.replaceChildren();
+    // El suelo y el techo, recortados con la forma de la sala
+    const puntos = (signo) => Array.from({ length: N }, (_, j) => { const s = (j + 0.5) * alfa * Math.PI / 180; return `${50 - 50 * Math.sin(s)}% ${50 - signo * 50 * Math.cos(s)}%`; }).join(', ');
+    const suelo = crea('div', { class: 'plano suelo' }), techo = crea('div', { class: 'plano techo' });
+    suelo.style.clipPath = `polygon(${puntos(1)})`; techo.style.clipPath = `polygon(${puntos(-1)})`;
+    mundoA.append(suelo, techo);
+    paredesAula.forEach((p, i) => {
+      const e = crea('div', { class: 'plano pared' });
+      e.style.transform = `rotateY(${-i * alfa}deg) translateZ(${-apotema}px)`;
+      if (p.tipo === 'salida') {
+        e.classList.add('salida');
+        const puerta = crea('button', { type: 'button', class: 'puerta-salida' }, crea('b', {}, 'Pasillo'));
+        puerta.addEventListener('click', sal);
+        const lista = crea('ul');
+        for (const g of a.paredes) lista.append(crea('li', {}, crea('span', {}, g.rotulo), crea('span', {}, String(g.apps.length))));
+        e.append(puerta, crea('div', { class: 'pizarra' }, crea('b', {}, a.nombre), `${apl(a.n)}, por las paredes:`, lista));
+      } else if (p.tipo === 'ventana') {
+        e.classList.add('con-ventana'); e.append(crea('div', { class: 'ventana' }));
+      } else {
+        const { cols, cw } = encaja(p.apps.length, W, H, movil) || { cols: 2, cw: 124 };
+        p.margen = (W - cols * cw - (cols - 1) * (movil ? 12 : 14)) / 2;
+        const cuadros = crea('div', { class: 'cuadros' });
+        cuadros.style.setProperty('--cols', cols); cuadros.style.setProperty('--cw', cw + 'px');
+        for (const id of p.apps) {
+          const app = { id, ...REC[id] };
+          const boton = crea('button', { type: 'button', class: 'cuadro' },
+            app.img ? crea('img', { src: `capturas/${app.id}.webp`, alt: '', width: 640, height: 400, draggable: false }) : crea('div', { class: 'lamina' }, app.nombre),
+            crea('span', {}, app.nombre), crea('i', { class: 'luz ' + clasesLuz(app), title: 'Privacidad: ' + nombreLuces(app).toLowerCase() }));
+          boton.setAttribute('aria-label', `${app.nombre}. Privacidad: ${nombreLuces(app).toLowerCase()}`);
+          boton.dataset.id = id;
+          boton.addEventListener('click', () => abreFicha(app, boton.firstElementChild));
+          cuadros.append(boton);
+        }
+        e.append(crea('h2', { class: 'rotulo-pared' }, p.nombre, p.parte ? crea('small', {}, p.parte) : ''), cuadros);
+      }
+      p.elemento = e;
+      mundoA.append(e);
+    });
+    // El mobiliario, en los rincones: de pie en el suelo y de cara al centro, para que no tape los cuadros
+    // Cada mueble ocupa lo que dejan libre las dos paredes que se juntan en su rincón; si no cabe, no se pone
+    const RINCON = ['planta', 'estanteria', 'globo', 'perchero', 'planta2', 'pupitre'];
+    for (let j = 0; j < N; j++) {
+      const nombre = RINCON[(j + a.nombre.length) % RINCON.length];
+      const [vw, vh] = MUEBLE[nombre].match(/viewBox="0 0 (\d+) (\d+)"/).slice(1).map(Number);
+      const libre = Math.min(paredesAula[j].margen ?? W * 0.09, paredesAula[(j + 1) % N].margen ?? W * 0.09) * 0.88 - 8;
+      let h = H * (nombre === 'estanteria' ? 0.6 : nombre === 'pupitre' ? 0.3 : nombre === 'perchero' ? 0.54 : 0.44), w = h * vw / vh;
+      if (w > 2 * libre) { w = 2 * libre; h = w * vh / vw; }
+      if (w < 46) continue;
+      const e = dibujo('plano rincon', MUEBLE[nombre]);
+      e.style.cssText = `width:${Math.round(w)}px;height:${Math.round(h)}px;left:${-Math.round(w / 2)}px;top:${Math.round(H / 2 - h)}px;transform:rotateY(${-(j + 0.5) * alfa}deg) translateZ(${-R * 0.88}px)`;
+      mundoA.append(e);
+    }
+    // Abajo, una pastilla por pared
+    guia.setAttribute('aria-label', 'Paredes del aula'); guia.classList.remove('entera');
+    guia.replaceChildren(...paredesAula.flatMap((p, k) => {
+      if (p.tipo === 'ventana') return [];
+      const b = crea('button', { type: 'button' }, p.nombre, ...(p.parte ? [crea('small', {}, p.parte)] : []), ...(p.apps ? [crea('small', {}, String(p.apps.length))] : []));
+      b.dataset.pared = k; b.addEventListener('click', () => hasta(k));
+      return [b];
+    }));
+  };
+  // Dónde está quien mira dentro del aula: 0 es el centro y -apotema, la pared de la puerta
+  let fondo = 0, lejos = 0; // «lejos»: en Safari, lo que se aparta el ojo del centro para quedar fuera de la sala
+  const pintaA = (grados, modo) => {
+    mundoA.classList.toggle('suelta', modo === 'suelta'); mundoA.classList.toggle('anda', modo === 'anda');
+    const avance = (apotema + lejos) * (1 - 1 / cerca.s) - lejos;
+    mundoA.style.transform = `translate3d(${-cerca.x}px, ${-cerca.y}px, ${avance}px) rotateY(${grados}deg) translate3d(0, 0, ${-fondo}px)`;
+  };
+  // Acercarse a la pared: se avanza hacia ella sin perder el punto que hay bajo el cursor o entre los dedos (cx, cy desde el centro)
+  const acota = () => {
+    const mx = medidaA.W / 2 * (1 - 1 / cerca.s), my = medidaA.H / 2 * (1 - 1 / cerca.s);
+    cerca.x = Math.max(-mx, Math.min(mx, cerca.x)); cerca.y = Math.max(-my, Math.min(my, cerca.y));
+  };
+  // De cerca, la pared que se mira se dibuja más grande y se reduce con una escala: el navegador la pinta al tamaño con que
+  // se compuso, así que sin esto se vería borrosa al acercarse. Si un navegador no dejase la pared donde estaba, no se hace
+  const AUMENTO = devicePixelRatio >= 2 ? 2 : 3;
+  let sinNitidez = false;
+  const nitida = (p, i, si) => {
+    if (!!p.nitida === si || (si && sinNitidez)) return;
+    const e = p.elemento, base = `rotateY(${-i * alfa}deg) translateZ(${-apotema}px)`;
+    const caja = () => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.width, r.height]; };
+    const antes = si ? caja() : null;
+    p.nitida = si;
+    e.style.zoom = si ? AUMENTO : '';
+    e.style.transform = si ? `rotateY(${-i * alfa}deg) translateZ(${-apotema / AUMENTO}px) scale(${1 / AUMENTO})` : base;
+    if (si && caja().some((v, k) => Math.abs(v - antes[k]) > 2)) { sinNitidez = true; p.nitida = false; e.style.zoom = ''; e.style.transform = base; }
+  };
+  const ponCerca = () => {
+    const de = cerca.s > 1.02, actual = ((cara % N) + N) % N;
+    paredesAula.forEach((p, i) => { if (p.elemento) nitida(p, i, de && i === actual); });
+    aula.classList.toggle('cerca', de);
+    $('.zoom .mas').disabled = cerca.s >= SMAX - 0.01; $('.zoom .menos').disabled = cerca.s <= 1.01;
+  };
+  const acerca = (s, cx = 0, cy = 0, modo) => {
+    s = Math.max(1, Math.min(SMAX, s));
+    cerca.x += cx / cerca.s - cx / s; cerca.y += cy / cerca.s - cy / s; cerca.s = s;
+    acota(); ponCerca(); pintaA(cara * alfa, modo);
+  };
+  // Mirar a una pared. «cara» no se reduce al dar la vuelta, para que el giro siga por el camino corto
+  const mira = (n, modo) => {
+    cara = n;
+    const actual = ((cara % N) + N) % N;
+    Object.assign(cerca, { s: 1, x: 0, y: 0 }); ponCerca();
+    pintaA(cara * alfa, modo);
+    paredesAula.forEach((p, i) => { p.elemento.inert = i !== actual; });
+    for (const b of guia.children) b.setAttribute('aria-current', String(Number(b.dataset.pared) === actual));
+    guia.querySelector('[aria-current=true]')?.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: quieto ? 'auto' : 'smooth' });
+  };
+  const hasta = (i) => { const actual = ((cara % N) + N) % N; let d = i - actual; if (d > N / 2) d -= N; if (d < -N / 2) d += N; mira(cara + d); };
+
+  const muestraAula = async (a, andando) => {
+    dentro = a;
+    muestraEscena(aula); ponTitulo();
+    montaAula(a);
+    if (andando && !quieto) {
+      // Se entra por la puerta, de espaldas a ella, y se camina hasta el centro girando hacia la primera pared
+      fondo = seguro ? 0 : -apotema * 0.8; pintaA(180, 'suelta');
+      aula.classList.add('fuera');
+      await cuadro();
+      aula.classList.remove('fuera');
+      fondo = 0; mira(1);
+      await espera(900);
+    } else { fondo = 0; mira(1, 'suelta'); }
+    diPista('aula', tactil ? 'Desliza el dedo hacia los lados para ver las otras paredes. Separa dos dedos para acercarte a los cuadros' : 'Arrastra hacia los lados para ver las otras paredes. Con la rueda del ratón te acercas a los cuadros');
+  };
+
+  // Salir del aula: se mira a la puerta, se camina hacia ella y se aparece en el pasillo, de espaldas a esa puerta
+  const sal = async (andando = true) => {
+    if (!dentro || ocupado) return;
+    ocupado = true; ocultaPista();
+    const i = edificio.aulas.indexOf(dentro);
+    if (andando !== false && !quieto) {
+      if (((cara % N) + N) % N !== 0) { hasta(0); await espera(750); }
+      if (!seguro) { fondo = -apotema * 0.75; pintaA(cara * alfa); await espera(350); }
+      aula.classList.add('fuera');
+      await espera(380);
+    }
+    dentro = null; fondo = 0;
+    muestraEscena(pas.seccion); aula.classList.remove('fuera');
+    ponTitulo(); guiaCorredor(); ponDireccion();
+    await pas.reaparece(i, andando);
+    ocupado = false;
+  };
+
+  // ───── La ficha de una aplicación ─────
+  const ficha = $('#ficha');
+  let cuadroFicha = null, cerrando = false, porDireccion = false;
+  // La ficha sale de su cuadro y vuelve a él. Esto da cómo queda encima del cuadro: movida y reducida hasta que su imagen
+  // coincide con la del cuadro, y recortada por debajo para que solo se vea la imagen; el texto se despliega al llegar
+  const ENTERA = 'inset(0px 0px 0px 0px round 10px)';
+  const sobreElCuadro = () => {
+    const o = cuadroFicha?.getBoundingClientRect();
+    if (!o || !o.width) return { transform: 'scale(.85)', clipPath: ENTERA };
+    const f = ficha.getBoundingClientRect(), d = (ficha.querySelector('img') || ficha).getBoundingClientRect();
+    const k = o.width / d.width, visto = d.top - f.top + d.width * o.height / o.width;
+    return {
+      transform: `translate(${o.left - f.left - (d.left - f.left) * k}px, ${o.top - f.top - (d.top - f.top) * k}px) scale(${k})`,
+      clipPath: `inset(0px 0px ${Math.max(0, f.height - visto)}px 0px round 10px)`,
+    };
+  };
+  const abreFicha = (app, cuadro) => {
+    const dato = (t, v) => v ? [crea('dt', {}, t), crea('dd', {}, v)] : [];
+    const cerrar = crea('button', { type: 'button', class: 'cerrar' }, 'Cerrar');
+    cerrar.addEventListener('click', cierraFicha);
+    const texto = crea('div', { class: 'texto' },
+      crea('h2', { id: 'ficha-titulo' }, app.titulo), crea('p', { class: 'autor' }, app.autor), crea('p', {}, app.texto),
+      crea('dl', {}, ...dato('Tipo', (app.tipos || []).join(', ')), ...dato('Niveles', app.niveles.join(', ')), ...dato('Idiomas', app.idiomas.join(', ')), ...dato('Licencia', app.licencia)),
+      privacidad(app),
+      crea('div', { class: 'acciones' }, desactivada(app) ? crea('span', { class: 'abrir desactivado' }, 'Enlace desactivado')
+        : crea('a', { class: 'abrir', href: app.url, target: '_blank', rel: 'noopener' }, 'Abrir la aplicación'), cerrar),
+      ...(desactivada(app) ? [crea('p', { class: 'nota' }, 'El enlace volverá en cuanto su autor lo arregle.')] : []));
+    ficha.replaceChildren(...(app.img ? [crea('img', { src: `capturas/${app.id}.webp`, alt: '', width: 640, height: 400 })] : []), texto);
+    cuadroFicha = cuadro || null; cerrando = false;
+    ficha.showModal(); ficha.scrollTop = 0;
+    ponDireccion(app.id, true);
+    if (quieto) { ficha.classList.add('abierta'); return; }
+    const desde = sobreElCuadro();
+    cuadroFicha?.classList.add('descolgado');
+    requestAnimationFrame(() => ficha.classList.add('abierta'));
+    ficha.animate([desde, { transform: 'none', clipPath: ENTERA }], { duration: 600, easing: 'cubic-bezier(.45, 0, .2, 1)' });
+    texto.animate([{ opacity: 0 }, { opacity: 0, offset: 0.5 }, { opacity: 1 }], { duration: 600 });
+  };
+  const cierraFicha = () => {
+    if (!ficha.open || cerrando) return;
+    if (quieto) { ficha.close(); return; }
+    cerrando = true; ficha.classList.remove('abierta');
+    ficha.scrollTop = 0;
+    ficha.querySelector('.texto')?.animate([{ opacity: 1 }, { opacity: 0, offset: 0.45 }, { opacity: 0 }], { duration: 500, fill: 'forwards' });
+    const vuelta = ficha.animate([{ transform: 'none', clipPath: ENTERA }, sobreElCuadro()], { duration: 500, easing: 'cubic-bezier(.45, 0, .2, 1)', fill: 'forwards' });
+    vuelta.finished.then(() => { ficha.close(); ficha.getAnimations({ subtree: true }).forEach((a) => a.cancel()); }, () => {});
+  };
+  ficha.addEventListener('cancel', (e) => { e.preventDefault(); cierraFicha(); }); // Escape
+  ficha.addEventListener('close', () => { cerrando = false; ficha.classList.remove('abierta'); cuadroFicha?.classList.remove('descolgado'); cuadroFicha = null; if (dentro && !porDireccion) ponDireccion(null, true); });
+  ficha.addEventListener('click', (e) => { if (e.target === ficha) cierraFicha(); });
+
+  // ───── El aviso de cómo se usa: una vez por sitio, y se va solo ─────
+  const dichas = new Set(); let reloj;
+  const ocultaPista = () => { clearTimeout(reloj); if (pista.hidden) return; pista.classList.add('fuera'); reloj = setTimeout(() => { pista.hidden = true; }, 600); };
+  const diPista = (clave, texto) => {
+    if (dichas.has(clave)) return; dichas.add(clave);
+    clearTimeout(reloj);
+    pista.textContent = texto; pista.hidden = false; pista.classList.add('fuera');
+    requestAnimationFrame(() => pista.classList.remove('fuera'));
+    reloj = setTimeout(ocultaPista, 8000);
+  };
+  pista.addEventListener('click', ocultaPista);
+
+  // ───── Ratón, dedo y teclado ─────
+  // La vista sigue un poco al ratón, como al mover la cabeza
+  if (!quieto && !seguro) addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    const raiz = document.documentElement.style;
+    raiz.setProperty('--my', ((e.clientX / innerWidth - 0.5) * 7).toFixed(2) + 'deg');
+    raiz.setProperty('--mx', ((0.5 - e.clientY / innerHeight) * 4).toFixed(2) + 'deg');
+  });
+  // Arrastrar: en un corredor se avanza (hacia abajo, como tirando del suelo) y se mira a los lados; en el aula se gira o, de cerca, se mueve la vista
+  let arrastre = null, tragar = false, pellizco = null;
+  const dedos = new Map(); // los dedos que hay sobre el aula: con dos, se acerca o se aleja
+  const centroA = () => { const r = aula.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+  const separa = () => { const [a, b] = [...dedos.values()]; return { d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2 }; };
+  const empieza = (escena, c) => (e) => {
+    if (e.button || ocupado || c?.aerea) return;
+    if (!c) {
+      if (e.isPrimary) dedos.clear();
+      dedos.set(e.pointerId, [e.clientX, e.clientY]);
+      if (dedos.size === 2) {
+        if (arrastre?.mov && cerca.s <= 1.02) pintaA(cara * alfa);
+        arrastre = null; tragar = true; pellizco = { d: separa().d, s: cerca.s }; ocultaPista(); return;
+      }
+      if (dedos.size > 2) return;
+    }
+    arrastre = { x: e.clientX, y: e.clientY, id: e.pointerId, z: c?.camara.z, giro: c?.camara.giro, mira: c?.deEspaldas() ? -1 : 1, cx: cerca.x, cy: cerca.y, mov: false, d: 0 };
+  };
+  const mueve = (escena, c) => (e) => {
+    if (!c && dedos.has(e.pointerId)) dedos.set(e.pointerId, [e.clientX, e.clientY]);
+    if (pellizco) {
+      if (dedos.size < 2) return;
+      const ahora = separa(), [ox, oy] = centroA();
+      acerca(pellizco.s * ahora.d / pellizco.d, ahora.x - ox, ahora.y - oy, 'suelta'); pellizco = { d: ahora.d, s: cerca.s };
+      return;
+    }
+    if (!arrastre || e.pointerId !== arrastre.id) return;
+    const dx = e.clientX - arrastre.x, dy = e.clientY - arrastre.y;
+    if (!arrastre.mov) { if (Math.hypot(dx, dy) < 9) return; arrastre.mov = true; escena.setPointerCapture(arrastre.id); ocultaPista(); }
+    if (c) { if (!seguro) c.camara.giro = arrastre.giro - dx / escena.clientWidth * 200; c.anda(arrastre.z + dy * 2.4 * arrastre.mira, 'suelta'); }
+    else if (cerca.s > 1.02) { cerca.x = arrastre.cx - dx / cerca.s; cerca.y = arrastre.cy - dy / cerca.s; acota(); pintaA(cara * alfa, 'suelta'); }
+    else { arrastre.d = -dx / aula.clientWidth * alfa * 1.25; pintaA(cara * alfa + arrastre.d, 'suelta'); }
+  };
+  const acaba = (escena, c) => (e) => {
+    if (!c) dedos.delete(e.pointerId);
+    if (pellizco) {
+      if (dedos.size) return;
+      pellizco = null; setTimeout(() => { tragar = false; }, 80);
+      if (cerca.s < 1.06) acerca(1);
+      return;
+    }
+    if (!arrastre) return;
+    const { mov, d } = arrastre; arrastre = null;
+    if (!mov) return;
+    tragar = true; setTimeout(() => { tragar = false; }, 80);
+    if (c) c.pinta('anda');
+    else if (cerca.s > 1.02) return;
+    else mira(cara + (Math.abs(d) > alfa * 0.16 ? Math.sign(d) * Math.max(1, Math.round(Math.abs(d) / alfa)) : 0));
+  };
+  for (const [escena, c] of [[calle.seccion, calle], [pas.seccion, pas], [aula, null]]) {
+    escena.addEventListener('pointerdown', empieza(escena, c));
+    escena.addEventListener('pointermove', mueve(escena, c));
+    escena.addEventListener('pointerup', acaba(escena, c));
+    escena.addEventListener('pointercancel', acaba(escena, c));
+    // Lo que se suelta tras arrastrar no cuenta como una pulsación
+    escena.addEventListener('click', (e) => { if (tragar) { e.stopPropagation(); e.preventDefault(); } }, true);
+    const rueda = (e) => (e.deltaMode ? e.deltaY * 33 : e.deltaY);
+    // En un corredor la rueda avanza; en el aula acerca y aleja (también el gesto de dos dedos del panel táctil, que llega como rueda con Control)
+    escena.addEventListener('wheel', (e) => {
+      e.preventDefault(); if (ocupado) return;
+      ocultaPista();
+      if (c) c.anda(c.camara.z + rueda(e) * 0.9 * (c.deEspaldas() ? -1 : 1));
+      else { const [ox, oy] = centroA(); acerca(cerca.s * Math.exp(-rueda(e) * (e.ctrlKey ? 0.01 : 0.0022)), e.clientX - ox, e.clientY - oy, 'anda'); }
+    }, { passive: false });
+  }
+  $('.zoom .mas').addEventListener('click', () => acerca(cerca.s * 1.6));
+  $('.zoom .menos').addEventListener('click', () => acerca(cerca.s / 1.6));
+  $('.gira.izq').addEventListener('click', () => mira(cara - 1));
+  $('.gira.der').addEventListener('click', () => mira(cara + 1));
+  $('#volver').addEventListener('click', () => (dentro ? sal() : salEdificio()));
+  addEventListener('keydown', (e) => {
+    if (document.querySelector('dialog[open]') || ocupado || e.ctrlKey || e.metaKey || e.altKey || e.target.matches?.('input')) return;
+    const c = corredor();
+    if (dentro) {
+      const de = cerca.s > 1.02, paso = 160 / cerca.s;
+      const mueveVista = (x, y) => { cerca.x += x * paso; cerca.y += y * paso; acota(); pintaA(cara * alfa, 'anda'); };
+      if (e.key === '+' || (!de && e.key === 'ArrowUp')) acerca(cerca.s * 1.6);
+      else if (e.key === '-') acerca(cerca.s / 1.6);
+      else if (de && e.key === 'Escape') acerca(1);
+      else if (de && e.key === 'ArrowLeft') mueveVista(-1, 0); else if (de && e.key === 'ArrowRight') mueveVista(1, 0);
+      else if (de && e.key === 'ArrowUp') mueveVista(0, -1); else if (de && e.key === 'ArrowDown') mueveVista(0, 1);
+      else if (e.key === 'ArrowLeft') mira(cara - 1); else if (e.key === 'ArrowRight') mira(cara + 1); else if (e.key === 'Escape') sal(); else return;
+    } else if (c.aerea && e.key !== 'Escape') return;
+    else if (e.key === 'ArrowUp') c.anda(c.camara.z + c.PASO * (c.deEspaldas() ? -1 : 1)); else if (e.key === 'ArrowDown') c.anda(c.camara.z - c.PASO * (c.deEspaldas() ? -1 : 1));
+    else if (c.aerea) { if (e.key === 'Escape') c.baja(); else return; }
+    else if (e.key === 'Escape' && edificio) salEdificio();
+    else if (seguro) return;
+    else if (e.key === 'ArrowLeft') { c.camara.giro -= 30; c.pinta('anda'); } else if (e.key === 'ArrowRight') { c.camara.giro += 30; c.pinta('anda'); } else return;
+    e.preventDefault();
+  });
+  // Pantalla completa, donde el navegador la permite
+  const completa = $('#completa');
+  if (document.fullscreenEnabled) {
+    completa.addEventListener('click', () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()));
+    document.addEventListener('fullscreenchange', () => { const t = document.fullscreenElement ? 'Salir de la pantalla completa' : 'Ver a pantalla completa'; completa.setAttribute('aria-label', t); completa.title = t; });
+  } else completa.hidden = true;
+
+  // La dirección lleva el edificio, el aula y la aplicación abierta, para volver atrás con el navegador y para compartir
+  const segunDireccion = async () => {
+    const [ide, ida, idr] = decodeURIComponent(location.hash.slice(1)).split('/');
+    ponNivel(NIVELES.find((n) => clave(n) === new URLSearchParams(location.search).get('nivel')) || '', true);
+    const e = E.find((x) => x.id === ide) || null, a = e?.aulas.find((x) => x.id === ida) || null;
+    ocupado = false;
+    if (ficha.open) { porDireccion = true; ficha.close(); porDireccion = false; }
+    if (e !== edificio) {
+      const i = E.indexOf(edificio);
+      if (e) await abreEdificio(e, false);
+      else { edificio = null; dentro = null; muestraEscena(calle.seccion); ponTitulo(); guiaCorredor(); await calle.reaparece(Math.max(0, i), false); }
+    }
+    if (a !== dentro) {
+      if (a) await muestraAula(a, false);
+      else { const i = edificio.aulas.indexOf(dentro); dentro = null; muestraEscena(pas.seccion); ponTitulo(); guiaCorredor(); await pas.reaparece(Math.max(0, i), false); }
+    }
+    if (a && idr && REC[idr]) {
+      const k = paredesAula.findIndex((p) => p.apps?.includes(idr));
+      if (k >= 0) { mira(k, 'suelta'); abreFicha({ id: idr, ...REC[idr] }, paredesAula[k].elemento.querySelector(`[data-id="${idr}"]`)?.firstElementChild); }
+    }
+  };
+  addEventListener('popstate', segunDireccion);
+
+  // ───── El buscador: encuentra aplicaciones, aulas y edificios, dice dónde está cada cosa y lleva hasta allí ─────
+  const buscador = $('#buscador'), campo = $('#buscador input'), salen = $('#buscador .resultados'), aviso = $('#buscador .aviso');
+  const ir = (h) => { buscador.close(); history.pushState(null, '', location.pathname + location.search + h); segunDireccion(); };
+  const busca = () => {
+    const palabras = llano(campo.value).split(/\s+/).filter((x) => x.length > 1 || /\d/.test(x));
+    salen.replaceChildren(); salen.scrollTop = 0;
+    if (!palabras.length) { aviso.textContent = `Escribe qué buscas: un tema, el nombre de una aplicación o quien la hizo.${nivel ? ` Se busca solo en ${nivel}.` : ''}`; return; }
+    const vale = (t) => palabras.every((w) => llano(t).includes(w));
+    // Dónde cuelga cada aplicación: puede estar en más de un aula
+    const donde = new Map();
+    for (const e of E) for (const a of e.aulas) for (const p of a.paredes) for (const id of p.apps) {
+      if (!donde.has(id)) donde.set(id, []);
+      if (!donde.get(id).some((s) => s.a === a)) donde.get(id).push({ e, a });
+    }
+    const lugares = [];
+    for (const e of E) {
+      if (vale(e.nombre)) lugares.push({ t: e.nombre, s: `Edificio · ${e.aulas.length} aulas · ${apl(e.n)}`, h: '#' + e.id, color: e.color });
+      for (const a of e.aulas) if (vale(a.nombre + ' ' + a.paredes.map((p) => p.rotulo).join(' '))) lugares.push({ t: a.nombre, s: `Aula de ${e.nombre} · ${apl(a.n)}`, h: `#${e.id}/${a.id}`, color: a.color });
+    }
+    // Lo que coincide con el nombre va antes que lo que solo coincide con la descripción
+    const apps = [...donde.keys()].map((id) => {
+      const r = REC[id], cabecera = llano(r.nombre + ' ' + r.titulo); let n = 0;
+      for (const w of palabras) { if (cabecera.includes(w)) n += 3; else if (r.busca.includes(w)) n += 1; else return null; }
+      return { id, r, n };
+    }).filter(Boolean).sort((x, y) => y.n - x.n || x.r.nombre.localeCompare(y.r.nombre, 'es'));
+    const TOPE = 60;
+    for (const l of lugares) {
+      const b = crea('button', { type: 'button', class: 'resultado lugar' }, crea('span', { class: 'puerta' }), crea('span', { class: 'que' }, crea('b', {}, l.t), crea('small', {}, l.s)));
+      b.style.setProperty('--color', l.color); b.addEventListener('click', () => ir(l.h)); salen.append(b);
+    }
+    for (const { id, r } of apps.slice(0, TOPE)) {
+      const s = donde.get(id);
+      const b = crea('button', { type: 'button', class: 'resultado' },
+        r.img ? crea('img', { src: `capturas/${id}.webp`, alt: '', width: 64, height: 40, loading: 'lazy' }) : crea('span', { class: 'sin-foto' }),
+        crea('span', { class: 'que' }, crea('b', {}, r.nombre + '\u00a0', crea('i', { class: 'punto ' + clasesLuz(r), title: 'Privacidad: ' + nombreLuces(r).toLowerCase() })),
+          crea('small', {}, s.map((x) => `${x.e.nombre} › ${x.a.nombre}`).join('  ·  '))));
+      b.addEventListener('click', () => ir(`#${s[0].e.id}/${s[0].a.id}/${id}`)); salen.append(b);
+    }
+    const partes = [apps.length ? apl(apps.length) : '', lugares.length ? (lugares.length === 1 ? '1 sitio del campus' : `${lugares.length} sitios del campus`) : ''].filter(Boolean);
+    aviso.replaceChildren(partes.length ? partes.join(' y ') + (nivel ? ` en ${nivel}` : '') + (apps.length > TOPE ? `. Se ven las ${TOPE} primeras: añade otra palabra para afinar.` : '.')
+      : `Nada con esas palabras${nivel ? ` en ${nivel}` : ''}. Prueba con una sola palabra, o más corta.`);
+    if (nivel) { const todos = crea('button', { type: 'button', class: 'enlace' }, 'Buscar en todos los niveles'); todos.addEventListener('click', () => { ponNivel(''); busca(); campo.focus(); }); aviso.append(' ', todos); }
+  };
+  const abreBuscador = () => { if (ocupado || document.querySelector('dialog[open]')) return; ocultaPista(); buscador.showModal(); campo.select(); busca(); };
+  $('#buscar').addEventListener('click', abreBuscador);
+  // Qué es el campus: los créditos y el camino de vuelta al repositorio en forma de lista
+  const creditos = $('#creditos');
+  $('#acerca').addEventListener('click', () => { if (!document.querySelector('dialog[open]')) { ocultaPista(); creditos.showModal(); } });
+  $('#creditos .cerrar').addEventListener('click', () => creditos.close());
+  creditos.addEventListener('click', (e) => { if (e.target === creditos) creditos.close(); });
+  $('#buscador .cerrar').addEventListener('click', () => buscador.close());
+  buscador.addEventListener('click', (e) => { if (e.target === buscador) buscador.close(); });
+  campo.addEventListener('input', busca);
+  // Con Intro se va al primer resultado; con la flecha abajo se pasa a la salen, y por ella se anda con las flechas
+  buscador.addEventListener('keydown', (e) => {
+    const filas = [...salen.children], k = filas.indexOf(document.activeElement);
+    // En un campo de búsqueda con texto, Escape lo borraría en vez de cerrar: aquí cierra siempre
+    if (e.key === 'Escape') { e.preventDefault(); buscador.close(); }
+    else if (e.key === 'Enter' && e.target === campo) { e.preventDefault(); filas[0]?.click(); }
+    else if (e.key === 'ArrowDown') { e.preventDefault(); (filas[k + 1] || filas[0])?.focus(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); (k > 0 ? filas[k - 1] : campo).focus(); }
+  });
+  addEventListener('keydown', (e) => {
+    if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey || e.target.matches?.('input, select, textarea')) return;
+    e.preventDefault(); abreBuscador();
+  });
+  let trasMedir;
+  addEventListener('resize', () => {
+    clearTimeout(trasMedir);
+    trasMedir = setTimeout(() => {
+      if (dentro) { const k = ((cara % N) + N) % N; montaAula(dentro); mira(Math.min(k, N - 1), 'suelta'); } else { corredor().mide(); corredor().pinta('suelta'); }
+    }, 150);
+  });
+
+  montaCalle();
+  ponTitulo(); guiaCorredor();
+  if (location.hash || location.search) segunDireccion();
+  else diPista('campus', tactil ? 'Toca un cartel para entrar en su edificio. Para avanzar por la calle, desliza el dedo hacia abajo' : 'Pulsa un cartel para entrar en su edificio. Para avanzar por la calle, usa la rueda del ratón');
+})();
