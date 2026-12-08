@@ -14135,6 +14135,48 @@
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
    "fecha_semaforo": "2026-12-08"
+  },
+  {
+   "fecha": "2026-12-08T04:56:26.728Z",
+   "autor": "Juanjo de Haro",
+   "titulo": "IES Bilateria · aplicaciones gratuitas",
+   "url": "https://jjdeharo.github.io/",
+   "descripcion": "Índice con buscador de las 169 aplicaciones gratuitas de Juan José de Haro, la mayoría educativas, ordenadas por temas. Cada tema se presenta como un aula de un instituto dibujado en corte. El profesorado puede buscar por palabra o recorrer los temas (matemáticas, ciencias, creación, organizar y evaluar…) y abrir la aplicación que necesite. No guarda datos ni se comunica con otros servidores.",
+   "plataforma": "",
+   "tipo": [
+    "Colección / Repositorio / Biblioteca"
+   ],
+   "niveles": [
+    "Infantil",
+    "Primaria",
+    "Secundaria",
+    "Bachillerato",
+    "Formación Profesional",
+    "Universidad",
+    "Formación para Adultos / Autoaprendizaje",
+    "Formación del profesorado"
+   ],
+   "areas": [
+    "Recursos para la docencia y la organización",
+    "Pensamiento Lógico-Matemático",
+    "Ciencia y Tecnología",
+    "Lenguaje y Comunicación"
+   ],
+   "idiomas": [
+    "Español"
+   ],
+   "palabras_clave": [
+    "índice de aplicaciones",
+    "catálogo",
+    "recursos educativos",
+    "buscador",
+    "vibe coding",
+    "aplicaciones gratuitas"
+   ],
+   "licencia": "AGPL v3 (código) · CC BY-SA 4.0 (contenidos)",
+   "semaforo": "VERDE",
+   "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
+   "fecha_semaforo": "2026-12-08"
   }
  ]
 }
