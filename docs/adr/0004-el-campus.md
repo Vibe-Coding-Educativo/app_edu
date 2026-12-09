@@ -73,6 +73,10 @@ deja dos columnas a partir de 300 píxeles de ancho; antes, a 317 cada pared se 
 
 - **El reparto inicial lo hizo una IA** (Claude) a partir de la ficha de cada recurso, y Juanjo no lo ha revisado
   entero: habrá aplicaciones que estarían mejor en otra aula.
+- **Dirección y jefatura** (09-12-2026). Lo de gestionar el centro (guardias, sustituciones, horarios, conservatorios
+  y calidad) era un aula de «Organizar la clase» y no se encontraba: alguien del grupo preguntó si convendría una
+  categoría de dirección o jefatura de estudios. Pasó a un edificio propio, detrás de «Biblioteca», con 19
+  aplicaciones en tres aulas. Un enlace antiguo a esa aula (`#organizar/centro/…`) lleva ahora al pasillo de «Organizar la clase».
 - **Cómo coloca el bot**, medido el 08-12-2026 con 30 recursos ya colocados, quitando cada uno y pidiéndole su
   sitio: lo puso en la misma aula en 25 (el modelo de las fichas) y en 22 (el modelo de las consultas, más barato);
   los demás quedaron en sitios defendibles (un lanzador de dados, en «Sorteos» y no en «Probabilidad»). Se usa el

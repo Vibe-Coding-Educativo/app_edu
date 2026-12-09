@@ -1,6 +1,6 @@
 {
  "edificios": [
-  {"id": "organizar", "nombre": "Organizar la clase", "zona": "Para dar clase", "color": "#f2b632", "frase": "Relojes, diarios, grupos, rúbricas, horarios y gestión del centro.", "aulas": [
+  {"id": "organizar", "nombre": "Organizar la clase", "zona": "Para dar clase", "color": "#f2b632", "frase": "Relojes, diarios, grupos, rúbricas y programación.", "aulas": [
    {"id": "dia", "nombre": "El día a día", "paredes": [
     {"rotulo": "Relojes y avisos", "apps": ["20250629044442083", "20260317100942587", "20261111202818263"]},
     {"rotulo": "Escritorios, diarios y planos", "apps": ["20250709085314895", "20250808233554738", "20250716172726274", "20260126162815120", "20260829115011952", "20250715005727767", "20260916091419931", "20260906183743375"]}
@@ -11,15 +11,11 @@
    ]},
    {"id": "evaluar", "nombre": "Evaluar", "paredes": [
     {"rotulo": "Rúbricas", "apps": ["20250629045843289", "20250703223023961", "20250804103652999", "20251101112149684", "20250704001753968"]},
-    {"rotulo": "Exámenes, notas y seguimiento", "apps": ["20250930164039756", "20251003133700371", "20251127105528053", "20260611095048813", "20261101064237858", "20261129105901352", "20250628060423700"]}
+    {"rotulo": "Exámenes, notas y seguimiento", "apps": ["20250930164039756", "20251003133700371", "20251127105528053", "20260611095048813", "20261129105901352", "20250628060423700"]}
    ]},
    {"id": "planificar", "nombre": "Planificar", "paredes": [
     {"rotulo": "Programación y currículo", "apps": ["20251216190727807", "20250925121533216", "20260624115043218", "20260601080946010", "20250629040632097"]},
-    {"rotulo": "Competencia digital y calidad", "apps": ["20250731041107996", "20260202183538363", "20261107175409584", "20261107175523489"]}
-   ]},
-   {"id": "centro", "nombre": "Gestión del centro", "paredes": [
-    {"rotulo": "Guardias, horarios y espacios", "apps": ["20260202185250325", "20260430185332325", "20260202203023300", "20261107171302308", "20260921180245885", "20261117074845188"]},
-    {"rotulo": "Conservatorios", "apps": ["20261107171410105", "20261107182227743", "20261107175635517", "20261107171517319", "20261107171554169", "20261107182121263", "20261107182451182", "20261107171726885", "20251228212812938", "20261107171808075"]}
+    {"rotulo": "Competencia digital docente", "apps": ["20250731041107996", "20260202183538363"]}
    ]}
   ]},
   {"id": "participar", "nombre": "Jugar y participar", "zona": "Para dar clase", "color": "#7b5cc4", "frase": "Concursos, pizarras compartidas, retos y técnicas cooperativas para toda la clase.", "aulas": [
@@ -74,6 +70,19 @@
    ]},
    {"id": "investigar", "nombre": "Investigar", "paredes": [
     {"rotulo": "Buscar artículos", "apps": ["20260330032933151", "20260331004546626", "20260401190536895"]}
+   ]}
+  ]},
+  {"id": "direccion", "nombre": "Dirección y jefatura", "zona": "Para el centro", "color": "#5f6f86", "frase": "Guardias, sustituciones, horarios, conservatorios y calidad del centro.", "aulas": [
+   {"id": "guardias", "nombre": "Guardias y espacios", "paredes": [
+    {"rotulo": "Guardias y sustituciones", "apps": ["20260202185250325", "20260430185332325", "20261107171302308"]},
+    {"rotulo": "Patios, biblioteca y aulas", "apps": ["20260202203023300", "20260921180245885", "20261117074845188"]}
+   ]},
+   {"id": "conservatorios", "nombre": "Conservatorios", "paredes": [
+    {"rotulo": "Calendario, horarios y tribunales", "apps": ["20261107171410105", "20261107182227743", "20261107175635517", "20261107171517319", "20261107182451182", "20261107182121263"]},
+    {"rotulo": "Admisión, normativa y resultados", "apps": ["20261107171554169", "20261107171726885", "20251228212812938", "20261107171808075"]}
+   ]},
+   {"id": "calidad", "nombre": "Calidad del centro", "paredes": [
+    {"rotulo": "Calidad, datos y opinión del alumnado", "apps": ["20261107175409584", "20261107175523489", "20261101064237858"]}
    ]}
   ]},
   {"id": "matematicas", "nombre": "Matemáticas", "zona": "Materias", "color": "#3f7fd1", "frase": "Cálculo, geometría, funciones, probabilidad y juegos de lógica.", "aulas": [
