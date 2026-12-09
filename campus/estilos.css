@@ -111,9 +111,17 @@ main { position: fixed; inset: 0; }
 .placa-qr svg rect { fill: #fff; stroke: none; } .placa-qr svg path { fill: #000; stroke: none; }
 .placa-qr span { display: block; margin-top: .3em; text-wrap: balance; }
 .placa-qr:hover { background: #ffe08a; }
-.placa-qr.izq { transform: translate3d(calc(var(--Cw) / -2 + 2px), calc(var(--Ch) / 2 - 20px - var(--dh) / 2), calc(var(--zc) * -1)) rotateY(90deg) translate3d(0, calc(var(--dh) * .1), 6px); }
-.placa-qr.der { transform: translate3d(calc(var(--Cw) / 2 - 2px), calc(var(--Ch) / 2 - 20px - var(--dh) / 2), calc(var(--zc) * -1)) rotateY(-90deg) translate3d(0, calc(var(--dh) * .1), 6px); }
+.placa-qr.izq { transform: translate3d(calc(var(--Cw) / -2 + 2px), calc(var(--pw) * .12), calc(var(--zc) * -1)) rotateY(90deg) translate3d(0, 0, 6px); }
+.placa-qr.der { transform: translate3d(calc(var(--Cw) / 2 - 2px), calc(var(--pw) * .12), calc(var(--zc) * -1)) rotateY(-90deg) translate3d(0, 0, 6px); }
 .placa-qr.abierta { visibility: hidden; }
+/* La placa, con el código a la altura de los ojos, donde se escanea de frente (1.25.8) */
+/* Al tocarla, la placa dice que se ha copiado el enlace y que el código es de verdad (1.25.8): en el sitio de su rótulo,
+   sin taparle el código ni alargarla, y aparece y se va con suavidad */
+.placa-qr .copiado { position: absolute; left: -2px; right: -2px; bottom: -2px; display: flex; flex-direction: column; justify-content: center; margin: 0; padding: .2em .25em;
+  border: 2px solid #1d2b4a; border-radius: 0 0 5px 5px; background: #ffe08a; color: #1d2b4a; font-size: .74em; line-height: 1.1; opacity: 0; transition: opacity .35s ease; pointer-events: none; }
+.placa-qr .copiado b { display: block; font-size: 1.12em; }
+.placa-qr .copiado small { display: block; margin-top: .12em; font-size: 1em; font-weight: 600; }
+.placa-qr .copiado.visible { opacity: 1; }
 
 /* El cartel de cada aula sale de la pared y mira al pasillo, para que se lea */
 .cartel { position: absolute; left: calc(var(--sw) / -2); top: 0; width: var(--sw); padding: .45em .6em .55em; border: 3px solid #1d2b4a; border-top: .7em solid var(--color); border-radius: 8px; background: var(--cartel); color: var(--tinta-cartel);

@@ -460,3 +460,26 @@ entendido que hablaba del tablón del idioma; lo hecho allí se mantiene, porque
 ya está bien, dejalo».) Validación: clic en «Todo el campus» desde fuera en Chromium y Firefox de ordenador y toque en
 el móvil a 317 × 566: se queda en la plaza delante del poste; después, pulsar el cartel lleva a la calle de todo el
 campus.
+
+**1.25.8.** Las placas se ven casi siempre de lado, en perspectiva, y así los lectores de QR no las reconocen. Juanjo
+preguntó qué señal pondría para que la gente se pusiera delante; se descartó la señal (habría que leerla y luego
+colocarse) y se propuso que la placa lo hiciera sola. Juanjo descartó que hicieran falta dos toques («dos toques para
+copiar, no, eso lo complica») y pidió que el aviso fuera más visible, en la propia placa, y que dijera que el código es
+de verdad («la gente igual se piensa que no son de verdad»); el texto es suyo («puedes escanearlo»). Así queda:
+
+- Un toque en la placa copia el enlace y lleva andando hasta delante de ella, de cara a la puerta. En el móvil ya no se
+  abre el menú de compartir del sistema, que tapaba la placa: se copia, como en el ordenador.
+- En el sitio del rótulo de la placa, sin taparle el código ni alargarla, aparece «Enlace copiado» y «Este código es
+  real: puedes escanearlo», que se va solo a los 6 segundos; aparece y se va con suavidad. Una franja debajo de la placa
+  se probó primero, y en el móvil quedaba tapada por los botones de moverse.
+- Las placas están a la altura de los ojos, donde iría una de verdad: de frente, el código queda en medio de la pantalla.
+- La distancia es la menor con la que la placa cabe entera, con margen, entre la cabecera y lo de abajo (la lista y, en el
+  móvil, los botones de moverse), sin que el código pase del 40 % del sitio libre: más grande se ve borroso. En una calle
+  estrecha del móvil no cabe ni desde la otra acera con la lista desplegada: entonces la lista se pliega mientras se mira
+  la placa, con la misma animación, sin cambiar lo elegido, y vuelve en cuanto se anda o se gira.
+
+Validación: en Chromium a 317 × 566 (densidad 3,4) y a 1366 × 768, en la calle de todo el campus y en el pasillo de un
+edificio, de día y de noche, un lector de QR (OpenCV) lee el enlace en la captura hecha tras el toque, y el portapapeles
+lo tiene; la lista plegada vuelve al girarse. En Firefox, con el ratón quieto sobre la placa, también: se pone de frente
+y el código se lee (en el Firefox de las pruebas el portapapeles está cerrado y el enlace sale en el aviso de abajo, que
+es lo que hace la página si no puede copiar).

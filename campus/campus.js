@@ -168,6 +168,7 @@
     return svg;
   };
   let compartir = () => {};
+  let plegarUnRato = null, vuelveGuia = () => {}; // la lista de abajo, para las placas: se asignan con ella
   // ───── Los corredores: la calle del campus (al aire libre) y el pasillo de cada edificio ─────
   // Una puerta por elemento, alternando los lados, con su cartel. Las distancias son píxeles desde quien mira
   const hazCorredor = (seccion, exterior) => {
@@ -322,6 +323,7 @@
         c.puertas.forEach((p, i) => p.classList.toggle('oculto', zDe(i) - c.medidas.dw / 2 - c.camara.z < 12));
         c.placas.forEach((p, i) => p?.classList.toggle('oculto', zDe(i) - c.medidas.dw / 2 - c.camara.z < 12));
       }
+      if (c.frentePlaca && (Math.abs(c.camara.z - c.frentePlaca.z) > 3 || Math.abs(c.camara.x - c.frentePlaca.x) > 3 || Math.abs(c.camara.giro - c.frentePlaca.giro) > 1)) { c.frentePlaca = null; vuelveGuia(); }
       c.alPintar?.(modo);
     };
     // Llevar la cámara a un sitio. En el modo de reserva se mueve fotograma a fotograma, para ir quitando lo que queda atrás
@@ -515,12 +517,13 @@
         cartel.style.setProperty('--color', it.color);
         mundo.append(puerta, cartel);
         c.puertas.push(puerta); c.carteles.push(cartel);
-        // En la puerta, una placa con el código QR del sitio: al tocarla, se comparte (1.25.0)
+        // En la puerta, una placa con el código QR del sitio: al tocarla, se copia su enlace y se va hasta delante de ella,
+        // de frente, para poder escanear el código (1.25.0, 1.25.8)
         if (it.ir) {
           const placa = crea('button', { type: 'button', class: `placa-qr ${lado}` }, qrSvg(new URL(it.ir, location.href).href), crea('span', {}, it.placa));
           placa.setAttribute('aria-label', `${it.placa}: ${it.nombre}`);
           placa.style.setProperty('--zc', zDe(i) + 'px');
-          placa.addEventListener('click', () => compartir(it.ir, it.titulo));
+          placa.addEventListener('click', () => { compartir(it.ir, placa); c.aPlaca(i); });
           placa.addEventListener('focus', () => { if (!ocupado && placa.matches(':focus-visible')) { c.camara.giro = junto(0); c.anda(zDe(i) - Z0); } });
           mundo.append(placa); c.placas[i] = placa;
         }
@@ -572,6 +575,34 @@
       seccion.classList.remove('fuera');
       ponDireccion();
       ocupado = false;
+    };
+    // Ponerse delante de la placa de la puerta «i», de cara a ella, para escanear el código: de lado, en perspectiva, los
+    // lectores no lo reconocen (1.25.8). El código queda a la altura de los ojos, en medio de la pantalla, y la distancia es
+    // la menor con la que cabe entero entre la cabecera y la lista de abajo, sin que se vea enorme; si ni desde la otra acera
+    // cabe, la lista se pliega mientras se mira la placa y vuelve en cuanto se anda
+    c.aPlaca = async (i) => {
+      const placa = c.placas[i];
+      if (ocupado || seccion.hidden || seguro || !placa) return;
+      const lado = i % 2 ? 1 : -1, M = c.medidas, V = lienzo.clientWidth, H = lienzo.clientHeight;
+      // Lo que ocupa la placa por encima y por debajo del centro de su código, y el sitio libre: bajo la cabecera y, abajo,
+      // sobre la lista y, en un móvil, sobre los botones de moverse, que van encima de ella
+      const pw = M.dw * 0.5, arriba = pw * 0.55, abajo = placa.offsetHeight - arriba;
+      const cab = $('header').getBoundingClientRect().bottom + 8, y0 = H / 2, mando = $('#lejos');
+      const mandos = mando.getBoundingClientRect().top > y0 ? mando.offsetHeight + 8 : 0;
+      // Que quepa con margen y que el código no pase del 40 % del sitio libre (más grande se ve borroso y no hace falta)
+      const necesaria = (pie) => Math.max(700 * pw * 1.15 / (0.9 * V), 700 * arriba / Math.max(1, y0 - cab), 700 * abajo / Math.max(1, H - pie - mandos - 16 - y0),
+        700 * pw * 0.86 / (0.4 * Math.max(1, Math.min(V, H - pie - mandos - cab))));
+      const maxima = M.Cw - 40;
+      let d = necesaria(guia.offsetHeight);
+      if (d > maxima && plegarUnRato) { const pl = altoGuiaPlegada(); if (pl < guia.offsetHeight) { d = necesaria(pl); plegarUnRato(); } }
+      d = Math.max(120, Math.min(maxima, d));
+      const z = zDe(i), x = lado * (M.Cw / 2 - d);
+      c.frentePlaca = null;
+      ocupado = true; ocultaPista();
+      const ms = Math.max(700, Math.min(2000, 450 + Math.hypot(z - c.camara.z, x - c.camara.x) * 0.45));
+      await c.lleva({ z, x, giro: 90 * lado, boca: -1 }, ms);
+      ocupado = false;
+      c.frentePlaca = { z, x, giro: c.camara.giro };
     };
     // Volver a aparecer delante de la puerta «i», de espaldas a ella, y girarse hacia el corredor
     c.reaparece = async (i, andando) => {
@@ -1213,25 +1244,38 @@
     [...guia.children].forEach((b, k) => b !== pliega && b.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }],
       { duration: 260, delay: Math.min(k, 12) * 18, easing: 'ease-out', fill: 'backwards' }));
   };
-  pliega.addEventListener('click', () => {
-    abierta = !guia.classList.contains('abierta');
-    try { localStorage.setItem('campus-guia', abierta ? 'abierta' : 'plegada'); } catch { /* sin almacén */ }
+  // El cajón: abrirlo y cerrarlo con suavidad, sin tocar lo elegido
+  const abreCajon = () => {
     cajon?.cancel();
     const antes = guia.offsetHeight;
-    if (!suave.matches) { guia.classList.toggle('abierta', abierta); guia.scrollLeft = 0; ponPliega(); return; }
-    if (abierta) {
-      guia.classList.add('abierta'); guia.scrollLeft = 0; ponPliega();
-      cajon = guia.animate([{ height: antes + 'px' }, { height: guia.offsetHeight + 'px' }], { duration: 340, easing: 'cubic-bezier(.2, .8, .2, 1)' });
-      aparecen();
-    } else {
-      // El alto de la fila, para saber hasta dónde baja el cajón
-      guia.classList.remove('abierta'); const fila = guia.offsetHeight; guia.classList.add('abierta');
-      pliega.setAttribute('aria-expanded', 'false');
-      // Se queda en el alto de la fila hasta cambiar a ella, para que no vuelva un instante al de la rejilla
-      const c = cajon = guia.animate([{ height: antes + 'px' }, { height: fila + 'px' }], { duration: 300, easing: 'cubic-bezier(.4, 0, .2, 1)', fill: 'forwards' });
-      c.onfinish = () => { guia.classList.remove('abierta'); guia.scrollLeft = 0; ponPliega(); c.cancel(); if (cajon === c) cajon = null; aparecen(); };
-    }
+    guia.classList.add('abierta'); guia.scrollLeft = 0; ponPliega();
+    if (!suave.matches) return;
+    cajon = guia.animate([{ height: antes + 'px' }, { height: guia.offsetHeight + 'px' }], { duration: 340, easing: 'cubic-bezier(.2, .8, .2, 1)' });
+    aparecen();
+  };
+  const altoGuiaPlegada = () => {
+    if (!guia.classList.contains('abierta')) return guia.offsetHeight;
+    guia.classList.remove('abierta'); const h = guia.offsetHeight; guia.classList.add('abierta'); return h;
+  };
+  const cierraCajon = () => {
+    cajon?.cancel();
+    if (!suave.matches) { guia.classList.remove('abierta'); guia.scrollLeft = 0; ponPliega(); return; }
+    const antes = guia.offsetHeight, fila = altoGuiaPlegada();
+    pliega.setAttribute('aria-expanded', 'false');
+    // Se queda en el alto de la fila hasta cambiar a ella, para que no vuelva un instante al de la rejilla
+    const c = cajon = guia.animate([{ height: antes + 'px' }, { height: fila + 'px' }], { duration: 300, easing: 'cubic-bezier(.4, 0, .2, 1)', fill: 'forwards' });
+    c.onfinish = () => { guia.classList.remove('abierta'); guia.scrollLeft = 0; ponPliega(); c.cancel(); if (cajon === c) cajon = null; aparecen(); };
+  };
+  pliega.addEventListener('click', () => {
+    abierta = !guia.classList.contains('abierta'); plegadaUnRato = false;
+    try { localStorage.setItem('campus-guia', abierta ? 'abierta' : 'plegada'); } catch { /* sin almacén */ }
+    if (abierta) abreCajon(); else cierraCajon();
   });
+  // Mientras se mira una placa de frente, la lista se pliega si no deja verla (1.25.8), sin cambiar lo elegido; al andar,
+  // vuelve como estaba
+  let plegadaUnRato = false;
+  plegarUnRato = () => { if (!guia.classList.contains('plegable') || !guia.classList.contains('abierta')) return; plegadaUnRato = true; cierraCajon(); };
+  vuelveGuia = () => { if (!plegadaUnRato) return; plegadaUnRato = false; if (abierta && guia.classList.contains('plegable') && !guia.classList.contains('abierta')) abreCajon(); };
   movil.addEventListener('change', ajustaPliega);
   new ResizeObserver(ajustaPliega).observe(lienzo);
   // Abajo, una pastilla por puerta del corredor en el que se está
@@ -1247,7 +1291,7 @@
       b.addEventListener('click', () => c.entra(i));
       return b;
     }), pliega);
-    guia.scrollLeft = 0; guia.classList.add('entera'); ajustaPliega();
+    guia.scrollLeft = 0; guia.classList.add('entera'); plegadaUnRato = false; ajustaPliega();
   };
   const abreEdificio = async (e, andando) => {
     edificio = e; dentro = null;
@@ -1527,12 +1571,17 @@
     requestAnimationFrame(() => pista.classList.remove('fuera'));
     reloj = setTimeout(ocultaPista, 3000);
   };
-  // Compartir un sitio desde su placa: en un móvil, con el menú de compartir del sistema; en el ordenador, copiando el
-  // enlace (1.25.0)
-  compartir = async (ir, titulo) => {
+  // Compartir un sitio desde su placa: se copia su enlace y lo dice la propia placa, con que su código es de verdad y se
+  // puede escanear (1.25.8: antes, en el móvil se abría el menú de compartir, que tapaba la placa, y el aviso iba abajo)
+  compartir = async (ir, placa) => {
     const url = new URL(ir, location.href).href;
-    if (tactil && navigator.share) { try { await navigator.share({ title: titulo, text: titulo, url }); } catch { /* cancelado */ } return; }
-    try { await navigator.clipboard.writeText(url); avisa(T('copiado')); } catch { avisa(url); }
+    try { await navigator.clipboard.writeText(url); } catch { avisa(url); return; }
+    let nota = placa.querySelector('.copiado');
+    if (!nota) { nota = crea('span', { class: 'copiado', role: 'status' }, crea('b', {}, T('copiado')), crea('small', {}, T('qr_real'))); placa.append(nota); }
+    // Ocupa el sitio del rótulo, desde debajo del código
+    const svg = placa.querySelector('svg'); nota.style.top = (svg.offsetTop + svg.offsetHeight + 1) + 'px';
+    clearTimeout(nota.reloj); nota.classList.remove('visible'); void nota.offsetWidth; nota.classList.add('visible');
+    nota.reloj = setTimeout(() => nota.classList.remove('visible'), 6000);
   };
 
   // ───── Ratón, dedo y teclado ─────
