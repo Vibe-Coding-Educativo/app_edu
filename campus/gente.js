@@ -203,7 +203,7 @@ window.genteDelCampus = (campus) => {
   addEventListener('pageshow', (e) => { if (e.persisted && activo) avisa(); });
 
   // ───── El rótulo abre la explicación, con el botón para no ver ni ser visto ─────
-  boton.addEventListener('click', () => { if (!document.querySelector('dialog[open]')) { ponRotulo(); info.showModal(); } });
+  boton.addEventListener('click', () => { if (!document.querySelector('dialog[open]')) { ponRotulo(); info.showModal(); info.scrollTop = 0; } }); // en un móvil se abre desde arriba, no bajada hasta el botón que tiene el foco
   info.querySelector('.cerrar').addEventListener('click', () => info.close());
   info.addEventListener('click', (e) => { if (e.target === info) info.close(); });
   cambia.addEventListener('click', () => {

@@ -40,8 +40,8 @@ programa en algún sitio que reciba dónde está cada uno y se lo diga a los dem
   mira. No se dibuja a quien queda a la espalda o a menos de 400 píxeles.
 - **El rótulo de la gente** (`#gente`), bajo el título, a la izquierda; en un móvil, a la derecha (a la izquierda
   tapaba el primer cartel de la calle) y, en la plaza, abajo, sobre el botón de dar la vuelta (1.19.1): en la plaza dice «N personas en el campus» o «Ahora solo estás
-  tú»; en lo demás, el número. Al pulsarlo explica qué son las figuras y qué se envía, y tiene el botón «No ver ni que
-  me vean».
+  tú»; en lo demás, el número. Al pulsarlo explica qué son las figuras, que es totalmente anónimo (1.19.2, lo
+  pidió Juanjo) y qué se envía, y tiene el botón «No ver ni que me vean».
 - **Sin datos de nadie**. De cada visitante hay, mientras está, un número al azar que su navegador inventa en cada
   visita (no se guarda en ningún sitio) y su sitio en el campus; a los 12 segundos sin avisar se borra. El programa no
   usa la dirección IP ni cookies, y las peticiones van sin credenciales y sin remitente. Al cerrar la pestaña, al
