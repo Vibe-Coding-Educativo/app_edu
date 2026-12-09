@@ -14183,7 +14183,7 @@
    "autor": "FiQuiPedia",
    "titulo": "TrazO - Trazador Óptico",
    "url": "https://trazo.fiquipedia.es/",
-   "descripcion": "Simulador de óptica geométrica que traza los rayos principales en lentes convergentes y divergentes y en espejos cóncavos, convexos y planos. El alumnado modifica la distancia focal, la posición y altura del objeto, o bien los datos de la imagen o el aumento, y ve cómo cambian la imagen y los rayos. Indica si la imagen es real o virtual, invertida o no invertida, mayor o menor, y si la aproximación paraxial es válida. Permite exportar el diagrama en SVG.",
+   "descripcion": "Simulador de óptica geométrica que traza los rayos principales en lentes convergentes y divergentes y en espejos cóncavos, convexos y planos, siguiendo el convenio de signos DIN 1335. El alumnado modifica la distancia focal, la posición y altura del objeto, o bien los datos de la imagen o el aumento, y ve cómo cambian la imagen y los rayos. Indica si la imagen es real o virtual, invertida o no invertida, mayor o menor, y si la aproximación paraxial es válida. Permite exportar el diagrama en SVG.",
    "plataforma": "",
    "tipo": [
     "Simulador / Laboratorio virtual"
