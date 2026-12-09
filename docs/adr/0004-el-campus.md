@@ -354,3 +354,11 @@ Memoria gráfica medida en Chromium (en uso / con reserva): la plaza pasa de 14/
 calles enteras; las calles quedan como estaban (avenida 11/15, calle de los niveles 9/13, calle de un nivel 9/14, de
 espaldas 8/27). Se probó a dibujar desde la plaza solo los seis primeros edificios de cada calle (17/23 MB), pero al
 entrar en la avenida su fondo aparecía de golpe, y se descartó: 31 MB sigue siendo poco para un móvil.
+
+### La imagen para las redes (1.23.2)
+
+Al compartir el enlace del campus o del repositorio, las redes no mostraban ninguna imagen: no había etiquetas Open Graph.
+Se eligió entre seis capturas del campus (la plaza, la avenida, la entrada, la plaza y la entrada de noche y un aula) la
+de la entrada de día, porque es la única que dice qué es (el rótulo de bienvenida) y lleva el logotipo. Es
+`campus/redes.jpg`, de 1200 × 630, sacada del propio campus sin los botones. Las dos páginas la usan, con su título y su
+descripción. Si el campus cambia mucho de aspecto, se vuelve a sacar igual.
