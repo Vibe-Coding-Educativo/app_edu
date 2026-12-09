@@ -48,6 +48,9 @@ window.genteDelCampus = (campus) => {
     let a = 2166136261; for (const ch of String(semilla)) a = Math.imul(a ^ ch.charCodeAt(0), 16777619);
     return (min = 0, max = 1) => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return min + (max - min) * (((t ^ (t >>> 14)) >>> 0) / 4294967296); };
   };
+  // Parpadear, solo si quien mira no ha pedido movimiento reducido, no está en el modo de reserva y el equipo no va justo
+  const PARPADEA = !matchMedia('(prefers-reduced-motion: reduce)').matches && !/[?&]seguro/.test(location.search)
+    && !(navigator.deviceMemory && navigator.deviceMemory <= 2) && !(navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2);
   const figuras = new Map(); // de cada persona: su figura, dónde está y sus rasgos
   const hazFigura = (quien, ojos) => {
     const r = azar(quien), h = ojos * r(0.98, 1.13), ancho = r(0.9, 1.16), talle = r(0.44, 0.5);
@@ -93,11 +96,33 @@ window.genteDelCampus = (campus) => {
     pieza(0, base, cab, cab * 1.14, piel, 0.26);
     if (gorro) { pieza(0, base + cab * 0.86, cab * 1.34, 0.032, ropa); pieza(0, base + cab * 0.86 + 0.026, cab * 0.98, cab * 0.42, ropa, 0.4, 0); }
     else if (!calva) pieza(0, base + cab * 0.72, cab * 1.1, cab * 0.5, pelo, 0.4, 0);
-    // Los ojos, dos puntos oscuros por delante de la cara
+    // Los ojos, dos puntos oscuros por delante de la cara. Parpadean de vez en cuando, cada figura a su ritmo: un párpado del color de la piel tapa
+    // los ojos un instante, sin animación, que es lo que menos cuesta (medido; no con movimiento reducido ni en equipos justos)
     const ojo = Math.max(2, Math.round(h * 0.02));
-    for (const lado of [-1, 1]) plano(Math.round(lado * cab * 0.22 * h - ojo / 2), -Math.round((base + cab * 0.5) * h) - ojo, ojo, ojo, 2, TRAZO);
-    return { e, cara, ojos, h, r };
+    for (const lado of [-1, 1]) {
+      const o = document.createElement('i'), p = document.createElement('b');
+      o.className = 'ojo-figura'; o.style.cssText = `width:${ojo}px;height:${ojo}px;transform:translate3d(${Math.round(lado * cab * 0.22 * h - ojo / 2)}px, ${-Math.round((base + cab * 0.5) * h) - ojo}px, 2px)`;
+      p.style.background = TRAZO; o.append(p); cara.append(o);
+      if (PARPADEA) { const v = document.createElement('i'); v.className = 'parpado'; v.style.cssText = `width:${ojo + 2}px;height:${ojo + 2}px;background:${piel};transform:translate3d(${Math.round(lado * cab * 0.22 * h - ojo / 2) - 1}px, ${-Math.round((base + cab * 0.5) * h) - ojo - 1}px, 3px)`; cara.append(v); }
+    }
+
+    // La sonrisa: un arco hecho con cinco trazos lisos en escalera, más altos hacia las comisuras
+    const boca = Math.round(cab * 0.4 * h), grueso = Math.max(2, Math.round(h * 0.011)), yb = -Math.round((base + cab * 0.27) * h);
+    const tramos = [[-0.5, 0.18, 2], [-0.36, 0.2, 1], [-0.2, 0.4, 0], [0.16, 0.2, 1], [0.32, 0.18, 2]];
+    for (const [desde, largo, sube] of tramos) plano(Math.round(desde * boca), yb - grueso - Math.round(sube * grueso * 0.8), Math.max(2, Math.round(largo * boca)), grueso, 2, TRAZO);
+    return { e, cara, ojos, h, r, parpadeo: performance.now() + r(1000, 6000) };
   };
+  // Un solo reloj para todas: a quien le toca, cierra los ojos un instante; entre parpadeo y parpadeo no hay nada en marcha
+  if (PARPADEA) setInterval(() => {
+    if (document.hidden) return;
+    const ahora = performance.now();
+    for (const f of figuras.values()) {
+      if (ahora < f.parpadeo) continue;
+      f.parpadeo = ahora + 4000 + Math.random() * 5000;
+      if (f.e.classList.contains('oculto')) continue;
+      f.e.classList.add('parpadeo'); setTimeout(() => f.e.classList.remove('parpadeo'), 200);
+    }
+  }, 300);
   // ───── La nubecilla: quien llega a un sitio o se va de él aparece o desaparece dentro de una nube que se hincha y se
   // desvanece en medio segundo; dentro del mismo sitio, en cambio, se desliza hasta su nuevo sitio. Sin animaciones si
   // quien mira las ha pedido reducidas. Son unos pocos círculos lisos que duran lo que la animación ─────

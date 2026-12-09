@@ -74,6 +74,24 @@ programa en algún sitio que reciba dónde está cada uno y se lo diga a los dem
 - Solo se aceptan peticiones que vienen del campus publicado (cabecera `Origin`) o de un servidor local en el puerto
   8377, para probar. Hay un tope de 400 personas apuntadas y de 16 devueltas por sitio.
 
+### Caras que sonríen y parpadean (1.23.1)
+
+Se pidió que las figuras tuvieran «caras simpáticas, con sonrisas», porque «parecen muy robóticas». La sonrisa son cinco
+trazos lisos en escalera, más altos hacia las comisuras: piezas de pocos píxeles que no gastan memoria. Unas mejillas
+sonrosadas se propusieron y no convencieron.
+
+Los ojos parpadean de vez en cuando, cada figura a su ritmo (cada 4 a 9 segundos): un único reloj para todas pone un
+instante, 0,2 s, un párpado del color de la piel delante de los ojos. Se midió en Chromium con el procesador frenado a
+la sexta parte, con cinco figuras a la vista y la cámara quieta (fotogramas por segundo, tres medidas de 5 s, dos veces):
+
+- sin parpadeo, 60;
+- encogiendo los ojos con una animación de CSS siempre en marcha, unos 51 (se descartó);
+- con el párpado que aparece y desaparece, sin animación, unos 55 (se aplica, menos a menudo que en la medida).
+
+Cualquier cambio dentro de la escena en 3D obliga a recomponerla, por pequeño que sea: por eso se parpadea poco y no se
+parpadea si quien mira ha pedido movimiento reducido, en el modo de reserva (`?seguro`) ni en un equipo que dice tener
+2 GB de memoria o menos o dos núcleos o menos.
+
 ## Alternativas descartadas
 
 - **Un servicio de terceros de tiempo real**: mete a otro en la página y le da las direcciones de quien visita.

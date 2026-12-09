@@ -437,6 +437,10 @@ main:has(#plaza:not([hidden])) #pista { top: calc(var(--cab, 90px) + 64px); bott
 .figura.nueva, .figura.nueva .cara-figura { transition: none; }
 .cara-figura { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; transition: transform .35s ease-out; }
 .figura i { position: absolute; left: 0; top: 0; display: block; transform-origin: 0 0; }
+/* Los ojos parpadean de vez en cuando, cada figura a su ritmo (gente.js): un párpado del color de la piel los tapa un instante */
+.figura .ojo-figura b { position: absolute; inset: 0; display: block; }
+.figura .parpado { visibility: hidden; }
+.figura.parpadeo .parpado { visibility: visible; }
 /* Quien llega o se va: la nubecilla se hincha y se desvanece, y la figura aparece dentro de ella o se apaga (gente.js) */
 .figura .nube { position: absolute; display: block; border-radius: 50%; opacity: 0; pointer-events: none; animation: nube-gente .6s ease-out both; }
 @keyframes nube-gente { 0% { opacity: 1; transform: translateZ(6px) scale(.15); } 55% { opacity: .95; } 100% { opacity: 0; transform: translateZ(6px) scale(1.25); } }
