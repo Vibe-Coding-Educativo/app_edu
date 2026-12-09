@@ -200,30 +200,27 @@ main { position: fixed; inset: 0; }
   background: repeating-linear-gradient(90deg, var(--color) 0 16px, #fffdf4 16px 32px); }
 
 /* ───── La plaza de la entrada: el campus al fondo, a los lados de la avenida, y en medio un poste con un cartel por calle ───── */
-#plaza { background: radial-gradient(ellipse 16% 9% at 22% 16%, #fffc 0 60%, #fff0), radial-gradient(ellipse 12% 7% at 30% 19%, #fffc 0 60%, #fff0), radial-gradient(ellipse 15% 8% at 78% 12%, #fffc 0 60%, #fff0), linear-gradient(var(--cielo-a) 0, var(--cielo-b) 42%, var(--hierba) 42%); }
-@media (prefers-color-scheme: dark) { #plaza { background: radial-gradient(circle 26px at 80% 14%, #fdf6d8 0 96%, #fdf6d800), linear-gradient(var(--cielo-a) 0, var(--cielo-b) 42%, var(--hierba) 42%); } }
-#plaza .vista { position: absolute; inset: 0; transform-origin: 50% 60%; transition: transform .9s cubic-bezier(.45, .05, .25, 1); }
-#plaza.va-recto .vista { transform: scale(1.7) translateY(6%); }
-#plaza.va-izq .vista { transform: translateX(34%) scale(1.5); }
-#plaza.va-der .vista { transform: translateX(-34%) scale(1.5); }
-#plaza.llega .vista { transform: scale(1.25); transition: none; }
-#plaza > .vista > * { position: absolute; }
-.horizonte { left: 0; right: 0; bottom: 58%; height: min(17%, 15vw); display: flex; justify-content: space-between; gap: 14%; padding: 0 1%; }
-.bloques { flex: 1; display: flex; align-items: flex-end; gap: 1.2%; }
-.bloques i { flex: 1; height: var(--h); border: 3px solid #1d2b4a; border-top: 9px solid var(--color); border-bottom: 0;
-  background: repeating-linear-gradient(90deg, #0000 0 18%, color-mix(in srgb, var(--cristal-a), var(--cristal-b)) 18% 36%) 0 20% / 100% 22% repeat-y, color-mix(in srgb, var(--color) 34%, var(--muro-base)); }
-.seto { left: -2%; right: -2%; bottom: 56.5%; height: 3.5%; border-radius: 12px 12px 0 0; background: var(--seto); clip-path: polygon(0 0, 43% 0, 43% 100%, 57% 100%, 57% 0, 100% 0, 100% 100%, 0 100%); }
-.avenida { left: 50%; bottom: 30%; width: 60%; height: 28%; transform: translateX(-50%); background: var(--camino-a); clip-path: polygon(44% 0, 56% 0, 100% 100%, 0 100%); }
-.explanada { left: -12%; right: -12%; top: 63%; height: 70%; border: 8px solid var(--bordillo); border-radius: 50%; background: var(--camino-b); }
-.decor { pointer-events: none; }
-.decor svg { display: block; width: 100%; height: 100%; overflow: visible; }
-.decor.d1 { left: 3%; bottom: 44%; height: 22%; aspect-ratio: 200 / 360; } .decor.d2 { left: 12%; bottom: 40%; height: 26%; aspect-ratio: 220 / 360; }
-.decor.d3 { right: 4%; bottom: 43%; height: 24%; aspect-ratio: 220 / 360; } .decor.d4 { right: 15%; bottom: 41%; height: 21%; aspect-ratio: 200 / 360; }
-.decor.d5 { left: 25%; bottom: 33%; height: 30%; aspect-ratio: 80 / 360; } .decor.d6 { right: 25%; bottom: 33%; height: 30%; aspect-ratio: 80 / 360; }
-.decor.d7 { left: 4%; bottom: 13%; height: 11%; aspect-ratio: 240 / 110; } .decor.d8 { right: 4%; bottom: 13%; height: 11%; aspect-ratio: 240 / 110; }
-.decor.d9 { left: 1%; bottom: 3%; height: 17%; aspect-ratio: 120 / 220; } .decor.d10 { right: 1%; bottom: 3%; height: 17%; aspect-ratio: 120 / 220; }
+#plaza { perspective: 700px; --ojo: 700px; touch-action: none; cursor: grab;
+  background: radial-gradient(ellipse 16% 9% at 22% 20%, #fffc 0 60%, #fff0), radial-gradient(ellipse 12% 7% at 30% 23%, #fffc 0 60%, #fff0), radial-gradient(ellipse 15% 8% at 76% 14%, #fffc 0 60%, #fff0), linear-gradient(var(--cielo-a) 0, var(--cielo-b) 50%, var(--hierba) 50%); }
+@media (prefers-color-scheme: dark) { #plaza { background: radial-gradient(circle 26px at 78% 16%, #fdf6d8 0 96%, #fdf6d800), linear-gradient(var(--cielo-a) 0, var(--cielo-b) 50%, var(--hierba) 50%); } }
+/* Todo lo grande, de un solo color: el terreno, la plaza, los caminos, el seto y el muro de cada cara de los edificios */
+.terreno-plaza { width: 600px; height: 600px; left: -300px; top: -300px; background: var(--hierba); }
+.pl-suelo { background: var(--camino-b); } .pl-bordillo { background: var(--bordillo); } .pl-camino { background: var(--camino-a); }
+.pl-seto { background: var(--seto); border-radius: 14px 14px 0 0; }
+.pl-cara { backface-visibility: hidden; -webkit-backface-visibility: hidden; background: #1d2b4a; transform-style: preserve-3d; --tono: color-mix(in srgb, var(--color) 34%, var(--muro-base)); }
+.pl-cara::before { content: ''; position: absolute; inset: 3px; background: var(--tono); transform: translateZ(1px); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.pl-cara::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 7%; background: var(--color); transform: translateZ(2px); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.pl-cara .ventanas { position: absolute; left: 12%; right: 12%; top: 16%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 9% 14%; transform: translateZ(3px); transform-style: preserve-3d; }
+.pl-cara .ventanas i { position: relative; aspect-ratio: 3 / 4; background: #fffdf4; transform: translateZ(1px); transform-style: preserve-3d; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.pl-cara .ventanas i::before { content: ''; position: absolute; inset: 5px; background: color-mix(in srgb, var(--cristal-a), var(--cristal-b)); transform: translateZ(1px); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.pl-arco { backface-visibility: hidden; -webkit-backface-visibility: hidden; transform-style: preserve-3d; }
+.pl-arco i { position: absolute; top: 14%; bottom: 0; width: 9%; background: #1d2b4a; transform: translateZ(1px); }
+.pl-arco i::before { content: ''; position: absolute; inset: 3px 3px 0; background: #b9ad93; transform: translateZ(1px); }
+.pl-arco i:first-child { left: 0; } .pl-arco i:nth-child(2) { right: 0; }
+.pl-arco b { position: absolute; left: 0; right: 0; top: 0; height: 18%; display: grid; place-items: center; padding: 0 4%; border: 4px solid #1d2b4a; border-radius: 8px; background: #2f9e62; color: #fff; font-size: 34px; line-height: 1.1; text-align: center; transform: translateZ(2px); }
+.ancla-poste { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; }
 /* El poste: un palo con el cartel de todo el campus arriba y, debajo, los niveles en flechas que apuntan a su calle */
-.poste { left: 50%; bottom: 6%; transform: translateX(-50%); width: min(600px, 94%); max-height: calc(100% - var(--cab, 90px) - 6% - 14px); display: flex; flex-direction: column; align-items: stretch; gap: clamp(6px, 1.4vh, 12px);
+.poste { position: absolute; left: 0; bottom: 0; transform: translateX(-50%); width: var(--pw, 600px); max-height: var(--ph, 600px); display: flex; backface-visibility: hidden; -webkit-backface-visibility: hidden; flex-direction: column; align-items: stretch; gap: clamp(6px, 1.4vh, 12px);
   --fs: clamp(.74rem, 2.05vh, 1.02rem); filter: drop-shadow(0 4px 0 #1d2b4a40); }
 .poste .palo { position: absolute; left: calc(50% - 9px); top: 12px; bottom: 0; width: 18px; border: 3px solid #1d2b4a; border-bottom: 0; background: #8a5a36; }
 .poste .base { position: relative; align-self: center; width: 64px; height: clamp(34px, 11vh, 110px); }
@@ -242,9 +239,9 @@ main { position: fixed; inset: 0; }
 .tabla.todo b { justify-content: center; } .tabla.todo .flecha { width: 1.1em; height: 1.1em; flex: none; } .tabla.todo .flecha svg { width: 100%; height: 100%; stroke-width: 3; }
 .tabla:hover > span, .tabla:focus-visible > span { background: #ffe08a; }
 .tabla:focus-visible { outline: none; }
-/* En una pantalla estrecha el poste ocupa todo el ancho: lo que quedaría detrás de los carteles (bancos y farolas) no se pone */
-@media (max-width: 900px) { .decor.d7, .decor.d8 { display: none; } }
-@media (max-width: 640px) { .decor.d5, .decor.d6 { display: none; } .tablas { column-gap: 26px; } }
+.poste.espalda { transform: translateX(-50%) translateZ(-2px) rotateY(180deg); }
+/* En una pantalla estrecha, un poco menos de hueco entre las dos columnas de carteles */
+@media (max-width: 640px) { .tablas { column-gap: 26px; } }
 
 /* ───── El mobiliario ───── */
 .mueble, .de-pie { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; pointer-events: none; }
@@ -304,8 +301,9 @@ main { position: fixed; inset: 0; }
 
 #pista { position: absolute; left: 50%; bottom: calc(var(--pie, 70px) + 12px); z-index: 2; transform: translateX(-50%); width: max-content; max-width: calc(100% - 24px); margin: 0; padding: 9px 16px; border-radius: 22px; background: #1d2b4aee; color: #fff; font-size: .92rem; text-align: center; cursor: pointer; transition: opacity .6s; }
 #pista.fuera { opacity: 0; }
-/* En la plaza no hay fila de abajo: el aviso va al borde, debajo de los carteles del poste */
-main:has(#plaza:not([hidden])) #pista { bottom: 8px !important; }
+/* En la plaza no hay fila de abajo y el poste ocupa el centro: el aviso va arriba, en el cielo */
+main:has(#plaza:not([hidden])) #pista { top: calc(var(--cab, 90px) + 64px); bottom: auto !important; }
+@media (max-width: 640px) { main:has(#plaza:not([hidden])) #pista { top: calc(var(--cab, 90px) + 10px); } }
 
 /* La fila de abajo: las aulas del pasillo o las paredes del aula */
 #guia { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; display: flex; justify-content: safe center; align-items: center; gap: 8px; padding: 12px clamp(10px, 2vw, 28px); overflow-x: auto; scrollbar-width: none; pointer-events: none; }

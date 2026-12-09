@@ -480,30 +480,141 @@
   // Cada calle es la misma, solo con lo que sirve para su nivel (ADR 0004)
   const COLOR_NIVEL = { Infantil: '#f08a4b', Primaria: '#f2b632', Secundaria: '#58b89a', Bachillerato: '#5aa3dc', FP: '#a48be0', Universidad: '#7b83d9', 'Personas adultas': '#d1568a', Profesorado: '#e8695d' };
   const montaCalle = () => calle.monta(E.map((e) => ({ nombre: e.nombre, sub: apl(e.n), n: e.n, color: e.color })), 'Vibe Coding Educativo', `${nivel ? nivel + ' · ' : ''}${E.length} edificios · ${apl(TOTAL)}`);
-  const vistaPlaza = $('.vista', plazaSec);
+  // La plaza es una escena en perspectiva como la calle: el poste en medio, un seto alrededor y, por las tres salidas
+  // (delante y a los lados), las calles con sus edificios. Quien mira empieza en la entrada, de cara al poste, y puede
+  // andar, girarse y darse la vuelta. Todo lo grande son planos de un solo color (ADR 0004, «La memoria gráfica»)
+  const mundoP = $('.mundo', plazaSec);
+  const pcam = { x: 0, z: 0, giro: 0 }; // dónde está quien mira: «z», lo que ha andado hacia el poste desde la entrada
+  const PL = { D: 700, P: 1100, S: 420, G: 300 }; // distancia al poste, medio lado de la plaza, lado de un edificio y altura de los ojos
+  const juntoP = (g, actual = pcam.giro) => g + 360 * Math.round((actual - g) / 360);
+  const deEspaldasP = () => Math.cos(pcam.giro * Math.PI / 180) < 0;
+  // Lo que queda a la espalda de quien mira no se dibuja: Safari lo pinta al revés encima de lo demás. «sitiosP» guarda dónde está cada pieza
+  let sitiosP = [], carasPoste = [], trasMoverP = 0;
+  const plano = (clase, w, h, t, extra = {}) => { const e = crea('div', { class: 'plano ' + clase, ...extra }); e.style.cssText = `width:${w}px;height:${h}px;transform-origin:0 0;transform:${t}`; return e; };
   const montaPlaza = () => {
-    // Al fondo, los edificios del campus a los dos lados de la avenida, con sus colores
-    const bloques = (lista) => crea('div', { class: 'bloques' }, ...lista.map((e, k) => { const b = crea('i'); b.style.setProperty('--color', e.color); b.style.setProperty('--h', [78, 100, 64, 90, 72, 96, 84][k % 7] + '%'); return b; }));
-    const mitad = Math.ceil(TODO.length / 2);
-    const decor = (nombre, clase) => dibujo('decor ' + nombre + ' ' + clase, MUEBLE[nombre]);
-    const cartel = (n, cuenta, lado) => {
-      const b = crea('button', { type: 'button', class: 'tabla ' + lado }, crea('span', {}, crea('b', {}, n), crea('small', {}, apl(cuenta))));
-      b.style.setProperty('--color', COLOR_NIVEL[n] || '#9ca3af');
-      b.addEventListener('click', () => vaCalle(n, lado));
-      return b;
+    const V = plazaSec.clientWidth || innerWidth, Vh = plazaSec.clientHeight || innerHeight;
+    const G = PL.G = Math.round(Vh * 0.44), { D, P, S } = PL, C = -D; // C: el centro de la plaza, donde está el poste
+    const cab = $('header').getBoundingClientRect().bottom;
+    plazaSec.style.setProperty('--pw', Math.round(Math.min(600, V * 0.94)) + 'px');
+    plazaSec.style.setProperty('--ph', Math.round(Vh - cab - Vh * 0.06 - 14) + 'px');
+    const suelo = (clase, x0, z0, w, d, y = G) => plano(clase, w, d, `translate3d(${x0}px, ${y}px, ${z0}px) rotateX(90deg)`);
+    const piezas = []; sitiosP = [];
+    const en = (e, x, z) => { sitiosP.push({ e, x, z }); return e; };
+    // El terreno, la plaza (con su bordillo) y las cuatro salidas: la avenida, las dos calles de los lados y la entrada
+    const terreno = crea('div', { class: 'plano terreno-plaza' }); terreno.style.transform = `translate3d(0, ${G + 3}px, ${C}px) rotateX(90deg) scale(44)`;
+    const A = 260, L = 3200;
+    // El suelo va en baldosas: así lo que queda detrás de quien mira se puede quitar (Safari no pinta bien un plano que pasa por detrás)
+    const baldosas = (clase, x0, z0, w, d, y) => {
+      const nx = Math.ceil(w / 450), nz = Math.ceil(d / 450), bw = w / nx, bd = d / nz;
+      for (let i = 0; i < nx; i++) for (let k = 0; k < nz; k++) piezas.push(en(suelo(clase, Math.round(x0 + i * bw), Math.round(z0 + k * bd), Math.ceil(bw) + 1, Math.ceil(bd) + 1, y), x0 + (i + 0.5) * bw, z0 + (k + 0.5) * bd));
     };
+    piezas.push(terreno);
+    for (const [x0, z0, w, d] of [[-P - 24, C - P - 24, 2 * P + 48, 24], [-P - 24, C + P, 2 * P + 48, 24], [-P - 24, C - P, 24, 2 * P], [P, C - P, 24, 2 * P]]) baldosas('pl-bordillo', x0, z0, w, d);
+    baldosas('pl-suelo', -P, C - P, 2 * P, 2 * P);
+    baldosas('pl-camino', -A, C - P - L, 2 * A, L); baldosas('pl-camino', -P - L, C - A, L, 2 * A); baldosas('pl-camino', P, C - A, L, 2 * A); baldosas('pl-camino', -A, C + P, 2 * A, L);
+    // El seto alrededor, con un hueco en cada salida
+    const h = Math.round(G * 0.22);
+    const seto = (x0, z0, largo, giro) => en(plano('pl-seto', largo, h, `translate3d(${x0}px, ${G - h}px, ${z0}px) rotateY(${giro}deg)`), giro ? x0 : x0 + largo / 2, giro ? z0 - largo / 2 : z0);
+    for (const lado of [-1, 1]) {
+      piezas.push(seto(lado < 0 ? -P : A, C - P, P - A, 0), seto(lado < 0 ? -P : A, C + P, P - A, 0)); // delante y detrás
+      piezas.push(seto(lado * P, C + P, P - A, 90), seto(lado * P, C - A, P - A, 90)); // los lados
+    }
+    // Los edificios del campus a lo largo de las tres calles, con los colores de sus temas
+    const H = Math.round(G * 2.5), sitios = [];
+    for (const k of [0, 1, 2]) for (const lado of [-1, 1]) sitios.push([lado * (A + 40 + S / 2), C - P - 120 - S / 2 - k * (S + 120)]);
+    for (const k of [0, 1]) for (const lado of [-1, 1]) for (const lad2 of [-1, 1]) sitios.push([lad2 * (P + 120 + S / 2 + k * (S + 120)), C + lado * (A + 40 + S / 2)]);
+    sitios.forEach(([cx, cz], i) => {
+      const color = TODO[i % TODO.length].color, y = G - H;
+      const ventanas = () => crea('div', { class: 'ventanas' }, ...Array.from({ length: 9 }, () => crea('i')));
+      for (const [giro, x0, z0] of [[0, cx - S / 2, cz + S / 2], [90, cx + S / 2, cz + S / 2], [180, cx + S / 2, cz - S / 2], [270, cx - S / 2, cz - S / 2]]) {
+        const cara = plano('pl-cara', S, H, `translate3d(${x0}px, ${y}px, ${z0}px) rotateY(${giro}deg)`);
+        cara.style.setProperty('--color', color); cara.append(ventanas()); piezas.push(en(cara, cx, cz));
+      }
+    });
+    // Árboles, farolas, bancos y macetas, de pie en el suelo y de cara a quien entra
+    const dePie = (nombre, x, z, alto, giro = 0, cruzado = false) => {
+      const [vw, vh] = MUEBLE[nombre].match(/viewBox="0 0 (\d+) (\d+)"/).slice(1).map(Number), w = alto * vw / vh;
+      const g = en(crea('div', { class: 'adorno de-pie' }), x, z); g.style.transform = `translate3d(${x}px, ${G}px, ${z}px) rotateY(${giro}deg)`;
+      for (const r of cruzado ? [0, 90] : [0]) { const e = dibujo('hoja-plana', MUEBLE[nombre]); e.style.cssText = `width:${w}px;height:${alto}px;left:${-w / 2}px;top:${-alto}px;transform:rotateY(${r}deg)`; g.append(e); }
+      return g;
+    };
+    for (const lx of [-1, 1]) {
+      piezas.push(dePie(lx < 0 ? 'abeto' : 'arbol', lx * (P - 170), C - P + 170, G * 1.5, 0, true), dePie(lx < 0 ? 'arbol' : 'abeto', lx * (P - 170), C + P - 260, G * 1.4, 0, true),
+        dePie('arbol', lx * (A + 150), C - P - 60, G * 1.3, 0, true),
+        dePie('farola', lx * 480, C + 360, G * 1.3, 0, true), dePie('farola', lx * 480, C - 420, G * 1.3, 0, true),
+        dePie(lx < 0 ? 'arbol' : 'abeto', lx * (A + 120), C + P + 500, G * 1.4, 0, true), dePie(lx < 0 ? 'abeto' : 'arbol', lx * (A + 140), C + P + 1100, G * 1.4, 0, true),
+        dePie('banco', lx * (P - 70), C - 480, G * 0.32, -90 * lx), dePie('banco', lx * (P - 70), C + 480, G * 0.32, -90 * lx),
+        dePie(lx < 0 ? 'planta2' : 'planta', lx * (A + 70), C + P - 60, G * 0.5));
+    }
+    // La entrada, detrás de donde se empieza: un arco con el nombre del campus, que se ve al darse la vuelta
+    const arco = crea('div', { class: 'plano pl-arco' }, crea('i'), crea('i'), crea('b', {}, 'Campus de Vibe Coding Educativo'));
+    const ha = Math.round(G * 1.45);
+    arco.style.cssText = `width:${2 * A + 120}px;height:${ha}px;transform-origin:0 0;transform:translate3d(${A + 60}px, ${G - ha}px, ${C + P + 450}px) rotateY(180deg)`;
+    piezas.push(en(arco, 0, C + P + 450));
+    // El poste, en medio: por delante, los carteles; por detrás, los mismos, para leerlos desde el otro lado
     const niveles = NIVELES.map((n) => [n, Object.values(REC).filter((r) => r.niveles.includes(n)).length]).filter(([, k]) => k);
-    const todo = crea('button', { type: 'button', class: 'tabla todo' }, crea('span', {},
-      crea('b', {}, dibujo('flecha', '<svg viewBox="0 0 24 24"><path d="M12 20V5M5 11l7-7 7 7"/></svg>'), 'Todo el campus'), crea('small', {}, `${TODO.length} edificios · ${apl(Object.keys(REC).length)}`)));
-    todo.addEventListener('click', () => vaCalle('', 'recto'));
-    const poste = crea('nav', { class: 'poste', 'aria-label': 'Calles del campus' }, crea('i', { class: 'palo' }), todo,
-      crea('div', { class: 'tablas' }, ...niveles.map(([n, k], i) => cartel(n, k, i % 2 ? 'der' : 'izq'))), crea('i', { class: 'base' }));
-    vistaPlaza.replaceChildren(
-      crea('div', { class: 'horizonte' }, bloques(TODO.slice(0, mitad)), bloques(TODO.slice(mitad))), crea('div', { class: 'seto' }),
-      crea('div', { class: 'avenida' }), crea('div', { class: 'explanada' }),
-      decor('abeto', 'd1'), decor('arbol', 'd2'), decor('arbol', 'd3'), decor('abeto', 'd4'), decor('farola', 'd5'), decor('farola', 'd6'), decor('banco', 'd7'), decor('banco', 'd8'), decor('planta2', 'd9'), decor('planta', 'd10'),
-      poste);
+    const cara = (detras) => {
+      const cartel = (n, cuenta, lado) => {
+        // Visto desde detrás, lo que está a la izquierda queda a la derecha: el cartel apunta al otro lado
+        const visto = detras ? (lado === 'izq' ? 'der' : 'izq') : lado;
+        const b = crea('button', { type: 'button', class: 'tabla ' + visto }, crea('span', {}, crea('b', {}, n), crea('small', {}, apl(cuenta))));
+        b.style.setProperty('--color', COLOR_NIVEL[n] || '#9ca3af');
+        b.addEventListener('click', () => vaCalle(n, lado));
+        return b;
+      };
+      const todo = crea('button', { type: 'button', class: 'tabla todo' }, crea('span', {},
+        crea('b', {}, dibujo('flecha', '<svg viewBox="0 0 24 24"><path d="M12 20V5M5 11l7-7 7 7"/></svg>'), 'Todo el campus'), crea('small', {}, `${TODO.length} edificios · ${apl(Object.keys(REC).length)}`)));
+      todo.addEventListener('click', () => vaCalle('', 'recto'));
+      // Por detrás, el orden de las columnas se invierte, para que cada nivel siga apuntando a su calle
+      const filas = [];
+      for (let k = 0; k < niveles.length; k += 2) { const par = niveles.slice(k, k + 2).map(([n, c], m) => cartel(n, c, m ? 'der' : 'izq')); filas.push(...(detras ? par.reverse() : par)); }
+      const nav = crea('nav', { class: 'poste' + (detras ? ' espalda' : ''), 'aria-label': 'Calles del campus' }, crea('i', { class: 'palo' }), todo, crea('div', { class: 'tablas' }, ...filas), crea('i', { class: 'base' }));
+      if (detras) { nav.setAttribute('aria-hidden', 'true'); for (const b of nav.querySelectorAll('button')) b.tabIndex = -1; }
+      return nav;
+    };
+    carasPoste = [cara(false), cara(true)];
+    const ancla = crea('div', { class: 'ancla-poste' }, ...carasPoste); ancla.style.transform = `translate3d(0px, ${G}px, ${C}px)`;
+    piezas.push(ancla);
+    mundoP.replaceChildren(...piezas);
+    pintaP('suelta');
   };
+  // Quien mira: la escena se mueve y gira al revés. No se sale de la plaza ni se atraviesa el poste
+  const acotaP = () => {
+    const { D, P } = PL, m = 140;
+    pcam.x = Math.max(-P + m, Math.min(P - m, pcam.x));
+    let wz = -pcam.z; wz = Math.max(-D - P + m, Math.min(-D + P - m, wz));
+    const dx = pcam.x, dz = wz + D, d = Math.hypot(dx, dz), R = 340;
+    if (d < R) { const k = d ? R / d : 1; pcam.x = d ? dx * k : 0; wz = -D + (d ? dz * k : R); }
+    pcam.z = -wz;
+  };
+  // Qué se ve desde un sitio: lo que no queda detrás de quien mira, y del poste, la cara que tiene delante
+  const vistoDesde = (cam) => {
+    const g = cam.giro * Math.PI / 180, fx = Math.sin(g), fz = -Math.cos(g), cx = cam.x, cz = -cam.z;
+    const ve = (x, z) => (x - cx) * fx + (z - cz) * fz > -60;
+    return { piezas: sitiosP.map((p) => ve(p.x, p.z)), delante: cz > -PL.D, poste: ve(0, -PL.D) };
+  };
+  let vistoAntes = null;
+  const aplicaVisto = (v, w = v) => {
+    sitiosP.forEach((p, i) => p.e.classList.toggle('oculto', !v.piezas[i] && !w.piezas[i]));
+    const poste = v.poste || w.poste;
+    carasPoste[0]?.classList.toggle('oculto', !poste || (!v.delante && !w.delante)); carasPoste[1]?.classList.toggle('oculto', !poste || (v.delante && w.delante));
+  };
+  const pintaP = (modo) => {
+    mundoP.classList.toggle('anda', modo === 'anda'); mundoP.classList.toggle('suelta', modo === 'suelta');
+    // Mientras la escena se mueve se ve lo que se veía antes y lo que se verá después; al acabar, solo lo de ahora
+    const ahora = vistoDesde(pcam);
+    clearTimeout(trasMoverP);
+    if (modo === 'suelta' || quieto || !vistoAntes) aplicaVisto(ahora);
+    else { aplicaVisto(vistoAntes, ahora); trasMoverP = setTimeout(() => aplicaVisto(ahora), modo === 'anda' ? 320 : 1000); }
+    vistoAntes = ahora;
+    mundoP.style.transform = `translateZ(0px) rotateY(${pcam.giro}deg) translate3d(${-pcam.x}px, 0px, ${pcam.z}px)`;
+    if (plaza) ponVuelta();
+  };
+  const andaP = (paso, modo = 'anda') => {
+    const g = pcam.giro * Math.PI / 180;
+    pcam.x += paso * Math.sin(g); pcam.z += paso * Math.cos(g); acotaP(); pintaP(modo);
+  };
+  const llevaP = (destino, ms) => { if ('giro' in destino) destino.giro = juntoP(destino.giro); Object.assign(pcam, destino); pintaP(); return espera(ms); };
   let plaza = true; // en la plaza de la entrada, antes de elegir calle
   // Ir a una calle: la de todo el campus («») o la de un nivel. Antes se vacía la calle anterior y se dejan pasar un par de
   // fotogramas, para que el navegador suelte su memoria gráfica (ADR 0004, 1.15.2)
@@ -522,9 +633,15 @@
   const vaCalle = async (n, lado) => {
     if (ocupado) return;
     ocupado = true; ocultaPista();
-    if (!quieto) { plazaSec.classList.add('va-' + lado); await espera(650); plazaSec.classList.add('fuera'); await espera(300); }
+    if (!quieto) {
+      // Al lado del poste, de cara a su calle, y luego hacia ella hasta salir de la plaza
+      const g = { izq: -90, der: 90, recto: 0 }[lado], s = lado === 'izq' ? -1 : 1;
+      await llevaP(lado === 'recto' ? { x: 420, z: PL.D, giro: g } : { x: s * 420, z: PL.D, giro: g }, 950);
+      plazaSec.classList.add('fuera');
+      await llevaP(lado === 'recto' ? { z: PL.D + 900 } : { x: s * 1300 }, 450);
+    }
     await entraCalle(n);
-    plazaSec.classList.remove('va-recto', 'va-izq', 'va-der', 'fuera');
+    plazaSec.classList.remove('fuera');
     if (!quieto) { calle.seccion.classList.add('fuera'); await cuadro(); calle.seccion.classList.remove('fuera'); }
     diPista('campus', tactil ? 'Toca un cartel para entrar en su edificio. Para avanzar por la calle, desliza el dedo hacia abajo' : 'Pulsa un cartel para entrar en su edificio. Para avanzar por la calle, usa la rueda del ratón');
   };
@@ -536,7 +653,8 @@
     if (animado) { corredor().seccion.classList.add('fuera'); await espera(380); corredor().seccion.classList.remove('fuera'); }
     plaza = true; edificio = null; dentro = null; nivel = ''; filtra();
     calle.vacia(); pas.vacia();
-    muestraEscena(plazaSec); ponTitulo(); guiaCorredor();
+    Object.assign(pcam, { x: 0, z: 0, giro: 0 });
+    muestraEscena(plazaSec); pintaP('suelta'); ponTitulo(); guiaCorredor();
     if (!deDireccion) ponDireccion();
     if (animado) { plazaSec.classList.add('llega'); await cuadro(); plazaSec.classList.remove('llega'); await espera(400); }
     ocupado = false;
@@ -546,11 +664,16 @@
   // El botón de darse la vuelta, en la calle y en los pasillos
   const botonVuelta = $('#vuelta');
   const ponVuelta = () => {
+    if (plaza) { botonVuelta.hidden = false; botonVuelta.querySelector('span').textContent = deEspaldasP() ? 'Mirar al poste' : 'Dar la vuelta'; return; }
     const c = corredor();
-    botonVuelta.hidden = plaza || !!dentro || seguro || c.aerea;
+    botonVuelta.hidden = !!dentro || seguro || c.aerea;
     botonVuelta.querySelector('span').textContent = c.espaldas ? 'Mirar al fondo' : edificio ? 'Mirar a la salida' : 'Mirar a la plaza';
   };
-  botonVuelta.addEventListener('click', () => corredor().daLaVuelta());
+  botonVuelta.addEventListener('click', () => {
+    if (!plaza) { corredor().daLaVuelta(); return; }
+    if (ocupado) return;
+    ocultaPista(); llevaP({ giro: deEspaldasP() ? 0 : 180 }, 900);
+  });
   botonLejos.addEventListener('click', async () => {
     if (ocupado) return;
     if (calle.aerea) await calle.baja(); else { await calle.sube(); diPista('lejos', tactil ? 'Toca un edificio para bajar hasta su puerta' : 'Pulsa un edificio para bajar hasta su puerta'); }
@@ -914,13 +1037,34 @@
       else { const [ox, oy] = centroA(); acerca(cerca.s * Math.exp(-rueda(e) * (e.ctrlKey ? 0.01 : 0.0022)), e.clientX - ox, e.clientY - oy, 'anda'); }
     }, { passive: false });
   }
+  {
+    let a = null;
+    plazaSec.addEventListener('pointerdown', (e) => { if (e.button || ocupado) return; a = { x: e.clientX, y: e.clientY, id: e.pointerId, giro: pcam.giro, px: pcam.x, pz: pcam.z, mov: false }; });
+    plazaSec.addEventListener('pointermove', (e) => {
+      if (!a || e.pointerId !== a.id) return;
+      const dx = e.clientX - a.x, dy = e.clientY - a.y;
+      if (!a.mov) { if (Math.hypot(dx, dy) < 9) return; a.mov = true; plazaSec.setPointerCapture(a.id); ocultaPista(); }
+      pcam.giro = a.giro - dx / plazaSec.clientWidth * 200;
+      const g = pcam.giro * Math.PI / 180;
+      pcam.x = a.px + dy * 2.4 * Math.sin(g); pcam.z = a.pz + dy * 2.4 * Math.cos(g); acotaP(); pintaP('suelta');
+    });
+    const suelta = (e) => { if (!a || e.pointerId !== a.id) return; const mov = a.mov; a = null; if (mov) { tragar = true; setTimeout(() => { tragar = false; }, 80); pintaP('anda'); } };
+    plazaSec.addEventListener('pointerup', suelta); plazaSec.addEventListener('pointercancel', suelta);
+    plazaSec.addEventListener('click', (e) => { if (tragar) { e.stopPropagation(); e.preventDefault(); } }, true);
+    plazaSec.addEventListener('wheel', (e) => { e.preventDefault(); if (ocupado) return; ocultaPista(); andaP((e.deltaMode ? e.deltaY * 33 : e.deltaY) * 0.9); }, { passive: false });
+  }
   $('.zoom .mas').addEventListener('click', () => acerca(cerca.s * 1.6));
   $('.zoom .menos').addEventListener('click', () => acerca(cerca.s / 1.6));
   $('.gira.izq').addEventListener('click', () => mira(cara - 1));
   $('.gira.der').addEventListener('click', () => mira(cara + 1));
   $('#volver').addEventListener('click', () => (dentro ? sal() : edificio ? salEdificio() : ocupado ? null : vuelvePlaza()));
   addEventListener('keydown', (e) => {
-    if (plaza || document.querySelector('dialog[open]') || ocupado || e.ctrlKey || e.metaKey || e.altKey || e.target.matches?.('input')) return;
+    if (document.querySelector('dialog[open]') || ocupado || e.ctrlKey || e.metaKey || e.altKey || e.target.matches?.('input')) return;
+    if (plaza) {
+      if (e.key === 'ArrowUp') andaP(250); else if (e.key === 'ArrowDown') andaP(-250);
+      else if (e.key === 'ArrowLeft') { pcam.giro -= 30; pintaP('anda'); } else if (e.key === 'ArrowRight') { pcam.giro += 30; pintaP('anda'); } else return;
+      e.preventDefault(); return;
+    }
     const c = corredor();
     if (dentro) {
       const de = cerca.s > 1.02, paso = 160 / cerca.s;
@@ -1044,13 +1188,12 @@
   addEventListener('resize', () => {
     clearTimeout(trasMedir);
     trasMedir = setTimeout(() => {
-      if (plaza) return;
+      if (plaza) { montaPlaza(); return; }
       if (dentro) { const k = ((cara % N) + N) % N; montaAula(dentro); mira(Math.min(k, N - 1), 'suelta'); } else { corredor().mide(); corredor().pinta('suelta'); }
     }, 150);
   });
 
-  montaPlaza();
-  muestraEscena(plazaSec); ponTitulo(); guiaCorredor();
+  muestraEscena(plazaSec); montaPlaza(); ponTitulo(); guiaCorredor();
   if (location.hash || location.search) segunDireccion();
-  else diPista('plaza', tactil ? 'Toca un cartel del poste para ir a su calle: la de todo el campus o la de un nivel educativo' : 'Pulsa un cartel del poste para ir a su calle: la de todo el campus o la de un nivel educativo');
+  else diPista('plaza', tactil ? 'Toca un cartel del poste para ir a su calle. Para moverte por la plaza, desliza el dedo' : 'Pulsa un cartel del poste para ir a su calle. Para moverte por la plaza, usa la rueda del ratón o arrastra');
 })();

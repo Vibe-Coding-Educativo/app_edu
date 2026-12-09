@@ -28,6 +28,17 @@ que hay.
   («hacer calles por niveles»); se descartó una calle distinta por nivel, porque 323 de las 389 aplicaciones sirven
   para varios y las calles serían casi iguales. El poste sustituye al desplegable de niveles que había arriba a la
   derecha, que no se veía como un sitio y duplicaría la elección.
+  **1.17.0.** La primera plaza era un dibujo fijo, y Juanjo pidió que se moviera como el resto («algo más realista»).
+  Ahora es una escena en perspectiva como la calle: una plaza cuadrada con seto, el poste en medio, las tres calles
+  (delante, a la izquierda y a la derecha) con edificios de volumen en los colores de los temas y, detrás de donde se
+  empieza, un arco con el nombre del campus. Se anda con la rueda, el dedo o las flechas, se gira arrastrando y se da
+  la vuelta; no se sale de la plaza ni se atraviesa el poste. Al pulsar un cartel se va hasta el poste, se gira hacia
+  la calle de ese cartel y se camina hacia ella. El poste tiene carteles por las dos caras; por detrás, cada nivel
+  apunta al lado contrario, que es donde queda su calle vista desde allí.
+  Lo que queda a la espalda de quien mira (y la cara del poste que no le mira) no se dibuja, y el suelo va en
+  baldosas para poder quitar las de detrás: el WebKit de las pruebas pinta en espejo, encima de lo demás, lo que
+  queda detrás del ojo. Ese WebKit tampoco dibuja el suelo ni de la plaza ni de la calle, y en la calle pinta en
+  espejo la verja de atrás: es anterior a la plaza y sigue sin comprobarse en un Safari de verdad.
 - **El semáforo de privacidad** (ADR 0002) es un punto de color en cada cuadro y un apartado en la ficha, con los
   mismos textos que en la lista. Una aplicación en rojo no tiene enlace, salvo las admitidas tras revisión manual.
 - **Cada sitio tiene su dirección** (`?nivel=primaria#matematicas/numeros/<clave>`), para compartir un edificio, un
