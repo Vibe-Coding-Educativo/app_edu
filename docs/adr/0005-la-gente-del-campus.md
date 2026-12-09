@@ -28,9 +28,18 @@ programa en algún sitio que reciba dónde está cada uno y se lo diga a los dem
   pared se mira (la primera aplicación que cuelga en ella).
 - **Las figuras** (`campus/gente.js`): una por persona, hecha de piezas lisas de un solo color, cada una en su plano y
   con otra oscura detrás que le hace el contorno, para no gastar memoria gráfica (ADR 0004). Miran siempre a quien las
-  ve. Cada una sale distinta (altura, anchura, ropa, piel, pelo, gorro, falda) y siempre igual para todo el mundo: su
-  semilla son las seis primeras cifras del número de su persona. Entre un aviso y el siguiente se deslizan hasta su
-  nuevo sitio. Se dibujan 12 como mucho (8 en una pantalla estrecha).
+  ve. Cada una sale distinta (altura, anchura, ropa, piel, pelo o melena, gorro, falda, manga corta, zapatos) y siempre
+  igual para todo el mundo: su semilla son las seis primeras cifras del número de su persona. Entre un aviso y el
+  siguiente se deslizan hasta su nuevo sitio. Se dibujan 12 como mucho (8 en una pantalla estrecha).
+  **1.20.1.** Juanjo pidió figuras «menos cuadradas y un poquito más reales», si la memoria lo permitía: cabeza ovalada,
+  hombros redondeados, cuello, brazos con mano y zapatos. Las esquinas no se redondean con `border-radius`, que obliga
+  al navegador a pintar cada pieza como imagen, sino con dos rectángulos lisos cruzados por pieza (uno más estrecho y
+  otro más bajo), con el contorno igual por detrás: el borde sale escalonado, como en un dibujo de píxeles grandes.
+- **Quien llega a un sitio o se va de él** (1.20.1, lo pidió Juanjo y dejó decidir la forma): aparece o desaparece
+  dentro de una nubecilla, siete círculos blancos que se hinchan y se desvanecen en algo más de medio segundo, mientras
+  la figura se enciende o se apaga. Dentro del mismo sitio no hay nube: se desliza. No hay nube para quien ya estaba
+  cuando llega quien mira, ni cuando lo que falla es el servidor, ni para quien queda a la espalda. Con las
+  animaciones reducidas en el sistema, aparece y desaparece sin más.
 - **Dónde se pone cada figura**: nunca justo donde está su persona, porque todo el mundo empieza en el mismo punto de
   la plaza y de cada calle y quedaría encima de quien mira. En la plaza va a unos pasos (de 560 a 900 píxeles) hacia el
   poste y algo a un lado, para que quien llega vea delante a quien acaba de llegar (1.19.1: con una dirección al azar,
@@ -74,6 +83,10 @@ programa en algún sitio que reciba dónde está cada uno y se lo diga a los dem
   del mismo hosting se resiente durante la saturación (con 50 por segundo respondía igual que siempre).
 - **Memoria gráfica**, con la pantalla del móvil de Juanjo (317 × 566, densidad 3,4) y `cc/tile_memory`, con figuras y
   sin ellas: plaza 7,0 y 7,0 MB (5 figuras); calle 11,4 y 10,9 (5); pasillo 15,7 y 15,2 (3); aula 24,8 y 24,8 (4).
+  **Figuras de la 1.20.1**, con las mismas personas simuladas y medido dos veces: con las esquinas en `border-radius`,
+  plaza 9,4 MB (antes 6,5), calle 17,3 (11,9), pasillo 19,4 (16,2) y aula 28,6 (24,8 a 26,1), y por eso se descartó;
+  con rectángulos cruzados, plaza 6,5, calle 11,9, pasillo 15,2 y aula 24,8, lo mismo que las figuras de cajas o algo
+  menos. Tienen el doble de piezas (unas 45 por figura): no se ha medido lo que cuestan al mover la escena en un móvil.
 - **Probado** con dos navegadores a la vez (Chromium y Firefox): se ven en la plaza, en la calle, en el mismo pasillo
   entrando por calles de distinto nivel y en la misma aula; la figura se mueve cuando la otra persona anda; al pedir
   no ser visto, al cerrar la pestaña o al cambiar de sitio, desaparece en el siguiente aviso. Capturas en Chromium,

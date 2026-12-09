@@ -58,31 +58,74 @@ window.genteDelCampus = (campus) => {
     e.className = 'figura nueva'; e.setAttribute('aria-hidden', 'true'); cara.className = 'cara-figura'; e.append(cara);
     const borde = Math.max(2, Math.round(h * 0.011));
     const plano = (x0, y0, w, t, capa, color) => { const p = document.createElement('i'); p.style.cssText = `width:${w}px;height:${t}px;background:${color};transform:translate3d(${x0}px, ${y0}px, ${capa}px)`; cara.append(p); };
-    // Una pieza: «x», su centro; «y», su borde de abajo sobre el suelo; «w» y «t», ancho y alto; todo en partes de la altura
-    const pieza = (x, y, w, t, color, contorno = true) => {
+    // Una pieza: «x», su centro; «y», su borde de abajo sobre el suelo; «w» y «t», ancho y alto; todo en partes de la altura.
+    // Para que la figura no sea de cajas sin gastar memoria gráfica, las esquinas se cortan con dos rectángulos lisos
+    // cruzados (uno más estrecho y otro más bajo), y con el contorno igual por detrás: «ca» y «cb» son lo que se corta
+    // arriba y abajo, en partes del lado menor (ADR 0005: con border-radius la calle pedía 5 MB más en el móvil)
+    const pieza = (x, y, w, t, color, ca = 0, cb = ca, contorno = true) => {
       const W = Math.max(2, Math.round(w * h)), T = Math.max(2, Math.round(t * h)), x0 = Math.round(x * h - W / 2), y0 = -Math.round(y * h) - T;
-      if (contorno) plano(x0 - borde, y0 - borde, W + 2 * borde, T + 2 * borde, 0, TRAZO);
-      plano(x0, y0, W, T, 1, color);
+      const m = Math.min(W, T), a = Math.round(m * ca), b = Math.round(m * cb), c = Math.max(a, b);
+      const rects = c ? [[x0, y0 + a, W, T - a - b], [x0 + c, y0, W - 2 * c, T]] : [[x0, y0, W, T]];
+      if (contorno) for (const [rx, ry, rw, rt] of rects) plano(rx - borde, ry - borde, rw + 2 * borde, rt + 2 * borde, 0, TRAZO);
+      for (const [rx, ry, rw, rt] of rects) plano(rx, ry, rw, rt, 1, color);
     };
-    const cab = 0.17, tronco = 0.27 * ancho, hombro = talle + 0.3, pierna = falda ? talle * 0.52 : talle, brazo = 0.055;
-    pieza(-0.068 * ancho, 0, 0.1, pierna, falda ? piel : piernas); pieza(0.068 * ancho, 0, 0.1, pierna, falda ? piel : piernas);
-    if (falda) pieza(0, pierna, tronco * 1.16, talle - pierna, piernas);
+    const cab = 0.15, tronco = 0.26 * ancho, hombro = talle + 0.31, pierna = falda ? talle * 0.55 : talle, brazo = 0.052;
+    const ZAPATO = ['#2a2a35', '#5a3a1e', '#7a2f2f', '#e8e8ee'][Math.floor(r(0, 4))];
+    // Piernas y zapatos
     for (const lado of [-1, 1]) {
-      const x = lado * (tronco / 2 + brazo / 2 + 0.012);
-      pieza(x, hombro - 0.25, brazo, 0.05, piel); pieza(x, hombro - 0.2, brazo, manga ? 0.2 : 0.09, ropa); if (!manga) pieza(x, hombro - 0.2, brazo, 0.11, piel, false);
+      pieza(lado * 0.06 * ancho, 0.03, 0.088, pierna - 0.02, falda ? piel : piernas);
+      pieza(lado * 0.068 * ancho, 0, 0.11, 0.045, ZAPATO, 0.35, 0);
     }
-    pieza(0, talle, tronco, 0.3, ropa);
-    if (melena) pieza(0, hombro - 0.03, cab * 1.3, cab + 0.03, pelo);
-    pieza(0, hombro + 0.018, cab, cab, piel);
-    if (!calva) pieza(0, hombro + 0.018 + cab * (gorro ? 0.82 : 0.76), gorro ? cab * 1.3 : cab * 1.08, gorro ? 0.055 : cab * 0.3, gorro ? ropa : pelo);
-    if (gorro) pieza(0, hombro + 0.018 + cab * 0.82 + 0.055, cab * 0.86, 0.05, ropa);
+    if (falda) pieza(0, pierna, tronco * 1.18, talle - pierna + 0.02, piernas, 0, 0.12);
+    // Brazos, colgando junto al cuerpo, con la mano al final
+    for (const lado of [-1, 1]) {
+      const x = lado * (tronco / 2 + brazo / 2 - 0.004);
+      pieza(x, hombro - 0.255, brazo * 0.95, 0.06, piel, 0.3);
+      pieza(x, hombro - (manga ? 0.215 : 0.105), brazo, manga ? 0.215 : 0.105, ropa, 0.3, 0.12);
+      if (!manga) pieza(x, hombro - 0.215, brazo * 0.9, 0.12, piel, 0, 0, false);
+    }
+    // El cuerpo: hombros redondos
+    pieza(0, talle - 0.01, tronco, 0.32, ropa, 0.22, 0.06);
+    pieza(0, hombro - 0.005, cab * 0.42, 0.04, piel, 0, 0, false); // el cuello
+    // La cabeza, ovalada, con el pelo o el gorro
+    const base = hombro + 0.02;
+    if (melena) pieza(0, base - 0.045, cab * 1.34, cab * 1.2, pelo, 0.3, 0.12);
+    pieza(0, base, cab, cab * 1.14, piel, 0.26);
+    if (gorro) { pieza(0, base + cab * 0.86, cab * 1.34, 0.032, ropa); pieza(0, base + cab * 0.86 + 0.026, cab * 0.98, cab * 0.42, ropa, 0.4, 0); }
+    else if (!calva) pieza(0, base + cab * 0.72, cab * 1.1, cab * 0.5, pelo, 0.4, 0);
     // Los ojos, dos puntos oscuros por delante de la cara
-    const ojo = Math.max(2, Math.round(h * 0.022));
-    for (const lado of [-1, 1]) plano(Math.round(lado * cab * 0.24 * h - ojo / 2), -Math.round((hombro + 0.018 + cab * 0.42) * h) - ojo, ojo, ojo, 2, TRAZO);
-    return { e, cara, ojos, r };
+    const ojo = Math.max(2, Math.round(h * 0.02));
+    for (const lado of [-1, 1]) plano(Math.round(lado * cab * 0.22 * h - ojo / 2), -Math.round((base + cab * 0.5) * h) - ojo, ojo, ojo, 2, TRAZO);
+    return { e, cara, ojos, h, r };
   };
-  const quita = (quien) => { figuras.get(quien)?.e.remove(); figuras.delete(quien); };
+  // ───── La nubecilla: quien llega a un sitio o se va de él aparece o desaparece dentro de una nube que se hincha y se
+  // desvanece en medio segundo; dentro del mismo sitio, en cambio, se desliza hasta su nuevo sitio. Sin animaciones si
+  // quien mira las ha pedido reducidas. Son unos pocos círculos lisos que duran lo que la animación ─────
+  const QUIETO = matchMedia('(prefers-reduced-motion: reduce)');
+  const NUBE = 650; // lo que dura, en milisegundos
+  const nube = (f) => {
+    const piezas = [];
+    for (let k = 0; k < 7; k++) {
+      const d = Math.round(f.h * (0.26 + Math.random() * 0.18)), x = (Math.random() - 0.5) * 0.5 * f.h, y = -f.h * (0.1 + Math.random() * 0.85);
+      const b = document.createElement('b');
+      b.className = 'nube';
+      b.style.cssText = `width:${d}px;height:${d}px;left:${Math.round(x - d / 2)}px;top:${Math.round(y - d / 2)}px;background:${k % 2 ? '#dfe6f2' : '#fffdf4'};animation-delay:${Math.round(Math.random() * 110)}ms`;
+      piezas.push(b);
+    }
+    f.cara.append(...piezas);
+    setTimeout(() => { for (const b of piezas) b.remove(); }, NUBE + 150);
+  };
+  // Quitar la figura de alguien: con nube si se ha ido de verdad y se le ve; sin ella si es quien mira el que cambia de sitio
+  const quita = (quien, seVa = false) => {
+    const f = figuras.get(quien);
+    figuras.delete(quien);
+    if (!f) return;
+    if (!seVa || QUIETO.matches || f.e.classList.contains('oculto') || !f.e.isConnected) { f.e.remove(); return; }
+    f.e.classList.remove('llega'); f.e.classList.add('se-va'); nube(f);
+    setTimeout(() => f.e.remove(), NUBE + 150);
+  };
   const vacia = () => { for (const k of [...figuras.keys()]) quita(k); };
+  let llegoYo = true; // quien mira acaba de entrar en el sitio: los que ya estaban no llegan, están
 
   const lee = () => { try { return campus.sitio(); } catch { return null; } };
   // Dónde va la figura de cada persona en la escena en la que se está. Nadie queda justo donde está quien mira:
@@ -127,7 +170,8 @@ window.genteDelCampus = (campus) => {
       const quien = o[0];
       let f = figuras.get(quien);
       if (f && Math.abs(f.ojos - s.ojos) > 2) { quita(quien); f = null; }
-      if (!f) { f = hazFigura(quien, s.ojos); figuras.set(quien, f); }
+      let llega = false;
+      if (!f) { f = hazFigura(quien, s.ojos); figuras.set(quien, f); llega = !llegoYo; }
       if (!coloca(s, o, f)) { quita(quien); continue; }
       vistos.add(quien);
       if (f.e.parentNode !== s.mundo) { f.e.classList.add('nueva'); s.mundo.append(f.e); }
@@ -135,9 +179,12 @@ window.genteDelCampus = (campus) => {
       const mira = `rotateY(${Math.round(f.mira)}deg)`;
       if (f.cara.style.transform !== mira) f.cara.style.transform = mira;
       f.e.classList.toggle('oculto', !f.visto);
+      if (llega && f.visto && !QUIETO.matches) { const g = f; g.e.classList.add('llega'); nube(g); setTimeout(() => g.e.classList.remove('llega'), NUBE + 150); }
       if (f.e.classList.contains('nueva')) requestAnimationFrame(() => requestAnimationFrame(() => f.e.classList.remove('nueva')));
     }
-    for (const k of [...figuras.keys()]) if (!vistos.has(k)) quita(k);
+    // Quien ya no está en el sitio se ha ido (salvo si lo que falla es el servidor: entonces nadie se va, se deja de ver)
+    for (const k of [...figuras.keys()]) if (!vistos.has(k)) quita(k, !fallos && !llegoYo);
+    llegoYo = false;
   };
 
   // ───── Avisar de dónde se está y recibir quién más hay ─────
@@ -166,6 +213,7 @@ window.genteDelCampus = (campus) => {
       clearTimeout(tope);
       if (!r.ok) throw new Error(String(r.status));
       const d = await r.json();
+      if (sitioEnviado !== s.id) llegoYo = true;
       fallos = 0; total = Number(d.n) || 0; otros = Array.isArray(d.o) ? d.o : []; sitioEnviado = s.id;
       espera = Math.max(1.5, Math.min(60, Number(d.r) || 5));
     } catch {
