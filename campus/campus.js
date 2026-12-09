@@ -288,7 +288,26 @@
       await c.alSalir();
       salida?.classList.remove('abierta');
     };
+    // La puerta que se tiene delante: girado hacia un lado (como mucho unos 37° de más o de menos) y a su altura. Las
+    // puertas de la izquierda son las pares, como en «entra»
+    c.puertaDelante = () => {
+      const s = Math.sin(c.camara.giro * Math.PI / 180);
+      if (Math.abs(s) < 0.8) return -1;
+      let mejor = -1, d = PASO * 0.95;
+      c.items.forEach((_, i) => { const k = Math.abs(zDe(i) - c.camara.z); if (i % 2 === (s > 0 ? 1 : 0) && k < d) { d = k; mejor = i; } });
+      return mejor;
+    };
+    let empuje = 0, empujeDe = -1;
     c.anda = (z, modo = 'anda') => {
+      if (ocupado) return;
+      // De cara a una puerta, avanzar es entrar por ella: hace falta empujar un poco, para no entrar sin querer al girarse
+      const i = seguro ? -1 : c.puertaDelante(), avance = (z - c.camara.z) * (c.deEspaldas() ? -1 : 1);
+      if (i >= 0 && avance > 0 && c.alEntrar) {
+        empuje = (empujeDe === i ? empuje : 0) + avance; empujeDe = i;
+        if (empuje > 70) { empuje = 0; c.entra(i); }
+        return;
+      }
+      empuje = 0;
       // Quien sigue andando de cara a la puerta de la entrada, sale por ella
       if (z < ZMIN - 30 && modo !== 'suelta' && c.alSalir && c.deEspaldas()) { c.sale(); return; }
       z = Math.max(seguro ? 0 : ZMIN, Math.min(c.tope(), z));
@@ -297,7 +316,43 @@
 
     // Montar el corredor con sus puertas: cada elemento es { nombre, sub, color }
     c.vacia = () => { mundo.replaceChildren(); c.carteles = []; c.puertas = []; };
-    c.monta = (items, titulo, sub) => {
+    // Una bocacalle (en la calle de los niveles): el suelo de la calle que sale a un lado, las fachadas que la bordean y, al
+    // fondo, la de un edificio. Todo con las medidas de la calle (--Cw, --Ch), que se ponen después
+    const LB = 1700, WO = 340;
+    const boca = (i, it, lado) => {
+      const s = lado === 'izq' ? -1 : 1, z = zDe(i), FD = Math.round(FONDO) + 12;
+      const pieza = (clase, w, h, t) => { const e = crea('div', { class: 'plano ' + clase }); e.style.cssText = `width:${w}px;height:${h};transform:${t}`; e.style.setProperty('--color', it.color); return e; };
+      const xIzq = (d) => `calc(var(--Cw) / -2 - ${d}px)`, xDer = (d) => `calc(var(--Cw) / 2 + ${d}px)`;
+      const suelo = pieza('boca-suelo', LB, WO + 'px', `translate3d(${s < 0 ? xIzq(LB) : xDer(0)}, calc(var(--Ch) / 2 + 1px), ${-(z + WO / 2)}px) rotateX(90deg)`);
+      const W = WO + 260, H = 'calc(var(--Ch) * 1.15)';
+      const fondo = pieza('boca-fondo', W, H, s < 0 ? `translate3d(${xIzq(LB)}, calc(var(--Ch) * -.65), ${-(z - W / 2)}px) rotateY(90deg)` : `translate3d(${xDer(LB)}, calc(var(--Ch) * -.65), ${-(z + W / 2)}px) rotateY(-90deg)`);
+      fondo.append(crea('div', { class: 'ventanas' }, ...Array.from({ length: 8 }, () => crea('i'))));
+      // Las fachadas de los dos lados de la bocacalle miran a ella: la de este lado, la más cercana, de espaldas a quien anda por la calle
+      const largoM = LB - FD, Hm = 'calc(var(--Ch) * 1.25)', y = 'calc(var(--Ch) * -.75)';
+      const lejos = pieza('boca-muro', largoM, Hm, `translate3d(${s < 0 ? xIzq(LB) : xDer(FD)}, ${y}, ${-(z + WO / 2)}px)`);
+      const cerca = pieza('boca-muro cerca', largoM, Hm, `translate3d(${s < 0 ? xIzq(FD) : xDer(LB)}, ${y}, ${-(z - WO / 2)}px) rotateY(180deg)`);
+      for (const m of [lejos, cerca]) m.append(crea('div', { class: 'ventanas' }, ...Array.from({ length: 10 }, () => crea('i'))));
+      mundo.append(suelo, fondo, lejos, cerca);
+    };
+    // Un edificio de la calle: un bloque con fachada, parte de atrás y dos flancos. Cada cara va suelta y solo se dibuja
+    // si mira a la cámara: Chrome no ordena bien las que quedan detrás. Cada edificio, distinto de los demás y siempre
+    // igual: su alto, su fondo, su ancho, sus ventanas, su cornisa y si lleva toldo
+    const bloque = (lado, zc, semilla, color, kw) => {
+      const r = azar(semilla), ka = r(0.8, 1.15), cols = 3 + Math.floor(r(0, 3)), filas = ka > 1.02 && cols < 5 ? 3 : 2;
+      const cuadradas = r() < 0.35 ? ' cuadradas' : '';
+      const ventanas = (n) => crea('div', { class: 'ventanas' + cuadradas }, ...Array.from({ length: n }, () => crea('i')));
+      const caras = [crea('div', { class: `plano cara trasera ${lado}` }, ventanas(cols * 2)), crea('div', { class: `plano cara flanco cercano ${lado}` }, ventanas(6)),
+        crea('div', { class: `plano cara flanco lejano ${lado}` }, ventanas(6)),
+        crea('div', { class: `plano cara fachada ${lado}${r() < 0.4 ? ' sin-toldo' : ''}` }, crea('div', { class: 'tejado' }), ventanas(cols * filas), crea('div', { class: 'toldo' }))];
+      const forma = { '--ka': ka.toFixed(3), '--kd': r(0.72, 1).toFixed(3), '--kw': r(0.82, 1).toFixed(3), '--cols': cols, '--cornisa': r(5, 11).toFixed(1) + '%', '--tono-m': Math.round(r(24, 46)) + '%' };
+      if (kw) forma['--kw'] = kw.toFixed(3);
+      for (const cara of caras) {
+        for (const [k, v] of Object.entries(forma)) cara.style.setProperty(k, v);
+        cara.style.setProperty('--color', color); cara.style.setProperty('--zc', zc + 'px');
+      }
+      mundo.append(...caras);
+    };
+    c.monta = (items, titulo, sub, opciones = {}) => {
       mundo.replaceChildren(); tramos = []; adornos = [];
       c.items = items; c.carteles = []; c.puertas = []; c.espaldas = false;
       if (exterior) mundo.append(crea('div', { class: 'plano terreno' }));
@@ -308,7 +363,8 @@
         salida = crea('button', { type: 'button', class: 'puerta-campus verja', tabIndex: -1 }, crea('i'), crea('i'));
         salida.setAttribute('aria-label', T('volver_plaza'));
         salida.addEventListener('click', () => c.sale());
-        mundo.append(crea('div', { class: 'plano fondo atras' }, crea('div', { class: 'cartel-fondo salida' }, T('a_la_plaza'), crea('small', {}, T('para_cambiar'))), salida));
+        const [letrero, debajo] = opciones.salida || [T('a_la_plaza'), T('para_cambiar')];
+        mundo.append(crea('div', { class: 'plano fondo atras' }, crea('div', { class: 'cartel-fondo salida' }, letrero, crea('small', {}, debajo)), salida));
       } else {
         salida = crea('button', { type: 'button', class: 'puerta-campus', tabIndex: -1 }, crea('i'), crea('i'));
         salida.setAttribute('aria-label', T('salir_campus'));
@@ -317,29 +373,18 @@
       }
       items.forEach((it, i) => {
         const lado = i % 2 ? 'der' : 'izq';
-        if (exterior) {
-          // El edificio es un bloque: fachada, parte de atrás y dos flancos (la azotea solo se veía desde lejos, que ya no está). Cada cara va suelta y solo se dibuja
-          // si mira a la cámara: Chrome no ordena bien las que quedan detrás
-          // Cada edificio, distinto de los demás y siempre igual: su alto, su fondo, su ancho, sus ventanas, su cornisa y
-          // si lleva toldo. Las ventanas de la fachada salen más o menos las mismas que antes, para no gastar más memoria
-          const r = azar(it.nombre), ka = r(0.8, 1.15), cols = 3 + Math.floor(r(0, 3)), filas = ka > 1.02 && cols < 5 ? 3 : 2;
-          const cuadradas = r() < 0.35 ? ' cuadradas' : '';
-          const ventanas = (n) => crea('div', { class: 'ventanas' + cuadradas }, ...Array.from({ length: n }, () => crea('i')));
-          const caras = [crea('div', { class: `plano cara trasera ${lado}` }, ventanas(cols * 2)), crea('div', { class: `plano cara flanco cercano ${lado}` }, ventanas(6)),
-            crea('div', { class: `plano cara flanco lejano ${lado}` }, ventanas(6)),
-            crea('div', { class: `plano cara fachada ${lado}${r() < 0.4 ? ' sin-toldo' : ''}` }, crea('div', { class: 'tejado' }), ventanas(cols * filas), crea('div', { class: 'toldo' }))];
-          const forma = { '--ka': ka.toFixed(3), '--kd': r(0.72, 1).toFixed(3), '--kw': r(0.82, 1).toFixed(3), '--cols': cols, '--cornisa': r(5, 11).toFixed(1) + '%', '--tono-m': Math.round(r(24, 46)) + '%' };
-          for (const cara of caras) {
-            for (const [k, v] of Object.entries(forma)) cara.style.setProperty(k, v);
-            cara.style.setProperty('--color', it.color); cara.style.setProperty('--zc', zDe(i) + 'px');
-          }
-          mundo.append(...caras);
-        }
+        if (exterior && it.boca) {
+          // En una bocacalle, la calle que sale; entre una y la siguiente del mismo lado, un edificio
+          boca(i, it, lado);
+          const kw = (2 * PASO - WO - 60) / FRENTE, color = (k) => PALETA[(i * 3 + k) % PALETA.length];
+          bloque(lado, zDe(i) + PASO, 'entre' + it.nombre, color(1), kw);
+          if (i < 2) bloque(lado, zDe(i) - PASO, 'antes' + it.nombre, color(2), kw);
+        } else if (exterior) bloque(lado, zDe(i), it.nombre, it.color);
         // La puerta se ve de lado; quien la nombra, también para el teclado y los lectores de pantalla, es el cartel
-        const puerta = crea('button', { type: 'button', class: `puerta-aula ${lado}`, tabIndex: -1 }, crea('span', { class: 'hoja' }, crea('i')));
+        const puerta = crea('button', { type: 'button', class: `puerta-aula ${lado}${it.boca ? ' boca' : ''}`, tabIndex: -1 }, crea('span', { class: 'hoja' }, crea('i')));
         puerta.setAttribute('aria-hidden', 'true');
         puerta.style.setProperty('--color', it.color); puerta.style.setProperty('--zc', zDe(i) + 'px');
-        const cartel = crea('button', { type: 'button', class: 'cartel' }, crea('b', {}, it.nombre), crea('span', {}, it.sub));
+        const cartel = crea('button', { type: 'button', class: 'cartel' + (it.boca ? ' boca' : '') }, crea('b', {}, it.nombre), crea('span', {}, it.sub));
         cartel.style.setProperty('--color', it.color);
         mundo.append(puerta, cartel);
         c.puertas.push(puerta); c.carteles.push(cartel);
@@ -398,14 +443,15 @@
     const [t, s, v] = dentro ? [dentro.nombre, `${edificio.nombre} · ${apl(dentro.n)}`, T('pasillo')]
       : edificio ? [edificio.nombre, `${T('aulas_n', { n: edificio.aulas.length })} · ${apl(edificio.n)}`, T('calle')]
         : plaza ? [T('campus'), `${T(fueraP() ? 'entrada' : 'plaza')} · ${apl(Object.keys(REC).length)}`, T(fueraP() ? 'lista' : 'entrada')]
-          : [nivel ? T('calle_de', { n: Tn(nivel) }) : T('todo'), `${T('edif_n', { n: E.length })} · ${apl(TOTAL)}`, T('plaza')];
+          : cruce ? [T('calle_niveles'), `${T('calles_n', { n: nivelesDe(cruce).length })} · ${apl(cuentaNiveles(nivelesDe(cruce)))}`, T('plaza')]
+            : [nivel ? T('calle_de', { n: Tn(nivel) }) : T('todo'), `${T('edif_n', { n: E.length })} · ${apl(TOTAL)}`, T(nivel ? 'niveles' : 'plaza')];
     $('#rotulo').textContent = t; $('#sub').textContent = s;
     $('#volver').hidden = !v; $('#volver span').textContent = v;
     ponLejos();
     document.title = t === T('campus') ? t : `${t} · ${T('campus')}`;
   };
   const ponDireccion = (recurso, sustituye) => {
-    const h = edificio ? '#' + edificio.id + (dentro ? '/' + dentro.id + (recurso ? '/' + recurso : '') : '') : '', q = plaza ? '' : '?nivel=' + (nivel ? clave(nivel) : 'todos');
+    const h = edificio ? '#' + edificio.id + (dentro ? '/' + dentro.id + (recurso ? '/' + recurso : '') : '') : '', q = plaza ? '' : cruce ? '?calle=niveles-' + cruce : '?nivel=' + (nivel ? clave(nivel) : 'todos');
     if (location.hash === h && location.search === q) return;
     history[sustituye ? 'replaceState' : 'pushState'](null, '', location.pathname + q + h);
   };
@@ -422,7 +468,23 @@
   // ───── La plaza de la entrada: un poste con un cartel por calle, la de todo el campus y la de cada nivel educativo ─────
   // Cada calle es la misma, solo con lo que sirve para su nivel (ADR 0004)
   const COLOR_NIVEL = { Infantil: '#f08a4b', Primaria: '#f2b632', Secundaria: '#58b89a', Bachillerato: '#5aa3dc', FP: '#a48be0', Universidad: '#7b83d9', 'Personas adultas': '#d1568a', Profesorado: '#e8695d' };
-  const montaCalle = () => calle.monta(E.map((e) => ({ nombre: e.nombre, sub: apl(e.n), n: e.n, color: e.color })), 'Vibe Coding Educativo', `${nivel ? Tn(nivel) + ' · ' : ''}${T('edif_n', { n: E.length })} · ${apl(TOTAL)}`);
+  // Las calles de los niveles: a la izquierda de la plaza (al oeste) los niveles pares del poste y a la derecha (al este) los
+  // impares, como apuntan sus carteles. De la calle de los niveles de cada lado sale la de cada uno de sus niveles
+  const cuentaNiveles = (ns) => Object.values(REC).filter((r) => r.niveles.some((n) => ns.includes(n))).length;
+  const nivelesCon = NIVELES.filter((n) => cuentaNiveles([n]));
+  const nivelesDe = (lado) => nivelesCon.filter((n, i) => (i % 2 === 0) === (lado === 'oeste'));
+  const ladoDe = (n) => (nivelesDe('oeste').includes(n) ? 'oeste' : 'este');
+  const montaCalle = () => {
+    if (cruce) {
+      const ns = nivelesDe(cruce);
+      calle.monta(ns.map((n) => ({ nombre: T('calle_de', { n: Tn(n) }), sub: apl(cuentaNiveles([n])), n: cuentaNiveles([n]), color: COLOR_NIVEL[n] || '#9ca3af', boca: true })),
+        T('calle_niveles'), `${T('calles_n', { n: ns.length })} · ${apl(cuentaNiveles(ns))}`);
+      return;
+    }
+    // La calle de un nivel sale de la de los niveles: su verja lleva allí
+    calle.monta(E.map((e) => ({ nombre: e.nombre, sub: apl(e.n), n: e.n, color: e.color })), 'Vibe Coding Educativo', `${nivel ? Tn(nivel) + ' · ' : ''}${T('edif_n', { n: E.length })} · ${apl(TOTAL)}`,
+      nivel ? { salida: [T('calle_niveles'), T('para_cambiar')] } : {});
+  };
   // La plaza es una escena en perspectiva como la calle: el poste en medio, un seto alrededor y, por las tres salidas
   // (delante y a los lados), las calles con sus edificios. Quien mira empieza en la entrada, de cara al poste, y puede
   // andar, girarse y darse la vuelta. Todo lo grande son planos de un solo color (ADR 0004, «La memoria gráfica»)
@@ -636,11 +698,28 @@
     // Por el camino de la entrada se puede andar desde el hueco del seto hasta un poco más atrás de donde se llega
     // El hueco del seto es tan ancho como el camino: quien lo cruza por un lado se queda dentro del camino
     const hueco = 260, camino = hueco - 30, fondo = -ENTRADA_P.z + 60; // 260: la mitad del ancho del camino («A» en montaPlaza)
+    // Por los otros tres caminos se anda hasta llegar a su calle (1.22.0): la avenida, al frente, y las de los niveles, a los lados
+    const hasta = P + SALE_P + 100;
     if (wz > -D + P - m && Math.abs(pcam.x) <= hueco) { pcam.x = Math.max(-camino, Math.min(camino, pcam.x)); wz = Math.min(fondo, wz); }
+    else if (wz < -D - P + m && Math.abs(pcam.x) <= hueco) { pcam.x = Math.max(-camino, Math.min(camino, pcam.x)); wz = Math.max(-D - hasta, wz); }
+    else if (Math.abs(pcam.x) > P - m && Math.abs(wz + D) <= hueco) { wz = Math.max(-D - camino, Math.min(-D + camino, wz)); pcam.x = Math.max(-hasta, Math.min(hasta, pcam.x)); }
     else { pcam.x = Math.max(-P + m, Math.min(P - m, pcam.x)); wz = Math.max(-D - P + m, Math.min(-D + P - m, wz)); }
     const dx = pcam.x, dz = wz + D, d = Math.hypot(dx, dz), R = 240;
     if (d < R) { const k = d ? R / d : 1; pcam.x = d ? dx * k : 0; wz = -D + (d ? dz * k : R); }
     pcam.z = -wz;
+  };
+  // Quien sale de la plaza por un camino llega a su calle: pasado el seto, a SALE_P
+  const SALE_P = 380;
+  const salePorCamino = () => {
+    if (ocupado || !plaza) return;
+    const { D, P } = PL, wz = -pcam.z;
+    const d = wz < -D - P - SALE_P ? 'norte' : pcam.x < -P - SALE_P ? 'oeste' : pcam.x > P + SALE_P ? 'este' : '';
+    if (d) vaAndando(d);
+  };
+  // Dónde se aparece en la plaza al volver de una calle: en la boca de su camino, de cara al poste
+  const bocaP = (d) => {
+    const { D, P } = PL;
+    return d === 'norte' ? { x: 0, z: D + P - 220, giro: 180 } : { x: (d === 'oeste' ? -1 : 1) * (P - 220), z: D, giro: d === 'oeste' ? 90 : -90 };
   };
   // Qué se ve desde un sitio: lo que no queda detrás de quien mira, y del poste, la cara que tiene delante
   const vistoDesde = (cam) => {
@@ -710,15 +789,16 @@
   });
   const andaP = (paso, modo = 'anda') => {
     const g = pcam.giro * Math.PI / 180;
-    pcam.x += paso * Math.sin(g); pcam.z += paso * Math.cos(g); acotaP(); pintaP(modo); alCruzar();
+    pcam.x += paso * Math.sin(g); pcam.z += paso * Math.cos(g); acotaP(); pintaP(modo); alCruzar(); salePorCamino();
   };
   const llevaP = (destino, ms) => { if ('giro' in destino) destino.giro = juntoP(destino.giro); Object.assign(pcam, destino); pintaP(); antesFuera = fueraP(); return espera(ms); };
   let plaza = true; // en la plaza de la entrada, antes de elegir calle
+  let cruce = ''; // en la calle de los niveles: la del oeste («oeste») o la del este («este»)
   // Ir a una calle: la de todo el campus («») o la de un nivel. Antes se vacía la calle anterior y se dejan pasar un par de
   // fotogramas, para que el navegador suelte su memoria gráfica (ADR 0004, 1.15.2)
   const entraCalle = (n, deDireccion) => new Promise((ok) => {
     if (ficha.open) { porDireccion = true; ficha.close(); porDireccion = false; }
-    ocupado = true; plaza = false; edificio = null; dentro = null; nivel = n; filtra();
+    ocupado = true; plaza = false; cruce = ''; edificio = null; dentro = null; nivel = n; filtra();
     calle.vacia(); muestraEscena(calle.seccion); guia.replaceChildren();
     requestAnimationFrame(() => requestAnimationFrame(() => {
       montaCalle(); ponTitulo(); guiaCorredor(); ocupado = false;
@@ -726,7 +806,38 @@
       ok();
     }));
   });
-  const ponNivel = (n) => (!plaza && n === nivel ? Promise.resolve() : entraCalle(n));
+  const ponNivel = (n) => (!plaza && !cruce && n === nivel ? Promise.resolve() : entraCalle(n));
+  // Ir a la calle de los niveles de un lado
+  const entraCruce = (lado, deDireccion) => new Promise((ok) => {
+    if (ficha.open) { porDireccion = true; ficha.close(); porDireccion = false; }
+    ocupado = true; plaza = false; cruce = lado; edificio = null; dentro = null; nivel = ''; filtra();
+    calle.vacia(); muestraEscena(calle.seccion); guia.replaceChildren();
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      montaCalle(); ponTitulo(); guiaCorredor(); ocupado = false;
+      if (!deDireccion) ponDireccion();
+      ok();
+    }));
+  });
+  // Salir de la plaza andando por uno de sus caminos: el de delante lleva a la avenida; los de los lados, a las calles de los niveles
+  const vaAndando = async (d) => {
+    ocupado = true; ocultaPista();
+    if (!quieto) { plazaSec.classList.add('fuera'); await espera(380); }
+    ocupado = false;
+    if (d === 'norte') await entraCalle(''); else await entraCruce(d);
+    plazaSec.classList.remove('fuera');
+    if (!quieto) { calle.seccion.classList.add('fuera'); await cuadro(); calle.seccion.classList.remove('fuera'); }
+    diPista('campus', T(tactil ? 'pista_calle_t' : 'pista_calle_r'));
+  };
+  // De la calle de un nivel se vuelve a la de los niveles, delante de su bocacalle
+  const vuelveCruce = async (n) => {
+    const lado = ladoDe(n), i = nivelesDe(lado).indexOf(n);
+    ocupado = true; ocultaPista();
+    if (!quieto) { calle.seccion.classList.add('fuera'); await espera(380); }
+    ocupado = false;
+    await entraCruce(lado);
+    calle.seccion.classList.remove('fuera');
+    ocupado = true; await calle.reaparece(Math.max(0, i), true); ocupado = false;
+  };
   // Desde el poste se camina hacia el lado al que apunta el cartel y se aparece al principio de su calle
   const vaCalle = async (n, lado) => {
     if (ocupado) return;
@@ -744,28 +855,30 @@
     diPista('campus', T(tactil ? 'pista_calle_t' : 'pista_calle_r'));
   };
   // Volver a la plaza, desde la calle o desde la dirección
-  const vuelvePlaza = async (andando = true, deDireccion) => {
+  const vuelvePlaza = async (andando = true, deDireccion, desde) => {
     if (ficha.open) { porDireccion = true; ficha.close(); porDireccion = false; }
     ocupado = true; ocultaPista();
     const animado = andando && !quieto && !plaza;
     if (animado) { corredor().seccion.classList.add('fuera'); await espera(380); corredor().seccion.classList.remove('fuera'); }
-    plaza = true; edificio = null; dentro = null; nivel = ''; filtra();
+    plaza = true; cruce = ''; edificio = null; dentro = null; nivel = ''; filtra();
     calle.vacia(); pas.vacia();
-    Object.assign(pcam, INICIO_P);
+    // Quien vuelve andando de una calle aparece en la boca de su camino; por la dirección o el plano, junto al poste
+    Object.assign(pcam, desde ? bocaP(desde) : INICIO_P);
     muestraEscena(plazaSec); pintaP('suelta'); ponTitulo(); guiaCorredor();
     if (!deDireccion) ponDireccion();
     if (animado) { plazaSec.classList.add('llega'); await cuadro(); plazaSec.classList.remove('llega'); await espera(400); }
     ocupado = false;
     $('.tabla.todo', plazaSec)?.focus({ preventScroll: true });
   };
-  calle.alSalir = () => vuelvePlaza(true);
+  // Salir de una calle por su verja: de la avenida y de las de los niveles, a la plaza; de la de un nivel, a la de los niveles
+  calle.alSalir = () => (cruce ? vuelvePlaza(true, false, cruce) : nivel ? vuelveCruce(nivel) : vuelvePlaza(true, false, 'norte'));
   // El botón de darse la vuelta, en la calle y en los pasillos
   const botonVuelta = $('#vuelta');
   const ponVuelta = () => {
     if (plaza) { botonVuelta.hidden = false; botonVuelta.querySelector('span').textContent = deEspaldasP() ? T(fueraP() ? 'mira_arco' : 'mira_poste') : T('vuelta'); return; }
     const c = corredor();
     botonVuelta.hidden = !!dentro || seguro;
-    botonVuelta.querySelector('span').textContent = T(c.espaldas ? 'mira_fondo' : edificio ? 'mira_salida' : 'mira_plaza');
+    botonVuelta.querySelector('span').textContent = T(c.espaldas ? 'mira_fondo' : edificio || nivel ? 'mira_salida' : 'mira_plaza');
   };
   botonVuelta.addEventListener('click', () => {
     if (!plaza) { corredor().daLaVuelta(); return; }
@@ -778,7 +891,7 @@
     const c = corredor();
     guia.hidden = plaza;
     if (plaza) { guia.replaceChildren(); return; }
-    guia.setAttribute('aria-label', T(edificio ? 'aulas_edif' : 'edifs'));
+    guia.setAttribute('aria-label', T(edificio ? 'aulas_edif' : cruce ? 'calles' : 'edifs'));
     guia.replaceChildren(...c.items.map((it, i) => {
       const b = crea('button', { type: 'button' }, crea('i'), it.nombre, crea('small', {}, String(it.n)));
       b.style.setProperty('--color', it.color);
@@ -796,7 +909,7 @@
     if (andando && !quieto) { pas.seccion.classList.add('fuera'); await cuadro(); pas.seccion.classList.remove('fuera'); await espera(350); }
     diPista('pasillo', T(tactil ? 'pista_pasillo_t' : 'pista_pasillo_r'));
   };
-  calle.alEntrar = (i) => abreEdificio(E[i], true);
+  calle.alEntrar = (i) => (cruce ? entraCalle(nivelesDe(cruce)[i]) : abreEdificio(E[i], true));
   pas.alEntrar = (i) => muestraAula(edificio.aulas[i], true);
   pas.alSalir = () => salEdificio();
   // Salir del edificio a la calle
@@ -1143,7 +1256,7 @@
       if (!a.mov) { if (Math.hypot(dx, dy) < 9) return; a.mov = true; plazaSec.setPointerCapture(a.id); ocultaPista(); }
       pcam.giro = a.giro - dx / plazaSec.clientWidth * 200;
       const g = pcam.giro * Math.PI / 180;
-      pcam.x = a.px + dy * 2.4 * Math.sin(g); pcam.z = a.pz + dy * 2.4 * Math.cos(g); acotaP(); pintaP('suelta');
+      pcam.x = a.px + dy * 2.4 * Math.sin(g); pcam.z = a.pz + dy * 2.4 * Math.cos(g); acotaP(); pintaP('suelta'); salePorCamino();
     });
     const suelta = (e) => { if (!a || e.pointerId !== a.id) return; const mov = a.mov; a = null; if (mov) { tragar = true; setTimeout(() => { tragar = false; }, 80); pintaP('anda'); alCruzar(); } };
     plazaSec.addEventListener('pointerup', suelta); plazaSec.addEventListener('pointercancel', suelta);
@@ -1158,7 +1271,7 @@
   // de la entrada a la lista, de donde se viene
   $('#volver').addEventListener('click', () => {
     if (plaza) { if (ocupado) return; if (fueraP()) location.href = '../'; else saleACampo(); return; }
-    return dentro ? sal() : edificio ? salEdificio() : ocupado ? null : vuelvePlaza();
+    return dentro ? sal() : edificio ? salEdificio() : ocupado ? null : calle.alSalir();
   });
   addEventListener('keydown', (e) => {
     if (document.querySelector('dialog[open]') || ocupado || e.ctrlKey || e.metaKey || e.altKey || e.target.matches?.('input')) return;
@@ -1179,7 +1292,7 @@
       else if (e.key === 'ArrowLeft') mira(cara - 1); else if (e.key === 'ArrowRight') mira(cara + 1); else if (e.key === 'Escape') sal(); else return;
     } else if (e.key === 'ArrowUp') c.anda(c.camara.z + c.PASO * (c.deEspaldas() ? -1 : 1)); else if (e.key === 'ArrowDown') c.anda(c.camara.z - c.PASO * (c.deEspaldas() ? -1 : 1));
     else if (e.key === 'Escape' && edificio) salEdificio();
-    else if (e.key === 'Escape') vuelvePlaza();
+    else if (e.key === 'Escape') calle.alSalir();
     else if (seguro) return;
     else if (e.key === 'ArrowLeft') { c.camara.giro -= 30; c.pinta('anda'); } else if (e.key === 'ArrowRight') { c.camara.giro += 30; c.pinta('anda'); } else return;
     e.preventDefault();
@@ -1194,11 +1307,13 @@
   // La dirección lleva el edificio, el aula y la aplicación abierta, para volver atrás con el navegador y para compartir
   const segunDireccion = async () => {
     const [ide, ida, idr] = decodeURIComponent(location.hash.slice(1)).split('/');
-    const pedido = new URLSearchParams(location.search).get('nivel');
+    const pedido = new URLSearchParams(location.search).get('nivel'), pedidaCalle = (new URLSearchParams(location.search).get('calle') || '').replace(/^niveles-/, '');
+    // «?calle=niveles-oeste» o «-este»: la calle de los niveles de ese lado
+    if (!ide && (pedidaCalle === 'oeste' || pedidaCalle === 'este')) { if (plaza || cruce !== pedidaCalle || edificio) await entraCruce(pedidaCalle, true); return; }
     // Sin nivel ni edificio en la dirección, se está en la plaza; con «?nivel=todos» o un edificio suelto, en la calle de todo el campus
     if (!ide && !pedido) { if (!plaza) await vuelvePlaza(false, true); return; }
     const n = NIVELES.find((x) => clave(x) === pedido) || '';
-    if (plaza || n !== nivel) await entraCalle(n, true);
+    if (plaza || cruce || n !== nivel) await entraCalle(n, true);
     const e = E.find((x) => x.id === ide) || null, a = e?.aulas.find((x) => x.id === ida) || null;
     ocupado = false;
     if (ficha.open) { porDireccion = true; ficha.close(); porDireccion = false; }
@@ -1323,28 +1438,32 @@
     // La avenida, al frente
     const lav = fila('', 0, -PH, -1, 'y', TODO);
     rotulos.push({ texto: T('todo'), n: '', x: 0, y: -PH - lav - 18, color: '#2f9e62' });
-    // Las calles de los niveles, a cada lado, y de ellas, la de cada nivel: el primero de cada par hacia arriba
-    const niveles = NIVELES.filter((n) => Object.values(REC).some((r) => r.niveles.includes(n)));
+    // Las calles de los niveles, a cada lado, y de ellas, la de cada nivel, como se recorren andando (1.22.0): las bocacalles se
+    // alternan a un lado y al otro, las pares a la izquierda de quien sale de la plaza (yendo al oeste, la izquierda queda abajo)
+    const cruces = {};
     for (const lado of [-1, 1]) {
-      const suyos = niveles.filter((n, i) => (i % 2 === 0) === (lado < 0));
-      const X = (j) => lado * (PH + 170 + Math.floor(j / 2) * 270);
-      const fin = Math.abs(X(suyos.length - 1)) + 60;
+      const cual = lado < 0 ? 'oeste' : 'este', suyos = nivelesDe(cual);
+      const X = (j) => lado * (PH + 210 + j * 140);
+      const fin = Math.abs(X(suyos.length - 1)) + 80;
       calles.push({ x: lado < 0 ? -fin : PH, y: -PW / 2, w: fin - PH, h: PW });
-      rotulos.push({ texto: T('niveles'), x: lado * (PH + 75), y: PW / 2 + 16, pequeño: true });
+      rotulos.push({ texto: T('calle_niveles'), cruce: cual, x: lado * (fin + 90), y: 0 });
+      cruces[cual] = { X, suyos };
       suyos.forEach((n, j) => {
-        const arriba = j % 2 === 0, lista = edificiosDe(n), largo = fila(n, X(j), arriba ? -PW / 2 : PW / 2, arriba ? -1 : 1, 'y', lista);
+        const izq = j % 2 === 0, arriba = lado < 0 ? !izq : izq, lista = edificiosDe(n), largo = fila(n, X(j), arriba ? -PW / 2 : PW / 2, arriba ? -1 : 1, 'y', lista);
         rotulos.push({ texto: T('calle_de', { n: Tn(n) }), n, x: X(j), y: arriba ? -PW / 2 - largo - 18 : PW / 2 + largo + 18, color: COLOR_NIVEL[n] });
       });
     }
     // La entrada: el camino, el arco y, a su derecha sobre el césped, el tablón
     const yArco = (PL.Za + PL.D) * PS, yLlega = (-ENTRADA_P.z + PL.D) * PS;
     calles.push({ x: -PW / 2, y: PH, w: PW, h: yLlega + 40 - PH });
-    return { calles, edifs, rotulos, yArco, yLlega };
+    return { calles, edifs, rotulos, yArco, yLlega, cruces };
   };
   const dondeEn = (t, e, n) => t.edifs.find((b) => b.e.id === e && b.n === n) || t.edifs.find((b) => b.e.id === e && b.n === '');
   // Dónde está quien mira, en el plano
   const aquiEnPlano = (t) => {
     if (plaza) return { x: pcam.x * PS, y: (-pcam.z + PL.D) * PS };
+    // En la calle de los niveles, a lo largo de ella: delante de la bocacalle «j» se está a la altura de su calle
+    if (cruce) { const { X } = t.cruces[cruce], j = (Math.max(0, calle.camara.z) - calle.zDe(0)) / calle.PASO; return { x: X(0) + (X(1) - X(0)) * j, y: 0 }; }
     let e = edificio;
     if (!e) { const c = calle, i = E.reduce((m, x, k) => (Math.abs(c.zDe(k) - c.camara.z) < Math.abs(c.zDe(m) - c.camara.z) ? k : m), 0); e = E[i]; }
     const b = e && dondeEn(t, e.id, nivel);
@@ -1382,9 +1501,10 @@
       piezas.push(el);
     }
     for (const r of t.rotulos) {
-      const el = en(crea(r.n === undefined ? 'span' : 'button', { class: 'p-rotulo' + (r.pequeño ? ' pequeño' : '') }, r.texto), r.x, r.y);
+      const el = en(crea(r.n === undefined && !r.cruce ? 'span' : 'button', { class: 'p-rotulo' + (r.pequeño ? ' pequeño' : '') }, r.texto), r.x, r.y);
       if (r.color) el.style.setProperty('--color', r.color);
       if (r.n !== undefined) { el.type = 'button'; el.addEventListener('click', () => irPlano('calle', { n: r.n })); }
+      if (r.cruce) { el.type = 'button'; el.addEventListener('click', () => irPlano('cruce', { lado: r.cruce })); }
       piezas.push(el);
     }
     // La gente y quien mira
@@ -1406,6 +1526,7 @@
     capa.replaceChildren(...lista.map((o, k) => {
       const e = String(o.e || ''), n = NIVELES.find((x) => clave(x) === o.n) || '';
       if (e === 'plaza') return punto(Number(o.x || 0) * PS, (Number(o.z || 250) + PL.D) * PS, k);
+      if (e.startsWith('cruce-')) { const cr = t.cruces[e.slice(6)], j = cr ? cr.suyos.findIndex((x) => clave(x) === o.a) : -1; return cr ? punto(cr.X(Math.max(0, j)), 0, k) : null; }
       // El edificio: en la calle, la puerta ante la que está; en un pasillo o un aula, el que va tras «p-» o «a-» (su id puede llevar guiones)
       const resto = e.slice(2), id = e === 'calle' ? String(o.a || '') : (TODO.find((x) => resto === x.id || resto.startsWith(x.id + '-'))?.id || '');
       const b = dondeEn(t, id, n);
@@ -1443,6 +1564,7 @@
       Object.assign(pcam, que === 'plaza' ? INICIO_P : ENTRADA_P); acotaP(); pintaP('suelta'); antesFuera = fueraP(); ponTitulo();
       return;
     }
+    if (que === 'cruce') { history.pushState(null, '', location.pathname + '?calle=niveles-' + b.lado); await segunDireccion(); return; }
     const q = '?nivel=' + (b.n ? clave(b.n) : 'todos');
     history.pushState(null, '', location.pathname + q + (que === 'edificio' ? '#' + b.e.id : ''));
     await segunDireccion();
@@ -1493,7 +1615,8 @@
           alfa, vista: vistaA, R: apotema / Math.cos(Math.PI / N), paredDe: (app) => paredesAula.findIndex((p) => p.apps?.some((x) => String(x) === String(app))) };
       }
       const c = corredor();
-      return { tipo: 'corredor', id: edificio ? 'p-' + edificio.id : 'calle', nivel: nivel ? clave(nivel) : 'todos', mundo: $('.mundo', c.seccion), anclas: (edificio ? edificio.aulas : E).map((x) => x.id),
+      return { tipo: 'corredor', id: edificio ? 'p-' + edificio.id : cruce ? 'cruce-' + cruce : 'calle', nivel: cruce ? '' : nivel ? clave(nivel) : 'todos', mundo: $('.mundo', c.seccion),
+        anclas: edificio ? edificio.aulas.map((x) => x.id) : cruce ? nivelesDe(cruce).map(clave) : E.map((x) => x.id),
         z: c.camara.z, giro: c.camara.giro, zDe: c.zDe, paso: c.PASO, tope: c.tope(), suelo: c.medidas.Ch / 2, ojos: c.medidas.Ch / 2, ancho: c.medidas.Cw };
     },
   });

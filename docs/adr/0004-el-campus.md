@@ -255,3 +255,34 @@ completa; debajo, «Plano» y «Dar la vuelta». Antes iban en tres filas de anc
 
 Probado en Chromium y Firefox, en escritorio y móvil: pulsar la entrada con el plano entero a la vista y acercado,
 pulsar un edificio con el ratón y con el dedo, y arrastrar empezando sobre un rótulo.
+
+### Todo el campus se recorre andando (1.22.0)
+
+Juanjo preguntó si el recorrido del plano se podía hacer andando, sin pulsar carteles, y pidió «que se pueda recorrer
+todo andando». Antes solo se iba andando de la entrada a la plaza y hacia atrás (de un edificio a su calle y de una
+calle a la plaza); a una calle se iba con el poste, y a un edificio o un aula, pulsando su cartel.
+
+- **De la plaza se sale por sus cuatro caminos.** El de delante lleva a la avenida (la calle de todo el campus); los de
+  los lados, a la calle de los niveles de ese lado: la del oeste, con los niveles que el poste pone a la izquierda
+  (Infantil, Secundaria, FP, Personas adultas), y la del este, con los de la derecha. Pasado el seto unos 380, se
+  llega a la calle. Al volver por la verja de una calle se aparece en la boca de su camino, de cara al poste. El
+  poste sigue llevando a cada calle de un toque.
+- **La calle de los niveles** es una calle más, con una bocacalle por nivel en lugar de edificios, a un lado y al otro
+  como las puertas: el suelo de la calle que sale, las fachadas que la bordean, un edificio al fondo y su nombre en
+  un letrero sobre un poste, en la esquina. Entre una bocacalle y la siguiente del mismo lado hay un edificio sin
+  puerta. Por la bocacalle se entra en la calle de ese nivel, y la verja de la calle de un nivel lleva de vuelta a
+  la de los niveles, delante de su bocacalle (también el botón de volver, que allí dice «Niveles»). Su dirección es
+  `?calle=niveles-oeste` o `?calle=niveles-este`; para la gente (ADR 0005) es el sitio `cruce-oeste` o `cruce-este`.
+- **Se entra en un edificio, un aula o una bocacalle girándose hacia ella y avanzando.** Basta estar girado unos 37°
+  o menos hacia un lado: se entra por la puerta más cercana de ese lado (en un margen de casi un paso; las del mismo
+  lado están a dos pasos, así que no hay confusión). Hace falta empujar un poco, para no entrar sin querer al
+  girarse. Los carteles siguen sirviendo para ir de un toque. Las pistas lo dicen.
+- **El plano dibuja las calles de los niveles como se recorren:** las bocacalles alternan a un lado y al otro, en el
+  mismo orden, y su nombre, al final de cada una, lleva allí.
+
+El aula no se recorre: es una sala en la que se gira para ver sus paredes, y se sale por su puerta o con el botón de
+volver.
+
+Probado en Chromium y Firefox, en escritorio y móvil, con el teclado y arrastrando: salir de la plaza por el norte y
+por el oeste, entrar en un edificio, en un aula y en la calle de un nivel girándose y avanzando, y volver por las
+verjas hasta la boca de cada camino.
