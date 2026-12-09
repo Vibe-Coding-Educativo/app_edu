@@ -104,7 +104,9 @@
   };
   const clave = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, '-');
   // El campus de un nivel es el mismo, solo con lo que sirve para ese nivel: las paredes, aulas y edificios que se quedan vacíos no se montan
-  const filtra = () => {
+  const filtra = () => { ({ E, TOTAL } = filtraPara(nivel)); };
+  const filtraPara = (nivel) => {
+    let E, TOTAL;
     const vale = (id) => !nivel || REC[id].niveles.includes(nivel), unicas = (aulas) => new Set(aulas.flatMap((a) => a.paredes.flatMap((p) => p.apps))).size;
     E = TODO.map((e) => {
       const aulas = e.aulas.map((a, i) => ({ ...a, color: PALETA[i % PALETA.length], paredes: a.paredes.map((p) => ({ ...p, apps: p.apps.filter(vale) })).filter((p) => p.apps.length) }))
@@ -114,6 +116,7 @@
       return ed;
     }).filter((e) => e.n);
     TOTAL = new Set(E.flatMap((e) => e.aulas.flatMap((a) => a.paredes.flatMap((p) => p.apps)))).size;
+    return { E, TOTAL };
   };
   filtra();
   const apl = (n) => (n === 1 ? T('apl_1') : T('apl_n', { n }));
@@ -153,11 +156,15 @@
   // Una puerta por elemento, alternando los lados, con su cartel. Las distancias son píxeles desde quien mira
   const hazCorredor = (seccion, exterior) => {
     const mundo = $('.mundo', seccion);
-    const Z0 = exterior ? 640 : 520, PASO = exterior ? 440 : 300;
-    const zDe = (i) => Z0 + i * PASO;
+    // «PASO»: la distancia entre dos puertas seguidas. En la calle de los niveles es mayor, porque cada bocacalle es tan ancha
+    // como una calle (1.22.1); «BASE», la de siempre, con la que se miden los edificios
+    const Z0 = exterior ? 640 : 520, BASE = exterior ? 440 : 300;
+    let PASO = BASE;
+    const zDe = (i) => Z0 + i * PASO, zBase = (i) => Z0 + i * BASE;
     const c = { seccion, exterior, PASO, zDe, camara: { z: 0, x: 0, giro: 0 }, items: [], carteles: [], puertas: [], medidas: {}, alEntrar: null, alSalir: null, espaldas: false };
-    const FONDO = PASO * 0.95, FRENTE = PASO * 1.4; // lo que mide cada edificio hacia atrás y a lo largo de la calle
-    const ATRAS = exterior ? 1300 : 640, ZMIN = -200; // detrás de donde se empieza: a qué distancia queda la pared de la entrada y hasta dónde se puede retroceder
+    const FONDO = BASE * 0.95, FRENTE = BASE * 1.4; // lo que mide cada edificio hacia atrás y a lo largo de la calle
+    const ATRAS = exterior ? 1300 : 640, ZMIN = -200;
+    let atrasCruce = null; // en la calle de un nivel: la calle de los niveles que queda a la espalda // detrás de donde se empieza: a qué distancia queda la pared de la entrada y hasta dónde se puede retroceder
     let salida = null, trasGiro = 0;
     // Hacia dónde se mira: de espaldas es hacia la entrada. «junto» da el ángulo equivalente más cercano al actual, para no girar de más
     c.deEspaldas = () => Math.cos(c.camara.giro * Math.PI / 180) < 0;
@@ -203,7 +210,7 @@
       for (const a of adornos) a.remove();
       tramos = []; adornos = [];
       const n = Math.ceil(largo / T);
-      for (let k = -Math.ceil(ATRAS / T); k < n; k++) for (const clase of exterior ? ['suelo bordillo', 'suelo'] : ['suelo', 'techo', 'lado izq', 'lado der']) {
+      for (let k = -Math.ceil((atrasCruce ? LV : ATRAS) / T); k < n; k++) for (const clase of exterior ? ['suelo bordillo', 'suelo'] : ['suelo', 'techo', 'lado izq', 'lado der']) {
         const e = crea('div', { class: `plano ${clase}${k % 2 && clase !== 'suelo bordillo' ? ' par' : ''}${clase === 'techo' && k % 3 === 1 ? ' luz' : ''}` });
         e.style.setProperty('--zc', k * T + T / 2 + 'px'); e.style.setProperty('--osc', (Math.max(0, k) / n * (exterior ? 0.12 : 0.36)).toFixed(3));
         mundo.prepend(e); tramos.push({ e, cerca: k * T });
@@ -220,10 +227,13 @@
           // Sin repetir un patrón: cada tramo con su árbol (o sin él), un poco más alto o más bajo, y una farola, un banco o nada,
           // siempre los mismos en cada visita. Nunca más altos que antes, para no tapar los carteles
           const r = azar('acera' + i), k = Math.max(0.5, Math.min(1, Cw / 760)), ah = alto(0.6 * k * r(0.78, 1)), aw = ah * 0.6;
-          if (r() < 0.85) pon(dePie(lado * (Cw / 2 - aw * 0.3), z + PASO * r(-0.12, 0.12), aw, ah, r() < 0.4 ? 'abeto' : 'arbol', true));
+          // Nada en la entrada de una bocacalle
+          const libre = (zz) => !c.items.some((it, j) => it.boca && (j % 2 ? 1 : -1) === lado && Math.abs(zz - zDe(j)) < Cw / 2 + 70);
+          const za = z + PASO * r(-0.12, 0.12), zf = z + PASO * r(0.3, 0.42), zb = z - PASO * r(0.3, 0.42);
+          if (r() < 0.85 && libre(za)) pon(dePie(lado * (Cw / 2 - aw * 0.3), za, aw, ah, r() < 0.4 ? 'abeto' : 'arbol', true));
           const q = r();
-          if (q < 0.45) pon(dePie(lado * (Cw / 2 - 22 * k), z + PASO * r(0.3, 0.42), alto(0.16 * k), alto(0.7 * k), 'farola'));
-          else if (q < 0.85) pon(caja(lado, z - PASO * r(0.3, 0.42), 150 * k, alto(0.12), 44 * k, 'banco'));
+          if (q < 0.45 && libre(zf)) pon(dePie(lado * (Cw / 2 - 22 * k), zf, alto(0.16 * k), alto(0.7 * k), 'farola'));
+          else if (q >= 0.45 && q < 0.85 && libre(zb)) pon(caja(lado, zb, 150 * k, alto(0.12), 44 * k, 'banco'));
         } else if (i % 3 === 0) {
           pon(caja(lado, z, 230, alto(0.6), 30, 'taquillas'), dePie(lado * (Cw / 2 - 40), z + 170, alto(0.17), alto(0.31), 'planta'));
         } else if (i % 3 === 1) {
@@ -239,7 +249,9 @@
       const { Cw, Ch, sw } = c.medidas;
       c.carteles.forEach((el, i) => {
         const lado = i % 2 ? 1 : -1;
-        el.style.transform = `translate3d(${lado * (Cw / 2 - sw / 2 - 4)}px, ${-Ch / 2 + Ch * 0.1}px, ${-zDe(i)}px)${c.espaldas ? ' rotateY(180deg)' : ''}`;
+        // El de una bocacalle, sobre un poste en su esquina del fondo: en la de delante quedaba encima de quien llega
+        const z = c.items[i]?.boca ? zDe(i) + Cw / 2 + sw / 2 + 20 : zDe(i);
+        el.style.transform = `translate3d(${lado * (Cw / 2 - sw / 2 - 4)}px, ${-Ch / 2 + Ch * 0.1}px, ${-z}px)${c.espaldas ? ' rotateY(180deg)' : ''}`;
       });
     };
     c.pinta = (modo) => {
@@ -316,23 +328,50 @@
 
     // Montar el corredor con sus puertas: cada elemento es { nombre, sub, color }
     c.vacia = () => { mundo.replaceChildren(); c.carteles = []; c.puertas = []; };
-    // Una bocacalle (en la calle de los niveles): el suelo de la calle que sale a un lado, las fachadas que la bordean y, al
-    // fondo, la de un edificio. Todo con las medidas de la calle (--Cw, --Ch), que se ponen después
-    const LB = 1700, WO = 340;
-    const boca = (i, it, lado) => {
-      const s = lado === 'izq' ? -1 : 1, z = zDe(i), FD = Math.round(FONDO) + 12;
-      const pieza = (clase, w, h, t) => { const e = crea('div', { class: 'plano ' + clase }); e.style.cssText = `width:${w}px;height:${h};transform:${t}`; e.style.setProperty('--color', it.color); return e; };
-      const xIzq = (d) => `calc(var(--Cw) / -2 - ${d}px)`, xDer = (d) => `calc(var(--Cw) / 2 + ${d}px)`;
-      const suelo = pieza('boca-suelo', LB, WO + 'px', `translate3d(${s < 0 ? xIzq(LB) : xDer(0)}, calc(var(--Ch) / 2 + 1px), ${-(z + WO / 2)}px) rotateX(90deg)`);
-      const W = WO + 260, H = 'calc(var(--Ch) * 1.15)';
-      const fondo = pieza('boca-fondo', W, H, s < 0 ? `translate3d(${xIzq(LB)}, calc(var(--Ch) * -.65), ${-(z - W / 2)}px) rotateY(90deg)` : `translate3d(${xDer(LB)}, calc(var(--Ch) * -.65), ${-(z + W / 2)}px) rotateY(-90deg)`);
-      fondo.append(crea('div', { class: 'ventanas' }, ...Array.from({ length: 8 }, () => crea('i'))));
-      // Las fachadas de los dos lados de la bocacalle miran a ella: la de este lado, la más cercana, de espaldas a quien anda por la calle
-      const largoM = LB - FD, Hm = 'calc(var(--Ch) * 1.25)', y = 'calc(var(--Ch) * -.75)';
-      const lejos = pieza('boca-muro', largoM, Hm, `translate3d(${s < 0 ? xIzq(LB) : xDer(FD)}, ${y}, ${-(z + WO / 2)}px)`);
-      const cerca = pieza('boca-muro cerca', largoM, Hm, `translate3d(${s < 0 ? xIzq(FD) : xDer(LB)}, ${y}, ${-(z - WO / 2)}px) rotateY(180deg)`);
-      for (const m of [lejos, cerca]) m.append(crea('div', { class: 'ventanas' }, ...Array.from({ length: 10 }, () => crea('i'))));
-      mundo.append(suelo, fondo, lejos, cerca);
+    // La calle de los niveles y las de cada nivel se ven unas desde otras tal como son (1.22.1): desde la de los niveles, por
+    // cada bocacalle se ven los primeros edificios de su calle, y desde el principio de la calle de un nivel, a la espalda,
+    // la de los niveles con sus edificios. La calle de un nivel empieza a LV de la orilla de la de los niveles
+    const LV = 300, VISTOS = 4;
+    const xCalc = (k, px = 0) => `calc(var(--Cw) * ${k} + ${px}px)`;
+    const suelo = (w, h, t) => { const e = crea('div', { class: 'plano boca-suelo' }); e.style.cssText = `width:${w};height:${h};transform:${t}`; return e; };
+    // Los primeros edificios de una calle, con sus puertas y sus carteles, en las medidas de esa calle
+    const primeros = (edifs, k) => edifs.slice(0, k).flatMap((e, j) => {
+      const lado = j % 2 ? 'der' : 'izq', l = j % 2 ? 1 : -1;
+      const puerta = crea('div', { class: `puerta-aula ${lado} quieta` }, crea('span', { class: 'hoja' }, crea('i')));
+      puerta.style.setProperty('--color', e.color); puerta.style.setProperty('--zc', zBase(j) + 'px');
+      const cartel = crea('div', { class: 'cartel quieto' }, crea('b', {}, e.nombre), crea('span', {}, e.sub));
+      cartel.style.setProperty('--color', e.color);
+      cartel.style.transform = `translate3d(calc((var(--Cw) / 2 - var(--sw) / 2 - 4px) * ${l}), calc(var(--Ch) * -.4), ${-zBase(j)}px)`;
+      return [...bloque(lado, zBase(j), e.nombre, e.color), puerta, cartel];
+    });
+    // Una bocacalle de la calle de los niveles, en su sitio de esa calle: el suelo de la calle que sale y sus primeros edificios
+    const bocacalle = (j, it, paso, k) => {
+      const s = j % 2 ? 1 : -1, zc = Z0 + j * paso, largo = LV + zBase(k - 1) + 900;
+      const piezas = [suelo(largo + 'px', 'var(--Cw)', `translate3d(${s < 0 ? xCalc(-0.5, -largo) : xCalc(0.5)}, calc(var(--Ch) / 2 + 1px), calc(${-zc}px - var(--Cw) / 2)) rotateX(90deg)`)];
+      const calleSuya = crea('div', { class: 'asomo' }, ...primeros(it.edificios, k));
+      calleSuya.style.transform = `translate3d(${xCalc(s / 2, s * LV)}, 0px, ${-zc}px) rotateY(${-90 * s}deg)`;
+      return [...piezas, calleSuya];
+    };
+    // Los edificios de la calle de los niveles: entre una bocacalle y la siguiente del mismo lado, uno sin puerta, tan ancho
+    // como cabe
+    const entreBocas = (items, paso, Cw) => items.flatMap((it, j) => {
+      const lado = j % 2 ? 'der' : 'izq', zc = Z0 + j * paso, kw = (2 * paso - Cw - 60) / FRENTE, color = (k) => PALETA[(j * 3 + k) % PALETA.length];
+      return [{ lado, zc: zc + paso, semilla: 'entre' + it.nombre, color: color(1), kw }, ...(j < 2 ? [{ lado, zc: zc - paso, semilla: 'antes' + it.nombre, color: color(2), kw }] : [])];
+    });
+    // La calle de los niveles vista desde el principio de la calle de su bocacalle «b»: lo que hay a menos de 2,6 pasos
+    const cruceVisto = ({ bocas, b, paso, Cw, titulo, sub }) => {
+      const s = b % 2 ? 1 : -1, zc = Z0 + b * paso, W = paso * 2.6 + Cw;
+      const g = crea('div', { class: 'asomo' }, suelo('var(--Cw)', 2 * W + 'px', `translate3d(${xCalc(-0.5)}, calc(var(--Ch) / 2 + 1px), ${-(zc + W)}px) rotateX(90deg)`));
+      for (const e of entreBocas(bocas, paso, Cw)) if (Math.abs(e.zc - zc) < paso * 2.6) g.append(...bloque(e.lado, e.zc, e.semilla, e.color, e.kw));
+      bocas.forEach((it, j) => { if (j !== b && Math.abs(Z0 + j * paso - zc) < paso * 2.6) g.append(...bocacalle(j, it, paso, 2)); });
+      // Sus dos extremos: al fondo, su letrero, y al principio, el seto de la plaza (sin la verja ni su letrero, que quedan
+      // lejos y Chrome los pintaba encima de los edificios que los tapan)
+      const fin = crea('div', { class: 'plano fondo' }, crea('div', { class: 'cartel-fondo' }, titulo, crea('small', {}, sub)));
+      fin.style.setProperty('--L', Z0 + (bocas.length - 1) * paso + 700 + 'px');
+      g.append(fin, crea('div', { class: 'plano fondo atras' }));
+      // Lo contrario de cómo se pone la calle de un nivel en la de los niveles
+      g.style.transform = `rotateY(${90 * s}deg) translate3d(${xCalc(-s / 2, -s * LV)}, 0px, ${zc}px)`;
+      return g;
     };
     // Un edificio de la calle: un bloque con fachada, parte de atrás y dos flancos. Cada cara va suelta y solo se dibuja
     // si mira a la cámara: Chrome no ordena bien las que quedan detrás. Cada edificio, distinto de los demás y siempre
@@ -350,16 +389,18 @@
         for (const [k, v] of Object.entries(forma)) cara.style.setProperty(k, v);
         cara.style.setProperty('--color', color); cara.style.setProperty('--zc', zc + 'px');
       }
-      mundo.append(...caras);
+      return caras;
     };
     c.monta = (items, titulo, sub, opciones = {}) => {
       mundo.replaceChildren(); tramos = []; adornos = [];
+      PASO = c.PASO = opciones.paso || BASE; atrasCruce = opciones.atras || null;
       c.items = items; c.carteles = []; c.puertas = []; c.espaldas = false;
       if (exterior) mundo.append(crea('div', { class: 'plano terreno' }));
       largo = zDe(items.length - 1) + (exterior ? 700 : 560);
       mundo.append(crea('div', { class: 'plano fondo' }, crea('div', { class: 'cartel-fondo' }, titulo, crea('small', {}, sub)), crea('div', { class: 'ventana' })));
       // Detrás de donde se empieza: en la calle, el seto que cierra el campus; en un pasillo, la pared de la entrada con la puerta de salir
-      if (exterior) {
+      if (atrasCruce) { salida = null; mundo.append(cruceVisto(atrasCruce)); }
+      else if (exterior) {
         salida = crea('button', { type: 'button', class: 'puerta-campus verja', tabIndex: -1 }, crea('i'), crea('i'));
         salida.setAttribute('aria-label', T('volver_plaza'));
         salida.addEventListener('click', () => c.sale());
@@ -373,13 +414,8 @@
       }
       items.forEach((it, i) => {
         const lado = i % 2 ? 'der' : 'izq';
-        if (exterior && it.boca) {
-          // En una bocacalle, la calle que sale; entre una y la siguiente del mismo lado, un edificio
-          boca(i, it, lado);
-          const kw = (2 * PASO - WO - 60) / FRENTE, color = (k) => PALETA[(i * 3 + k) % PALETA.length];
-          bloque(lado, zDe(i) + PASO, 'entre' + it.nombre, color(1), kw);
-          if (i < 2) bloque(lado, zDe(i) - PASO, 'antes' + it.nombre, color(2), kw);
-        } else if (exterior) bloque(lado, zDe(i), it.nombre, it.color);
+        if (exterior && it.boca) mundo.append(...bocacalle(i, it, PASO, VISTOS));
+        else if (exterior) mundo.append(...bloque(lado, zDe(i), it.nombre, it.color));
         // La puerta se ve de lado; quien la nombra, también para el teclado y los lectores de pantalla, es el cartel
         const puerta = crea('button', { type: 'button', class: `puerta-aula ${lado}${it.boca ? ' boca' : ''}`, tabIndex: -1 }, crea('span', { class: 'hoja' }, crea('i')));
         puerta.setAttribute('aria-hidden', 'true');
@@ -396,6 +432,7 @@
         // Con el tabulador, se avanza hasta el cartel que tiene el foco
         cartel.addEventListener('focus', () => { if (!ocupado && cartel.matches(':focus-visible')) { c.camara.giro = junto(0); c.anda(zDe(i) - Z0); } });
       });
+      if (exterior && items[0]?.boca) for (const e of entreBocas(items, PASO, opciones.Cw)) mundo.append(...bloque(e.lado, e.zc, e.semilla, e.color, e.kw));
       Object.assign(c.camara, { z: 0, x: 0, giro: 0 });
       c.mide(); c.pinta('suelta');
     };
@@ -409,7 +446,8 @@
       else {
         c.puertas[i].classList.add('abierta');
         await c.lleva({ z: zDe(i), x: 0, giro: 90 * lado }, 1000);
-        await c.lleva({ x: lado * (c.medidas.Cw / 2 - 30) }, 380);
+        if (c.items[i]?.boca) await c.lleva({ x: lado * (c.medidas.Cw / 2 + LV) }, 900);
+        else await c.lleva({ x: lado * (c.medidas.Cw / 2 - 30) }, 380);
       }
       seccion.classList.add('fuera');
       await espera(300);
@@ -474,16 +512,24 @@
   const nivelesCon = NIVELES.filter((n) => cuentaNiveles([n]));
   const nivelesDe = (lado) => nivelesCon.filter((n, i) => (i % 2 === 0) === (lado === 'oeste'));
   const ladoDe = (n) => (nivelesDe('oeste').includes(n) ? 'oeste' : 'este');
+  // Las bocacalles de la calle de los niveles de un lado, cada una con los edificios de su calle, para verlos al asomarse.
+  // Lo ancho que es una calle (como en «mide») decide lo separadas que van: cada bocacalle es tan ancha como una calle
+  const anchoCalle = () => Math.round(Math.max(250, Math.min(980, lienzo.clientWidth * 0.7)));
+  const pasoCruce = (Cw) => Math.max(440, Math.round((Cw + 520) / 2));
+  const bocasDe = (lado) => nivelesDe(lado).map((n) => ({ nombre: T('calle_de', { n: Tn(n) }), sub: apl(cuentaNiveles([n])), n: cuentaNiveles([n]), color: COLOR_NIVEL[n] || '#9ca3af', boca: true,
+    edificios: filtraPara(n).E.map((e) => ({ nombre: e.nombre, sub: apl(e.n), color: e.color })) }));
   const montaCalle = () => {
+    const Cw = anchoCalle(), paso = pasoCruce(Cw);
     if (cruce) {
       const ns = nivelesDe(cruce);
-      calle.monta(ns.map((n) => ({ nombre: T('calle_de', { n: Tn(n) }), sub: apl(cuentaNiveles([n])), n: cuentaNiveles([n]), color: COLOR_NIVEL[n] || '#9ca3af', boca: true })),
-        T('calle_niveles'), `${T('calles_n', { n: ns.length })} · ${apl(cuentaNiveles(ns))}`);
+      calle.monta(bocasDe(cruce), T('calle_niveles'), `${T('calles_n', { n: ns.length })} · ${apl(cuentaNiveles(ns))}`, { paso, Cw });
       return;
     }
-    // La calle de un nivel sale de la de los niveles: su verja lleva allí
+    // La calle de un nivel sale de la de los niveles, que se ve a su espalda
+    const ns = nivel ? nivelesDe(ladoDe(nivel)) : [];
+    const atras = nivel ? { bocas: bocasDe(ladoDe(nivel)), b: ns.indexOf(nivel), paso, Cw, titulo: T('calle_niveles'), sub: `${T('calles_n', { n: ns.length })} · ${apl(cuentaNiveles(ns))}` } : null;
     calle.monta(E.map((e) => ({ nombre: e.nombre, sub: apl(e.n), n: e.n, color: e.color })), 'Vibe Coding Educativo', `${nivel ? Tn(nivel) + ' · ' : ''}${T('edif_n', { n: E.length })} · ${apl(TOTAL)}`,
-      nivel ? { salida: [T('calle_niveles'), T('para_cambiar')] } : {});
+      atras ? { atras } : {});
   };
   // La plaza es una escena en perspectiva como la calle: el poste en medio, un seto alrededor y, por las tres salidas
   // (delante y a los lados), las calles con sus edificios. Quien mira empieza en la entrada, de cara al poste, y puede
@@ -1405,7 +1451,10 @@
     clearTimeout(trasMedir);
     trasMedir = setTimeout(() => {
       if (plaza) { montaPlaza(); return; }
-      if (dentro) { const k = ((cara % N) + N) % N; montaAula(dentro); mira(Math.min(k, N - 1), 'suelta'); } else { corredor().mide(); corredor().pinta('suelta'); }
+      if (dentro) { const k = ((cara % N) + N) % N; montaAula(dentro); mira(Math.min(k, N - 1), 'suelta'); }
+      // En la calle de los niveles y en la de un nivel, lo que se ve de la otra depende del ancho: se vuelven a montar
+      else if (!edificio && (cruce || nivel)) { const cam = { ...calle.camara }; montaCalle(); Object.assign(calle.camara, cam); calle.pinta('suelta'); }
+      else { corredor().mide(); corredor().pinta('suelta'); }
     }, 150);
   });
 
@@ -1419,10 +1468,11 @@
   let sitiosPlano = {}, vistaPlano = { s: 1, x: 0, y: 0 }, limitesPlano = null;
   // Dónde va cada cosa: las calles (rectángulos), los edificios de cada una y la entrada
   const trazaPlano = () => {
-    const calles = [], edifs = [], rotulos = [];
+    const calles = [], edifs = [], rotulos = [], filas = {};
     const fila = (n, x, y, dir, eje, lista) => {
       // Una calle que sale de (x, y) hacia «dir» (-1 o 1) por el eje «eje», con los edificios de «lista» a los dos lados
-      const filas = Math.ceil(lista.length / 2), largo = 30 + filas * (PB + PG);
+      const filas_ = Math.ceil(lista.length / 2), largo = 30 + filas_ * (PB + PG);
+      filas[n] = { x, y, dir, eje, largo, lista };
       if (eje === 'y') calles.push({ x: x - PW / 2, y: dir < 0 ? y - largo : y, w: PW, h: largo });
       else calles.push({ x: dir < 0 ? x - largo : x, y: y - PW / 2, w: largo, h: PW });
       lista.forEach((e, i) => {
@@ -1456,7 +1506,15 @@
     // La entrada: el camino, el arco y, a su derecha sobre el césped, el tablón
     const yArco = (PL.Za + PL.D) * PS, yLlega = (-ENTRADA_P.z + PL.D) * PS;
     calles.push({ x: -PW / 2, y: PH, w: PW, h: yLlega + 40 - PH });
-    return { calles, edifs, rotulos, yArco, yLlega, cruces };
+    return { calles, edifs, rotulos, yArco, yLlega, cruces, filas };
+  };
+  // Un punto de la calle de un nivel («» la avenida) a «z» de su principio, en el plano: cada par de edificios de la calle
+  // (dos pasos) es una fila de edificios del plano
+  const enCalle = (t, n, z) => {
+    const f = t.filas[n];
+    if (!f) return null;
+    const d = Math.max(0, Math.min(f.largo, 30 + PB / 2 + (z - 640 - 220) / 880 * (PB + PG)));
+    return f.eje === 'y' ? { x: f.x, y: f.y + f.dir * d } : { x: f.x + f.dir * d, y: f.y };
   };
   const dondeEn = (t, e, n) => t.edifs.find((b) => b.e.id === e && b.n === n) || t.edifs.find((b) => b.e.id === e && b.n === '');
   // Dónde está quien mira, en el plano
@@ -1464,9 +1522,9 @@
     if (plaza) return { x: pcam.x * PS, y: (-pcam.z + PL.D) * PS };
     // En la calle de los niveles, a lo largo de ella: delante de la bocacalle «j» se está a la altura de su calle
     if (cruce) { const { X } = t.cruces[cruce], j = (Math.max(0, calle.camara.z) - calle.zDe(0)) / calle.PASO; return { x: X(0) + (X(1) - X(0)) * j, y: 0 }; }
-    let e = edificio;
-    if (!e) { const c = calle, i = E.reduce((m, x, k) => (Math.abs(c.zDe(k) - c.camara.z) < Math.abs(c.zDe(m) - c.camara.z) ? k : m), 0); e = E[i]; }
-    const b = e && dondeEn(t, e.id, nivel);
+    // En una calle, donde se está de verdad, a lo largo de ella
+    if (!edificio) return enCalle(t, nivel, calle.camara.z);
+    const e = edificio, b = dondeEn(t, e.id, nivel);
     if (!b) return null;
     // En la calle, delante del edificio; dentro, sobre él
     return edificio ? { x: b.x + PB / 2, y: b.y + PB / 2 } : { x: b.x + PB / 2 + (b.x < 0 === b.x + PB < 0 ? 0 : 0), y: b.y + PB / 2, calle: true, b };
@@ -1526,7 +1584,15 @@
     capa.replaceChildren(...lista.map((o, k) => {
       const e = String(o.e || ''), n = NIVELES.find((x) => clave(x) === o.n) || '';
       if (e === 'plaza') return punto(Number(o.x || 0) * PS, (Number(o.z || 250) + PL.D) * PS, k);
-      if (e.startsWith('cruce-')) { const cr = t.cruces[e.slice(6)], j = cr ? cr.suyos.findIndex((x) => clave(x) === o.a) : -1; return cr ? punto(cr.X(Math.max(0, j)), 0, k) : null; }
+      // En una calle, a la distancia de su puerta que dice el servidor
+      if (e.startsWith('cruce-')) {
+        const cr = t.cruces[e.slice(6)], j = cr ? Math.max(0, cr.suyos.findIndex((x) => clave(x) === o.a)) : 0;
+        return cr ? punto(cr.X(j) + (cr.X(1) - cr.X(0)) * Number(o.z || 0) / pasoCruce(anchoCalle()), 0, k) : null;
+      }
+      if (e === 'calle') {
+        const i = edificiosDe(n).findIndex((x) => x.id === o.a), p = i >= 0 && enCalle(t, n, 640 + 440 * i + Number(o.z || 0));
+        if (p) return punto(p.x, p.y, k);
+      }
       // El edificio: en la calle, la puerta ante la que está; en un pasillo o un aula, el que va tras «p-» o «a-» (su id puede llevar guiones)
       const resto = e.slice(2), id = e === 'calle' ? String(o.a || '') : (TODO.find((x) => resto === x.id || resto.startsWith(x.id + '-'))?.id || '');
       const b = dondeEn(t, id, n);

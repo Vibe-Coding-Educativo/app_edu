@@ -268,10 +268,9 @@ calle a la plaza); a una calle se iba con el poste, y a un edificio o un aula, p
   llega a la calle. Al volver por la verja de una calle se aparece en la boca de su camino, de cara al poste. El
   poste sigue llevando a cada calle de un toque.
 - **La calle de los niveles** es una calle más, con una bocacalle por nivel en lugar de edificios, a un lado y al otro
-  como las puertas: el suelo de la calle que sale, las fachadas que la bordean, un edificio al fondo y su nombre en
-  un letrero sobre un poste, en la esquina. Entre una bocacalle y la siguiente del mismo lado hay un edificio sin
-  puerta. Por la bocacalle se entra en la calle de ese nivel, y la verja de la calle de un nivel lleva de vuelta a
-  la de los niveles, delante de su bocacalle (también el botón de volver, que allí dice «Niveles»). Su dirección es
+  como las puertas, y su nombre en un letrero sobre un poste, en la esquina. Entre una bocacalle y la siguiente del
+  mismo lado hay un edificio sin puerta. Por la bocacalle se entra en la calle de ese nivel, y andando hacia atrás
+  desde el principio de la calle de un nivel se vuelve a la de los niveles, delante de su bocacalle (también el botón de volver, que allí dice «Niveles»). Su dirección es
   `?calle=niveles-oeste` o `?calle=niveles-este`; para la gente (ADR 0005) es el sitio `cruce-oeste` o `cruce-este`.
 - **Se entra en un edificio, un aula o una bocacalle girándose hacia ella y avanzando.** Basta estar girado unos 37°
   o menos hacia un lado: se entra por la puerta más cercana de ese lado (en un margen de casi un paso; las del mismo
@@ -286,3 +285,28 @@ volver.
 Probado en Chromium y Firefox, en escritorio y móvil, con el teclado y arrastrando: salir de la plaza por el norte y
 por el oeste, entrar en un edificio, en un aula y en la calle de un nivel girándose y avanzando, y volver por las
 verjas hasta la boca de cada camino.
+
+### Cada calle se ve desde la otra tal como es (1.22.1)
+
+En la 1.22.0, al asomarse a una bocacalle se veía una calle genérica (fachadas lisas con ventanas y un edificio al
+fondo), y desde la calle de un nivel, de espaldas, solo el seto y una verja: no coincidía con lo que había al entrar.
+Ahora:
+
+- **Por cada bocacalle se ven los primeros cuatro edificios de su calle**, los mismos (forma, color, puerta y
+  cartel) que al entrar, porque se dibujan con la misma función y la misma semilla. Cada bocacalle es tan ancha
+  como una calle, así que en la calle de los niveles la distancia entre bocacalles crece con el ancho de la pantalla
+  (`pasoCruce`) y se vuelve a montar al cambiarlo.
+- **La calle de un nivel empieza a 300 px de la orilla de la de los niveles**, y de espaldas se ve esa calle: su
+  suelo, sus edificios a menos de 2,6 pasos, las bocacalles vecinas con sus dos primeros edificios y el letrero de
+  su fondo. Ya no hay verja ni seto detrás; se vuelve andando hacia atrás o con el botón. No se dibuja la verja de
+  la plaza, al otro extremo: queda lejos y Chrome la pintaba encima de los edificios que la tapan.
+- **El cartel de cada bocacalle va en su esquina del fondo**: en la de delante, en el móvil, quedaba encima de
+  quien empieza la calle. Árboles, farolas y bancos no se ponen en la entrada de una bocacalle.
+- **El plano marca la posición real a lo largo de la calle**, no el edificio más cercano, y la gente de las calles
+  se coloca igual, con la distancia a su puerta que da el servidor.
+
+Lo que se ve de la otra calle son planos de un solo color, como el resto (ver «La memoria gráfica»). Medido con la
+misma traza de memoria, a 317×566 y densidad 3,4: en la calle de los niveles, mirando una bocacalle, de 34 a 21 MB
+con reserva (las fachadas con ventanas de la 1.22.0 gastaban más); en la calle de un nivel, de espaldas, de 19 a
+16 MB. Probado en Chromium y Firefox, en escritorio y móvil: asomarse a una bocacalle, entrar, darse la vuelta y
+volver andando, y el plano en la avenida a distintas alturas.
