@@ -39,6 +39,18 @@ que hay.
   baldosas para poder quitar las de detrás: el WebKit de las pruebas pinta en espejo, encima de lo demás, lo que
   queda detrás del ojo. Ese WebKit tampoco dibuja el suelo ni de la plaza ni de la calle, y en la calle pinta en
   espejo la verja de atrás: es anterior a la plaza y sigue sin comprobarse en un Safari de verdad.
+  **1.18.0.** Juanjo la vio vacía y demasiado simétrica, también en las calles: «edificios ligeramente diferentes aparte
+  del color es lo normal». La plaza tiene ahora edificios alrededor, detrás del seto, y a lo largo de las tres calles;
+  árboles, bancos, macetas y farolas, repartidos sin simetría. Cada edificio, de la plaza y de las calles, tiene su alto,
+  su fondo, su ancho, sus columnas de ventanas (cuadradas o alargadas), su cornisa y su tono, y en la calle unos llevan
+  toldo y otros no; los árboles, farolas y bancos de la acera tampoco siguen un patrón. Todo sale de un azar con semilla
+  (el nombre del edificio): cambia de un edificio a otro, pero no de una visita a otra. Juanjo pidió también ver el
+  poste más lejos al llegar y poder acercarse: se llega a unos 950 píxeles (antes, 700) y se puede andar hasta 240
+  (antes, 340). Como ya hubo problemas de memoria en su móvil, se midió con la pantalla de su móvil (317 × 566,
+  densidad 3,4) y la condición fue no gastar más que la 1.17.0: los edificios de la plaza solo tienen las tres caras que
+  se ven, y lo que más gastaba eran los árboles y bancos, que se dejaron en los justos. Medido con `cc/tile_memory`: la
+  plaza reserva de 8 a 22 MB según hacia dónde se mire (antes, de 10 a 21), la calle de 12 a 21 (antes, de 14 a 24) y la
+  vista desde lejos 28 (antes, 32).
 - **El semáforo de privacidad** (ADR 0002) es un punto de color en cada cuadro y un apartado en la ficha, con los
   mismos textos que en la lista. Una aplicación en rojo no tiene enlace, salvo las admitidas tras revisión manual.
 - **Cada sitio tiene su dirección** (`?nivel=primaria#matematicas/numeros/<clave>`), para compartir un edificio, un

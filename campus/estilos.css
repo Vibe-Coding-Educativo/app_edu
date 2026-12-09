@@ -124,17 +124,19 @@ main { position: fixed; inset: 0; }
 /* Cada edificio es un bloque: fachada, parte de atrás, dos flancos y azotea. Cada cara mira hacia fuera y solo se dibuja de frente */
 /* El muro, su contorno y su zócalo son planos de un solo color, que no gastan memoria gráfica; solo se dibujan las piezas
    pequeñas (ventanas, tejado, toldo), cada una en su plano, un poco por delante del muro */
-.cara { left: 0; top: 0; transform-origin: 0 0; transform-style: preserve-3d; backface-visibility: hidden; -webkit-backface-visibility: hidden; width: var(--fw); height: var(--fh);
-  --muro-ed: color-mix(in srgb, var(--color) 34%, var(--muro-base)); --x0: calc(var(--Cw) / 2 + 5px); --x1: calc(var(--Cw) / 2 + 5px + var(--fd)); --y0: calc(var(--Ch) / 2 - var(--fh));
-  --zn: calc((var(--zc) - var(--fw) / 2) * -1); --zl: calc((var(--zc) + var(--fw) / 2) * -1);
+/* Cada edificio tiene su alto, su fondo y su ancho (--ka, --kd, --kw, que pone campus.js), y su cornisa y su tono */
+.cara { left: 0; top: 0; transform-origin: 0 0; transform-style: preserve-3d; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  --alto: calc(var(--fh) * var(--ka, 1)); --prof: calc(var(--fd) * var(--kd, 1)); --frente: calc(var(--fw) * var(--kw, 1)); width: var(--frente); height: var(--alto);
+  --muro-ed: color-mix(in srgb, var(--color) var(--tono-m, 34%), var(--muro-base)); --x0: calc(var(--Cw) / 2 + 5px); --x1: calc(var(--Cw) / 2 + 5px + var(--prof)); --y0: calc(var(--Ch) / 2 - var(--alto));
+  --zn: calc((var(--zc) - var(--frente) / 2) * -1); --zl: calc((var(--zc) + var(--frente) / 2) * -1);
   --tono: var(--muro-ed); background: #1d2b4a; }
 .cara::before, .cara::after, .cara > * { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .cara::before { content: ''; position: absolute; inset: 3px; background: var(--tono); transform: translateZ(1px); }
 .cara::after { content: ''; position: absolute; left: 3px; right: 3px; bottom: 3px; height: 20px; background: color-mix(in srgb, #1d2b4a 33%, var(--tono)); transform: translateZ(2px); }
 .cara > * { transform: translateZ(3px); }
 .cara.trasera { --tono: color-mix(in srgb, #1d2b4a 20%, var(--muro-ed)); }
-.cara.flanco { width: var(--fd); --tono: color-mix(in srgb, #1d2b4a 13%, var(--muro-ed)); }
-.cara.azotea { width: var(--fd); height: var(--fw); --tono: color-mix(in srgb, var(--color) 82%, #1d2b4a); }
+.cara.flanco { width: var(--prof); --tono: color-mix(in srgb, #1d2b4a 13%, var(--muro-ed)); }
+.cara.azotea { width: var(--prof); height: var(--frente); --tono: color-mix(in srgb, var(--color) 82%, #1d2b4a); }
 .cara.azotea::after { top: 19px; left: 19px; right: 19px; bottom: 19px; height: auto; background: color-mix(in srgb, var(--color) 55%, #e9e4d6); }
 .cara.izq.fachada { transform: translate3d(calc(var(--x0) * -1), var(--y0), var(--zn)) rotateY(90deg); }
 .cara.izq.trasera { transform: translate3d(calc(var(--x1) * -1), var(--y0), var(--zl)) rotateY(-90deg); }
@@ -149,6 +151,8 @@ main { position: fixed; inset: 0; }
 .azotea i { position: absolute; border: 3px solid #1d2b4a; background: #c9cfdb; }
 .azotea i:first-child { left: 22%; top: 14%; width: 24%; height: 16%; } .azotea i:last-child { right: 20%; bottom: 16%; width: 18%; aspect-ratio: 1; border-radius: 50%; }
 .cara.flanco .ventanas { left: 13%; right: 13%; grid-template-columns: repeat(3, 1fr); }
+.cara .ventanas.cuadradas i { aspect-ratio: 1; }
+.fachada.sin-toldo .toldo { display: none; }
 .terreno { width: 600px; height: 600px; left: -300px; top: -300px; background: var(--hierba); transform: translate3d(0, calc(var(--Ch) / 2 + 3px), calc(var(--L) / -2)) rotateX(90deg) scale(44); }
 /* La vista desde lejos: el nombre de cada edificio, encima de su azotea */
 @property --oy { syntax: '<length>'; inherits: true; initial-value: 0px; }
@@ -189,9 +193,9 @@ main { position: fixed; inset: 0; }
 .puerta-campus.abierta i:first-child { transform: rotateY(-80deg); } .puerta-campus.abierta i:last-child { transform: rotateY(80deg); }
 .puerta-campus:hover i { filter: brightness(1.15); }
 /* Nada sobresale de su cara: Firefox ordena mal una cara con algo que se sale de ella */
-.fachada .tejado { position: absolute; left: 0; right: 0; top: 0; height: 8%; background: #1d2b4a; transform-style: preserve-3d; }
+.fachada .tejado { position: absolute; left: 0; right: 0; top: 0; height: var(--cornisa, 8%); background: #1d2b4a; transform-style: preserve-3d; }
 .fachada .tejado::before { content: ''; position: absolute; inset: 3px; background: var(--color); transform: translateZ(1px); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-.cara .ventanas { position: absolute; left: 7%; right: 7%; top: 15%; display: grid; grid-template-columns: repeat(5, 1fr); gap: calc(var(--fh) * .035) 5%; transform-style: preserve-3d; }
+.cara .ventanas { position: absolute; left: 7%; right: 7%; top: calc(var(--cornisa, 8%) + 7%); display: grid; grid-template-columns: repeat(var(--cols, 5), 1fr); gap: calc(var(--alto) * .035) 5%; transform-style: preserve-3d; }
 /* Cada ventana, dos planos de un solo color: el marco y, un píxel por delante, el cristal */
 .cara .ventanas i { position: relative; aspect-ratio: 3 / 4; background: #fffdf4; transform: translateZ(1px); transform-style: preserve-3d; }
 .cara .ventanas i::before { content: ''; position: absolute; inset: 5px; background: color-mix(in srgb, var(--cristal-a), var(--cristal-b)); transform: translateZ(1px); }
@@ -207,12 +211,18 @@ main { position: fixed; inset: 0; }
 .terreno-plaza { width: 600px; height: 600px; left: -300px; top: -300px; background: var(--hierba); }
 .pl-suelo { background: var(--camino-b); } .pl-bordillo { background: var(--bordillo); } .pl-camino { background: var(--camino-a); }
 .pl-seto { background: var(--seto); border-radius: 14px 14px 0 0; }
-.pl-cara { backface-visibility: hidden; -webkit-backface-visibility: hidden; background: #1d2b4a; transform-style: preserve-3d; --tono: color-mix(in srgb, var(--color) 34%, var(--muro-base)); }
+.pl-cara { backface-visibility: hidden; -webkit-backface-visibility: hidden; background: #1d2b4a; transform-style: preserve-3d; --tono: color-mix(in srgb, var(--color) var(--tono-m, 34%), var(--muro-base)); }
+.pl-cara:not(.frente) { --tono: color-mix(in srgb, #1d2b4a 14%, color-mix(in srgb, var(--color) var(--tono-m, 34%), var(--muro-base))); }
 .pl-cara::before { content: ''; position: absolute; inset: 3px; background: var(--tono); transform: translateZ(1px); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-.pl-cara::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 7%; background: var(--color); transform: translateZ(2px); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-.pl-cara .ventanas { position: absolute; left: 12%; right: 12%; top: 16%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 9% 14%; transform: translateZ(3px); transform-style: preserve-3d; }
-.pl-cara .ventanas i { position: relative; aspect-ratio: 3 / 4; background: #fffdf4; transform: translateZ(1px); transform-style: preserve-3d; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.pl-cara::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: var(--cornisa, 7%); background: var(--color); transform: translateZ(2px); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+/* Las ventanas llenan la fachada entre la cornisa y la planta baja, en las columnas y pisos de cada edificio */
+.pl-cara .ventanas { position: absolute; left: 10%; right: 10%; top: calc(var(--cornisa, 7%) + 5%); bottom: calc(var(--G, 300px) * .7); display: grid; grid-template-columns: repeat(var(--cols, 3), 1fr); grid-template-rows: repeat(var(--filas, 3), 1fr); place-items: center; transform: translateZ(3px); transform-style: preserve-3d; }
+.pl-cara .ventanas i { position: relative; height: 72%; max-width: 78%; aspect-ratio: 3 / 4; background: #fffdf4; transform: translateZ(1px); transform-style: preserve-3d; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.pl-cara .ventanas.cuadradas i { aspect-ratio: 1; height: 62%; }
 .pl-cara .ventanas i::before { content: ''; position: absolute; inset: 5px; background: color-mix(in srgb, var(--cristal-a), var(--cristal-b)); transform: translateZ(1px); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+/* La puerta de la planta baja, cada una en su sitio: marco y hoja, dos planos lisos */
+.pl-cara .portal { position: absolute; left: var(--px, 40%); bottom: 0; width: calc(var(--G, 300px) * .3); height: calc(var(--G, 300px) * .52); background: #fffdf4; transform: translateZ(3px); transform-style: preserve-3d; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.pl-cara .portal::before { content: ''; position: absolute; inset: 7px 7px 0; background: color-mix(in srgb, var(--color) 75%, #1d2b4a); transform: translateZ(1px); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .pl-arco { backface-visibility: hidden; -webkit-backface-visibility: hidden; transform-style: preserve-3d; }
 .pl-arco i { position: absolute; top: 14%; bottom: 0; width: 9%; background: #1d2b4a; transform: translateZ(1px); }
 .pl-arco i::before { content: ''; position: absolute; inset: 3px 3px 0; background: #b9ad93; transform: translateZ(1px); }

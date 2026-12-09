@@ -93,6 +93,11 @@
   };
   const PALETA = ['#f2b632', '#58b89a', '#e8695d', '#a48be0', '#f08a4b', '#5aa3dc', '#d1568a', '#7fb24a'];
   const NIVELES = ['Infantil', 'Primaria', 'Secundaria', 'Bachillerato', 'FP', 'Universidad', 'Personas adultas', 'Profesorado'];
+  // Un azar con semilla: cada edificio sale distinto de los demás, pero siempre igual en cada visita
+  const azar = (semilla) => {
+    let a = 2166136261; for (const ch of String(semilla)) a = Math.imul(a ^ ch.charCodeAt(0), 16777619);
+    return (min = 0, max = 1) => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return min + (max - min) * (((t ^ (t >>> 14)) >>> 0) / 4294967296); };
+  };
   const clave = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, '-');
   // El campus de un nivel es el mismo, solo con lo que sirve para ese nivel: las paredes, aulas y edificios que se quedan vacíos no se montan
   const filtra = () => {
@@ -211,10 +216,13 @@
           // Los árboles, al borde de la calle y a su escala: en una pantalla estrecha la calle lo es también
           // Los árboles van en la acera, delante de la línea de los edificios y por debajo de los carteles: así nunca quedan detrás
           // de un edificio (Chrome no ordena bien lo que queda tapado) ni tapan un cartel
-          const k = Math.max(0.5, Math.min(1, Cw / 760)), ah = alto(0.6 * k), aw = ah * 0.6;
-          pon(dePie(lado * (Cw / 2 - aw * 0.3), z, aw, ah, i % 3 === 1 ? 'abeto' : 'arbol', true));
-          if (i % 2) pon(dePie(lado * (Cw / 2 - 22 * k), z + PASO * 0.36, alto(0.16 * k), alto(0.7 * k), 'farola'));
-          else pon(caja(lado, z - PASO * 0.36, 150 * k, alto(0.12), 44 * k, 'banco'));
+          // Sin repetir un patrón: cada tramo con su árbol (o sin él), un poco más alto o más bajo, y una farola, un banco o nada,
+          // siempre los mismos en cada visita. Nunca más altos que antes, para no tapar los carteles
+          const r = azar('acera' + i), k = Math.max(0.5, Math.min(1, Cw / 760)), ah = alto(0.6 * k * r(0.78, 1)), aw = ah * 0.6;
+          if (r() < 0.85) pon(dePie(lado * (Cw / 2 - aw * 0.3), z + PASO * r(-0.12, 0.12), aw, ah, r() < 0.4 ? 'abeto' : 'arbol', true));
+          const q = r();
+          if (q < 0.45) pon(dePie(lado * (Cw / 2 - 22 * k), z + PASO * r(0.3, 0.42), alto(0.16 * k), alto(0.7 * k), 'farola'));
+          else if (q < 0.85) pon(caja(lado, z - PASO * r(0.3, 0.42), 150 * k, alto(0.12), 44 * k, 'banco'));
         } else if (i % 3 === 0) {
           pon(caja(lado, z, 230, alto(0.6), 30, 'taquillas'), dePie(lado * (Cw / 2 - 40), z + 170, alto(0.17), alto(0.31), 'planta'));
         } else if (i % 3 === 1) {
@@ -238,7 +246,7 @@
     // La distancia se busca probando: la justa para que el campus entero quepa entre el título y la barra de abajo
     c.vista = () => {
       const V = lienzo.clientWidth, Vh = lienzo.clientHeight, apaisado = V >= Vh, { Cw = 700, Ch = 500 } = c.medidas;
-      const fh = Ch * 1.7, z1 = zDe(0) - FRENTE / 2, z2 = zDe(c.items.length - 1) + FRENTE / 2, xm = Cw / 2 + 5 + FONDO;
+      const fh = Ch * 1.7 * 1.15, z1 = zDe(0) - FRENTE / 2, z2 = zDe(c.items.length - 1) + FRENTE / 2, xm = Cw / 2 + 5 + FONDO;
       const a = apaisado ? 50 : 66, g = junto(apaisado ? -90 : 0), y = -(Ch / 2 - fh * 0.35), z = (z1 + z2) / 2;
       // En un móvil los mandos no van arriba sino sobre la barra de abajo: el hueco queda entre la cabecera y el botón de bajar
       const tope = lienzo.getBoundingClientRect().top, m = $('#mandos').getBoundingClientRect(), bl = $('#lejos').getBoundingClientRect();
@@ -375,12 +383,18 @@
         if (exterior) {
           // El edificio es un bloque: fachada, parte de atrás, dos flancos y azotea. Cada cara va suelta y solo se dibuja
           // si mira a la cámara: Chrome no ordena bien las que quedan detrás
-          const ventanas = (n) => crea('div', { class: 'ventanas' }, ...Array.from({ length: n }, () => crea('i')));
+          // Cada edificio, distinto de los demás y siempre igual: su alto, su fondo, su ancho, sus ventanas, su cornisa y
+          // si lleva toldo. Las ventanas de la fachada salen más o menos las mismas que antes, para no gastar más memoria
+          const r = azar(it.nombre), ka = r(0.8, 1.15), cols = 3 + Math.floor(r(0, 3)), filas = ka > 1.02 && cols < 5 ? 3 : 2;
+          const cuadradas = r() < 0.35 ? ' cuadradas' : '';
+          const ventanas = (n) => crea('div', { class: 'ventanas' + cuadradas }, ...Array.from({ length: n }, () => crea('i')));
           const azotea = crea('div', { class: `plano cara azotea ${lado}` }, crea('i'), crea('i'));
-          const caras = [crea('div', { class: `plano cara trasera ${lado}` }, ventanas(10)), crea('div', { class: `plano cara flanco cercano ${lado}` }, ventanas(6)),
+          const caras = [crea('div', { class: `plano cara trasera ${lado}` }, ventanas(cols * 2)), crea('div', { class: `plano cara flanco cercano ${lado}` }, ventanas(6)),
             crea('div', { class: `plano cara flanco lejano ${lado}` }, ventanas(6)), azotea,
-            crea('div', { class: `plano cara fachada ${lado}` }, crea('div', { class: 'tejado' }), ventanas(10), crea('div', { class: 'toldo' }))];
+            crea('div', { class: `plano cara fachada ${lado}${r() < 0.4 ? ' sin-toldo' : ''}` }, crea('div', { class: 'tejado' }), ventanas(cols * filas), crea('div', { class: 'toldo' }))];
+          const forma = { '--ka': ka.toFixed(3), '--kd': r(0.72, 1).toFixed(3), '--kw': r(0.82, 1).toFixed(3), '--cols': cols, '--cornisa': r(5, 11).toFixed(1) + '%', '--tono-m': Math.round(r(24, 46)) + '%' };
           for (const cara of caras) {
+            for (const [k, v] of Object.entries(forma)) cara.style.setProperty(k, v);
             cara.style.setProperty('--color', it.color); cara.style.setProperty('--zc', zDe(i) + 'px');
             cara.addEventListener('click', () => { if (c.aerea) c.entra(i); });
           }
@@ -484,7 +498,10 @@
   // (delante y a los lados), las calles con sus edificios. Quien mira empieza en la entrada, de cara al poste, y puede
   // andar, girarse y darse la vuelta. Todo lo grande son planos de un solo color (ADR 0004, «La memoria gráfica»)
   const mundoP = $('.mundo', plazaSec);
-  const pcam = { x: 0, z: 0, giro: 0 }; // dónde está quien mira: «z», lo que ha andado hacia el poste desde la entrada
+  // Se llega a la plaza a unos 950 píxeles del poste, cerca del seto de la entrada, para verlo entero con la plaza alrededor;
+  // andando se puede uno acercar hasta tenerlo casi encima
+  const INICIO_P = { x: 0, z: -250, giro: 0 };
+  const pcam = { ...INICIO_P }; // dónde está quien mira: «z», lo que ha andado hacia el poste desde donde está el poste a 700
   const PL = { D: 700, P: 1100, S: 420, G: 300 }; // distancia al poste, medio lado de la plaza, lado de un edificio y altura de los ojos
   const juntoP = (g, actual = pcam.giro) => g + 360 * Math.round((actual - g) / 360);
   const deEspaldasP = () => Math.cos(pcam.giro * Math.PI / 180) < 0;
@@ -495,6 +512,7 @@
     const V = plazaSec.clientWidth || innerWidth, Vh = plazaSec.clientHeight || innerHeight;
     const G = PL.G = Math.round(Vh * 0.44), { D, P, S } = PL, C = -D; // C: el centro de la plaza, donde está el poste
     const cab = $('header').getBoundingClientRect().bottom;
+    plazaSec.style.setProperty('--G', G + 'px');
     plazaSec.style.setProperty('--pw', Math.round(Math.min(600, V * 0.94)) + 'px');
     plazaSec.style.setProperty('--ph', Math.round(Vh - cab - Vh * 0.06 - 14) + 'px');
     const suelo = (clase, x0, z0, w, d, y = G) => plano(clase, w, d, `translate3d(${x0}px, ${y}px, ${z0}px) rotateX(90deg)`);
@@ -519,33 +537,75 @@
       piezas.push(seto(lado < 0 ? -P : A, C - P, P - A, 0), seto(lado < 0 ? -P : A, C + P, P - A, 0)); // delante y detrás
       piezas.push(seto(lado * P, C + P, P - A, 90), seto(lado * P, C - A, P - A, 90)); // los lados
     }
-    // Los edificios del campus a lo largo de las tres calles, con los colores de sus temas
-    const H = Math.round(G * 2.5), sitios = [];
-    for (const k of [0, 1, 2]) for (const lado of [-1, 1]) sitios.push([lado * (A + 40 + S / 2), C - P - 120 - S / 2 - k * (S + 120)]);
-    for (const k of [0, 1]) for (const lado of [-1, 1]) for (const lad2 of [-1, 1]) sitios.push([lad2 * (P + 120 + S / 2 + k * (S + 120)), C + lado * (A + 40 + S / 2)]);
-    sitios.forEach(([cx, cz], i) => {
-      const color = TODO[i % TODO.length].color, y = G - H;
-      const ventanas = () => crea('div', { class: 'ventanas' }, ...Array.from({ length: 9 }, () => crea('i')));
-      for (const [giro, x0, z0] of [[0, cx - S / 2, cz + S / 2], [90, cx + S / 2, cz + S / 2], [180, cx + S / 2, cz - S / 2], [270, cx - S / 2, cz - S / 2]]) {
-        const cara = plano('pl-cara', S, H, `translate3d(${x0}px, ${y}px, ${z0}px) rotateY(${giro}deg)`);
-        cara.style.setProperty('--color', color); cara.append(ventanas()); piezas.push(en(cara, cx, cz));
+    // Los edificios: alrededor de la plaza, detrás del seto, y a lo largo de las tres calles. Cada uno con su ancho, su fondo,
+    // su altura, sus ventanas y su cornisa. Solo tienen las caras que se pueden ver: la de delante, con ventanas y puerta,
+    // y los dos costados, lisos; la de atrás no se ve nunca. Lo que queda a la espalda no se dibuja
+    const r = azar('plaza'), colores = TODO.map((e) => e.color);
+    let ultimo = '';
+    const edificio = (cx, cz, fx, fz, ancho, fondo, alto, mira) => {
+      // «mira»: hacia dónde da la fachada (0: +z, 90: +x, 180: -z, 270: -x)
+      let color; do color = colores[Math.floor(r(0, colores.length))]; while (color === ultimo && colores.length > 1); ultimo = color;
+      const y = G - alto, cols = Math.max(2, Math.min(4, Math.round(ancho / 125))), filas = Math.max(2, Math.min(5, Math.floor((alto - G * 0.62) / (G * 0.4))));
+      const tono = Math.round(r(24, 44)), cornisa = r(4, 10).toFixed(1) + '%', cuadradas = r() < 0.4;
+      const caras = { 0: [cx - fx / 2, cz + fz / 2, fx], 90: [cx + fx / 2, cz + fz / 2, fz], 180: [cx + fx / 2, cz - fz / 2, fx], 270: [cx - fx / 2, cz - fz / 2, fz] };
+      for (const g of [mira, (mira + 90) % 360, (mira + 270) % 360]) {
+        const [x0, z0, w] = caras[g], frente = g === mira;
+        const cara = plano('pl-cara' + (frente ? ' frente' : ''), Math.round(w), Math.round(alto), `translate3d(${Math.round(x0)}px, ${Math.round(y)}px, ${Math.round(z0)}px) rotateY(${g}deg)`);
+        cara.style.cssText += `;--color:${color};--tono-m:${tono}%;--cornisa:${cornisa}`;
+        if (frente) {
+          const v = crea('div', { class: 'ventanas' + (cuadradas ? ' cuadradas' : '') }, ...Array.from({ length: cols * filas }, () => crea('i')));
+          v.style.setProperty('--cols', cols); v.style.setProperty('--filas', filas);
+          cara.append(v, crea('div', { class: 'portal' }));
+          cara.style.setProperty('--px', Math.round(r(22, 62)) + '%');
+        }
+        const rad = g * Math.PI / 180, mx = x0 + Math.cos(rad) * w / 2, mz = z0 - Math.sin(rad) * w / 2;
+        piezas.push(en(cara, mx, mz));
       }
-    });
-    // Árboles, farolas, bancos y macetas, de pie en el suelo y de cara a quien entra
+    };
+    // Una fila de edificios a lo largo de una línea: «eje» x o z, de «desde» a «hasta», con la fachada en la línea y el
+    // fondo hacia «fuera» (+1 o -1)
+    const fila = (eje, desde, hasta, linea, fuera, bajos = 1.7, altos = 3.2) => {
+      let t = desde + r(0, 60);
+      while (t < hasta - 240) {
+        const ancho = Math.min(r(300, 500), hasta - t), fondo = r(300, 470), alto = G * r(bajos, altos), sale = r(0, 50);
+        const c = t + ancho / 2, d = linea + fuera * (fondo / 2 + sale);
+        if (eje === 'x') edificio(c, d, ancho, fondo, ancho, fondo, alto, fuera < 0 ? 0 : 180);
+        else edificio(d, c, fondo, ancho, ancho, fondo, alto, fuera < 0 ? 90 : 270);
+        t += ancho + r(30, 130);
+      }
+    };
+    const b = 90, E1 = P + b + 480; // dónde empieza la línea de fachadas tras el seto y dónde acaban las de la plaza
+    fila('x', -P - 420, -A - 50, C - P - b, -1); fila('x', A + 50, P + 420, C - P - b, -1); // delante
+    fila('x', -P - 420, -A - 50, C + P + b, 1); fila('x', A + 50, P + 420, C + P + b, 1); // detrás
+    fila('z', C - P - 40, C - A - 50, -P - b, -1); fila('z', C + A + 50, C + P + 40, -P - b, -1); // izquierda
+    fila('z', C - P - 40, C - A - 50, P + b, 1); fila('z', C + A + 50, C + P + 40, P + b, 1); // derecha
+    fila('z', C - P - 2300, C - E1, -A - 50, -1, 1.5, 2.8); fila('z', C - P - 2300, C - E1, A + 50, 1, 1.5, 2.8); // la avenida
+    fila('x', -P - 2100, -E1, C - A - 50, -1, 1.5, 2.8); fila('x', -P - 2100, -E1, C + A + 50, 1, 1.5, 2.8); // la calle de la izquierda
+    fila('x', E1, P + 2100, C - A - 50, -1, 1.5, 2.8); fila('x', E1, P + 2100, C + A + 50, 1, 1.5, 2.8); // la de la derecha
+    // Árboles, farolas, bancos y macetas, de pie en el suelo, repartidos sin simetría
     const dePie = (nombre, x, z, alto, giro = 0, cruzado = false) => {
       const [vw, vh] = MUEBLE[nombre].match(/viewBox="0 0 (\d+) (\d+)"/).slice(1).map(Number), w = alto * vw / vh;
-      const g = en(crea('div', { class: 'adorno de-pie' }), x, z); g.style.transform = `translate3d(${x}px, ${G}px, ${z}px) rotateY(${giro}deg)`;
-      for (const r of cruzado ? [0, 90] : [0]) { const e = dibujo('hoja-plana', MUEBLE[nombre]); e.style.cssText = `width:${w}px;height:${alto}px;left:${-w / 2}px;top:${-alto}px;transform:rotateY(${r}deg)`; g.append(e); }
+      const g = en(crea('div', { class: 'adorno de-pie' }), x, z); g.style.transform = `translate3d(${Math.round(x)}px, ${G}px, ${Math.round(z)}px) rotateY(${giro}deg)`;
+      for (const q of cruzado ? [0, 90] : [0]) { const e = dibujo('hoja-plana', MUEBLE[nombre]); e.style.cssText = `width:${Math.round(w)}px;height:${Math.round(alto)}px;left:${-Math.round(w / 2)}px;top:${-Math.round(alto)}px;transform:rotateY(${q}deg)`; g.append(e); }
       return g;
     };
-    for (const lx of [-1, 1]) {
-      piezas.push(dePie(lx < 0 ? 'abeto' : 'arbol', lx * (P - 170), C - P + 170, G * 1.5, 0, true), dePie(lx < 0 ? 'arbol' : 'abeto', lx * (P - 170), C + P - 260, G * 1.4, 0, true),
-        dePie('arbol', lx * (A + 150), C - P - 60, G * 1.3, 0, true),
-        dePie('farola', lx * 480, C + 360, G * 1.3, 0, true), dePie('farola', lx * 480, C - 420, G * 1.3, 0, true),
-        dePie(lx < 0 ? 'arbol' : 'abeto', lx * (A + 120), C + P + 500, G * 1.4, 0, true), dePie(lx < 0 ? 'abeto' : 'arbol', lx * (A + 140), C + P + 1100, G * 1.4, 0, true),
-        dePie('banco', lx * (P - 70), C - 480, G * 0.32, -90 * lx), dePie('banco', lx * (P - 70), C + 480, G * 0.32, -90 * lx),
-        dePie(lx < 0 ? 'planta2' : 'planta', lx * (A + 70), C + P - 60, G * 0.5));
+    const arbol = (x, z) => piezas.push(dePie(r() < 0.45 ? 'abeto' : 'arbol', x + r(-40, 40), z + r(-40, 40), G * r(1.1, 1.7), r(0, 40), true));
+    // Junto al seto, por dentro: árboles y bancos alternados a trechos desiguales, sin tapar las salidas
+    const borde = [];
+    for (const [x0, z0, dx, dz, giro] of [[-P + 110, C - P + 110, 1, 0, 0], [P - 110, C - P + 110, 0, 1, -90], [P - 110, C + P - 110, -1, 0, 180], [-P + 110, C + P - 110, 0, -1, 90]]) {
+      let t = r(40, 160);
+      while (t < 2 * P - 220) {
+        const x = x0 + dx * t, z = z0 + dz * t;
+        const enSalida = Math.abs(x) < A + 90 || Math.abs(z - C) < A + 90;
+        if (!enSalida) borde.push([x, z, giro]);
+        t += r(230, 420);
+      }
     }
+    // Los dibujos (árboles, bancos, macetas) son lo que más memoria gráfica gasta: los justos, y no todos los huecos llevan uno
+    borde.forEach(([x, z, giro]) => { const q = r(); if (q < 0.3) arbol(x, z); else if (q < 0.58) piezas.push(dePie('banco', x, z, G * 0.32, giro)); else if (q < 0.72) piezas.push(dePie(r() < 0.5 ? 'planta' : 'planta2', x, z, G * r(0.4, 0.55))); });
+    // Farolas alrededor del poste, a distancias y ángulos desiguales; árboles a lo largo del camino de la entrada
+    for (const ang of [35, 128, 215, 305]) { const a = (ang + r(-20, 20)) * Math.PI / 180, d = r(430, 620); piezas.push(dePie('farola', Math.sin(a) * d, C + Math.cos(a) * d, G * r(1.2, 1.4), 0, true)); }
+    for (let z = C + P + 750; z < C + P + 2300; z += r(550, 800)) { if (r() < 0.8) arbol(-A - r(100, 240), z); if (r() < 0.6) arbol(A + r(100, 240), z + r(-150, 150)); }
     // La entrada, detrás de donde se empieza: un arco con el nombre del campus, que se ve al darse la vuelta
     const arco = crea('div', { class: 'plano pl-arco' }, crea('i'), crea('i'), crea('b', {}, 'Campus de Vibe Coding Educativo'));
     const ha = Math.round(G * 1.45);
@@ -583,7 +643,7 @@
     const { D, P } = PL, m = 140;
     pcam.x = Math.max(-P + m, Math.min(P - m, pcam.x));
     let wz = -pcam.z; wz = Math.max(-D - P + m, Math.min(-D + P - m, wz));
-    const dx = pcam.x, dz = wz + D, d = Math.hypot(dx, dz), R = 340;
+    const dx = pcam.x, dz = wz + D, d = Math.hypot(dx, dz), R = 240;
     if (d < R) { const k = d ? R / d : 1; pcam.x = d ? dx * k : 0; wz = -D + (d ? dz * k : R); }
     pcam.z = -wz;
   };
@@ -653,7 +713,7 @@
     if (animado) { corredor().seccion.classList.add('fuera'); await espera(380); corredor().seccion.classList.remove('fuera'); }
     plaza = true; edificio = null; dentro = null; nivel = ''; filtra();
     calle.vacia(); pas.vacia();
-    Object.assign(pcam, { x: 0, z: 0, giro: 0 });
+    Object.assign(pcam, INICIO_P);
     muestraEscena(plazaSec); pintaP('suelta'); ponTitulo(); guiaCorredor();
     if (!deDireccion) ponDireccion();
     if (animado) { plazaSec.classList.add('llega'); await cuadro(); plazaSec.classList.remove('llega'); await espera(400); }
