@@ -178,7 +178,7 @@
     const Z0 = exterior ? 640 : 520, BASE = exterior ? 440 : 300;
     let PASO = BASE;
     const zDe = (i) => Z0 + i * PASO, zBase = (i) => Z0 + i * BASE;
-    const c = { seccion, exterior, PASO, zDe, camara: { z: 0, x: 0, giro: 0, boca: -1 }, items: [], carteles: [], puertas: [], placas: [], medidas: {}, alEntrar: null, alSalir: null, espaldas: false };
+    const c = { seccion, exterior, PASO, zDe, camara: { z: 0, x: 0, giro: 0, boca: -1 }, items: [], carteles: [], puertas: [], medidas: {}, alEntrar: null, alSalir: null, espaldas: false };
     const FONDO = BASE * 0.95, FRENTE = BASE * 1.4; // lo que mide cada edificio hacia atrás y a lo largo de la calle
     const ATRAS = exterior ? 1300 : 640, ZMIN = -200;
     // «inicio»: dónde empieza el suelo; «zMin»: hasta dónde se puede retroceder (en la calle, un poco más allá de donde se
@@ -323,7 +323,6 @@
       if (seguro) {
         for (const t of tramos) t.e.classList.toggle('oculto', t.cerca - c.camara.z < 12);
         c.puertas.forEach((p, i) => p.classList.toggle('oculto', zDe(i) - c.medidas.dw / 2 - c.camara.z < 12));
-        c.placas.forEach((p, i) => p?.classList.toggle('oculto', zDe(i) - c.medidas.dw / 2 - c.camara.z < 12));
       }
       c.alPintar?.(modo);
     };
@@ -495,10 +494,20 @@
     c.monta = (items, titulo, sub, opciones = {}) => {
       mundo.replaceChildren(); tramos = []; adornos = [];
       PASO = c.PASO = opciones.paso || BASE; inicio = opciones.inicio ?? -ATRAS; zMin = opciones.zMin ?? ZMIN;
-      c.items = items; c.carteles = []; c.puertas = []; c.placas = []; c.espaldas = false;
+      c.items = items; c.carteles = []; c.puertas = []; c.placaFondo = null; c.espaldas = false;
       if (exterior) mundo.append(crea('div', { class: 'plano terreno' }));
       largo = zDe(items.length - 1) + (exterior ? 700 : 560);
-      mundo.append(crea('div', { class: 'plano fondo' }, crea('div', { class: 'cartel-fondo' }, titulo, crea('small', {}, sub)), crea('div', { class: 'ventana' })));
+      const fondo = crea('div', { class: 'plano fondo' }, crea('div', { class: 'cartel-fondo' }, titulo, crea('small', {}, sub)), crea('div', { class: 'ventana' }));
+      mundo.append(fondo);
+      // En un pasillo, en medio de la pared del fondo, entre el rótulo y la ventana, la placa con el código QR del edificio (1.26.0): dentro hay
+      // sitio para ponerse delante de ella, de frente, a la distancia que haga falta
+      const pl = opciones.placa;
+      if (!exterior && pl) {
+        const placa = crea('button', { type: 'button', class: 'placa-qr' }, qrSvg(new URL(pl.ir, location.href).href), crea('span', {}, pl.placa));
+        placa.setAttribute('aria-label', `${pl.placa}: ${titulo}`);
+        placa.addEventListener('click', () => { compartir(pl.ir, placa); c.aPlaca(); });
+        fondo.insertBefore(placa, fondo.lastChild); c.placaFondo = placa;
+      }
       // Detrás de donde se empieza: en un pasillo, la pared de la entrada con la puerta de salir. En la calle no hay nada que
       // la cierre (1.23.0): detrás se ve la escena de la que sale, que pone «opciones.detras»
       if (exterior) salida = null;
@@ -519,16 +528,6 @@
         cartel.style.setProperty('--color', it.color);
         mundo.append(puerta, cartel);
         c.puertas.push(puerta); c.carteles.push(cartel);
-        // En la puerta, una placa con el código QR del sitio: al tocarla, se copia su enlace y se va hasta delante de ella,
-        // de frente, para poder escanear el código (1.25.0, 1.25.8)
-        if (it.ir) {
-          const placa = crea('button', { type: 'button', class: `placa-qr ${lado}` }, qrSvg(new URL(it.ir, location.href).href), crea('span', {}, it.placa));
-          placa.setAttribute('aria-label', `${it.placa}: ${it.nombre}`);
-          placa.style.setProperty('--zc', zDe(i) + 'px');
-          placa.addEventListener('click', () => { compartir(it.ir, placa); c.aPlaca(i); });
-          placa.addEventListener('focus', () => { if (!ocupado && placa.matches(':focus-visible')) { c.camara.giro = junto(0); c.anda(zDe(i) - Z0); } });
-          mundo.append(placa); c.placas[i] = placa;
-        }
         for (const e of [puerta, cartel]) {
           e.addEventListener('click', () => c.entra(i));
           e.addEventListener('pointerenter', () => { puerta.classList.add('marcada'); cartel.classList.add('marcada'); });
@@ -564,7 +563,6 @@
         await c.alUnir();
         return;
       }
-      c.placas[i]?.classList.add('abierta');
       if (seguro) { await c.lleva({ z: zDe(i) - Z0 }, 700); c.puertas[i].classList.add('abierta'); await espera(950); }
       else {
         c.puertas[i].classList.add('abierta');
@@ -578,55 +576,45 @@
       ponDireccion();
       ocupado = false;
     };
-    // Ponerse delante de la placa de la puerta «i», de cara a ella, para escanear el código: de lado, en perspectiva, los
-    // lectores no lo reconocen (1.25.8). Los ojos bajan a la altura del código, que queda en medio de la pantalla, y se
-    // retrocede lo bastante para que se vea la puerta entera, con su marco, y no solo un código (1.25.9), sin que el código
-    // baje de 120 píxeles, que se escanea bien. Siempre de frente: en una calle estrecha, como mucho desde la otra acera,
-    // y entonces se ven al menos el pomo y el cristal de la puerta. Si la placa no cabe entre la cabecera y lo de abajo,
-    // la lista se pliega mientras se la mira y vuelve en cuanto se anda
-    c.aPlaca = async (i) => {
-      const placa = c.placas[i];
-      if (ocupado || seccion.hidden || seguro || !placa) return;
-      const lado = i % 2 ? 1 : -1, M = c.medidas, V = lienzo.clientWidth, H = lienzo.clientHeight;
-      // Lo que ocupa la placa por encima y por debajo del centro de su código, y el sitio libre: bajo la cabecera y, abajo,
-      // sobre la lista y, en un móvil, sobre los botones de moverse, que van encima de ella
-      // (el aviso puede bajar más que la placa: cuenta lo que llegue más abajo)
-      const nota = placa.querySelector('.copiado'), pw = M.dw * 0.5, arriba = pw * 0.55;
-      const abajo = Math.max(placa.offsetHeight, nota ? nota.offsetTop + nota.offsetHeight : 0) - arriba;
+    // Ponerse delante de la placa del fondo del pasillo, de frente, para escanear el código (1.25.8, 1.26.0): los ojos, a la
+    // altura del código, y a la distancia con la que la placa cabe entera, con su aviso, entre la cabecera y lo de abajo (la
+    // lista y, en un móvil, los botones de moverse), sin que el código pase del 40 % del sitio libre ni baje de 120 píxeles.
+    // Si no cabe con la lista desplegada, la lista se pliega mientras se mira la placa y vuelve en cuanto se anda
+    c.aPlaca = async () => {
+      const placa = c.placaFondo;
+      if (ocupado || seccion.hidden || !placa) return;
+      const V = lienzo.clientWidth, H = lienzo.clientHeight, fondo = placa.parentElement;
+      const rotulo = placa.querySelector('span:not(.copiado)'), nota = placa.querySelector('.copiado');
+      // Del centro del código al borde de arriba de la placa, y de ahí a lo más bajo del aviso
+      const arriba = rotulo.offsetTop / 2 + 2, abajo = Math.max(placa.offsetHeight, nota ? nota.offsetTop + nota.offsetHeight : 0) - arriba;
+      const qx = placa.offsetLeft + placa.offsetWidth / 2 - fondo.offsetWidth / 2, qy = placa.offsetTop + arriba - fondo.offsetHeight / 2;
+      const codigo = placa.offsetWidth * 0.86;
       const cab = $('header').getBoundingClientRect().bottom + 8, y0 = H / 2, mando = $('#lejos');
       const mandos = mando.getBoundingClientRect().top > y0 ? mando.offsetHeight + 8 : 0;
-      const libre = (pie) => Math.max(1, H - pie - mandos - cab);
-      // La distancia: la placa cabe con margen y la puerta se ve entera (de ancho, y de alto si hay sitio), pero el código
-      // no baja de 120 píxeles
       const quiere = (pie) => Math.max(700 * arriba / Math.max(1, y0 - cab), 700 * abajo / Math.max(1, H - pie - mandos - 16 - y0),
-        700 * M.dw / (0.75 * V), 700 * M.dh / libre(pie));
-      // Como mucho, de espaldas contra la otra acera; en un pasillo, delante de los muebles de la pared de enfrente
-      const tope = 700 * pw * 0.86 / 120, ancho = M.Cw - (exterior ? 12 : 40);
-      const alcance = (dd) => Math.min(dd, tope, ancho);
-      let d = alcance(quiere(guia.offsetHeight));
-      // Si con la lista desplegada la placa no cabe, se pliega un rato
-      if (700 * abajo / d > H - guia.offsetHeight - mandos - 16 - y0 && plegarUnRato) {
-        const pl = altoGuiaPlegada();
-        if (pl < guia.offsetHeight) { d = alcance(quiere(pl)); plegarUnRato(); }
-      }
-      d = Math.max(120, d);
-      const z = zDe(i), x = lado * (M.Cw / 2 - d), giro = 90 * lado;
-      c.frentePlaca = null;
-      ocupado = true; ocultaPista();
-      const ms = Math.max(700, Math.min(2000, 450 + Math.hypot(z - c.camara.z, x - c.camara.x) * 0.45));
-      // Los ojos, a la altura del código, que está debajo del cristal de la puerta; si el aviso no cabe por abajo, un poco
-      // más bajos, para que la placa suba por el hueco que deja la cabecera
+        700 * placa.offsetWidth * 2.2 / V, 700 * codigo / (0.4 * Math.max(1, Math.min(V, H - pie - mandos - cab))));
+      const tope = 700 * codigo / 120;
+      let d = quiere(guia.offsetHeight);
+      if (d > tope && plegarUnRato) { const pl = altoGuiaPlegada(); if (pl < guia.offsetHeight) { d = quiere(pl); plegarUnRato(); } }
+      d = Math.max(60, Math.min(tope, d));
+      // En el modo de reserva solo se anda en línea recta: lo bastante lejos para ver la pared entera
+      if (seguro) d = Math.max(d, 700 * c.medidas.Cw * 1.05 / V);
+      // Si el aviso no cabe por abajo, los ojos un poco más bajos, para que la placa suba por el hueco que deja la cabecera
       const suelo = H - (guia.classList.contains('abierta') ? guia.offsetHeight : altoGuiaPlegada()) - mandos - 10;
       const sobra = y0 + 700 * abajo / d - suelo, hueco = y0 - 700 * arriba / d - cab;
-      const y = M.Ch / 2 - 14 - M.dh * 0.62 + pw * 0.5 + Math.max(0, Math.min(sobra, hueco)) * d / 700;
-      await c.lleva({ z, x, y, giro, boca: -1 }, ms);
+      const y = qy + Math.max(0, Math.min(sobra, hueco)) * d / 700;
+      const z = largo - d, x = qx;
+      c.frentePlaca = null;
+      ocupado = true; ocultaPista();
+      const ms = Math.max(700, Math.min(2400, 450 + Math.hypot(z - c.camara.z, x - c.camara.x) * 0.35));
+      await c.lleva({ z, x, y, giro: 0, boca: -1 }, ms);
       ocupado = false;
-      c.frentePlaca = { z, x, giro: c.camara.giro };
+      c.frentePlaca = { z: c.camara.z, x: c.camara.x, giro: c.camara.giro };
     };
     // Volver a aparecer delante de la puerta «i», de espaldas a ella, y girarse hacia el corredor
     c.reaparece = async (i, andando) => {
       const lado = i % 2 ? 1 : -1, pie = Math.max(0, zDe(i) - Z0), animado = andando !== false && !quieto;
-      c.puertas[i]?.classList.remove('abierta'); c.placas[i]?.classList.remove('abierta'); c.mide();
+      c.puertas[i]?.classList.remove('abierta'); c.mide();
       if (animado) {
         Object.assign(c.camara, seguro ? { z: pie, x: 0, giro: 0, boca: -1 } : { z: zDe(i), x: 0, giro: -90 * lado, boca: -1 }); c.pinta('suelta');
         seccion.classList.add('fuera');
@@ -1315,7 +1303,7 @@
   const abreEdificio = async (e, andando) => {
     edificio = e; dentro = null;
     muestraEscena(pas.seccion);
-    pas.monta(e.aulas.map((a) => ({ nombre: a.nombre, sub: apl(a.n), n: a.n, color: a.color, ...placaDe(nivel, e, a) })), e.nombre, `${T('aulas_n', { n: e.aulas.length })} · ${apl(e.n)}`);
+    pas.monta(e.aulas.map((a) => ({ nombre: a.nombre, sub: apl(a.n), n: a.n, color: a.color })), e.nombre, `${T('aulas_n', { n: e.aulas.length })} · ${apl(e.n)}`, { placa: placaDe(nivel, e) });
     pas.seccion.style.setProperty('--color', e.color);
     ponTitulo(); guiaCorredor();
     if (andando && !quieto) { pas.seccion.classList.add('fuera'); await cuadro(); pas.seccion.classList.remove('fuera'); await espera(350); }
@@ -1392,7 +1380,13 @@
         puerta.addEventListener('click', sal);
         const lista = crea('ul');
         for (const g of a.paredes) lista.append(crea('li', {}, crea('span', {}, g.rotulo), crea('span', {}, String(g.apps.length))));
-        e.append(puerta, crea('div', { class: 'pizarra' }, crea('b', {}, a.nombre), T('por_paredes', { a: apl(a.n) }), lista));
+        // En la pizarra, la placa con el código QR del aula (1.26.0): al tocarla, se copia su enlace y se mira la pizarra de
+        // cerca, con el código en medio
+        const pl = placaDe(nivel, edificio, a);
+        const placa = crea('button', { type: 'button', class: 'placa-qr' }, qrSvg(new URL(pl.ir, location.href).href), crea('span', {}, pl.placa));
+        placa.setAttribute('aria-label', `${pl.placa}: ${a.nombre}`);
+        placa.addEventListener('click', () => { compartir(pl.ir, placa); aPlacaAula(placa, i); });
+        e.append(puerta, crea('div', { class: 'pizarra' }, placa, crea('b', {}, a.nombre), T('por_paredes', { a: apl(a.n) }), lista));
       } else if (p.tipo === 'ventana') {
         e.classList.add('con-ventana'); e.append(crea('div', { class: 'ventana' }));
       } else {
@@ -1446,6 +1440,15 @@
     mundoA.classList.toggle('suelta', modo === 'suelta'); mundoA.classList.toggle('anda', modo === 'anda');
     const avance = (apotema + lejos) * (1 - 1 / cerca.s) - lejos;
     mundoA.style.transform = `translate3d(${-cerca.x}px, ${-cerca.y}px, ${avance}px) rotateY(${grados}deg) translate3d(0, 0, ${-fondo}px)`;
+    // De cerca y hacia arriba o hacia abajo, Chromium dibuja a veces el techo o el suelo delante de la pared (1.26.0): cuando
+    // ya no pueden verse, porque la pared llena la pantalla por ese lado, se esconden
+    // (al acercarse, cuando acaba el paso, para que no desaparezcan mientras aún se ven; al alejarse, enseguida)
+    const mitad = aula.clientHeight / 2 / cerca.s, de = cerca.s > 1.02;
+    const oculta = { techo: de && cerca.y - mitad > -medidaA.H / 2 + 2, suelo: de && cerca.y + mitad < medidaA.H / 2 - 2 };
+    clearTimeout(pintaA.reloj);
+    const aplica = (todo) => { for (const k in oculta) if (todo || !oculta[k]) mundoA.querySelector('.' + k)?.classList.toggle('oculto', oculta[k]); };
+    aplica(false);
+    pintaA.reloj = setTimeout(() => aplica(true), modo === 'suelta' ? 0 : modo === 'anda' ? 300 : 720);
   };
   // Acercarse a la pared: se avanza hacia ella sin perder el punto que hay bajo el cursor o entre los dedos (cx, cy desde el centro)
   const acota = () => {
@@ -1488,6 +1491,24 @@
     guia.querySelector('[aria-current=true]')?.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: quieto ? 'auto' : 'smooth' });
   };
   const hasta = (i) => { const actual = ((cara % N) + N) % N; let d = i - actual; if (d > N / 2) d -= N; if (d < -N / 2) d += N; mira(cara + d); };
+  // Mirar de frente la placa del aula: girarse hacia su pared y acercarse con el código en medio del sitio libre, sin que pase
+  // del 45 % de ese sitio ni la placa, con su aviso, se salga (1.26.0)
+  const aPlacaAula = (placa, i) => {
+    let x = placa.offsetWidth / 2, y = 0, el = placa;
+    for (; el && el !== paredesAula[i].elemento; el = el.offsetParent) { x += el.offsetLeft; y += el.offsetTop; }
+    const nota = placa.querySelector('.copiado');
+    const alto = Math.max(placa.offsetHeight, nota ? nota.offsetTop + nota.offsetHeight : 0), codigo = placa.offsetWidth * 0.86;
+    const V = aula.clientWidth, Hs = aula.clientHeight, cab = $('header').getBoundingClientRect().bottom + 8;
+    const libre = Math.max(1, Hs - guia.offsetHeight - 16 - cab);
+    const s = Math.max(1, Math.min(SMAX, 0.45 * Math.min(V, libre) / codigo, 0.92 * libre / alto));
+    // El centro de la placa (código y aviso), en medio del hueco entre la cabecera y la lista
+    const cy = y + alto / 2 - medidaA.H / 2, cx = x - medidaA.W / 2, medio = (cab + Hs - guia.offsetHeight - 16) / 2 - Hs / 2;
+    hasta(i);
+    // Sin que asome el techo ni el suelo, que de tan cerca Chromium puede dibujar delante de la pared
+    const mitad = Hs / 2 / s, lim = Math.max(0, medidaA.H / 2 - mitad - 2);
+    cerca.s = s; cerca.x = cx; cerca.y = Math.max(-lim, Math.min(lim, cy - medio / s));
+    acota(); ponCerca(); pintaA(cara * alfa);
+  };
 
   const muestraAula = async (a, andando) => {
     dentro = a;
@@ -1596,7 +1617,7 @@
     const url = new URL(ir, location.href).href;
     // El aviso se prepara antes de copiar, para que la vista ya cuente con lo que ocupa al ponerse delante
     let nota = placa.querySelector('.copiado');
-    if (!nota) { nota = crea('span', { class: 'copiado', role: 'status' }, crea('b', {}, T('copiado')), crea('small', {}, T('qr_real')), crea('small', { class: 'entrar' }, T('qr_entrar'))); placa.append(nota); }
+    if (!nota) { nota = crea('span', { class: 'copiado', role: 'status' }, crea('b', {}, T('copiado')), crea('small', {}, T('qr_real'))); placa.append(nota); }
     // Ocupa el sitio del rótulo, desde debajo del código, y baja más si no cabe
     const rotulo = placa.querySelector('span:not(.copiado)'), arriba = rotulo.offsetTop - 2;
     nota.style.top = arriba + 'px'; nota.style.minHeight = (placa.clientHeight - arriba + 4) + 'px';

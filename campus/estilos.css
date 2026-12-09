@@ -102,27 +102,25 @@ main { position: fixed; inset: 0; }
 .izq .hoja::after { left: 9%; } .der .hoja::after { right: 9%; }
 .puerta-aula:hover .hoja, .puerta-aula.marcada .hoja { background: color-mix(in srgb, var(--color) 80%, #fff); }
 
-/* La placa de compartir, en la hoja de la puerta, debajo de la ventanita, como el rótulo de un aula (1.25.0). Va aparte de
-   la puerta (un botón no puede ir dentro de otro) y se esconde cuando la puerta se abre. El QR, negro sobre blanco también
-   de noche y sin el trazo de los iconos, para que los lectores lo reconozcan */
+/* La placa de compartir, con el código QR del sitio (1.25.0): dentro del edificio y dentro del aula, no en las puertas
+   (1.26.0). El QR, negro sobre blanco también de noche y sin el trazo de los iconos, para que los lectores lo reconozcan */
 .placa-qr { position: absolute; left: calc(var(--pw) / -2); top: calc(var(--pw) * -.62); width: var(--pw); padding: calc(var(--pw) * .07); border: 2px solid #1d2b4a; border-radius: 5px;
   background: #fffdf4; color: #1d2b4a; font: inherit; font-size: max(7px, calc(var(--pw) * .1)); font-weight: 700; line-height: 1.1; text-align: center; cursor: pointer; }
 .placa-qr svg { display: block; width: 100%; height: auto; stroke: none; }
 .placa-qr svg rect { fill: #fff; stroke: none; } .placa-qr svg path { fill: #000; stroke: none; }
 .placa-qr span { display: block; margin-top: .3em; text-wrap: balance; }
 .placa-qr:hover { background: #ffe08a; }
-.placa-qr.izq { transform: translate3d(calc(var(--Cw) / -2 + 2px), calc(var(--Ch) / 2 - 14px - var(--dh) * .62 + var(--pw) * .62), calc(var(--zc) * -1)) rotateY(90deg) translate3d(0, 0, 6px); }
-.placa-qr.der { transform: translate3d(calc(var(--Cw) / 2 - 2px), calc(var(--Ch) / 2 - 14px - var(--dh) * .62 + var(--pw) * .62), calc(var(--zc) * -1)) rotateY(-90deg) translate3d(0, 0, 6px); }
-.placa-qr.abierta { visibility: hidden; }
-/* La placa, justo debajo del cristal de la puerta, sin taparlo (1.25.9): su borde de arriba, un poco por debajo del
-   cristal, que acaba al 35 % de la hoja; al tocarla, la vista baja a la altura de su código */
-/* Al tocarla, la placa dice que se ha copiado el enlace, que el código es de verdad (1.25.8) y que la puerta se pulsa para entrar (1.25.10): desde el sitio
-   de su rótulo, sin taparle el código, y bajando más allá de la placa si no cabe, y aparece y se va con suavidad */
+/* La placa del edificio, en medio de la pared del fondo del pasillo, entre el rótulo y la ventana, que se hace más baja; la
+   del aula, en la esquina de la pizarra (1.26.0) */
+.fondo .placa-qr { position: relative; left: auto; top: auto; flex: none; width: min(var(--pw), var(--Cw) * .22); font-size: max(7px, calc(min(var(--pw), var(--Cw) * .22) * .1)); }
+.fondo:has(.placa-qr) .ventana { height: 28%; }
+.pizarra .placa-qr { position: relative; left: auto; top: auto; float: right; width: clamp(52px, 34%, 112px); margin: 0 0 .5em .7em; font-size: 7.5px; }
+/* Al tocarla, la placa dice que se ha copiado el enlace y que el código es de verdad (1.25.8): desde el sitio de su rótulo,
+   sin taparle el código, y bajando más allá de la placa si no cabe, y aparece y se va con suavidad */
 .placa-qr .copiado { position: absolute; left: -2px; right: -2px; display: flex; flex-direction: column; justify-content: center; margin: 0; padding: .2em .25em;
   border: 2px solid #1d2b4a; border-radius: 0 0 5px 5px; background: #ffe08a; color: #1d2b4a; font-size: .7em; line-height: 1.05; opacity: 0; transition: opacity .35s ease; pointer-events: none; }
 .placa-qr .copiado b { display: block; font-size: 1.12em; }
 .placa-qr .copiado small { display: block; margin-top: .12em; font-size: 1em; font-weight: 600; }
-.placa-qr .copiado small.entrar { margin-top: .2em; }
 .placa-qr .copiado.visible { opacity: 1; }
 
 /* El cartel de cada aula sale de la pared y mira al pasillo, para que se lea */

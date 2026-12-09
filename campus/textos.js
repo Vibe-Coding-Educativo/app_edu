@@ -72,7 +72,7 @@
       busca_vacio: 'Escribe qué buscas: un tema, el nombre de una aplicación o quien la hizo.', busca_nivel: ' Se busca solo en {n}.',
       aula_de: 'Aula de {e}', sitio_1: '1 sitio del campus', sitio_n: '{n} sitios del campus', primeras: '. Se ven las {n} primeras: añade otra palabra para afinar.',
       nada: 'Nada con esas palabras', nada_nivel: ' en {n}', nada_b: '. Prueba con una sola palabra, o más corta.', todos_niveles: 'Buscar en todos los niveles',
-      edificio: 'Edificio', y: ' y ', por_paredes: '{a}, por las paredes:', placa_edif: 'Comparte este edificio', placa_aula: 'Comparte esta aula', copiado: 'Enlace copiado', qr_real: 'Este QR es real: puedes escanearlo', qr_entrar: 'Pulsa sobre la puerta para entrar',
+      edificio: 'Edificio', y: ' y ', por_paredes: '{a}, por las paredes:', placa_edif: 'Comparte este edificio', placa_aula: 'Comparte esta aula', copiado: 'Enlace copiado', qr_real: 'Este QR es real: puedes escanearlo',
     },
     ca: {
       campus_bien: 'Campus de Vibe Coding Educativo', campus: 'Campus de Vibe Coding Educativo', bienvenida: 'Et donem la benvinguda al', abriendo: 'Obrint el campus…', no_abre: "No s'ha pogut obrir",
@@ -129,7 +129,7 @@
       busca_vacio: "Escriu què cerques: un tema, el nom d'una aplicació o qui l'ha feta.", busca_nivel: ' Només es cerca a {n}.',
       aula_de: 'Aula de {e}', sitio_1: '1 lloc del campus', sitio_n: '{n} llocs del campus', primeras: '. Es veuen les {n} primeres: afegeix una altra paraula per afinar.',
       nada: 'Res amb aquestes paraules', nada_nivel: ' a {n}', nada_b: '. Prova amb una sola paraula, o més curta.', todos_niveles: 'Cercar a tots els nivells',
-      edificio: 'Edifici', y: ' i ', por_paredes: '{a}, per les parets:', placa_edif: 'Comparteix aquest edifici', placa_aula: 'Comparteix aquesta aula', copiado: 'Enllaç copiat', qr_real: 'Aquest QR és real: el pots escanejar', qr_entrar: 'Prem sobre la porta per entrar',
+      edificio: 'Edifici', y: ' i ', por_paredes: '{a}, per les parets:', placa_edif: 'Comparteix aquest edifici', placa_aula: 'Comparteix aquesta aula', copiado: 'Enllaç copiat', qr_real: 'Aquest QR és real: el pots escanejar',
     },
     gl: {
       campus_bien: 'Campus de Vibe Coding Educativo', campus: 'Campus de Vibe Coding Educativo', bienvenida: 'Dámosche a benvida ao', abriendo: 'Abrindo o campus…', no_abre: 'Non se puido abrir',
@@ -186,7 +186,7 @@
       busca_vacio: 'Escribe que buscas: un tema, o nome dunha aplicación ou quen a fixo.', busca_nivel: ' Búscase só en {n}.',
       aula_de: 'Aula de {e}', sitio_1: '1 sitio do campus', sitio_n: '{n} sitios do campus', primeras: '. Vense as {n} primeiras: engade outra palabra para afinar.',
       nada: 'Nada con esas palabras', nada_nivel: ' en {n}', nada_b: '. Proba cunha soa palabra, ou máis curta.', todos_niveles: 'Buscar en todos os niveis',
-      edificio: 'Edificio', y: ' e ', por_paredes: '{a}, polas paredes:', placa_edif: 'Comparte este edificio', placa_aula: 'Comparte esta aula', copiado: 'Ligazón copiada', qr_real: 'Este QR é real: podes escanealo', qr_entrar: 'Preme sobre a porta para entrar',
+      edificio: 'Edificio', y: ' e ', por_paredes: '{a}, polas paredes:', placa_edif: 'Comparte este edificio', placa_aula: 'Comparte esta aula', copiado: 'Ligazón copiada', qr_real: 'Este QR é real: podes escanealo',
     },
     eu: {
       campus_bien: 'Vibe Coding Educativo campusera', campus: 'Vibe Coding Educativo campusa', bienvenida: 'Ongi etorri', abriendo: 'Campusa irekitzen…', no_abre: 'Ezin izan da ireki',
@@ -243,7 +243,7 @@
       busca_vacio: 'Idatzi zer bilatzen duzun: gai bat, aplikazio baten izena edo nork egin zuen.', busca_nivel: ' {n} mailan bakarrik bilatzen da.',
       aula_de: '{e} eraikineko gela', sitio_1: 'Campuseko leku 1', sitio_n: 'Campuseko {n} leku', primeras: '. Lehenengo {n}ak ikusten dira: gehitu beste hitz bat zehazteko.',
       nada: 'Ezer ez hitz horiekin', nada_nivel: ' {n} mailan', nada_b: '. Saiatu hitz bakar batekin, edo laburrago batekin.', todos_niveles: 'Maila guztietan bilatu',
-      edificio: 'Eraikina', y: ' eta ', por_paredes: '{a}, hormetan zehar:', placa_edif: 'Partekatu eraikin hau', placa_aula: 'Partekatu ikasgela hau', copiado: 'Esteka kopiatuta', qr_real: 'QR hau benetakoa da: eskaneatu dezakezu', qr_entrar: 'Sakatu atea sartzeko',
+      edificio: 'Eraikina', y: ' eta ', por_paredes: '{a}, hormetan zehar:', placa_edif: 'Partekatu eraikin hau', placa_aula: 'Partekatu ikasgela hau', copiado: 'Esteka kopiatuta', qr_real: 'QR hau benetakoa da: eskaneatu dezakezu',
     },
     en: {
       campus_bien: 'Vibe Coding Educativo Campus', campus: 'Vibe Coding Educativo Campus', bienvenida: 'Welcome to the', abriendo: 'Opening the campus…', no_abre: 'Could not open',
@@ -300,7 +300,7 @@
       busca_vacio: 'Type what you are looking for: a topic, the name of an app or who made it.', busca_nivel: ' Only searching in {n}.',
       aula_de: 'Classroom in {e}', sitio_1: '1 place on the campus', sitio_n: '{n} places on the campus', primeras: '. Showing the first {n}: add another word to narrow it down.',
       nada: 'Nothing with those words', nada_nivel: ' in {n}', nada_b: '. Try a single word, or a shorter one.', todos_niveles: 'Search all levels',
-      edificio: 'Building', y: ' and ', por_paredes: '{a}, around the walls:', placa_edif: 'Share this building', placa_aula: 'Share this classroom', copiado: 'Link copied', qr_real: 'This QR is real: you can scan it', qr_entrar: 'Tap or click the door to go in',
+      edificio: 'Building', y: ' and ', por_paredes: '{a}, around the walls:', placa_edif: 'Share this building', placa_aula: 'Share this classroom', copiado: 'Link copied', qr_real: 'This QR is real: you can scan it',
     },
   };
 

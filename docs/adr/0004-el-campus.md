@@ -507,3 +507,26 @@ corrigió además que el aviso no se colocaba donde debía: tomaba la medida de 
 
 Validación: en Chromium a 317 × 566 (densidad 3,4) y a 1366 × 768, en la calle y en un pasillo, el aviso se ve entero
 encima de los botones y dos lectores de QR (OpenCV y ZXing) leen el enlace en las capturas.
+
+**1.26.0.** Las placas con el código QR pasan de las puertas al interior, a propuesta de Juanjo («y si ponemos el qr por
+dentro? ya no habrá el problema de la distancia»). En las calles estrechas del móvil no había sitio para ponerse delante
+de una puerta y ver a la vez la puerta y el código; dentro siempre lo hay, y el código para compartir un sitio queda donde
+ya se está. Así queda:
+
+- La placa del edificio va en medio de la pared del fondo del pasillo, entre el rótulo con su nombre y la ventana, que se
+  hace más baja. Se ve desde la entrada. Al tocarla, se copia el enlace y se anda hasta ella, de frente y sin apartarse
+  del centro del pasillo, hasta la distancia con la que cabe entera con su aviso (con los mismos topes que antes: el
+  código, entre 120 píxeles y el 40 % del sitio libre). Se probó primero a la derecha de la ventana: para tenerla de
+  frente había que acercarse a la pared, y en el móvil se acababa dentro de las taquillas.
+- La placa del aula va en la esquina de arriba de la pizarra, junto al nombre del aula. Al lado de la pizarra no cabía:
+  en el móvil, la pared de la puerta ya va justa con la puerta y la pizarra. Al tocarla, se copia el enlace, se gira hacia
+  esa pared y se acerca la vista con el código en medio del hueco entre la cabecera y la lista, sin que asome el techo.
+- Las puertas de las calles y de los pasillos quedan sin placa, y el aviso pierde «Pulsa sobre la puerta para entrar»:
+  dentro ya no hace falta.
+- De muy cerca y mirando hacia arriba o hacia abajo, Chromium dibujaba a veces el techo (o el suelo) del aula delante de
+  la pared, que quedaba en blanco. Ahora el techo y el suelo se esconden cuando, de tan cerca, ya no pueden verse; vale
+  también para el zoom con los dedos.
+
+Validación: en Chromium a 317 × 566 (densidad 3,4), 1366 × 768 y 915 × 412 apaisado, y en Firefox a 390 × 844 en inglés,
+al tocar cada placa el enlace queda copiado, sale el aviso y dos lectores de QR (ZXing y OpenCV) leen el enlace en las
+capturas, sin errores de JavaScript.
