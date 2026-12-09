@@ -1180,6 +1180,33 @@
     ocultaPista(); llevaP({ giro: deEspaldasP() ? 0 : 180 }, 900);
   });
   botonLejos.addEventListener('click', () => abrePlano());
+  // En un móvil, la lista de abajo de la calle o del pasillo va plegada en una fila que se desplaza con el dedo, para no
+  // tapar media pantalla (1.25.3); el botón del final la despliega entera o la vuelve a plegar, y lo elegido se recuerda.
+  // Si caben todas en la fila, no hace falta: el botón no sale
+  const pliega = crea('button', { type: 'button', class: 'pliega' });
+  const movil = matchMedia('(max-width: 640px)');
+  let abierta = false;
+  try { abierta = localStorage.getItem('campus-guia') === 'abierta'; } catch { /* sin almacén */ }
+  const ponPliega = () => {
+    const ab = guia.classList.contains('abierta');
+    pliega.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ab ? 'm6 9 6 6 6-6' : 'm6 15 6-6 6 6'}"/></svg>`;
+    pliega.append(crea('span', {}, T(ab ? 'ver_menos' : 'ver_todo')));
+    pliega.setAttribute('aria-expanded', String(ab));
+  };
+  const ajustaPliega = () => {
+    if (!pliega.isConnected) return;
+    guia.classList.remove('abierta'); pliega.hidden = true;
+    const sobra = movil.matches && guia.scrollWidth > guia.clientWidth + 1;
+    pliega.hidden = !sobra; guia.classList.toggle('abierta', sobra && abierta);
+    ponPliega();
+  };
+  pliega.addEventListener('click', () => {
+    abierta = !guia.classList.contains('abierta');
+    try { localStorage.setItem('campus-guia', abierta ? 'abierta' : 'plegada'); } catch { /* sin almacén */ }
+    guia.classList.toggle('abierta', abierta); guia.scrollLeft = 0; ponPliega();
+  });
+  movil.addEventListener('change', ajustaPliega);
+  new ResizeObserver(ajustaPliega).observe(lienzo);
   // Abajo, una pastilla por puerta del corredor en el que se está
   const guiaCorredor = () => {
     const c = corredor();
@@ -1191,8 +1218,8 @@
       b.style.setProperty('--color', it.color);
       b.addEventListener('click', () => c.entra(i));
       return b;
-    }));
-    guia.scrollLeft = 0; guia.classList.add('entera');
+    }), pliega);
+    guia.scrollLeft = 0; guia.classList.add('entera'); ajustaPliega();
   };
   const abreEdificio = async (e, andando) => {
     edificio = e; dentro = null;

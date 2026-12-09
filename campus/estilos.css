@@ -318,6 +318,8 @@ main:has(#plaza:not([hidden])) #pista { top: calc(var(--cab, 90px) + 64px); bott
 #guia.entera { flex-wrap: wrap; justify-content: center; gap: 6px; padding-block: 10px; overflow: visible; }
 #guia.entera button { min-height: 38px; padding: 0 12px; gap: 7px; font-size: .86rem; }
 #guia button[aria-current=true] { background: var(--tinta); color: var(--papel); }
+/* El botón que despliega o pliega la lista (1.25.3): solo en un móvil, y distinto de las categorías */
+#guia .pliega { display: none; }
 
 /* La ficha de una aplicación */
 #ficha { width: min(560px, calc(100% - 28px)); max-height: calc(100% - 28px); padding: 0; border: 3px solid var(--borde); border-radius: 12px; background: var(--papel); color: var(--tinta); overflow: auto; }
@@ -356,10 +358,17 @@ main:has(#plaza:not([hidden])) #pista { top: calc(var(--cab, 90px) + 64px); bott
   #buscar { width: 48px; padding: 0; justify-content: center; } #buscar span { display: none; }
   #buscador { margin-top: 8px; max-height: calc(100% - 16px); } .resultado img, .resultado .sin-foto, .resultado .puerta { width: 52px; }
   main:has(#guia.entera) #pista { bottom: calc(var(--pie, 70px) + 56px); }
-  #guia.entera { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; padding: 8px; }
-  #guia.entera button { min-width: 0; min-height: 40px; padding: 4px 7px; gap: 5px; border-radius: 10px; font-size: .74rem; line-height: 1.12; text-align: left; white-space: normal; overflow-wrap: break-word; }
-  #guia.entera button i { flex: none; width: 10px; height: 10px; border-radius: 3px; }
-  #guia.entera button small { flex: none; margin-left: auto; white-space: nowrap; }
+  #guia.entera.abierta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; padding: 8px; }
+  #guia.entera.abierta button { min-width: 0; min-height: 40px; padding: 4px 7px; gap: 5px; border-radius: 10px; font-size: .74rem; line-height: 1.12; text-align: left; white-space: normal; overflow-wrap: break-word; }
+  #guia.entera.abierta button i { flex: none; width: 10px; height: 10px; border-radius: 3px; }
+  #guia.entera.abierta button small { flex: none; margin-left: auto; white-space: nowrap; }
+  /* Plegada, una sola fila que se desplaza con el dedo; el botón de desplegar se queda fijo a la derecha */
+  #guia.entera:not(.abierta) { flex-wrap: nowrap; justify-content: flex-start; gap: 5px; padding: 8px; overflow-x: auto; clip-path: inset(-30px 8px -30px -30px); } /* que no asome nada a la derecha del botón */
+  #guia.entera:not(.abierta) button { min-height: 40px; padding: 0 11px; gap: 6px; font-size: .8rem; }
+  #guia.entera button.pliega { display: flex; background: var(--tinta); color: var(--papel); font-weight: 700; border-radius: 10px; padding: 0 10px 0 7px; gap: 3px; }
+  #guia.entera button.pliega[hidden] { display: none; }
+  #guia.entera button.pliega svg { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  #guia.entera:not(.abierta) button.pliega { position: sticky; right: 0; margin-left: auto; box-shadow: -10px 0 10px -4px #0005; }
   header { padding: 8px; gap: 6px; } .titulo { padding: 5px 12px 6px; } #volver { padding: 0 10px 0 6px; }
 }
 /* Pantallas estrechas, también las de un móvil con la letra ampliada: el título cede el sitio a los botones y, si hay botón de volver, baja a su propia línea */
@@ -373,9 +382,9 @@ main:has(#plaza:not([hidden])) #pista { top: calc(var(--cab, 90px) + 64px); bott
 }
 /* En un móvil, las categorías caben enteras en tres columnas tan anchas como pida cada una, con el color en el borde */
 @media (max-width: 429px) {
-  #guia.entera { grid-template-columns: repeat(3, auto); gap: 4px; padding: 6px; }
-  #guia.entera button { padding: 3px 5px 3px 6px; gap: 4px; font-size: clamp(.66rem, 3.1vw, .78rem); border-left: 5px solid var(--color); }
-  #guia.entera button i { display: none; }
+  #guia.entera.abierta { grid-template-columns: repeat(3, auto); gap: 4px; padding: 6px; }
+  #guia.entera.abierta button:not(.pliega) { padding: 3px 5px 3px 6px; gap: 4px; font-size: clamp(.66rem, 3.1vw, .78rem); border-left: 5px solid var(--color); }
+  #guia.entera.abierta button i { display: none; }
 }
 /* Desde lejos, en un móvil cada edificio queda a poca altura: el rótulo lleva solo el nombre (las cifras están en la lista de abajo) */
 @media (max-width: 520px) {
@@ -384,8 +393,8 @@ main:has(#plaza:not([hidden])) #pista { top: calc(var(--cab, 90px) + 64px); bott
 }
 @media (max-width: 369px) { .rotulo-aereo.al-lado b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } }
 @media (max-width: 369px) {
-  #guia.entera { gap: 3px; padding: 4px; }
-  #guia.entera button { padding: 3px 3px 3px 4px; gap: 2px; border-left-width: 4px; }
+  #guia.entera.abierta { gap: 3px; padding: 4px; }
+  #guia.entera.abierta button:not(.pliega) { padding: 3px 3px 3px 4px; gap: 2px; border-left-width: 4px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
 

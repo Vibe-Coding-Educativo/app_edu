@@ -410,3 +410,14 @@ píxeles por detrás de quien llega, para que al darse la vuelta se vea como ant
 entre quien llega y el tablón, que lo tapaban. Validación: capturas en Chromium y Firefox a 317 × 566 (densidad 3,4),
 360, 375, 390 y 412 de ancho, tableta vertical y apaisada, y ordenador de 1366 y 1920; en 317, el toque en «Català» y
 en «Nit» cambia el idioma y el tema (cada placa mide unos 40 × 13 píxeles en pantalla).
+
+**1.25.3.** En el móvil, la lista de abajo de la calle y de los pasillos (una pastilla por edificio, calle o aula) va
+plegada en una sola fila que se desplaza con el dedo, con un botón al final, «Ver todo», que la despliega entera en la
+rejilla de tres columnas de antes; desplegada, el mismo botón, «Ver menos», la vuelve a plegar. Juanjo vio que en la
+calle de todo el campus sus trece categorías tapaban media pantalla y quería que se siguieran viendo pero se pudieran
+esconder («me interesa que se sigan viendo pero que de alguna forma se puedan esconder»; dejó la forma al agente). Se
+eligió la fila plegada de serie porque deja a la vista las primeras y deja claro que hay más, y ocupa 56 píxeles en vez
+de 225 en su móvil. Lo elegido se recuerda en el navegador («campus-guia»). El botón solo sale en pantallas de 640
+píxeles o menos y si las pastillas no caben en la fila; en la tableta y el ordenador la lista sigue entera. Validación:
+Chromium a 317 × 566 (densidad 3,4) y Firefox a 390, en la calle de todo el campus y en un pasillo de noche, plegar,
+desplegar, recargar (se mantiene) y volver a plegar, sin errores.
