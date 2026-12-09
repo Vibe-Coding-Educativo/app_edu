@@ -456,7 +456,8 @@ main:has(#plaza:not([hidden])) #pista { top: calc(var(--cab, 90px) + 64px); bott
 .figura.nueva, .figura.nueva .cara-figura { transition: none; }
 .cara-figura { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; transition: transform .35s ease-out; }
 .figura i { position: absolute; left: 0; top: 0; display: block; transform-origin: 0 0; }
-/* El rótulo de cuánta gente hay: bajo el título, a la izquierda; en la plaza lo dice entero */
+/* El rótulo de cuánta gente hay: bajo el título, a la izquierda; en la plaza lo dice entero. En un móvil, donde ahí cae
+   el primer cartel de la calle, va a la derecha, y en la plaza, abajo, encima del botón de dar la vuelta */
 #gente { position: absolute; left: clamp(10px, 2vw, 28px); top: calc(var(--cab, 70px) + 6px); z-index: 3; display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px 0 10px; border: 2px solid var(--borde); border-radius: 12px; background: var(--papel); color: var(--tinta); font: inherit; font-weight: 600; cursor: pointer; box-shadow: 0 4px 12px #0003; }
 #gente[hidden] { display: none; }
 #gente:hover { background: #ffe08a; color: #1d2b4a; }
@@ -474,8 +475,7 @@ main:has(#plaza:not([hidden])) #pista { top: calc(var(--cab, 90px) + 64px); bott
 #gente-info button { min-height: 44px; padding: 0 16px; border: 2px solid var(--borde); border-radius: 10px; background: var(--papel); color: var(--tinta); font: inherit; font-weight: 600; cursor: pointer; }
 #gente-info button:hover { background: #ffe08a; color: #1d2b4a; }
 @media (max-width: 640px) {
-  #gente { left: 8px; min-height: 40px; padding: 0 10px 0 7px; gap: 4px; font-size: .82rem; }
+  #gente { left: auto; right: 8px; min-height: 40px; padding: 0 10px 0 7px; gap: 4px; font-size: .82rem; }
   #gente:has(span:empty) { width: 40px; }
-  /* En la plaza, el aviso de cómo moverse baja un poco para no tapar el rótulo de la gente */
-  main:has(#plaza:not([hidden])) #pista { top: calc(var(--cab, 90px) + 56px); }
+  main:has(#plaza:not([hidden])) #gente { left: 8px; right: auto; top: auto; bottom: calc(var(--pie, 0px) + 56px); }
 }

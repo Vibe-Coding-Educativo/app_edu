@@ -85,11 +85,12 @@ window.genteDelCampus = (campus) => {
 
   const lee = () => { try { return campus.sitio(); } catch { return null; } };
   // Dónde va la figura de cada persona en la escena en la que se está. Nadie queda justo donde está quien mira:
-  // en la plaza, cada figura va a unos pasos de donde está su persona; en una calle o un pasillo, unos pasos más adelante
+  // en la plaza, cada figura va a unos pasos de donde está su persona, hacia el poste; en una calle o un pasillo, unos pasos más adelante
   const coloca = (s, o, f) => {
     const [, ancla, x, z] = o, r = azar('sitio' + o[0]);
     if (s.tipo === 'plaza') {
-      const ang = r(0, 2 * Math.PI), rad = r(520, 900), m = 120;
+      // La figura va hacia el poste desde donde está su persona, algo a un lado: así, quien llega a la plaza ve delante a quien acaba de llegar
+      const haciaPoste = Math.atan2(-x, -s.D - z), ang = (Math.hypot(x, z + s.D) > 1 ? haciaPoste : 0) + r(-0.7, 0.7), rad = r(560, 900), m = 120;
       let px = Math.max(-s.P + m, Math.min(s.P - m, x + Math.sin(ang) * rad)), pz = Math.max(-s.D - s.P + m, Math.min(-s.D + s.P - m, z + Math.cos(ang) * rad));
       const d = Math.hypot(px, pz + s.D); // el poste está en medio
       if (d < 260) { const k = d ? 260 / d : 1; px = d ? px * k : 260; pz = -s.D + (d ? (pz + s.D) * k : 0); }

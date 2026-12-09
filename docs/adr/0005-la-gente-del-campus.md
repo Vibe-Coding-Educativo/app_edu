@@ -32,11 +32,14 @@ programa en algún sitio que reciba dónde está cada uno y se lo diga a los dem
   semilla son las seis primeras cifras del número de su persona. Entre un aviso y el siguiente se deslizan hasta su
   nuevo sitio. Se dibujan 12 como mucho (8 en una pantalla estrecha).
 - **Dónde se pone cada figura**: nunca justo donde está su persona, porque todo el mundo empieza en el mismo punto de
-  la plaza y de cada calle y quedaría encima de quien mira. En la plaza va a unos pasos (de 520 a 900 píxeles, en una
-  dirección propia de cada persona), fuera del camino entre la entrada y el poste, para no tapar sus carteles; en una
+  la plaza y de cada calle y quedaría encima de quien mira. En la plaza va a unos pasos (de 560 a 900 píxeles) hacia el
+  poste y algo a un lado, para que quien llega vea delante a quien acaba de llegar (1.19.1: con una dirección al azar,
+  dos personas recién llegadas no se veían sin girarse), y fuera del camino entre la entrada y el poste, para no tapar
+  sus carteles; en una
   calle o un pasillo, de 520 a 1000 píxeles más adelante y arrimada a un lado; en un aula, en un rincón de la pared que
   mira. No se dibuja a quien queda a la espalda o a menos de 400 píxeles.
-- **El rótulo de la gente** (`#gente`), bajo el título: en la plaza dice «N personas en el campus» o «Ahora solo estás
+- **El rótulo de la gente** (`#gente`), bajo el título, a la izquierda; en un móvil, a la derecha (a la izquierda
+  tapaba el primer cartel de la calle) y, en la plaza, abajo, sobre el botón de dar la vuelta (1.19.1): en la plaza dice «N personas en el campus» o «Ahora solo estás
   tú»; en lo demás, el número. Al pulsarlo explica qué son las figuras y qué se envía, y tiene el botón «No ver ni que
   me vean».
 - **Sin datos de nadie**. De cada visitante hay, mientras está, un número al azar que su navegador inventa en cada
