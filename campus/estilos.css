@@ -517,6 +517,7 @@ main:has(#plaza:not([hidden])) #pista { top: calc(var(--cab, 90px) + 64px); bott
 .tablon .placa:hover, .tablon .placa:focus-visible { background: #fff1c2; outline: none; }
 .tablon .placa.activa { background: #ffe08a; font-weight: 700; box-shadow: inset 0 0 0 2px #1d2b4a; }
 .tablon .placa .icono { width: 1.15em; height: 1.15em; flex: none; } .tablon .placa .icono svg { display: block; width: 100%; height: 100%; stroke: #1d2b4a; stroke-width: 2; stroke-linecap: round; }
+.tablon.alto { grid-template-columns: 1fr; } .tablon.alto .placas.idiomas { grid-template-columns: 1fr; }
 .tablon .pata { position: absolute; top: 100%; width: 10px; height: var(--pata); border: 3px solid #1d2b4a; border-top: 0; background: #6e4528; }
 .tablon .pata:nth-last-child(2) { left: 12%; } .tablon .pata:last-child { right: 12%; }
 /* En la ventana de información, las mismas elecciones */

@@ -629,19 +629,27 @@
     for (const i of arcoFuera.querySelectorAll('i')) i.addEventListener('click', () => entraPlaza());
     arcoPartes = [arcoDentro, arcoFuera];
     piezas.push(arcoDentro, arcoFuera);
-    // Un tablón para elegir el idioma y si es de día o de noche, que no tape la entrada (1.20.1): va delante, bajo, en el
-    // camino, tan cerca que su borde de arriba queda por debajo del pie del arco, y encima de los botones de abajo. Se
-    // pasa por su derecha. (A un lado del arco no cabe en casi ninguna pantalla sin quedar diminuto)
-    const horizonte = Vh / 2 - 92; // lo que hay de pantalla entre el horizonte y los botones de abajo
-    let da = Math.max(1000, Math.min(2000, 560 * 700 / (V * 0.8)));
-    const dp = Math.max(520, 700 * G / horizonte); da = Math.max(da, dp / 0.55);
-    const alto = G * (1 - dp / da), tw = Math.min(480, 0.8 * V * dp / 700), fs = Math.min(tw / 27, (alto - 14) / 6.6), bx = Math.min(0, 200 - tw / 2), pata = 10, giro = 0;
+    // Un tablón para elegir el idioma y si es de día o de noche, sobre el césped a la derecha del camino y girado hacia
+    // quien llega (1.20.3: en medio del camino no sería real). Se pone justo a la derecha del arco tal como se ve al
+    // llegar, del ancho que quepa: apaisado, con las placas en dos filas, o, si no hay sitio, alto y estrecho, con las
+    // placas una debajo de otra. Va por delante de los edificios del lado del camino, que llegan hasta 1010. En una
+    // pantalla estrecha no cabe a la vez que el arco: queda a la derecha, entero fuera de la vista, y se ve al girarse
+    const da = Math.max(1000, Math.min(1800, 560 * 700 / (V * 0.94))), GT = 30, cg = Math.cos(GT * Math.PI / 180);
+    // Girado, su extremo derecho queda un cuarto de su ancho más cerca que el centro y el izquierdo, más lejos: «sitio»
+    // es el ancho mayor con el que el derecho aún cabe en la pantalla
+    const dp = Math.min(da - 240, (A + 50) / (320 / da + 12 / 700)), Wv = V / 2 - 14, sitio = (Wv * dp - 700 * (A + 50)) / (700 * cg + Wv / 4);
+    let x0 = A + 50, tw = Math.min(460, sitio), alto = false, fs = tw / 27;
+    if (tw < 300 || fs * 700 / dp < 10.5) { alto = true; tw = Math.min(165, sitio); fs = tw / 9; }
+    PL.alLado = true; // si se ve al llegar
+    if (tw < 150 || fs * 700 / dp < 10.5) { alto = false; tw = 400; fs = tw / 27; x0 = Math.max(A + 50, (V / 2) * (dp + tw / 4) / 700 + 30); PL.alLado = false; }
+    const bx = x0 + tw * cg / 2, pata = Math.round(G * (alto ? 0.22 : 0.4)), giro = -GT;
     const Zs = PL.Zs = Za + da - dp;
     // Árboles a los lados del camino de la entrada, pero no a menos de 600 de donde se llega: tan cerca, taparían el
     // arco y el tablón. Detrás de quien llega, otros, para cuando se da la vuelta
     for (let z = Za + 400; z < Za + 2600; z += r(550, 800)) {
       if (Math.abs(z - (Za + da)) < 600) continue;
-      if (r() < 0.8) arbol(-A - r(100, 240), z); if (r() < 0.6) arbol(A + r(100, 240), z + r(-150, 150));
+      if (r() < 0.8) arbol(-A - r(100, 240), z);
+      const zd = z + r(-150, 150); if (r() < 0.6 && Math.abs(zd - Zs) > 350) arbol(A + r(100, 240), zd); // a la derecha, no junto al tablón
     }
     Object.assign(PL, { Bx: bx, Bw: tw });
     ENTRADA_P = { x: 0, z: -Math.round(Za + da), giro: 0 };
@@ -655,7 +663,7 @@
     const LUNA = '<svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" fill="#ffe08a"/></svg>';
     const idiomas = window.TEXTOS.IDIOMAS.map((l) => { const b = opcion(window.TEXTOS.NOMBRE_IDIOMA[l], l === window.TEXTOS.idioma, () => eligeIdioma(l)); b.lang = l; return b; });
     const temas = [['dia', SOL], ['noche', LUNA]].map(([t, ic]) => { const b = opcion(T(t), window.TEXTOS.tema() === t, () => window.TEXTOS.eligeTema(t), ic); b.dataset.tema = t; return b; });
-    posteEntrada = crea('nav', { class: 'tablon', 'aria-label': `${T('idioma')} · ${T('tema')}` },
+    posteEntrada = crea('nav', { class: 'tablon' + (alto ? ' alto' : ''), 'aria-label': `${T('idioma')} · ${T('tema')}` },
       crea('div', { class: 'grupo' }, crea('b', {}, T('idioma')), crea('div', { class: 'placas idiomas' }, ...idiomas)),
       crea('div', { class: 'grupo' }, crea('b', {}, T('tema')), crea('div', { class: 'placas' }, ...temas)),
       crea('i', { class: 'pata' }), crea('i', { class: 'pata' }));
@@ -694,11 +702,9 @@
     const { D, P } = PL, m = 140;
     let wz = -pcam.z;
     // Por el camino de la entrada se puede andar desde el hueco del seto hasta un poco más atrás de donde se llega
-    const camino = 240, fondo = -ENTRADA_P.z + 250;
+    const camino = 200, fondo = -ENTRADA_P.z + 250;
     if (wz > -D + P - m && Math.abs(pcam.x) <= camino) {
       wz = Math.min(fondo, wz);
-      // El tablón de la entrada, cuando está en el camino, se rodea por su derecha
-      if (Math.abs(wz - PL.Zs) < 70 && pcam.x > PL.Bx - PL.Bw / 2 - 40 && pcam.x < PL.Bx + PL.Bw / 2 + 40) pcam.x = PL.Bx + PL.Bw / 2 + 40;
     }
     else { pcam.x = Math.max(-P + m, Math.min(P - m, pcam.x)); wz = Math.max(-D - P + m, Math.min(-D + P - m, wz)); }
     const dx = pcam.x, dz = wz + D, d = Math.hypot(dx, dz), R = 240;
@@ -737,12 +743,9 @@
   const entraPlaza = async () => {
     if (ocupado || !fueraP()) return;
     ocupado = true; ocultaPista();
-    // Si el tablón está en medio, se pasa por su derecha y después se cruza el arco
-    const rodea = -pcam.z > PL.Zs + 40;
     mundoP.classList.add('lento');
-    if (rodea) { mundoP.style.transitionDuration = '1.1s'; await llevaP({ x: PL.Bx + PL.Bw / 2 + 60, z: -(PL.Zs - 120) }, quieto ? 0 : 1100); mundoP.style.transitionDuration = '1.6s'; }
-    await llevaP({ ...INICIO_P }, quieto ? 0 : (rodea ? 1600 : 2300));
-    mundoP.classList.remove('lento'); mundoP.style.transitionDuration = '';
+    await llevaP({ ...INICIO_P }, quieto ? 0 : 2300);
+    mundoP.classList.remove('lento');
     ocupado = false;
     diPista('plaza', T(tactil ? 'pista_plaza_t' : 'pista_plaza_r'));
   };
@@ -1369,5 +1372,5 @@
   $('#opciones-tema').replaceChildren(...['dia', 'noche'].map((t) => { const b = crea('button', { type: 'button' }, T(t)); b.dataset.tema = t; b.addEventListener('click', () => window.TEXTOS.eligeTema(t)); return b; }));
   window.TEXTOS.ponTema();
   if (location.hash || location.search) segunDireccion();
-  else if (!vuelta) diPista('entrada', T(tactil ? 'pista_entrada_t' : 'pista_entrada_r'));
+  else if (!vuelta) diPista('entrada', T(PL.alLado ? (tactil ? 'pista_entrada_t' : 'pista_entrada_r') : 'pista_entrada_lado_t'));
 })();

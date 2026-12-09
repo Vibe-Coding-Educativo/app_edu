@@ -196,3 +196,13 @@ puntos fijos del fondo, sin piezas nuevas en la escena; también en las ventanas
 propio icono de pestaña (`campus/icono.svg`, con copias en PNG): el arco verde con el camino, distinto del de la
 lista. Probado en Chromium, Firefox y WebKit a 317, 412, 820, 1024, 1366 y 1920 píxeles de ancho.
 
+**1.20.4.** Un cartel en medio del camino no es real (Juanjo: «A la derecha sobre el césped tienes espacio y lo puedes
+poner con un poco de ángulo»). El tablón va ahora sobre el césped, a la derecha del camino, girado 30° hacia quien
+llega, por delante de los edificios de ese lado (que llegan hasta 1010) y justo a la derecha del arco tal como se ve
+al llegar. Su ancho se calcula para que quepa entero teniendo en cuenta que, girado, su extremo derecho queda más
+cerca: apaisado si hay sitio (desde unos 1300 píxeles de ancho) y, si no, alto y estrecho, con las placas una debajo
+de otra (unos 1000 a 1300). En una pantalla más estrecha, con el arco a lo ancho, no cabe al lado sin quedar
+ilegible: queda a la derecha, fuera de la vista, y el aviso de la llegada dice que está allí y que se ve deslizando
+el dedo hacia la izquierda. Ya no hay que rodearlo al andar. Probado en Chromium y Firefox a 317, 412, 820, 1024,
+1180, 1366 y 1920 píxeles de ancho.
+
