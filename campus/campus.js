@@ -1133,6 +1133,7 @@
   // sigue por la calle de los niveles hasta su bocacalle
   const vaCalle = async (n, lado) => {
     if (ocupado) return;
+    if (plaza && fueraP()) { await entraPlaza(); return; } // desde fuera, primero hasta delante del poste, para leerlo
     ocultaPista();
     const d = lado === 'recto' ? 'norte' : lado === 'izq' ? 'oeste' : 'este', s = d === 'oeste' ? -1 : 1;
     if (quieto) { if (n) await entraCalle(n); else if (d === 'norte') await entraCalle(''); else await entraCruce(d); return; }
@@ -1725,6 +1726,10 @@
     if (ocupado || dentro || seguro || document.querySelector('dialog[open]')) return;
     if (plaza && fueraP() && !e.target.closest?.('.placa') && (e.target.closest?.('.ancla-tablon') || enTablon(e))) { ocultaPista(); irAlTablon(); return; }
     if (!e.target.closest?.('#plaza, #campus, #pasillo') || e.target.closest('button, a, input, .cartel, .tablon, nav')) return;
+    // Desde fuera, lo que se ve a través del arco (el poste y sus carteles, la plaza) queda detrás del plano del arco, y la
+    // pulsación es para él: se entra hasta delante del poste, para leer sus carteles, como al pulsar el arco (1.25.7).
+    // Antes se tomaba como pulsar el suelo de detrás y se iba hasta la calle de enfrente
+    if (plaza && fueraP() && e.target.closest?.('.pl-arco')) { entraPlaza(); return; }
     ocultaPista();
     if (plaza) { const p = delSuelo(e, PL.G, pcam); if (p) irEnPlaza(p); return; }
     const c = corredor(), p = delSuelo(e, c.medidas.Ch / 2, c.camara);

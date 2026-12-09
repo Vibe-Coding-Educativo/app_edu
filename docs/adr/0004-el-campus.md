@@ -448,3 +448,15 @@ detrás del tablón. Ahora, lo que cae dentro del tablón tal como se ve en pant
 Las placas siguen eligiendo el idioma o el tema sin moverse. Validación: toques en el rótulo y en una pata a 317 × 566
 y clic en el rótulo y en una pata en Chromium y Firefox (390), ordenador y móvil apaisado: se queda delante, centrado; un
 toque en una placa cambia el idioma y no mueve.
+
+**1.25.7.** Desde fuera, pulsar el poste de los carteles de las calles, que se ve a través del arco, lleva andando
+hasta delante de él, para leerlo, como pulsar el arco. Juanjo vio que al pulsarlo se iba a la calle de enfrente y, al
+llegar a su principio, volvía a avanzar («Si hago clic en el cartel desde fuera debo ir delante para leerlo»): el plano
+del arco tapa su hueco, así que la pulsación le llegaba al arco y no al cartel, y se tomaba como pulsar el suelo de
+detrás, que queda en la calle de enfrente; al llegar a su principio, se seguía por ella hasta ese punto. Ahora, desde
+fuera, pulsar el arco en cualquier parte (también su hueco) entra hasta delante del poste, y si un cartel recibe la
+pulsación desde fuera, también: primero se lee, y desde allí, pulsar un cartel lleva a su calle. (En 1.25.6 se había
+entendido que hablaba del tablón del idioma; lo hecho allí se mantiene, porque también estaba bien: «lo que has hecho
+ya está bien, dejalo».) Validación: clic en «Todo el campus» desde fuera en Chromium y Firefox de ordenador y toque en
+el móvil a 317 × 566: se queda en la plaza delante del poste; después, pulsar el cartel lleva a la calle de todo el
+campus.
