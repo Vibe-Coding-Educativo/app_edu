@@ -308,7 +308,9 @@
     c.colocaCarteles = () => { c.carteles.forEach((el, i) => { el.style.transform = sitioCartel(c.items[i], i, zDe(i), c.medidas, c.espaldas); }); };
     c.pinta = (modo) => {
       mundo.classList.toggle('anda', modo === 'anda'); mundo.classList.toggle('suelta', modo === 'suelta');
-      mundo.style.transform = `translateZ(0px) rotateX(0deg) rotateY(${c.camara.giro}deg) translate3d(${-c.camara.x}px, 0px, ${c.camara.z}px)`;
+      // Al dejar la placa, la vista vuelve a la altura de siempre y la lista, como estaba
+      if (c.frentePlaca && (Math.abs(c.camara.z - c.frentePlaca.z) > 3 || Math.abs(c.camara.x - c.frentePlaca.x) > 3 || Math.abs(c.camara.giro - c.frentePlaca.giro) > 1)) { c.frentePlaca = null; c.camara.y = 0; vuelveGuia(); }
+      mundo.style.transform = `translateZ(0px) rotateX(0deg) rotateY(${c.camara.giro}deg) translate3d(${-c.camara.x}px, ${-(c.camara.y || 0)}px, ${c.camara.z}px)`;
       // Al darse la vuelta, los carteles se giran para leerse desde el otro lado: a mitad del giro, cuando no se ven
       const esp = c.deEspaldas();
       if (esp !== c.espaldas) {
@@ -323,13 +325,13 @@
         c.puertas.forEach((p, i) => p.classList.toggle('oculto', zDe(i) - c.medidas.dw / 2 - c.camara.z < 12));
         c.placas.forEach((p, i) => p?.classList.toggle('oculto', zDe(i) - c.medidas.dw / 2 - c.camara.z < 12));
       }
-      if (c.frentePlaca && (Math.abs(c.camara.z - c.frentePlaca.z) > 3 || Math.abs(c.camara.x - c.frentePlaca.x) > 3 || Math.abs(c.camara.giro - c.frentePlaca.giro) > 1)) { c.frentePlaca = null; vuelveGuia(); }
       c.alPintar?.(modo);
     };
     // Llevar la cámara a un sitio. En el modo de reserva se mueve fotograma a fotograma, para ir quitando lo que queda atrás
     c.lleva = (destino, ms = 900) => new Promise((ok) => {
       if (!seguro) {
         if ('giro' in destino) destino.giro = junto(destino.giro);
+        if (!('y' in destino)) destino.y = 0; // la altura de los ojos solo cambia ante una placa
         Object.assign(c.camara, destino);
         // Lo que dura el paso, el que se pide
         mundo.style.transitionDuration = ms >= 400 ? ms + 'ms' : '';
@@ -577,9 +579,11 @@
       ocupado = false;
     };
     // Ponerse delante de la placa de la puerta «i», de cara a ella, para escanear el código: de lado, en perspectiva, los
-    // lectores no lo reconocen (1.25.8). El código queda a la altura de los ojos, en medio de la pantalla, y la distancia es
-    // la menor con la que cabe entero entre la cabecera y la lista de abajo, sin que se vea enorme; si ni desde la otra acera
-    // cabe, la lista se pliega mientras se mira la placa y vuelve en cuanto se anda
+    // lectores no lo reconocen (1.25.8). Los ojos bajan a la altura del código, que queda en medio de la pantalla, y se
+    // retrocede lo bastante para que se vea la puerta entera, con su marco, y no solo un código (1.25.9), sin que el código
+    // baje de 120 píxeles, que se escanea bien. Siempre de frente: en una calle estrecha, como mucho desde la otra acera,
+    // y entonces se ven al menos el pomo y el cristal de la puerta. Si la placa no cabe entre la cabecera y lo de abajo,
+    // la lista se pliega mientras se la mira y vuelve en cuanto se anda
     c.aPlaca = async (i) => {
       const placa = c.placas[i];
       if (ocupado || seccion.hidden || seguro || !placa) return;
@@ -589,18 +593,27 @@
       const pw = M.dw * 0.5, arriba = pw * 0.55, abajo = placa.offsetHeight - arriba;
       const cab = $('header').getBoundingClientRect().bottom + 8, y0 = H / 2, mando = $('#lejos');
       const mandos = mando.getBoundingClientRect().top > y0 ? mando.offsetHeight + 8 : 0;
-      // Que quepa con margen y que el código no pase del 40 % del sitio libre (más grande se ve borroso y no hace falta)
-      const necesaria = (pie) => Math.max(700 * pw * 1.15 / (0.9 * V), 700 * arriba / Math.max(1, y0 - cab), 700 * abajo / Math.max(1, H - pie - mandos - 16 - y0),
-        700 * pw * 0.86 / (0.4 * Math.max(1, Math.min(V, H - pie - mandos - cab))));
-      const maxima = M.Cw - 40;
-      let d = necesaria(guia.offsetHeight);
-      if (d > maxima && plegarUnRato) { const pl = altoGuiaPlegada(); if (pl < guia.offsetHeight) { d = necesaria(pl); plegarUnRato(); } }
-      d = Math.max(120, Math.min(maxima, d));
-      const z = zDe(i), x = lado * (M.Cw / 2 - d);
+      const libre = (pie) => Math.max(1, H - pie - mandos - cab);
+      // La distancia: la placa cabe con margen y la puerta se ve entera (de ancho, y de alto si hay sitio), pero el código
+      // no baja de 120 píxeles
+      const quiere = (pie) => Math.max(700 * arriba / Math.max(1, y0 - cab), 700 * abajo / Math.max(1, H - pie - mandos - 16 - y0),
+        700 * M.dw / (0.75 * V), 700 * M.dh / libre(pie));
+      const tope = 700 * pw * 0.86 / 120, ancho = M.Cw - 40;
+      const alcance = (dd) => Math.min(dd, tope, ancho);
+      let d = alcance(quiere(guia.offsetHeight));
+      // Si con la lista desplegada la placa no cabe, se pliega un rato
+      if (700 * abajo / d > H - guia.offsetHeight - mandos - 16 - y0 && plegarUnRato) {
+        const pl = altoGuiaPlegada();
+        if (pl < guia.offsetHeight) { d = alcance(quiere(pl)); plegarUnRato(); }
+      }
+      d = Math.max(120, d);
+      const z = zDe(i), x = lado * (M.Cw / 2 - d), giro = 90 * lado;
       c.frentePlaca = null;
       ocupado = true; ocultaPista();
       const ms = Math.max(700, Math.min(2000, 450 + Math.hypot(z - c.camara.z, x - c.camara.x) * 0.45));
-      await c.lleva({ z, x, giro: 90 * lado, boca: -1 }, ms);
+      // Los ojos, a la altura del código, que está debajo del cristal de la puerta
+      const y = M.Ch / 2 - 14 - M.dh * 0.62 + pw * 0.5;
+      await c.lleva({ z, x, y, giro, boca: -1 }, ms);
       ocupado = false;
       c.frentePlaca = { z, x, giro: c.camara.giro };
     };

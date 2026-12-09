@@ -483,3 +483,17 @@ edificio, de día y de noche, un lector de QR (OpenCV) lee el enlace en la captu
 lo tiene; la lista plegada vuelve al girarse. En Firefox, con el ratón quieto sobre la placa, también: se pone de frente
 y el código se lee (en el Firefox de las pruebas el portapapeles está cerrado y el enlace sale en el aviso de abajo, que
 es lo que hace la página si no puede copiar).
+
+**1.25.9.** Con la vista pegada al código no se reconocía que la placa está en una puerta («se debe reconocer que es una
+puerta, a ver si la gente se pensará que es solo un qr»), y a la altura de los ojos tapaba el cristal («tapando la
+ventana no, mejor más abajo»). Así queda:
+
+- Las placas van justo debajo del cristal de la puerta, con el pomo al lado.
+- Al tocar una, los ojos bajan a la altura de su código, que queda recto y en medio de la pantalla, y se retrocede lo
+  bastante para ver la puerta entera, sin que el código baje de 120 píxeles. Siempre de frente: se probó a mirar un poco
+  de lado en las calles estrechas para que entrara más puerta, pero el código torcido se lee peor y el aviso se
+  emborronaba. En una calle estrecha del móvil se mira desde la otra acera y se ven el pomo y el cristal.
+- Al andar o girarse, la vista vuelve a la altura de siempre.
+
+Validación: en Chromium a 317 × 566 (densidad 3,4) y a 1366 × 768, en la calle y en un pasillo, dos lectores de QR
+(OpenCV y ZXing) leen el enlace en la captura hecha tras el toque.
