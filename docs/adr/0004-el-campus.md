@@ -497,3 +497,13 @@ ventana no, mejor más abajo»). Así queda:
 
 Validación: en Chromium a 317 × 566 (densidad 3,4) y a 1366 × 768, en la calle y en un pasillo, dos lectores de QR
 (OpenCV y ZXing) leen el enlace en la captura hecha tras el toque.
+
+**1.25.10.** Juanjo pidió que el aviso de la placa dijera también cómo entrar («Pulsa sobre la puerta para entrar») y
+que dijera «este QR» en vez de «este código», más corto. Con una línea más, el aviso empieza donde el rótulo de la placa y
+baja más allá de ella si no cabe; la distancia y la altura de la vista cuentan con lo que ocupa (se prepara antes de
+moverse), y si por abajo no cabe, la vista baja un poco para que la placa suba por el hueco de arriba. En una calle se
+puede retroceder hasta la otra acera, de espaldas a la pared; en un pasillo, solo hasta los muebles de enfrente. Se
+corrigió además que el aviso no se colocaba donde debía: tomaba la medida de la imagen del código, que no la tiene.
+
+Validación: en Chromium a 317 × 566 (densidad 3,4) y a 1366 × 768, en la calle y en un pasillo, el aviso se ve entero
+encima de los botones y dos lectores de QR (OpenCV y ZXing) leen el enlace en las capturas.

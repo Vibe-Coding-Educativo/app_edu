@@ -116,12 +116,13 @@ main { position: fixed; inset: 0; }
 .placa-qr.abierta { visibility: hidden; }
 /* La placa, justo debajo del cristal de la puerta, sin taparlo (1.25.9): su borde de arriba, un poco por debajo del
    cristal, que acaba al 35 % de la hoja; al tocarla, la vista baja a la altura de su código */
-/* Al tocarla, la placa dice que se ha copiado el enlace y que el código es de verdad (1.25.8): en el sitio de su rótulo,
-   sin taparle el código ni alargarla, y aparece y se va con suavidad */
-.placa-qr .copiado { position: absolute; left: -2px; right: -2px; bottom: -2px; display: flex; flex-direction: column; justify-content: center; margin: 0; padding: .2em .25em;
-  border: 2px solid #1d2b4a; border-radius: 0 0 5px 5px; background: #ffe08a; color: #1d2b4a; font-size: .74em; line-height: 1.1; opacity: 0; transition: opacity .35s ease; pointer-events: none; }
+/* Al tocarla, la placa dice que se ha copiado el enlace, que el código es de verdad (1.25.8) y que la puerta se pulsa para entrar (1.25.10): desde el sitio
+   de su rótulo, sin taparle el código, y bajando más allá de la placa si no cabe, y aparece y se va con suavidad */
+.placa-qr .copiado { position: absolute; left: -2px; right: -2px; display: flex; flex-direction: column; justify-content: center; margin: 0; padding: .2em .25em;
+  border: 2px solid #1d2b4a; border-radius: 0 0 5px 5px; background: #ffe08a; color: #1d2b4a; font-size: .7em; line-height: 1.05; opacity: 0; transition: opacity .35s ease; pointer-events: none; }
 .placa-qr .copiado b { display: block; font-size: 1.12em; }
 .placa-qr .copiado small { display: block; margin-top: .12em; font-size: 1em; font-weight: 600; }
+.placa-qr .copiado small.entrar { margin-top: .2em; }
 .placa-qr .copiado.visible { opacity: 1; }
 
 /* El cartel de cada aula sale de la pared y mira al pasillo, para que se lea */

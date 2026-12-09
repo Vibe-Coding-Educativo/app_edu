@@ -590,7 +590,9 @@
       const lado = i % 2 ? 1 : -1, M = c.medidas, V = lienzo.clientWidth, H = lienzo.clientHeight;
       // Lo que ocupa la placa por encima y por debajo del centro de su código, y el sitio libre: bajo la cabecera y, abajo,
       // sobre la lista y, en un móvil, sobre los botones de moverse, que van encima de ella
-      const pw = M.dw * 0.5, arriba = pw * 0.55, abajo = placa.offsetHeight - arriba;
+      // (el aviso puede bajar más que la placa: cuenta lo que llegue más abajo)
+      const nota = placa.querySelector('.copiado'), pw = M.dw * 0.5, arriba = pw * 0.55;
+      const abajo = Math.max(placa.offsetHeight, nota ? nota.offsetTop + nota.offsetHeight : 0) - arriba;
       const cab = $('header').getBoundingClientRect().bottom + 8, y0 = H / 2, mando = $('#lejos');
       const mandos = mando.getBoundingClientRect().top > y0 ? mando.offsetHeight + 8 : 0;
       const libre = (pie) => Math.max(1, H - pie - mandos - cab);
@@ -598,7 +600,8 @@
       // no baja de 120 píxeles
       const quiere = (pie) => Math.max(700 * arriba / Math.max(1, y0 - cab), 700 * abajo / Math.max(1, H - pie - mandos - 16 - y0),
         700 * M.dw / (0.75 * V), 700 * M.dh / libre(pie));
-      const tope = 700 * pw * 0.86 / 120, ancho = M.Cw - 40;
+      // Como mucho, de espaldas contra la otra acera; en un pasillo, delante de los muebles de la pared de enfrente
+      const tope = 700 * pw * 0.86 / 120, ancho = M.Cw - (exterior ? 12 : 40);
       const alcance = (dd) => Math.min(dd, tope, ancho);
       let d = alcance(quiere(guia.offsetHeight));
       // Si con la lista desplegada la placa no cabe, se pliega un rato
@@ -611,8 +614,11 @@
       c.frentePlaca = null;
       ocupado = true; ocultaPista();
       const ms = Math.max(700, Math.min(2000, 450 + Math.hypot(z - c.camara.z, x - c.camara.x) * 0.45));
-      // Los ojos, a la altura del código, que está debajo del cristal de la puerta
-      const y = M.Ch / 2 - 14 - M.dh * 0.62 + pw * 0.5;
+      // Los ojos, a la altura del código, que está debajo del cristal de la puerta; si el aviso no cabe por abajo, un poco
+      // más bajos, para que la placa suba por el hueco que deja la cabecera
+      const suelo = H - (guia.classList.contains('abierta') ? guia.offsetHeight : altoGuiaPlegada()) - mandos - 10;
+      const sobra = y0 + 700 * abajo / d - suelo, hueco = y0 - 700 * arriba / d - cab;
+      const y = M.Ch / 2 - 14 - M.dh * 0.62 + pw * 0.5 + Math.max(0, Math.min(sobra, hueco)) * d / 700;
       await c.lleva({ z, x, y, giro, boca: -1 }, ms);
       ocupado = false;
       c.frentePlaca = { z, x, giro: c.camara.giro };
@@ -1588,11 +1594,13 @@
   // puede escanear (1.25.8: antes, en el móvil se abría el menú de compartir, que tapaba la placa, y el aviso iba abajo)
   compartir = async (ir, placa) => {
     const url = new URL(ir, location.href).href;
-    try { await navigator.clipboard.writeText(url); } catch { avisa(url); return; }
+    // El aviso se prepara antes de copiar, para que la vista ya cuente con lo que ocupa al ponerse delante
     let nota = placa.querySelector('.copiado');
-    if (!nota) { nota = crea('span', { class: 'copiado', role: 'status' }, crea('b', {}, T('copiado')), crea('small', {}, T('qr_real'))); placa.append(nota); }
-    // Ocupa el sitio del rótulo, desde debajo del código
-    const svg = placa.querySelector('svg'); nota.style.top = (svg.offsetTop + svg.offsetHeight + 1) + 'px';
+    if (!nota) { nota = crea('span', { class: 'copiado', role: 'status' }, crea('b', {}, T('copiado')), crea('small', {}, T('qr_real')), crea('small', { class: 'entrar' }, T('qr_entrar'))); placa.append(nota); }
+    // Ocupa el sitio del rótulo, desde debajo del código, y baja más si no cabe
+    const rotulo = placa.querySelector('span:not(.copiado)'), arriba = rotulo.offsetTop - 2;
+    nota.style.top = arriba + 'px'; nota.style.minHeight = (placa.clientHeight - arriba + 4) + 'px';
+    try { await navigator.clipboard.writeText(url); } catch { avisa(url); return; }
     clearTimeout(nota.reloj); nota.classList.remove('visible'); void nota.offsetWidth; nota.classList.add('visible');
     nota.reloj = setTimeout(() => nota.classList.remove('visible'), 6000);
   };
