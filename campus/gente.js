@@ -168,7 +168,7 @@ window.genteDelCampus = (campus) => {
       const zf = Math.min(s.tope + 470, s.zDe(j) + z + r(520, 1000)), xf = (r() < 0.5 ? -1 : 1) * s.ancho * r(0.2, 0.36);
       const g = s.giro * Math.PI / 180;
       f.t = `translate3d(${Math.round(xf)}px, ${Math.round(s.suelo)}px, ${-Math.round(zf)}px)`;
-      f.visto = s.aerea || xf * Math.sin(g) + (zf - s.z) * Math.cos(g) > 400;
+      f.visto = xf * Math.sin(g) + (zf - s.z) * Math.cos(g) > 400;
       f.mira = -s.giro;
       return true;
     }
@@ -219,7 +219,7 @@ window.genteDelCampus = (campus) => {
       const i = Math.max(0, Math.min(s.anclas.length - 1, Math.round((s.z - s.zDe(0)) / s.paso)));
       ancla = s.anclas[i] || ''; x = 0; z = s.z - s.zDe(i);
     } else if (s.tipo === 'aula') { x = 0; z = 0; }
-    const c = new URLSearchParams({ id, e: s.id, a: String(ancla), x: String(Math.round(x)), z: String(Math.round(z)) });
+    const c = new URLSearchParams({ id, e: s.id, a: String(ancla), x: String(Math.round(x)), z: String(Math.round(z)), n: s.nivel || '' });
     if (fin) c.set('fin', '1');
     return c;
   };
@@ -251,6 +251,20 @@ window.genteDelCampus = (campus) => {
     // Si entretanto se ha cambiado de sitio, se avisa ya
     const ahora = lee();
     reloj = setTimeout(avisa, ahora && ahora.id !== s.id && !fallos ? 0 : espera * 1000);
+  };
+  // Para el plano (1.21.0): dónde está cada una de las demás personas del campus, sin su número. Solo si se ve a la gente
+  window.genteEnElCampus = async () => {
+    const s = lee();
+    if (!activo || !s) return null;
+    try {
+      const c = cuerpo(s); c.set('mapa', '1');
+      const corte = new AbortController(), tope = setTimeout(() => corte.abort(), 6000);
+      const r = await manda(c, { signal: corte.signal });
+      clearTimeout(tope);
+      if (!r.ok) return null;
+      const d = await r.json();
+      return Array.isArray(d.m) ? d.m.map(([e, a, n, x, z]) => ({ e, a, n, x, z })) : null;
+    } catch { return null; }
   };
   const adios = () => {
     clearTimeout(reloj);

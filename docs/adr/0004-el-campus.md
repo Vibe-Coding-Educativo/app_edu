@@ -18,7 +18,8 @@ que hay.
   de aplicaciones parecidas; cada aplicación es un cuadro con su captura. Los temas son los que busca la gente
   («Organizar la clase», «Jugar y participar», «Matemáticas»…), no las áreas del formulario.
 - **Se anda como en un sitio real**: se avanza, se gira, se da la vuelta y se sale por la puerta. La calle se puede
-  ver desde lejos, con el rótulo de cada edificio. Los edificios tienen volumen y los espacios, mobiliario.
+  ver entera en un plano (1.21.0), que sustituye a la antigua vista desde lejos. Los edificios tienen volumen y los
+  espacios, mobiliario.
 - **Tres formas de llegar a una aplicación**: andando; por la lista de edificios o de aulas, que está siempre a la
   vista; y con el buscador, que dice de cada resultado en qué edificio y aula está y lleva hasta su cuadro.
 - **Quien lo visita ve a las demás personas** que están en el campus, como figuras de colores (1.19.0): ADR 0005.
@@ -213,3 +214,30 @@ al abrir el campus: pegado al arco, al darse la vuelta solo se veía la plaza po
 salido. Y el hueco del seto deja pasar por todo su ancho: antes, a más de 200 del centro, se chocaba con una pared
 que no se veía. Probado en Chromium y Firefox, en escritorio y móvil, con la rueda y arrastrando.
 
+### El plano (1.21.0)
+
+La vista desde lejos solo enseñaba la calle en la que se estaba, y desde la plaza o la entrada no se podía abrir.
+Juanjo: «o bien dibuja el campus entero (y la opción sale siempre que estemos en la calle) o bien se elimina esa
+opción… Yo preferiría ver el campus entero a vista de pájaro». Se ha quitado la vista desde lejos con todo lo que solo
+servía para ella (el vuelo de la cámara, los rótulos encima de las azoteas, las azoteas, sus textos y sus teclas) y en
+su lugar está el botón «Plano», abajo a la izquierda, siempre a mano: en la entrada, en la plaza, en las calles, en los
+edificios y en las aulas.
+
+El plano es un dibujo plano, no la escena 3D vista desde arriba: con 13 edificios por calle y nueve calles, la escena
+entera no cabe en la memoria gráfica de un móvil (ver «La memoria gráfica»). Sigue el orden del poste de la plaza: al
+norte, la avenida de todo el campus; a cada lado de la plaza, una calle que reparte los niveles, con un ramal por
+nivel, los pares a la izquierda y los impares a la derecha, cada uno con sus edificios a los dos lados y en el orden
+en que salen andando; al sur, el camino de la entrada con el arco y el tablón. Cada edificio lleva su color y su
+nombre, y la plaza, el arco y los edificios se pueden pulsar: llevan allí como el buscador (por la dirección), y el
+arco, a donde se llega. Un punto rojo marca dónde está quien mira. Se abre centrado en ese punto, a un tamaño en que se
+leen los nombres; «Ver todo» enseña el campus entero; se mueve arrastrando y se acerca con los botones, pellizcando o
+con la rueda. Las demás personas salen como puntos en su sitio (ADR 0005), pintados una vez al abrirlo.
+
+Salir: en la plaza, el botón de volver de arriba a la izquierda dice «Entrada» y saca andando por el arco hasta donde
+se llega; en la entrada dice «Lista» y lleva al repositorio en forma de lista, como el resto de botones de volver
+llevan al sitio anterior.
+
+Probado en Chromium y Firefox en escritorio, móvil y tableta y a 317 píxeles, de día y de noche y en los cinco
+idiomas: abrir el plano, «Ver todo», acercar con la rueda, ir a un edificio pulsando (en el móvil, con el dedo), a la
+plaza y salir con «Entrada» y «Lista»; con cinco visitantes simulados, sus puntos salen en su calle, su edificio o la
+plaza.

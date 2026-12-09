@@ -2,7 +2,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // La gente del campus (ADR 0005). GitHub Pages solo sirve archivos, así que quien pone en contacto a los visitantes es
 // este programa, en el hosting de bilateria.org. Cada navegador le dice cada pocos segundos en qué sitio del campus está
-// y recibe quién más hay en ese mismo sitio, cuánta gente hay en todo el campus y cuándo volver a avisar.
+// y recibe quién más hay en ese mismo sitio, cuánta gente hay en todo el campus y cuándo volver a avisar. Al abrir el
+// plano (1.21.0) pide además dónde está cada persona del campus, sin su número: el sitio, la puerta y el nivel de la calle.
 //
 // De cada visitante solo se tiene, mientras está, un número al azar que su navegador inventa en cada visita y su sitio
 // en el campus. A los 12 segundos de no dar señales se borra. No se guarda la dirección IP ni se usan cookies.
@@ -34,7 +35,9 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') { http_response_code(405); ex
 $id = (string)($_POST['id'] ?? '');
 $sitio = (string)($_POST['e'] ?? '');
 $ancla = (string)($_POST['a'] ?? '');
-if (!preg_match('/^[a-f0-9]{16}$/', $id) || !preg_match('/^[a-z0-9-]{1,64}$/', $sitio) || !preg_match('/^[a-z0-9-]{0,40}$/', $ancla)) { http_response_code(400); exit('{}'); }
+$nivel = (string)($_POST['n'] ?? '');
+if (!preg_match('/^[a-f0-9]{16}$/', $id) || !preg_match('/^[a-z0-9-]{1,64}$/', $sitio) || !preg_match('/^[a-z0-9-]{0,40}$/', $ancla) || !preg_match('/^[a-z0-9-]{0,24}$/', $nivel)) { http_response_code(400); exit('{}'); }
+$mapa = !empty($_POST['mapa']);
 $entero = fn($v) => max(-100000, min(100000, (int)round((float)$v)));
 $x = $entero($_POST['x'] ?? 0);
 $z = $entero($_POST['z'] ?? 0);
@@ -53,10 +56,11 @@ foreach ($gente as $k => $v) if ($ahora - $v[0] > CADUCA) unset($gente[$k]);
 $lleno = false;
 if ($adios) unset($gente[$id]);
 elseif (isset($gente[$id]) || count($gente) < TOPE_GENTE) {
-    // De cada persona: cuándo avisó, su sitio, delante de qué está, su posición y, si acaba de cambiar de sitio, de cuál viene y cuándo
+    // De cada persona: cuándo avisó, su sitio, delante de qué está, su posición, si acaba de cambiar de sitio, de cuál viene
+    // y cuándo, y el nivel de su calle
     $antes = $gente[$id] ?? null;
     $viene = $antes && $antes[1] !== $sitio ? [$antes[1], $ahora] : ($antes && isset($antes[5]) ? [$antes[5], $antes[6]] : ['', 0]);
-    $gente[$id] = [$ahora, $sitio, $ancla, $x, $z, $viene[0], $viene[1]];
+    $gente[$id] = [$ahora, $sitio, $ancla, $x, $z, $viene[0], $viene[1], $nivel];
 }
 else $lleno = true;
 
@@ -75,6 +79,9 @@ if (!$adios && !$lleno) foreach ($gente as $k => $v) {
     if ($v[1] === $sitio && count($otros) < TOPE_SITIO) $otros[] = [substr((string)$k, 0, 6), $v[2], $v[3], $v[4], $reciente ? $v[5] : ''];
     elseif ($reciente && $v[5] === $sitio && count($idas) < TOPE_SITIO) $idas[] = [substr((string)$k, 0, 6), $v[1]];
 }
+// Para el plano: dónde está cada una de las demás personas, sin su número ni nada que la distinga
+$todos = [];
+if ($mapa && !$adios && !$lleno) foreach ($gente as $k => $v) if ($k !== $id) $todos[] = [$v[1], $v[2], $v[7] ?? '', $v[3], $v[4]];
 $ritmo = round(($otros ? RITMO_JUNTOS : RITMO_SOLO) * $freno, 1);
 
 // El registro por horas (en UTC): al cambiar de hora, la que acaba se apunta en una línea
@@ -105,4 +112,6 @@ fflush($fp);
 flock($fp, LOCK_UN);
 fclose($fp);
 
-echo json_encode(['n' => count($gente) + ($lleno ? 1 : 0), 'o' => $otros, 'i' => $idas, 'r' => $ritmo]);
+$respuesta = ['n' => count($gente) + ($lleno ? 1 : 0), 'o' => $otros, 'i' => $idas, 'r' => $ritmo];
+if ($mapa) $respuesta['m'] = $todos;
+echo json_encode($respuesta);

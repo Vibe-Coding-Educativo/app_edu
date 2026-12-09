@@ -66,6 +66,11 @@ programa en algún sitio que reciba dónde está cada uno y se lo diga a los dem
 - **Para vigilarlo**, sumas por hora en `data/horas.tsv`, en UTC: peticiones, cuántas encontraron compañía, el máximo
   de personas a la vez, el máximo en un mismo sitio, cuántas se frenaron por carga y el mayor tiempo de proceso. Se
   conservan 90 días. No cuenta visitas ni guarda nada de nadie. La carpeta `data` no se sirve.
+- **En el plano** (1.21.0, ADR 0004): las demás personas salen como puntos. Al abrirlo, el navegador hace un aviso
+  más con `mapa=1` y recibe, en `m`, el sitio, la puerta y el nivel de cada una, sin su número ni nada que la
+  distinga. Para colocar en el plano a quien está en una calle, cada navegador manda ahora también el nivel de su
+  calle (`n`); el servidor lo guarda con lo demás y lo olvida igual, a los 12 segundos. Es una petición por cada vez
+  que se abre el plano, que no cambia la carga.
 - Solo se aceptan peticiones que vienen del campus publicado (cabecera `Origin`) o de un servidor local en el puerto
   8377, para probar. Hay un tope de 400 personas apuntadas y de 16 devueltas por sitio.
 
