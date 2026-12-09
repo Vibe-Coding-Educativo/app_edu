@@ -396,3 +396,17 @@ Juanjo lo vio así en la imagen para redes y lo prefirió al apaisado, que salí
 píxeles y, fuera de la vista, en las estrechas («me gusta mas el vertical»). Su ancho es el de antes en esa forma (165
 como mucho); en el móvil y la tableta sigue a la derecha, y se ve al girarse. Probado en Chromium y Firefox en
 ordenador, tableta y móvil.
+
+**1.25.2.** En el móvil y la tableta el tablón también se ve al llegar, junto al arco: Juanjo no veía motivo para que
+quedara fuera y propuso que quien llega esté algo más lejos («basta con que al entrar uno esté un poco más alejado»).
+La distancia de llegada se busca para cada pantalla: la menor con la que el tablón cabe a la derecha del arco con su
+letra de al menos 5,25 píxeles en pantalla. La primera prueba exigía 10,5, y en su móvil (317 píxeles de ancho) hacía
+falta llegar desde casi cinco veces más lejos, con un tablón enorme cuyo borde de arriba quedaba bajo el título y un
+arco de un tercio de la pantalla; Juanjo pidió el tablón a la mitad («con la mitad de tamaño es suficiente y asi se
+puede hacer de mas cerca»). Así, en su móvil se llega desde unos 2500 píxeles del arco (antes, unos 1300) y el arco
+ocupa algo más de la mitad del ancho. En el ordenador y en las tabletas de 800 píxeles o más nada cambia o cambia
+poco: allí ya cabía con el tablón de siempre. Al alejarse la llegada, el camino de la entrada se alarga hasta 1600
+píxeles por detrás de quien llega, para que al darse la vuelta se vea como antes, y no se ponen árboles a la derecha
+entre quien llega y el tablón, que lo tapaban. Validación: capturas en Chromium y Firefox a 317 × 566 (densidad 3,4),
+360, 375, 390 y 412 de ancho, tableta vertical y apaisada, y ordenador de 1366 y 1920; en 317, el toque en «Català» y
+en «Nit» cambia el idioma y el tema (cada placa mide unos 40 × 13 píxeles en pantalla).

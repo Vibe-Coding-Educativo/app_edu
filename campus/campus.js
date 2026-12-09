@@ -733,7 +733,6 @@
     piezas.push(terreno);
     for (const [x0, z0, w, d] of [[-P - 24, C - P - 24, 2 * P + 48, 24], [-P - 24, C + P, 2 * P + 48, 24], [-P - 24, C - P, 24, 2 * P], [P, C - P, 24, 2 * P]]) baldosas('pl-bordillo', x0, z0, w, d);
     baldosas('pl-suelo', -P, C - P, 2 * P, 2 * P);
-    baldosas('pl-camino', -A, C + P, 2 * A, L); // el de la entrada
     // Los de las calles, hasta donde empieza cada una: el camino y, a sus lados, el bordillo
     const Sl = SALE_P - 24;
     baldosas('pl-camino', -Wc, C - P - SALE_P, 2 * Wc, Sl); for (const x0 of [-Ac, Wc]) baldosas('pl-bordillo', x0, C - P - SALE_P, Ac - Wc, Sl);
@@ -836,26 +835,33 @@
     piezas.push(arcoDentro, arcoFuera);
     // Un tablón para elegir el idioma y si es de día o de noche, sobre el césped a la derecha del camino y girado hacia
     // quien llega (1.20.3: en medio del camino no sería real). Se pone justo a la derecha del arco tal como se ve al
-    // llegar, alto y estrecho, con las placas una debajo de otra. Va por delante de los edificios del lado del camino, que llegan hasta 1010. En una
-    // pantalla estrecha no cabe a la vez que el arco: queda a la derecha, entero fuera de la vista, y se ve al girarse
-    const da = Math.max(1000, Math.min(1800, 560 * 700 / (V * 0.94))), GT = 30, cg = Math.cos(GT * Math.PI / 180);
+    // llegar, alto y estrecho, con las placas una debajo de otra. Va por delante de los edificios del lado del camino, que
+    // llegan hasta 1010. En una pantalla estrecha (1.25.2), quien llega está más lejos del arco, lo justo para que el tablón
+    // quepa a su lado con la letra de al menos 5,25 píxeles («LETRA»: la mitad de la de 1.25.1, que pedía tanta distancia
+    // que el arco se quedaba pequeño); si aun así no cabe, queda a la derecha, fuera de la vista, y se ve al girarse
+    const GT = 30, cg = Math.cos(GT * Math.PI / 180), Wv = V / 2 - 14, alto = true, LETRA = 5.25;
     // Girado, su extremo derecho queda un cuarto de su ancho más cerca que el centro y el izquierdo, más lejos: «sitio»
     // es el ancho mayor con el que el derecho aún cabe en la pantalla
-    const dp = Math.min(da - 240, (A + 50) / (320 / da + 12 / 700)), Wv = V / 2 - 14, sitio = (Wv * dp - 700 * (A + 50)) / (700 * cg + Wv / 4);
-    // Siempre alto y estrecho, con las placas una debajo de otra (1.25.1: Juanjo lo prefiere al apaisado, que salía en las
-    // pantallas anchas y en el móvil)
-    const alto = true;
-    let x0 = A + 50, tw = Math.min(165, sitio), fs = tw / 9;
+    const enLlegada = (d) => { const p = Math.min(d - 240, (A + 50) / (320 / d + 12 / 700)); return { da: d, dp: p, sitio: (Wv * p - 700 * (A + 50)) / (700 * cg + Wv / 4) }; };
+    // El ancho del tablón a esa distancia: el de siempre (165) si cabe; si no, el menor con el que se lea, hasta 480
+    const anchoEn = ({ dp: p, sitio: s }) => { for (let w = 150; w <= Math.min(480, s); w += 5) if (w / 9 * 700 / p >= LETRA) return Math.max(w, Math.min(165, s)); return 0; };
+    const base = Math.max(1000, Math.min(1800, 560 * 700 / (V * 0.94)));
+    let ll = enLlegada(base), tw = anchoEn(ll);
+    for (let d = base + 50; !tw && d <= 4000; d += 50) { ll = enLlegada(d); tw = anchoEn(ll); }
+    let x0 = A + 50;
     PL.alLado = true; // si se ve al llegar
-    if (tw < 150 || fs * 700 / dp < 10.5) { tw = 165; fs = tw / 9; x0 = Math.max(A + 50, (V / 2) * (dp + tw / 4) / 700 + 30); PL.alLado = false; }
+    if (!tw) { ll = enLlegada(base); tw = 165; x0 = Math.max(A + 50, (V / 2) * (ll.dp + tw / 4) / 700 + 30); PL.alLado = false; }
+    const { da, dp } = ll, fs = tw / 9;
     const bx = x0 + tw * cg / 2, pata = Math.round(G * (alto ? 0.22 : 0.4)), giro = -GT;
     const Zs = PL.Zs = Za + da - dp;
+    // El camino de la entrada, hasta bastante detrás de donde se llega, para que se vea al darse la vuelta (1.25.2)
+    baldosas('pl-camino', -A, C + P, 2 * A, Math.max(L, Za + da + 1600 - C - P));
     // Árboles a los lados del camino de la entrada, pero no a menos de 600 de donde se llega: tan cerca, taparían el
     // arco y el tablón. Detrás de quien llega, otros, para cuando se da la vuelta
-    for (let z = Za + 400; z < Za + 2600; z += r(550, 800)) {
+    for (let z = Za + 400; z < Za + da + 1600; z += r(550, 800)) {
       if (Math.abs(z - (Za + da)) < 600) continue;
       if (r() < 0.8) arbol(-A - r(100, 240), z);
-      const zd = z + r(-150, 150); if (r() < 0.6 && Math.abs(zd - Zs) > 350) arbol(A + r(100, 240), zd); // a la derecha, no junto al tablón
+      const zd = z + r(-150, 150); if (r() < 0.6 && (zd < Zs - 350 || zd > Za + da + 600)) arbol(A + r(100, 240), zd); // a la derecha, ni junto al tablón ni entre él y quien llega (1.25.2)
     }
     Object.assign(PL, { Bx: bx, Bw: tw });
     ENTRADA_P = { x: 0, z: -Math.round(Za + da), giro: 0 };

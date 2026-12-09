@@ -25,7 +25,7 @@
 <link rel="icon" href="icono-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="icono-180.png">
 <script>/* El tema, antes de pintar nada, para que no parpadee: el que se eligió en esta visita, si el sistema no ha cambiado el suyo */ try { const o = matchMedia('(prefers-color-scheme: dark)').matches ? 'noche' : 'dia', g = JSON.parse(sessionStorage.getItem('campus-tema') || 'null'); if ((g && g.sistema === o ? g.tema : o) === 'noche') document.documentElement.classList.add('noche'); } catch { /* nada */ }</script>
-<link rel="stylesheet" href="estilos.css?v=1.25.1">
+<link rel="stylesheet" href="estilos.css?v=1.25.2">
 </head>
 <body>
 <main>
@@ -93,7 +93,7 @@
   <p data-t="cred_placas">Para compartir un edificio o un aula, toca la placa con el código QR que hay junto a su puerta: en el móvil se abre el menú de compartir y en el ordenador se copia el enlace.</p>
   <p data-t="cred_3">Las figuras de colores son las demás personas que están ahora en el campus: el botón de la gente dice cuántas hay y deja ir sin ver ni ser visto.</p>
   <p data-t="cred_4">Los títulos y las descripciones de las aplicaciones están en el idioma en que las escribieron sus autores.</p>
-  <p class="menudo" data-t-html="cred_menudo_html" data-v="1.25.1">Una iniciativa del grupo <a href="https://t.me/vceduca" target="_blank" rel="noopener">Vibe Coding Educativo</a>. Hecho con IA (Claude Code), con la dirección y la revisión de Juan José de Haro. Versión 1.25.1 · <a href="https://github.com/Vibe-Coding-Educativo/app_edu/" target="_blank" rel="noopener">Código</a> con licencia <a href="../LICENSE.txt" target="_blank">GNU AGPL v3</a> · Contenidos: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a> · Las capturas son de cada aplicación · Letra Lexend (<a href="fuentes/OFL.txt" target="_blank">OFL</a>).</p>
+  <p class="menudo" data-t-html="cred_menudo_html" data-v="1.25.2">Una iniciativa del grupo <a href="https://t.me/vceduca" target="_blank" rel="noopener">Vibe Coding Educativo</a>. Hecho con IA (Claude Code), con la dirección y la revisión de Juan José de Haro. Versión 1.25.2 · <a href="https://github.com/Vibe-Coding-Educativo/app_edu/" target="_blank" rel="noopener">Código</a> con licencia <a href="../LICENSE.txt" target="_blank">GNU AGPL v3</a> · Contenidos: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a> · Las capturas son de cada aplicación · Letra Lexend (<a href="fuentes/OFL.txt" target="_blank">OFL</a>).</p>
   <div class="botones"><a class="abrir" href="../" data-t="ver_lista">Verlo en forma de lista</a><button type="button" class="cerrar" data-t="cerrar">Cerrar</button></div>
 </dialog>
 
@@ -107,8 +107,8 @@
 </dialog>
 
 <script src="vendor/qrcode-generator/qrcode.js?v=2.0.4"></script>
-<script src="textos.js?v=1.25.1"></script>
-<script src="gente.js?v=1.25.1"></script>
-<script src="campus.js?v=1.25.1"></script>
+<script src="textos.js?v=1.25.2"></script>
+<script src="gente.js?v=1.25.2"></script>
+<script src="campus.js?v=1.25.2"></script>
 </body>
 </html>
