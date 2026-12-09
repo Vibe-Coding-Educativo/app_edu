@@ -448,3 +448,34 @@ main:has(#plaza:not([hidden])) #pista { top: calc(var(--cab, 90px) + 64px); bott
 #creditos .cerrar { background: var(--papel); color: var(--tinta); }
 #fallo { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 4; width: min(440px, calc(100% - 40px)); margin: 0; padding: 18px 20px; border: 3px solid var(--borde); border-radius: 12px; background: var(--papel); color: var(--tinta); line-height: 1.5; text-align: center; box-shadow: 0 10px 30px #0005; }
 #fallo a { color: inherit; font-weight: 600; }
+
+/* ───── La gente del campus (gente.js, ADR 0005) ───── */
+/* Las figuras de las demás personas: piezas lisas de un solo color, cada una en su plano, para no gastar memoria gráfica
+   (ADR 0004). Entre un aviso y el siguiente se mueven solas hasta su nuevo sitio */
+.figura { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; pointer-events: none; transition: transform 2.2s linear; }
+.figura.nueva, .figura.nueva .cara-figura { transition: none; }
+.cara-figura { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; transition: transform .35s ease-out; }
+.figura i { position: absolute; left: 0; top: 0; display: block; transform-origin: 0 0; }
+/* El rótulo de cuánta gente hay: bajo el título, a la izquierda; en la plaza lo dice entero */
+#gente { position: absolute; left: clamp(10px, 2vw, 28px); top: calc(var(--cab, 70px) + 6px); z-index: 3; display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px 0 10px; border: 2px solid var(--borde); border-radius: 12px; background: var(--papel); color: var(--tinta); font: inherit; font-weight: 600; cursor: pointer; box-shadow: 0 4px 12px #0003; }
+#gente[hidden] { display: none; }
+#gente:hover { background: #ffe08a; color: #1d2b4a; }
+#gente span:empty { display: none; }
+#gente:has(span:empty) { width: 44px; padding: 0; justify-content: center; }
+#gente .raya { display: none; }
+#gente.apagado { color: var(--tinta-suave); } #gente.apagado .raya { display: inline; }
+#gente-info { width: min(520px, calc(100% - 28px)); max-height: calc(100% - 28px); padding: 20px 22px 18px; border: 3px solid var(--borde); border-radius: 12px; background: var(--papel); color: var(--tinta); overflow: auto; }
+#gente-info::backdrop { background: #0a123070; }
+#gente-info h2 { margin: 0 0 10px; font-size: 1.3rem; }
+#gente-info p { margin: 0 0 12px; line-height: 1.5; }
+#gente-info #gente-cuantos { font-weight: 600; }
+#gente-info .menudo { font-size: .85rem; color: var(--tinta-suave); }
+#gente-info .botones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+#gente-info button { min-height: 44px; padding: 0 16px; border: 2px solid var(--borde); border-radius: 10px; background: var(--papel); color: var(--tinta); font: inherit; font-weight: 600; cursor: pointer; }
+#gente-info button:hover { background: #ffe08a; color: #1d2b4a; }
+@media (max-width: 640px) {
+  #gente { left: 8px; min-height: 40px; padding: 0 10px 0 7px; gap: 4px; font-size: .82rem; }
+  #gente:has(span:empty) { width: 40px; }
+  /* En la plaza, el aviso de cómo moverse baja un poco para no tapar el rótulo de la gente */
+  main:has(#plaza:not([hidden])) #pista { top: calc(var(--cab, 90px) + 56px); }
+}

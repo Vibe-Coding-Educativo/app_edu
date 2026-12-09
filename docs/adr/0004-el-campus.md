@@ -21,6 +21,7 @@ que hay.
   ver desde lejos, con el rótulo de cada edificio. Los edificios tienen volumen y los espacios, mobiliario.
 - **Tres formas de llegar a una aplicación**: andando; por la lista de edificios o de aulas, que está siempre a la
   vista; y con el buscador, que dice de cada resultado en qué edificio y aula está y lleva hasta su cuadro.
+- **Quien lo visita ve a las demás personas** que están en el campus, como figuras de colores (1.19.0): ADR 0005.
 - **Se entra por una plaza** (1.16.0, 09-12-2026). En medio hay un poste con un cartel por calle: arriba, el de todo
   el campus, y debajo, uno por nivel educativo, en flechas a izquierda y derecha, con cuántas aplicaciones tiene cada
   uno. La calle de un nivel es la misma calle, solo con lo de ese nivel. Al fondo de la calle, detrás de quien entra,

@@ -880,7 +880,9 @@
   };
   // Dónde está quien mira dentro del aula: 0 es el centro y -apotema, la pared de la puerta
   let fondo = 0, lejos = 0; // «lejos»: en Safari, lo que se aparta el ojo del centro para quedar fuera de la sala
+  let vistaA = 0; // hacia dónde se mira en el aula, en grados: lo usa gente.js para no dibujar a quien queda a la espalda
   const pintaA = (grados, modo) => {
+    vistaA = grados;
     mundoA.classList.toggle('suelta', modo === 'suelta'); mundoA.classList.toggle('anda', modo === 'anda');
     const avance = (apotema + lejos) * (1 - 1 / cerca.s) - lejos;
     mundoA.style.transform = `translate3d(${-cerca.x}px, ${-cerca.y}px, ${avance}px) rotateY(${grados}deg) translate3d(0, 0, ${-fondo}px)`;
@@ -1251,6 +1253,23 @@
       if (plaza) { montaPlaza(); return; }
       if (dentro) { const k = ((cara % N) + N) % N; montaAula(dentro); mira(Math.min(k, N - 1), 'suelta'); } else { corredor().mide(); corredor().pinta('suelta'); }
     }, 150);
+  });
+
+  // ───── La gente: quién más anda ahora por el campus (gente.js, ADR 0005) ─────
+  // A gente.js se le dice dónde está quien mira y en qué escena van las figuras de las demás personas: el suelo y la altura
+  // de los ojos de cada escena y, de un corredor, delante de qué puertas se puede estar
+  window.genteDelCampus?.({
+    sitio: () => {
+      if (plaza) return { tipo: 'plaza', id: 'plaza', mundo: mundoP, x: pcam.x, z: -pcam.z, giro: pcam.giro, suelo: PL.G, ojos: PL.G, P: PL.P, D: PL.D };
+      if (dentro) {
+        const actual = ((cara % N) + N) % N;
+        return { tipo: 'aula', id: `a-${edificio.id}-${dentro.id}`, mundo: mundoA, ancla: paredesAula[actual]?.apps?.[0] || '', suelo: medidaA.H / 2, ojos: medidaA.H / 2,
+          alfa, vista: vistaA, R: apotema / Math.cos(Math.PI / N), paredDe: (app) => paredesAula.findIndex((p) => p.apps?.some((x) => String(x) === String(app))) };
+      }
+      const c = corredor();
+      return { tipo: 'corredor', id: edificio ? 'p-' + edificio.id : 'calle', mundo: $('.mundo', c.seccion), anclas: (edificio ? edificio.aulas : E).map((x) => x.id),
+        z: c.camara.z, giro: c.aerea ? c.gAereo ?? 0 : c.camara.giro, aerea: c.aerea, zDe: c.zDe, paso: c.PASO, tope: c.tope(), suelo: c.medidas.Ch / 2, ojos: c.medidas.Ch / 2, ancho: c.medidas.Cw };
+    },
   });
 
   muestraEscena(plazaSec); montaPlaza(); ponTitulo(); guiaCorredor();

@@ -1,0 +1,87 @@
+# 5. La gente del campus: quien lo visita ve a las demás personas
+
+Fecha: 2026-12-09 · Estado: aceptado
+
+## Contexto
+
+El campus (ADR 0004) se recorre a solas. Juanjo preguntó si quien lo visita podría ver a las demás personas que están
+en él («en las casas, pasillos, calles o plaza») y pidió hacerlo entero desde el principio, diciendo al entrar cuánta
+gente hay, y vigilar después cómo funciona por si hay que afinarlo.
+
+El campus está en GitHub Pages, que solo sirve archivos: para que dos navegadores sepan uno del otro hace falta un
+programa en algún sitio que reciba dónde está cada uno y se lo diga a los demás.
+
+## Decisión
+
+- **Un programa pequeño en el hosting de bilateria.org** (`campus/servidor/gente.php`, desplegado en
+  `https://bilateria.org/app/vce-campus/gente.php`). Cada navegador le dice dónde está y recibe quién más hay en ese
+  mismo sitio, cuánta gente hay en todo el campus y cuántos segundos esperar hasta el siguiente aviso. Ese hosting no
+  admite conexiones abiertas, así que es pregunta y respuesta.
+- **El ritmo lo marca el servidor**: cada 2 segundos quien tiene a alguien en su mismo sitio y cada 5 quien está solo;
+  al cambiar de sitio se avisa al momento. Si las peticiones previstas pasan de 25 por segundo, alarga el plazo a todo
+  el mundo en proporción. Los plazos, ese tope y los demás límites son constantes al principio de `gente.php`: se
+  afinan allí, sin publicar una versión del campus. Si el servidor falla, el navegador insiste cada vez más despacio
+  (10 segundos, 20, 40… hasta 2 minutos) y el campus sigue como si no hubiera nadie.
+- **Sitios**: la plaza, la calle (una sola, sea cual sea el nivel por el que se entró), el pasillo de cada edificio y
+  cada aula. En la plaza se dice la posición; en una calle o un pasillo, delante de qué edificio o aula se está y a
+  qué distancia, porque la calle de un nivel tiene las puertas en otro sitio que la de todo el campus; en un aula, qué
+  pared se mira (la primera aplicación que cuelga en ella).
+- **Las figuras** (`campus/gente.js`): una por persona, hecha de piezas lisas de un solo color, cada una en su plano y
+  con otra oscura detrás que le hace el contorno, para no gastar memoria gráfica (ADR 0004). Miran siempre a quien las
+  ve. Cada una sale distinta (altura, anchura, ropa, piel, pelo, gorro, falda) y siempre igual para todo el mundo: su
+  semilla son las seis primeras cifras del número de su persona. Entre un aviso y el siguiente se deslizan hasta su
+  nuevo sitio. Se dibujan 12 como mucho (8 en una pantalla estrecha).
+- **Dónde se pone cada figura**: nunca justo donde está su persona, porque todo el mundo empieza en el mismo punto de
+  la plaza y de cada calle y quedaría encima de quien mira. En la plaza va a unos pasos (de 520 a 900 píxeles, en una
+  dirección propia de cada persona), fuera del camino entre la entrada y el poste, para no tapar sus carteles; en una
+  calle o un pasillo, de 520 a 1000 píxeles más adelante y arrimada a un lado; en un aula, en un rincón de la pared que
+  mira. No se dibuja a quien queda a la espalda o a menos de 400 píxeles.
+- **El rótulo de la gente** (`#gente`), bajo el título: en la plaza dice «N personas en el campus» o «Ahora solo estás
+  tú»; en lo demás, el número. Al pulsarlo explica qué son las figuras y qué se envía, y tiene el botón «No ver ni que
+  me vean».
+- **Sin datos de nadie**. De cada visitante hay, mientras está, un número al azar que su navegador inventa en cada
+  visita (no se guarda en ningún sitio) y su sitio en el campus; a los 12 segundos sin avisar se borra. El programa no
+  usa la dirección IP ni cookies, y las peticiones van sin credenciales y sin remitente. Al cerrar la pestaña, al
+  dejarla en segundo plano o tras 3 minutos sin tocar nada, el navegador se despide y deja de avisar. Lo único que se
+  recuerda en el navegador es la elección de no ver ni ser visto (`campus-gente` en `localStorage`).
+- **Para vigilarlo**, sumas por hora en `data/horas.tsv`, en UTC: peticiones, cuántas encontraron compañía, el máximo
+  de personas a la vez, el máximo en un mismo sitio, cuántas se frenaron por carga y el mayor tiempo de proceso. Se
+  conservan 90 días. No cuenta visitas ni guarda nada de nadie. La carpeta `data` no se sirve.
+- Solo se aceptan peticiones que vienen del campus publicado (cabecera `Origin`) o de un servidor local en el puerto
+  8377, para probar. Hay un tope de 400 personas apuntadas y de 16 devueltas por sitio.
+
+## Alternativas descartadas
+
+- **Un servicio de terceros de tiempo real**: mete a otro en la página y le da las direcciones de quien visita.
+- **El NAS de Juanjo**: su dirección quedaría escrita en una web pública.
+- **Conexión directa entre navegadores**: necesita igualmente un servidor para presentarlos y enseña a cada visitante
+  la dirección IP de los demás.
+- **Empezar solo por la plaza y la calle**: fue la propuesta inicial de la IA; Juanjo prefirió hacerlo entero.
+- **Nombres o chat**: obligarían a moderar y a tratar datos de las personas.
+- **Dibujar las figuras como una imagen** (un SVG por persona, como los árboles): con la pantalla de un móvil denso,
+  cada una reservaría alrededor de 1 MB de memoria gráfica, y la calle ya va justa (ADR 0004).
+
+## Evidencia y riesgos
+
+- **Lo que aguanta el hosting**, medido el 09-12-2026 con un prototipo igual de sencillo y visitantes simulados desde
+  una sola conexión: 60 visitantes avisando cada 2 segundos (30 peticiones por segundo), 600 de 600 bien, con 0,1 s de
+  ida y vuelta; 100 cada 2 segundos (50 por segundo), 700 de 700 bien, con alguna respuesta de 3 s; 100 cada segundo
+  (80 por segundo), más de la mitad con error 500 o 503. El proceso en el servidor tarda medio milisegundo. De ahí el
+  tope de 25 por segundo. **Sin comprobar**: si el corte es por dirección de origen o de todo el hosting, y si el blog
+  del mismo hosting se resiente durante la saturación (con 50 por segundo respondía igual que siempre).
+- **Memoria gráfica**, con la pantalla del móvil de Juanjo (317 × 566, densidad 3,4) y `cc/tile_memory`, con figuras y
+  sin ellas: plaza 7,0 y 7,0 MB (5 figuras); calle 11,4 y 10,9 (5); pasillo 15,7 y 15,2 (3); aula 24,8 y 24,8 (4).
+- **Probado** con dos navegadores a la vez (Chromium y Firefox): se ven en la plaza, en la calle, en el mismo pasillo
+  entrando por calles de distinto nivel y en la misma aula; la figura se mueve cuando la otra persona anda; al pedir
+  no ser visto, al cerrar la pestaña o al cambiar de sitio, desaparece en el siguiente aviso. Capturas en Chromium,
+  Firefox y WebKit, en ordenador, móvil y tableta, sin errores. No se ha probado en un móvil de verdad con el dedo.
+- **Safari** sigue sin comprobarse (ADR 0004). En el WebKit de las pruebas el aula ya salía mal antes de esto (en
+  blanco en ordenador, en espejo en móvil) y las figuras salen igual de mal que las paredes.
+- En un móvil, donde la pared ocupa casi toda la pantalla, la figura de un rincón tapa el borde del cuadro más
+  cercano. No impide pulsarlo: las figuras no reciben pulsaciones.
+- El hosting, como cualquier servidor web, puede llevar su propio registro técnico de accesos, igual que GitHub Pages
+  con el campus; no se ha comprobado qué guarda. El programa no lee ni apunta la dirección de nadie.
+- Quien conozca la dirección del programa puede mandar visitantes falsos con otra herramienta: la cabecera de origen
+  solo frena a otras webs. Lo acotan los topes; si pasa, se verá en el registro por horas.
+- **Despliegue**: `gente.php` se copia a `app/vce-campus/` del hosting y `htaccess-de-data.txt`, como `.htaccess`, a
+  su carpeta `data/`. No hay claves. Si el hosting cambia, basta con cambiar `SERVIDOR` en `gente.js`.
