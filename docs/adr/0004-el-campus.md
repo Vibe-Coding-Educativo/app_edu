@@ -390,3 +390,9 @@ el móvil (Chromium; el Firefox de las pruebas no simula el dedo y se probó con
 pantalla del móvil de Juanjo (317 × 566, densidad 3,4), reservada con `cc/tile_memory`, antes y después: calle, de 13 a
 16 MB; calle tras tres pasos, de 21 a 23; pasillo, de 19 a 24; pasillo tras dos pasos, de 40 a 37 (la medida varía
 unos MB de una vez a otra). Lejos de los 88 MB en que fallaba.
+
+**1.25.1.** El tablón del idioma y del día o la noche es siempre alto y estrecho, con las placas una debajo de otra:
+Juanjo lo vio así en la imagen para redes y lo prefirió al apaisado, que salía en las pantallas de más de unos 1300
+píxeles y, fuera de la vista, en las estrechas («me gusta mas el vertical»). Su ancho es el de antes en esa forma (165
+como mucho); en el móvil y la tableta sigue a la derecha, y se ve al girarse. Probado en Chromium y Firefox en
+ordenador, tableta y móvil.

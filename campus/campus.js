@@ -836,17 +836,18 @@
     piezas.push(arcoDentro, arcoFuera);
     // Un tablón para elegir el idioma y si es de día o de noche, sobre el césped a la derecha del camino y girado hacia
     // quien llega (1.20.3: en medio del camino no sería real). Se pone justo a la derecha del arco tal como se ve al
-    // llegar, del ancho que quepa: apaisado, con las placas en dos filas, o, si no hay sitio, alto y estrecho, con las
-    // placas una debajo de otra. Va por delante de los edificios del lado del camino, que llegan hasta 1010. En una
+    // llegar, alto y estrecho, con las placas una debajo de otra. Va por delante de los edificios del lado del camino, que llegan hasta 1010. En una
     // pantalla estrecha no cabe a la vez que el arco: queda a la derecha, entero fuera de la vista, y se ve al girarse
     const da = Math.max(1000, Math.min(1800, 560 * 700 / (V * 0.94))), GT = 30, cg = Math.cos(GT * Math.PI / 180);
     // Girado, su extremo derecho queda un cuarto de su ancho más cerca que el centro y el izquierdo, más lejos: «sitio»
     // es el ancho mayor con el que el derecho aún cabe en la pantalla
     const dp = Math.min(da - 240, (A + 50) / (320 / da + 12 / 700)), Wv = V / 2 - 14, sitio = (Wv * dp - 700 * (A + 50)) / (700 * cg + Wv / 4);
-    let x0 = A + 50, tw = Math.min(460, sitio), alto = false, fs = tw / 27;
-    if (tw < 300 || fs * 700 / dp < 10.5) { alto = true; tw = Math.min(165, sitio); fs = tw / 9; }
+    // Siempre alto y estrecho, con las placas una debajo de otra (1.25.1: Juanjo lo prefiere al apaisado, que salía en las
+    // pantallas anchas y en el móvil)
+    const alto = true;
+    let x0 = A + 50, tw = Math.min(165, sitio), fs = tw / 9;
     PL.alLado = true; // si se ve al llegar
-    if (tw < 150 || fs * 700 / dp < 10.5) { alto = false; tw = 400; fs = tw / 27; x0 = Math.max(A + 50, (V / 2) * (dp + tw / 4) / 700 + 30); PL.alLado = false; }
+    if (tw < 150 || fs * 700 / dp < 10.5) { tw = 165; fs = tw / 9; x0 = Math.max(A + 50, (V / 2) * (dp + tw / 4) / 700 + 30); PL.alLado = false; }
     const bx = x0 + tw * cg / 2, pata = Math.round(G * (alto ? 0.22 : 0.4)), giro = -GT;
     const Zs = PL.Zs = Za + da - dp;
     // Árboles a los lados del camino de la entrada, pero no a menos de 600 de donde se llega: tan cerca, taparían el
