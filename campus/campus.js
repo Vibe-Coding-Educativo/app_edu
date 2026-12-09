@@ -136,6 +136,7 @@
     farola: `<svg viewBox="0 0 80 360"><g ${T}><path d="M36 70h8v278h-8z" fill="#3b4a6b"/><path d="M24 352h32" stroke-width="8"/><path d="M18 30h44l-8 40H26z" fill="#ffe9a0"/><path d="M12 30h56M30 14h20l6 16H24z" fill="#3b4a6b"/></g></svg>`,
     tablon: `<svg viewBox="0 0 240 160"><g ${T}><rect x="4" y="4" width="232" height="152" rx="6" fill="#c99a62" stroke-width="6" stroke="#8a5a36"/><g stroke-width="2"><rect x="20" y="20" width="56" height="70" fill="#fffdf4" transform="rotate(-4 48 55)"/><rect x="92" y="18" width="60" height="44" fill="#ffe08a"/><rect x="166" y="24" width="52" height="64" fill="#bfe3f7" transform="rotate(5 192 56)"/><rect x="88" y="76" width="66" height="62" fill="#f9c7d4" transform="rotate(-3 121 107)"/><rect x="24" y="104" width="50" height="38" fill="#c9eac0"/><rect x="170" y="102" width="46" height="40" fill="#fffdf4"/><path d="M30 36h34M30 46h28M30 56h34M100 30h42M100 40h30M174 40h34M174 50h26M98 92h44M98 102h36M98 112h44" fill="none" stroke="#47557388"/></g><g stroke-width="2"><circle cx="48" cy="24" r="5" fill="#e8695d"/><circle cx="122" cy="22" r="5" fill="#5aa3dc"/><circle cx="192" cy="28" r="5" fill="#58b89a"/><circle cx="121" cy="80" r="5" fill="#f2b632"/></g></g></svg>`,
     reloj: `<svg viewBox="0 0 100 100"><g ${T}><circle cx="50" cy="50" r="44" fill="#fffdf4" stroke-width="7"/><path d="M50 50V22M50 50l18 10" fill="none" stroke-width="5"/><g stroke-width="2"><path d="M50 10v8M50 82v8M10 50h8M82 50h8"/></g></g></svg>`,
+    banco: `<svg viewBox="0 0 240 110"><g ${T}><path d="M22 58v46M218 58v46M40 104h-26M226 104h-26" fill="none" stroke-width="6"/><rect x="8" y="10" width="224" height="16" rx="4" fill="#d9a465"/><rect x="8" y="32" width="224" height="16" rx="4" fill="#d9a465"/><rect x="2" y="54" width="236" height="14" rx="4" fill="#c8975c"/><path d="M30 26v6M210 26v6M30 48v6M210 48v6" stroke-width="5"/></g></svg>`,
     extintor: `<svg viewBox="0 0 70 150"><g ${T}><path d="M30 20h10v16H30zM18 14h30l-4 10H24z" fill="#3b4a6b"/><path d="M48 18c12 0 14 10 14 22" fill="none"/><rect x="16" y="34" width="38" height="110" rx="14" fill="#e0453f"/><rect x="22" y="62" width="26" height="32" rx="3" fill="#fffdf4" stroke-width="2"/></g></svg>`,
   };
 
@@ -358,8 +359,12 @@
       largo = zDe(items.length - 1) + (exterior ? 700 : 560);
       mundo.append(crea('div', { class: 'plano fondo' }, crea('div', { class: 'cartel-fondo' }, titulo, crea('small', {}, sub)), crea('div', { class: 'ventana' })));
       // Detrás de donde se empieza: en la calle, el seto que cierra el campus; en un pasillo, la pared de la entrada con la puerta de salir
-      if (exterior) { salida = null; mundo.append(crea('div', { class: 'plano fondo atras' }, crea('div', { class: 'cartel-fondo' }, titulo, crea('small', {}, sub)))); }
-      else {
+      if (exterior) {
+        salida = crea('button', { type: 'button', class: 'puerta-campus verja', tabIndex: -1 }, crea('i'), crea('i'));
+        salida.setAttribute('aria-label', 'Volver a la plaza');
+        salida.addEventListener('click', () => c.sale());
+        mundo.append(crea('div', { class: 'plano fondo atras' }, crea('div', { class: 'cartel-fondo salida' }, 'A la plaza', crea('small', {}, 'para cambiar de calle')), salida));
+      } else {
         salida = crea('button', { type: 'button', class: 'puerta-campus', tabIndex: -1 }, crea('i'), crea('i'));
         salida.setAttribute('aria-label', 'Salir al campus');
         salida.addEventListener('click', () => c.sale());
@@ -439,22 +444,23 @@
     };
     return c;
   };
-  const calle = hazCorredor($('#campus'), true), pas = hazCorredor($('#pasillo'), false);
+  const calle = hazCorredor($('#campus'), true), pas = hazCorredor($('#pasillo'), false), plazaSec = $('#plaza');
   const corredor = () => (edificio ? pas : calle);
-  const muestraEscena = (cual) => { for (const s of [calle.seccion, pas.seccion, aula]) s.hidden = s !== cual; };
+  const muestraEscena = (cual) => { for (const s of [plazaSec, calle.seccion, pas.seccion, aula]) s.hidden = s !== cual; };
 
   // El título de arriba, el botón de volver y la dirección dicen dónde se está
   const ponTitulo = () => {
     const [t, s, v] = dentro ? [dentro.nombre, `${edificio.nombre} · ${apl(dentro.n)}`, 'Pasillo']
-      : edificio ? [edificio.nombre, `${edificio.aulas.length} aulas · ${apl(edificio.n)}`, 'Campus']
-        : ['Campus de Vibe Coding Educativo', `${nivel ? nivel + ' · ' : ''}${E.length} edificios · ${apl(TOTAL)}`, ''];
+      : edificio ? [edificio.nombre, `${edificio.aulas.length} aulas · ${apl(edificio.n)}`, 'Calle']
+        : plaza ? ['Campus de Vibe Coding Educativo', `Plaza de entrada · ${apl(Object.keys(REC).length)}`, '']
+          : [nivel ? `Calle de ${nivel}` : 'Todo el campus', `${E.length} edificios · ${apl(TOTAL)}`, 'Plaza'];
     $('#rotulo').textContent = t; $('#sub').textContent = s;
     $('#volver').hidden = !v; $('#volver span').textContent = v;
     ponLejos();
     document.title = `${t} · Maqueta`;
   };
   const ponDireccion = (recurso, sustituye) => {
-    const h = edificio ? '#' + edificio.id + (dentro ? '/' + dentro.id + (recurso ? '/' + recurso : '') : '') : '', q = nivel ? '?nivel=' + clave(nivel) : '';
+    const h = edificio ? '#' + edificio.id + (dentro ? '/' + dentro.id + (recurso ? '/' + recurso : '') : '') : '', q = plaza ? '' : '?nivel=' + (nivel ? clave(nivel) : 'todos');
     if (location.hash === h && location.search === q) return;
     history[sustituye ? 'replaceState' : 'pushState'](null, '', location.pathname + q + h);
   };
@@ -465,37 +471,84 @@
   // El botón de ver el campus desde lejos, solo en la calle
   const botonLejos = $('#lejos');
   const ponLejos = () => {
-    botonLejos.hidden = !!edificio || !!dentro; selector.hidden = !!dentro;
+    botonLejos.hidden = plaza || !!edificio || !!dentro;
     botonLejos.querySelector('span').textContent = calle.aerea ? 'Bajar a la calle' : 'Ver desde lejos';
     botonLejos.classList.toggle('abajo', calle.aerea);
     ponVuelta();
   };
-  // Entrar por un nivel educativo: el desplegable deja el campus solo con lo de ese nivel y lleva a la calle
-  const selector = $('#nivel');
-  selector.append(crea('option', { value: '' }, 'Todos los niveles'), ...NIVELES.map((n) => crea('option', { value: n }, `${n} (${Object.values(REC).filter((r) => r.niveles.includes(n)).length})`)));
+  // ───── La plaza de la entrada: un poste con un cartel por calle, la de todo el campus y la de cada nivel educativo ─────
+  // Cada calle es la misma, solo con lo que sirve para su nivel (ADR 0004)
+  const COLOR_NIVEL = { Infantil: '#f08a4b', Primaria: '#f2b632', Secundaria: '#58b89a', Bachillerato: '#5aa3dc', FP: '#a48be0', Universidad: '#7b83d9', 'Personas adultas': '#d1568a', Profesorado: '#e8695d' };
   const montaCalle = () => calle.monta(E.map((e) => ({ nombre: e.nombre, sub: apl(e.n), n: e.n, color: e.color })), 'Vibe Coding Educativo', `${nivel ? nivel + ' · ' : ''}${E.length} edificios · ${apl(TOTAL)}`);
-  const ponNivel = (n, deDireccion) => {
-    if (n === nivel) return;
-    nivel = n; filtra(); selector.value = n;
+  const vistaPlaza = $('.vista', plazaSec);
+  const montaPlaza = () => {
+    // Al fondo, los edificios del campus a los dos lados de la avenida, con sus colores
+    const bloques = (lista) => crea('div', { class: 'bloques' }, ...lista.map((e, k) => { const b = crea('i'); b.style.setProperty('--color', e.color); b.style.setProperty('--h', [78, 100, 64, 90, 72, 96, 84][k % 7] + '%'); return b; }));
+    const mitad = Math.ceil(TODO.length / 2);
+    const decor = (nombre, clase) => dibujo('decor ' + nombre + ' ' + clase, MUEBLE[nombre]);
+    const cartel = (n, cuenta, lado) => {
+      const b = crea('button', { type: 'button', class: 'tabla ' + lado }, crea('span', {}, crea('b', {}, n), crea('small', {}, apl(cuenta))));
+      b.style.setProperty('--color', COLOR_NIVEL[n] || '#9ca3af');
+      b.addEventListener('click', () => vaCalle(n, lado));
+      return b;
+    };
+    const niveles = NIVELES.map((n) => [n, Object.values(REC).filter((r) => r.niveles.includes(n)).length]).filter(([, k]) => k);
+    const todo = crea('button', { type: 'button', class: 'tabla todo' }, crea('span', {},
+      crea('b', {}, dibujo('flecha', '<svg viewBox="0 0 24 24"><path d="M12 20V5M5 11l7-7 7 7"/></svg>'), 'Todo el campus'), crea('small', {}, `${TODO.length} edificios · ${apl(Object.keys(REC).length)}`)));
+    todo.addEventListener('click', () => vaCalle('', 'recto'));
+    const poste = crea('nav', { class: 'poste', 'aria-label': 'Calles del campus' }, crea('i', { class: 'palo' }), todo,
+      crea('div', { class: 'tablas' }, ...niveles.map(([n, k], i) => cartel(n, k, i % 2 ? 'der' : 'izq'))), crea('i', { class: 'base' }));
+    vistaPlaza.replaceChildren(
+      crea('div', { class: 'horizonte' }, bloques(TODO.slice(0, mitad)), bloques(TODO.slice(mitad))), crea('div', { class: 'seto' }),
+      crea('div', { class: 'avenida' }), crea('div', { class: 'explanada' }),
+      decor('abeto', 'd1'), decor('arbol', 'd2'), decor('arbol', 'd3'), decor('abeto', 'd4'), decor('farola', 'd5'), decor('farola', 'd6'), decor('banco', 'd7'), decor('banco', 'd8'), decor('planta2', 'd9'), decor('planta', 'd10'),
+      poste);
+  };
+  let plaza = true; // en la plaza de la entrada, antes de elegir calle
+  // Ir a una calle: la de todo el campus («») o la de un nivel. Antes se vacía la calle anterior y se dejan pasar un par de
+  // fotogramas, para que el navegador suelte su memoria gráfica (ADR 0004, 1.15.2)
+  const entraCalle = (n, deDireccion) => new Promise((ok) => {
     if (ficha.open) { porDireccion = true; ficha.close(); porDireccion = false; }
-    ocupado = false; edificio = null; dentro = null;
-    muestraEscena(calle.seccion); montaCalle(); ponTitulo(); guiaCorredor();
+    ocupado = true; plaza = false; edificio = null; dentro = null; nivel = n; filtra();
+    calle.vacia(); muestraEscena(calle.seccion); guia.replaceChildren();
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      montaCalle(); ponTitulo(); guiaCorredor(); ocupado = false;
+      if (!deDireccion) ponDireccion();
+      ok();
+    }));
+  });
+  const ponNivel = (n) => (!plaza && n === nivel ? Promise.resolve() : entraCalle(n));
+  // Desde el poste se camina hacia el lado al que apunta el cartel y se aparece al principio de su calle
+  const vaCalle = async (n, lado) => {
+    if (ocupado) return;
+    ocupado = true; ocultaPista();
+    if (!quieto) { plazaSec.classList.add('va-' + lado); await espera(650); plazaSec.classList.add('fuera'); await espera(300); }
+    await entraCalle(n);
+    plazaSec.classList.remove('va-recto', 'va-izq', 'va-der', 'fuera');
+    if (!quieto) { calle.seccion.classList.add('fuera'); await cuadro(); calle.seccion.classList.remove('fuera'); }
+    diPista('campus', tactil ? 'Toca un cartel para entrar en su edificio. Para avanzar por la calle, desliza el dedo hacia abajo' : 'Pulsa un cartel para entrar en su edificio. Para avanzar por la calle, usa la rueda del ratón');
+  };
+  // Volver a la plaza, desde la calle o desde la dirección
+  const vuelvePlaza = async (andando = true, deDireccion) => {
+    if (ficha.open) { porDireccion = true; ficha.close(); porDireccion = false; }
+    ocupado = true; ocultaPista();
+    const animado = andando && !quieto && !plaza;
+    if (animado) { corredor().seccion.classList.add('fuera'); await espera(380); corredor().seccion.classList.remove('fuera'); }
+    plaza = true; edificio = null; dentro = null; nivel = ''; filtra();
+    calle.vacia(); pas.vacia();
+    muestraEscena(plazaSec); ponTitulo(); guiaCorredor();
     if (!deDireccion) ponDireccion();
+    if (animado) { plazaSec.classList.add('llega'); await cuadro(); plazaSec.classList.remove('llega'); await espera(400); }
+    ocupado = false;
+    $('.tabla.todo', plazaSec)?.focus({ preventScroll: true });
   };
-  // Desde el selector, primero se vacía la calle y se deja pasar un par de fotogramas: así el navegador suelta la memoria gráfica
-  // de lo que había antes de pintar lo nuevo. Si no, en un móvil que va justo se quedan sin pintar los carteles recién puestos
-  const cambiaNivel = (n) => {
-    ocupado = true; calle.vacia(); guia.replaceChildren();
-    const sigue = () => { ocupado = false; ponNivel(n); };
-    requestAnimationFrame(() => requestAnimationFrame(sigue));
-  };
-  selector.addEventListener('change', () => { if (ocupado) selector.value = nivel; else { const n = selector.value; selector.value = nivel; cambiaNivel(n); selector.blur(); } });
+  calle.alSalir = () => vuelvePlaza(true);
   // El botón de darse la vuelta, en la calle y en los pasillos
   const botonVuelta = $('#vuelta');
   const ponVuelta = () => {
     const c = corredor();
-    botonVuelta.hidden = !!dentro || seguro || c.aerea;
-    botonVuelta.querySelector('span').textContent = c.espaldas ? 'Mirar al fondo' : edificio ? 'Mirar a la salida' : 'Dar la vuelta';
+    botonVuelta.hidden = plaza || !!dentro || seguro || c.aerea;
+    botonVuelta.querySelector('span').textContent = c.espaldas ? 'Mirar al fondo' : edificio ? 'Mirar a la salida' : 'Mirar a la plaza';
   };
   botonVuelta.addEventListener('click', () => corredor().daLaVuelta());
   botonLejos.addEventListener('click', async () => {
@@ -505,6 +558,8 @@
   // Abajo, una pastilla por puerta del corredor en el que se está
   const guiaCorredor = () => {
     const c = corredor();
+    guia.hidden = plaza;
+    if (plaza) { guia.replaceChildren(); return; }
     guia.setAttribute('aria-label', edificio ? 'Aulas del edificio' : 'Edificios del campus');
     guia.replaceChildren(...c.items.map((it, i) => {
       const b = crea('button', { type: 'button' }, crea('i'), it.nombre, crea('small', {}, String(it.n)));
@@ -863,9 +918,9 @@
   $('.zoom .menos').addEventListener('click', () => acerca(cerca.s / 1.6));
   $('.gira.izq').addEventListener('click', () => mira(cara - 1));
   $('.gira.der').addEventListener('click', () => mira(cara + 1));
-  $('#volver').addEventListener('click', () => (dentro ? sal() : salEdificio()));
+  $('#volver').addEventListener('click', () => (dentro ? sal() : edificio ? salEdificio() : ocupado ? null : vuelvePlaza()));
   addEventListener('keydown', (e) => {
-    if (document.querySelector('dialog[open]') || ocupado || e.ctrlKey || e.metaKey || e.altKey || e.target.matches?.('input')) return;
+    if (plaza || document.querySelector('dialog[open]') || ocupado || e.ctrlKey || e.metaKey || e.altKey || e.target.matches?.('input')) return;
     const c = corredor();
     if (dentro) {
       const de = cerca.s > 1.02, paso = 160 / cerca.s;
@@ -880,6 +935,7 @@
     else if (e.key === 'ArrowUp') c.anda(c.camara.z + c.PASO * (c.deEspaldas() ? -1 : 1)); else if (e.key === 'ArrowDown') c.anda(c.camara.z - c.PASO * (c.deEspaldas() ? -1 : 1));
     else if (c.aerea) { if (e.key === 'Escape') c.baja(); else return; }
     else if (e.key === 'Escape' && edificio) salEdificio();
+    else if (e.key === 'Escape') vuelvePlaza();
     else if (seguro) return;
     else if (e.key === 'ArrowLeft') { c.camara.giro -= 30; c.pinta('anda'); } else if (e.key === 'ArrowRight') { c.camara.giro += 30; c.pinta('anda'); } else return;
     e.preventDefault();
@@ -894,14 +950,18 @@
   // La dirección lleva el edificio, el aula y la aplicación abierta, para volver atrás con el navegador y para compartir
   const segunDireccion = async () => {
     const [ide, ida, idr] = decodeURIComponent(location.hash.slice(1)).split('/');
-    ponNivel(NIVELES.find((n) => clave(n) === new URLSearchParams(location.search).get('nivel')) || '', true);
+    const pedido = new URLSearchParams(location.search).get('nivel');
+    // Sin nivel ni edificio en la dirección, se está en la plaza; con «?nivel=todos» o un edificio suelto, en la calle de todo el campus
+    if (!ide && !pedido) { if (!plaza) await vuelvePlaza(false, true); return; }
+    const n = NIVELES.find((x) => clave(x) === pedido) || '';
+    if (plaza || n !== nivel) await entraCalle(n, true);
     const e = E.find((x) => x.id === ide) || null, a = e?.aulas.find((x) => x.id === ida) || null;
     ocupado = false;
     if (ficha.open) { porDireccion = true; ficha.close(); porDireccion = false; }
     if (e !== edificio) {
       const i = E.indexOf(edificio);
       if (e) await abreEdificio(e, false);
-      else { edificio = null; dentro = null; muestraEscena(calle.seccion); ponTitulo(); guiaCorredor(); await calle.reaparece(Math.max(0, i), false); }
+      else { edificio = null; dentro = null; muestraEscena(calle.seccion); ponTitulo(); guiaCorredor(); if (i >= 0) await calle.reaparece(i, false); }
     }
     if (a !== dentro) {
       if (a) await muestraAula(a, false);
@@ -955,7 +1015,7 @@
     const partes = [apps.length ? apl(apps.length) : '', lugares.length ? (lugares.length === 1 ? '1 sitio del campus' : `${lugares.length} sitios del campus`) : ''].filter(Boolean);
     aviso.replaceChildren(partes.length ? partes.join(' y ') + (nivel ? ` en ${nivel}` : '') + (apps.length > TOPE ? `. Se ven las ${TOPE} primeras: añade otra palabra para afinar.` : '.')
       : `Nada con esas palabras${nivel ? ` en ${nivel}` : ''}. Prueba con una sola palabra, o más corta.`);
-    if (nivel) { const todos = crea('button', { type: 'button', class: 'enlace' }, 'Buscar en todos los niveles'); todos.addEventListener('click', () => { ponNivel(''); busca(); campo.focus(); }); aviso.append(' ', todos); }
+    if (nivel) { const todos = crea('button', { type: 'button', class: 'enlace' }, 'Buscar en todos los niveles'); todos.addEventListener('click', async () => { await ponNivel(''); busca(); campo.focus(); }); aviso.append(' ', todos); }
   };
   const abreBuscador = () => { if (ocupado || document.querySelector('dialog[open]')) return; ocultaPista(); buscador.showModal(); campo.select(); busca(); };
   $('#buscar').addEventListener('click', abreBuscador);
@@ -984,12 +1044,13 @@
   addEventListener('resize', () => {
     clearTimeout(trasMedir);
     trasMedir = setTimeout(() => {
+      if (plaza) return;
       if (dentro) { const k = ((cara % N) + N) % N; montaAula(dentro); mira(Math.min(k, N - 1), 'suelta'); } else { corredor().mide(); corredor().pinta('suelta'); }
     }, 150);
   });
 
-  montaCalle();
-  ponTitulo(); guiaCorredor();
+  montaPlaza();
+  muestraEscena(plazaSec); ponTitulo(); guiaCorredor();
   if (location.hash || location.search) segunDireccion();
-  else diPista('campus', tactil ? 'Toca un cartel para entrar en su edificio. Para avanzar por la calle, desliza el dedo hacia abajo' : 'Pulsa un cartel para entrar en su edificio. Para avanzar por la calle, usa la rueda del ratón');
+  else diPista('plaza', tactil ? 'Toca un cartel del poste para ir a su calle: la de todo el campus o la de un nivel educativo' : 'Pulsa un cartel del poste para ir a su calle: la de todo el campus o la de un nivel educativo');
 })();

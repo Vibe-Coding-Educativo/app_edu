@@ -169,11 +169,14 @@ main { position: fixed; inset: 0; }
 #mandos { position: absolute; right: clamp(10px, 2vw, 28px); top: 76px; z-index: 3; display: grid; justify-items: end; gap: 8px; pointer-events: none; }
 #lejos, #vuelta { pointer-events: auto; display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px 0 10px; border: 2px solid var(--borde); border-radius: 12px; background: var(--papel); color: var(--tinta); font-weight: 600; cursor: pointer; box-shadow: 0 4px 12px #0003; }
 #lejos[hidden], #vuelta[hidden] { display: none; }
-#nivel { pointer-events: auto; min-height: 44px; max-width: 100%; padding: 0 10px; border: 2px solid var(--borde); border-radius: 12px; background: var(--papel); color: var(--tinta); font: inherit; font-weight: 600; cursor: pointer; box-shadow: 0 4px 12px #0003; }
-#nivel[hidden] { display: none; }
 #lejos:hover, #vuelta:hover { background: #ffe08a; color: #1d2b4a; }
 #lejos.abajo svg { transform: rotate(180deg); }
-/* Detrás de donde se empieza: la pared de la entrada, con la puerta por la que se sale del edificio */
+/* Detrás de donde se empieza: la pared de la entrada, con la puerta por la que se sale del edificio; en la calle, el seto con la verja de la plaza */
+#campus .fondo.atras { justify-content: flex-end; gap: 4%; padding: 0; }
+#campus .fondo.atras .cartel-fondo.salida { font-size: calc(var(--Cw) / 16); }
+.puerta-campus.verja { border-color: #3b4a6b; background: linear-gradient(var(--cielo-b), var(--camino-a)); }
+.puerta-campus.verja i { background: repeating-linear-gradient(90deg, #0000 0 14%, #3b4a6b 14% 22%); box-shadow: inset 0 9px 0 #3b4a6b, inset 0 -9px 0 #3b4a6b; }
+.puerta-campus.verja i::before, .puerta-campus.verja i::after { display: none; }
 .fondo.atras { transform: translateZ(var(--A)) rotateY(180deg); }
 #pasillo .fondo.atras { justify-content: flex-end; gap: 5%; padding: 0 0 20px; }
 .cartel-fondo.salida { padding: .3em 1em; border-color: #fffdf4; background: #2f9e62; color: #fff; font-size: calc(var(--Cw) / 22); }
@@ -195,6 +198,53 @@ main { position: fixed; inset: 0; }
 .cara .ventanas i, .cara .ventanas i::before { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .fachada .toldo { position: absolute; left: calc(50% - var(--dw) * .75); width: calc(var(--dw) * 1.5); bottom: calc(23px + var(--dh) + 6px); height: calc(var(--dh) * .11); border: 3px solid #1d2b4a; border-radius: 4px 4px 0 0;
   background: repeating-linear-gradient(90deg, var(--color) 0 16px, #fffdf4 16px 32px); }
+
+/* ───── La plaza de la entrada: el campus al fondo, a los lados de la avenida, y en medio un poste con un cartel por calle ───── */
+#plaza { background: radial-gradient(ellipse 16% 9% at 22% 16%, #fffc 0 60%, #fff0), radial-gradient(ellipse 12% 7% at 30% 19%, #fffc 0 60%, #fff0), radial-gradient(ellipse 15% 8% at 78% 12%, #fffc 0 60%, #fff0), linear-gradient(var(--cielo-a) 0, var(--cielo-b) 42%, var(--hierba) 42%); }
+@media (prefers-color-scheme: dark) { #plaza { background: radial-gradient(circle 26px at 80% 14%, #fdf6d8 0 96%, #fdf6d800), linear-gradient(var(--cielo-a) 0, var(--cielo-b) 42%, var(--hierba) 42%); } }
+#plaza .vista { position: absolute; inset: 0; transform-origin: 50% 60%; transition: transform .9s cubic-bezier(.45, .05, .25, 1); }
+#plaza.va-recto .vista { transform: scale(1.7) translateY(6%); }
+#plaza.va-izq .vista { transform: translateX(34%) scale(1.5); }
+#plaza.va-der .vista { transform: translateX(-34%) scale(1.5); }
+#plaza.llega .vista { transform: scale(1.25); transition: none; }
+#plaza > .vista > * { position: absolute; }
+.horizonte { left: 0; right: 0; bottom: 58%; height: min(17%, 15vw); display: flex; justify-content: space-between; gap: 14%; padding: 0 1%; }
+.bloques { flex: 1; display: flex; align-items: flex-end; gap: 1.2%; }
+.bloques i { flex: 1; height: var(--h); border: 3px solid #1d2b4a; border-top: 9px solid var(--color); border-bottom: 0;
+  background: repeating-linear-gradient(90deg, #0000 0 18%, color-mix(in srgb, var(--cristal-a), var(--cristal-b)) 18% 36%) 0 20% / 100% 22% repeat-y, color-mix(in srgb, var(--color) 34%, var(--muro-base)); }
+.seto { left: -2%; right: -2%; bottom: 56.5%; height: 3.5%; border-radius: 12px 12px 0 0; background: var(--seto); clip-path: polygon(0 0, 43% 0, 43% 100%, 57% 100%, 57% 0, 100% 0, 100% 100%, 0 100%); }
+.avenida { left: 50%; bottom: 30%; width: 60%; height: 28%; transform: translateX(-50%); background: var(--camino-a); clip-path: polygon(44% 0, 56% 0, 100% 100%, 0 100%); }
+.explanada { left: -12%; right: -12%; top: 63%; height: 70%; border: 8px solid var(--bordillo); border-radius: 50%; background: var(--camino-b); }
+.decor { pointer-events: none; }
+.decor svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.decor.d1 { left: 3%; bottom: 44%; height: 22%; aspect-ratio: 200 / 360; } .decor.d2 { left: 12%; bottom: 40%; height: 26%; aspect-ratio: 220 / 360; }
+.decor.d3 { right: 4%; bottom: 43%; height: 24%; aspect-ratio: 220 / 360; } .decor.d4 { right: 15%; bottom: 41%; height: 21%; aspect-ratio: 200 / 360; }
+.decor.d5 { left: 25%; bottom: 33%; height: 30%; aspect-ratio: 80 / 360; } .decor.d6 { right: 25%; bottom: 33%; height: 30%; aspect-ratio: 80 / 360; }
+.decor.d7 { left: 4%; bottom: 13%; height: 11%; aspect-ratio: 240 / 110; } .decor.d8 { right: 4%; bottom: 13%; height: 11%; aspect-ratio: 240 / 110; }
+.decor.d9 { left: 1%; bottom: 3%; height: 17%; aspect-ratio: 120 / 220; } .decor.d10 { right: 1%; bottom: 3%; height: 17%; aspect-ratio: 120 / 220; }
+/* El poste: un palo con el cartel de todo el campus arriba y, debajo, los niveles en flechas que apuntan a su calle */
+.poste { left: 50%; bottom: 6%; transform: translateX(-50%); width: min(600px, 94%); max-height: calc(100% - var(--cab, 90px) - 6% - 14px); display: flex; flex-direction: column; align-items: stretch; gap: clamp(6px, 1.4vh, 12px);
+  --fs: clamp(.74rem, 2.05vh, 1.02rem); filter: drop-shadow(0 4px 0 #1d2b4a40); }
+.poste .palo { position: absolute; left: calc(50% - 9px); top: 12px; bottom: 0; width: 18px; border: 3px solid #1d2b4a; border-bottom: 0; background: #8a5a36; }
+.poste .base { position: relative; align-self: center; width: 64px; height: clamp(34px, 11vh, 110px); }
+.poste .base::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 18px; border: 3px solid #1d2b4a; border-radius: 6px 6px 0 0; background: #b9ad93; }
+.tablas { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(6px, 1.4vh, 12px) 34px; }
+/* Cada cartel es una flecha: el contorno oscuro y, encima, la tabla de su color, recortados con la misma forma */
+.tabla { --p: clamp(14px, 1.4em, 22px); position: relative; display: flex; min-width: 0; padding: 3px; border: 0; background: #1d2b4a; color: #1d2b4a; font-size: var(--fs); line-height: 1.15; text-align: left; cursor: pointer; }
+.tabla > span { flex: 1; min-width: 0; display: block; padding: .45em .7em .5em; background: color-mix(in srgb, var(--color) 30%, #fffdf4); }
+.tabla b { display: flex; align-items: center; gap: .35em; font-weight: 700; overflow-wrap: anywhere; } .tabla small { display: block; margin-top: .15em; font-size: .78em; }
+.tabla.izq, .tabla.izq > span { clip-path: polygon(var(--p) 0, 100% 0, 100% 100%, var(--p) 100%, 0 50%); }
+.tabla.der, .tabla.der > span { clip-path: polygon(0 0, calc(100% - var(--p)) 0, 100% 50%, calc(100% - var(--p)) 100%, 0 100%); }
+.tabla.izq > span { padding-left: calc(var(--p) + .3em); padding-right: calc(9px + .6em); box-shadow: inset -9px 0 0 var(--color); }
+.tabla.der > span { padding-right: calc(var(--p) + .3em); padding-left: calc(9px + .6em); box-shadow: inset 9px 0 0 var(--color); }
+.tabla.todo { align-self: center; width: min(100%, 380px); border-radius: 8px; padding: 4px; font-size: calc(var(--fs) * 1.25); }
+.tabla.todo > span { border-radius: 5px; background: var(--cartel); box-shadow: inset 0 .45em 0 #2f9e62; padding-top: .8em; text-align: center; }
+.tabla.todo b { justify-content: center; } .tabla.todo .flecha { width: 1.1em; height: 1.1em; flex: none; } .tabla.todo .flecha svg { width: 100%; height: 100%; stroke-width: 3; }
+.tabla:hover > span, .tabla:focus-visible > span { background: #ffe08a; }
+.tabla:focus-visible { outline: none; }
+/* En una pantalla estrecha el poste ocupa todo el ancho: lo que quedaría detrás de los carteles (bancos y farolas) no se pone */
+@media (max-width: 900px) { .decor.d7, .decor.d8 { display: none; } }
+@media (max-width: 640px) { .decor.d5, .decor.d6 { display: none; } .tablas { column-gap: 26px; } }
 
 /* ───── El mobiliario ───── */
 .mueble, .de-pie { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; pointer-events: none; }
@@ -254,6 +304,8 @@ main { position: fixed; inset: 0; }
 
 #pista { position: absolute; left: 50%; bottom: calc(var(--pie, 70px) + 12px); z-index: 2; transform: translateX(-50%); width: max-content; max-width: calc(100% - 24px); margin: 0; padding: 9px 16px; border-radius: 22px; background: #1d2b4aee; color: #fff; font-size: .92rem; text-align: center; cursor: pointer; transition: opacity .6s; }
 #pista.fuera { opacity: 0; }
+/* En la plaza no hay fila de abajo: el aviso va al borde, debajo de los carteles del poste */
+main:has(#plaza:not([hidden])) #pista { bottom: 8px !important; }
 
 /* La fila de abajo: las aulas del pasillo o las paredes del aula */
 #guia { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; display: flex; justify-content: safe center; align-items: center; gap: 8px; padding: 12px clamp(10px, 2vw, 28px); overflow-x: auto; scrollbar-width: none; pointer-events: none; }
@@ -292,18 +344,15 @@ main { position: fixed; inset: 0; }
   .gira { width: 46px; height: 46px; top: auto; bottom: 74px; }
   #pista { bottom: calc(var(--pie, 70px) + 62px); font-size: .86rem; }
   /* En un móvil, los mandos de moverse van abajo, a mano y sobre el suelo: arriba tapaban los primeros carteles.
-     El nivel se queda arriba, bajo los botones de la cabecera; con botón de volver, bajo el título, que ocupa su propia línea */
+*/
   #mandos { display: contents; }
-  #nivel, #lejos, #vuelta { position: absolute; z-index: 3; min-height: 40px; font-size: .82rem; }
-  #nivel { top: 58px; right: 8px; width: 144px; padding: 0 4px 0 6px; font-size: .78rem; }
-  header:has(#volver:not([hidden])) ~ main #nivel { top: calc(var(--cab, 110px) + 2px); }
+  #lejos, #vuelta { position: absolute; z-index: 3; min-height: 40px; font-size: .82rem; }
   #lejos, #vuelta { bottom: calc(var(--pie, 70px) + 8px); padding: 0 10px 0 7px; gap: 4px; }
   #lejos { left: 8px; } #vuelta { right: 8px; }
   .zoom { top: auto; right: auto; left: 50%; bottom: 75px; transform: translateX(-50%); grid-auto-flow: column; }
   .zoom .mas { order: 2; } .zoom button + button { border-top: 0; } .zoom .mas { border-left: 2px solid var(--borde); }
   #buscar { width: 48px; padding: 0; justify-content: center; } #buscar span { display: none; }
   #buscador { margin-top: 8px; max-height: calc(100% - 16px); } .resultado img, .resultado .sin-foto, .resultado .puerta { width: 52px; }
-  #campus.aerea ~ #mandos #nivel { display: none; }
   main:has(#guia.entera) #pista { bottom: calc(var(--pie, 70px) + 56px); }
   #guia.entera { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; padding: 8px; }
   #guia.entera button { min-width: 0; min-height: 40px; padding: 4px 7px; gap: 5px; border-radius: 10px; font-size: .74rem; line-height: 1.12; text-align: left; white-space: normal; overflow-wrap: break-word; }

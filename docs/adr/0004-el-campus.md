@@ -1,6 +1,6 @@
 # 4. El campus: el repositorio para recorrerlo andando
 
-Fecha: 2026-12-08 · Estado: aceptado
+Fecha: 2026-12-08 (la plaza, 2026-12-09) · Estado: aceptado
 
 ## Contexto
 
@@ -20,12 +20,19 @@ que hay.
 - **Se anda como en un sitio real**: se avanza, se gira, se da la vuelta y se sale por la puerta. La calle se puede
   ver desde lejos, con el rótulo de cada edificio. Los edificios tienen volumen y los espacios, mobiliario.
 - **Tres formas de llegar a una aplicación**: andando; por la lista de edificios o de aulas, que está siempre a la
-  vista; y con el buscador, que dice de cada resultado en qué edificio y aula está y lleva hasta su cuadro. Se puede
-  entrar por un nivel educativo, que deja solo lo de ese nivel.
+  vista; y con el buscador, que dice de cada resultado en qué edificio y aula está y lleva hasta su cuadro.
+- **Se entra por una plaza** (1.16.0, 09-12-2026). En medio hay un poste con un cartel por calle: arriba, el de todo
+  el campus, y debajo, uno por nivel educativo, en flechas a izquierda y derecha, con cuántas aplicaciones tiene cada
+  uno. La calle de un nivel es la misma calle, solo con lo de ese nivel. Al fondo de la calle, detrás de quien entra,
+  una verja lleva de vuelta a la plaza: se llega dándose la vuelta y andando, o con el botón «Plaza». Lo pidió Juanjo
+  («hacer calles por niveles»); se descartó una calle distinta por nivel, porque 323 de las 389 aplicaciones sirven
+  para varios y las calles serían casi iguales. El poste sustituye al desplegable de niveles que había arriba a la
+  derecha, que no se veía como un sitio y duplicaría la elección.
 - **El semáforo de privacidad** (ADR 0002) es un punto de color en cada cuadro y un apartado en la ficha, con los
   mismos textos que en la lista. Una aplicación en rojo no tiene enlace, salvo las admitidas tras revisión manual.
 - **Cada sitio tiene su dirección** (`?nivel=primaria#matematicas/numeros/<clave>`), para compartir un edificio, un
-  aula o una aplicación.
+  aula o una aplicación. Sin nada detrás, la dirección es la plaza; `?nivel=todos`, la calle de todo el campus. Un
+  enlace de antes de la plaza con solo el edificio (`#matematicas`) lleva a ese edificio con todos los niveles.
 - **Sin motor gráfico ni bibliotecas**: elementos normales de la página colocados con las transformaciones 3D de CSS.
   Así los rótulos son texto, se llega a todo con el teclado y no hay nada que descargar de terceros. La letra
   (Lexend, licencia OFL) va en `campus/fuentes/`.
@@ -116,8 +123,8 @@ en 88 MB o menos, lo recién puesto tras cambiar de nivel se quedaba sin pintar 
 cada ventana son dos planos lisos (marco y cristal), cada puerta cinco (marco, hueco, hoja, marco del cristal y
 cristal) y el tejado dos; se pierden el degradado del cristal y el filete oscuro de las ventanas. La calle reserva
 24 MB (11 en uso) y seis cambios de nivel seguidos salen completos con el límite en 40 MB. Son unos 800 planos más,
-todos lisos; no se ha medido lo que cuestan al mover la escena en un móvil. Además, al cambiar de nivel desde el
-selector la calle se vacía y se deja pasar dos fotogramas antes de montar la nueva, para que el navegador suelte lo
+todos lisos; no se ha medido lo que cuestan al mover la escena en un móvil. Además, al cambiar de nivel (desde la
+1.16.0, al ir de la plaza a una calle) la calle se vacía y se deja pasar dos fotogramas antes de montar la nueva, para que el navegador suelte lo
 anterior. Lo que más reserva ahora son los árboles y los muebles (9 MB) y los carteles (3 MB).
 Comprobado el 08-12-2026 en el móvil donde fallaba: con la 1.15.2 ya no desaparecen.
 

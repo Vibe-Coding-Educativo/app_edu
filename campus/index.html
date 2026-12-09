@@ -2,7 +2,7 @@
 <!--
   SPDX-License-Identifier: AGPL-3.0-or-later
   El campus de Vibe Coding Educativo (ADR 0004): el repositorio de aplicaciones como una calle con un edificio por tema,
-  un pasillo en cada edificio y aulas que se giran. Lee los recursos de ../datos/recursos.json y su sitio de clasificacion.json.
+  un pasillo en cada edificio y aulas que se giran. Se entra por una plaza con una calle para cada nivel educativo. Lee los recursos de ../datos/recursos.json y su sitio de clasificacion.json.
 -->
 <html lang="es">
 <head>
@@ -11,7 +11,7 @@
 <title>Campus de Vibe Coding Educativo</title>
 <meta name="description" content="El repositorio de aplicaciones educativas de Vibe Coding Educativo, para recorrerlo como un campus: un edificio por tema y un aula por apartado.">
 <link rel="icon" href="../favicon.ico">
-<link rel="stylesheet" href="estilos.css?v=1.15.2">
+<link rel="stylesheet" href="estilos.css?v=1.16.0">
 </head>
 <body>
 <main>
@@ -26,7 +26,8 @@
   <button type="button" id="completa" aria-label="Ver a pantalla completa" title="Ver a pantalla completa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button>
 </header>
 
-  <section id="campus" class="escena corredor exterior" aria-label="Calle del campus"><div class="cabeza"><div class="mundo"></div></div></section>
+  <section id="plaza" class="escena" aria-label="Plaza de la entrada del campus"><div class="vista"></div></section>
+  <section id="campus" class="escena corredor exterior" aria-label="Calle del campus" hidden><div class="cabeza"><div class="mundo"></div></div></section>
   <section id="pasillo" class="escena corredor" aria-label="Pasillo del edificio" hidden><div class="cabeza"><div class="mundo"></div></div></section>
   <section id="aula" class="escena" hidden>
     <div class="cabeza"><div class="mundo"></div></div>
@@ -38,7 +39,6 @@
     </div>
   </section>
   <div id="mandos">
-    <select id="nivel" aria-label="Nivel educativo" title="Entrar por un nivel educativo"></select>
     <button type="button" id="lejos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span>Ver desde lejos</span></button>
     <button type="button" id="vuelta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20V10a5 5 0 0 1 10 0v6M13 13l4 4 4-4"/></svg><span>Dar la vuelta</span></button>
   </div>
@@ -60,12 +60,12 @@
 
 <dialog id="creditos" aria-labelledby="creditos-titulo">
   <h2 id="creditos-titulo">Campus de Vibe Coding Educativo</h2>
-  <p>Es el <a href="../">repositorio de aplicaciones educativas</a> de Vibe Coding Educativo, para recorrerlo andando: cada edificio es un tema, cada aula un apartado y cada cuadro una aplicación hecha por docentes. Las aplicaciones son las mismas que en el repositorio en forma de lista.</p>
+  <p>Es el <a href="../">repositorio de aplicaciones educativas</a> de Vibe Coding Educativo, para recorrerlo andando: cada edificio es un tema, cada aula un apartado y cada cuadro una aplicación hecha por docentes. Desde la plaza de la entrada se va a la calle de todo el campus o a la de un nivel educativo, que solo tiene lo de ese nivel. Las aplicaciones son las mismas que en el repositorio en forma de lista.</p>
   <p>El punto de color de cada cuadro es su semáforo de privacidad. Cada aplicación nueva la coloca en su aula el Bot de IA Educativa al darla de alta: si alguna está fuera de sitio, se puede decir en el grupo.</p>
-  <p class="menudo">Una iniciativa del grupo <a href="https://t.me/vceduca" target="_blank" rel="noopener">Vibe Coding Educativo</a>. Hecho con IA (Claude Code), con la dirección y la revisión de Juan José de Haro. Versión 1.15.2 · <a href="https://github.com/Vibe-Coding-Educativo/app_edu/" target="_blank" rel="noopener">Código</a> con licencia <a href="../LICENSE.txt" target="_blank">GNU AGPL v3</a> · Contenidos: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a> · Las capturas son de cada aplicación · Letra Lexend (<a href="fuentes/OFL.txt" target="_blank">OFL</a>).</p>
+  <p class="menudo">Una iniciativa del grupo <a href="https://t.me/vceduca" target="_blank" rel="noopener">Vibe Coding Educativo</a>. Hecho con IA (Claude Code), con la dirección y la revisión de Juan José de Haro. Versión 1.16.0 · <a href="https://github.com/Vibe-Coding-Educativo/app_edu/" target="_blank" rel="noopener">Código</a> con licencia <a href="../LICENSE.txt" target="_blank">GNU AGPL v3</a> · Contenidos: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a> · Las capturas son de cada aplicación · Letra Lexend (<a href="fuentes/OFL.txt" target="_blank">OFL</a>).</p>
   <div class="botones"><a class="abrir" href="../">Verlo en forma de lista</a><button type="button" class="cerrar">Cerrar</button></div>
 </dialog>
 
-<script src="campus.js?v=1.15.2"></script>
+<script src="campus.js?v=1.16.0"></script>
 </body>
 </html>
