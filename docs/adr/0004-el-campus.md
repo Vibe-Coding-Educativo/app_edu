@@ -429,3 +429,12 @@ aparece; la flecha del botón gira, y los botones de encima suben y bajan con la
 transiciones se hagan siempre así sin que tenga que pedirlo. Con «movimiento reducido» en el sistema, el cambio es
 inmediato. Validación: alto de la lista medido cada 15 ms al plegar y desplegar en Chromium y Firefox a 317 de ancho,
 sin saltos (antes, en Chromium, volvía un instante al alto entero al acabar de plegar).
+
+**1.25.5.** Ocultar la lista se puede también con el móvil apaisado, donde las trece categorías tapaban casi toda la
+escena (Juanjo, con una captura: «Mira como queda con el movil horizontal. Se puede hacer lo mismo?»): el botón sale en
+pantallas de 640 píxeles de ancho o menos, o de 500 de alto o menos, si la lista ocupa más de una fila. Oculta, ya no
+queda una fila de pastillas: queda solo el botón, que dice qué lista muestra y cuántos tiene («Edificios 13», «Calles»,
+«Aulas»), porque Juanjo pidió que al minimizar no saliera ninguna categoría y que el botón dijera lo que es. Con la lista
+a la vista, el botón dice «Ocultar». Validación: Chromium a 317 × 566 y a 915 × 412, y Firefox a 915 × 412, de noche,
+ocultar y mostrar en la calle de todo el campus y en la de Primaria; alto medido en cada fotograma, sin saltos; en el
+ordenador, sin botón.

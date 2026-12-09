@@ -1180,27 +1180,28 @@
     ocultaPista(); llevaP({ giro: deEspaldasP() ? 0 : 180 }, 900);
   });
   botonLejos.addEventListener('click', () => abrePlano());
-  // En un móvil, la lista de abajo de la calle o del pasillo se puede plegar en una fila que se desplaza con el dedo, para
-  // no tapar media pantalla (1.25.3; de serie, desplegada desde 1.25.4); el botón del final la pliega o la despliega, y lo
-  // elegido se recuerda.
-  // Si caben todas en la fila, no hace falta: el botón no sale
+  // En un móvil, también apaisado, la lista de abajo de la calle o del pasillo se puede ocultar para que no tape media
+  // pantalla (1.25.3; de serie, a la vista desde 1.25.4; oculta del todo desde 1.25.5): el botón del final la oculta, y
+  // oculta queda solo el botón, que dice qué lista abre (los edificios, las calles o las aulas) y cuántos son. Lo elegido
+  // se recuerda. Si la lista cabe en una fila, no hace falta: el botón no sale
   const pliega = crea('button', { type: 'button', class: 'pliega' });
-  const movil = matchMedia('(max-width: 640px)');
-  let abierta = true; // de serie, desplegada (1.25.4)
+  const movil = matchMedia('(max-width: 640px), (max-height: 500px)');
+  let abierta = true, queLista = 'lista_edifs';
   try { abierta = localStorage.getItem('campus-guia') !== 'plegada'; } catch { /* sin almacén */ }
-  // La flecha es una sola y gira al desplegar; el rótulo cambia
+  // La flecha es una sola y gira al mostrar la lista; el rótulo cambia
   pliega.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>';
-  const rotuloPliega = crea('span'); pliega.append(rotuloPliega);
+  const rotuloPliega = crea('span'), cuentaPliega = crea('small'); pliega.append(rotuloPliega, cuentaPliega);
   const ponPliega = () => {
     const ab = guia.classList.contains('abierta');
-    rotuloPliega.textContent = T(ab ? 'ver_menos' : 'ver_todo');
+    rotuloPliega.textContent = T(ab ? 'ocultar' : queLista);
+    cuentaPliega.textContent = String(guia.children.length - 1); cuentaPliega.hidden = ab;
     pliega.setAttribute('aria-expanded', String(ab));
   };
   const ajustaPliega = () => {
     if (!pliega.isConnected) return;
-    guia.classList.remove('abierta'); pliega.hidden = true;
-    const sobra = movil.matches && guia.scrollWidth > guia.clientWidth + 1;
-    pliega.hidden = !sobra; guia.classList.toggle('abierta', sobra && abierta);
+    guia.classList.remove('plegable'); guia.classList.add('abierta'); pliega.hidden = true;
+    const sobra = movil.matches && guia.offsetHeight > 72;
+    pliega.hidden = !sobra; guia.classList.toggle('plegable', sobra); guia.classList.toggle('abierta', !sobra || abierta);
     ponPliega();
   };
   // Al desplegar, la rejilla sube desde abajo como un cajón y las pastillas aparecen poco a poco; al plegar, baja y deja
@@ -1238,6 +1239,7 @@
     guia.hidden = plaza;
     if (plaza) { guia.replaceChildren(); return; }
     guia.setAttribute('aria-label', T(edificio ? 'aulas_edif' : cruce ? 'calles' : 'edifs'));
+    queLista = edificio ? 'lista_aulas' : cruce ? 'lista_calles' : 'lista_edifs';
     guia.replaceChildren(...c.items.map((it, i) => {
       const b = crea('button', { type: 'button' }, crea('i'), it.nombre, crea('small', {}, String(it.n)));
       b.style.setProperty('--color', it.color);

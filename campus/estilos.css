@@ -318,8 +318,13 @@ main:has(#plaza:not([hidden])) #pista { top: calc(var(--cab, 90px) + 64px); bott
 #guia.entera { flex-wrap: wrap; justify-content: center; gap: 6px; padding-block: 10px; overflow: visible; }
 #guia.entera button { min-height: 38px; padding: 0 12px; gap: 7px; font-size: .86rem; }
 #guia button[aria-current=true] { background: var(--tinta); color: var(--papel); }
-/* El botón que despliega o pliega la lista (1.25.3): solo en un móvil, y distinto de las categorías */
-#guia .pliega { display: none; }
+/* El botón que oculta la lista o la vuelve a mostrar (1.25.3, 1.25.5): solo en un móvil, también apaisado, y distinto de
+   las pastillas. Con la lista oculta, queda solo él */
+#guia .pliega[hidden] { display: none; }
+#guia button.pliega { background: var(--tinta); color: var(--papel); font-weight: 700; padding: 0 14px 0 10px; gap: 5px; }
+#guia button.pliega svg { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s ease; }
+#guia button.pliega[aria-expanded=true] svg { transform: rotate(180deg); }
+#guia.entera.plegable:not(.abierta) > button:not(.pliega) { display: none; }
 
 /* La ficha de una aplicación */
 #ficha { width: min(560px, calc(100% - 28px)); max-height: calc(100% - 28px); padding: 0; border: 3px solid var(--borde); border-radius: 12px; background: var(--papel); color: var(--tinta); overflow: auto; }
@@ -362,14 +367,6 @@ main:has(#plaza:not([hidden])) #pista { top: calc(var(--cab, 90px) + 64px); bott
   #guia.entera.abierta button { min-width: 0; min-height: 40px; padding: 4px 7px; gap: 5px; border-radius: 10px; font-size: .74rem; line-height: 1.12; text-align: left; white-space: normal; overflow-wrap: break-word; }
   #guia.entera.abierta button i { flex: none; width: 10px; height: 10px; border-radius: 3px; }
   #guia.entera.abierta button small { flex: none; margin-left: auto; white-space: nowrap; }
-  /* Plegada, una sola fila que se desplaza con el dedo; el botón de desplegar se queda fijo a la derecha */
-  #guia.entera:not(.abierta) { flex-wrap: nowrap; justify-content: flex-start; gap: 5px; padding: 8px; overflow-x: auto; clip-path: inset(-30px 8px -30px -30px); } /* que no asome nada a la derecha del botón */
-  #guia.entera:not(.abierta) button { min-height: 40px; padding: 0 11px; gap: 6px; font-size: .8rem; }
-  #guia.entera button.pliega { display: flex; background: var(--tinta); color: var(--papel); font-weight: 700; border-radius: 10px; padding: 0 10px 0 7px; gap: 3px; }
-  #guia.entera button.pliega[hidden] { display: none; }
-  #guia.entera button.pliega svg { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s ease; }
-  #guia.entera button.pliega[aria-expanded=true] svg { transform: rotate(180deg); }
-  #guia.entera:not(.abierta) button.pliega { position: sticky; right: 0; margin-left: auto; box-shadow: -10px 0 10px -4px #0005; }
   header { padding: 8px; gap: 6px; } .titulo { padding: 5px 12px 6px; } #volver { padding: 0 10px 0 6px; }
 }
 /* Pantallas estrechas, también las de un móvil con la letra ampliada: el título cede el sitio a los botones y, si hay botón de volver, baja a su propia línea */
