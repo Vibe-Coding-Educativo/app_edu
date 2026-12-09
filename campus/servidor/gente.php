@@ -18,6 +18,8 @@ const CARGA_MAX = 25;    // peticiones por segundo que se dejan llegar; por enci
 const TOPE_GENTE = 400;  // más allá no se apunta a nadie más: se le dice cuántos hay y no ve a nadie
 const TOPE_SITIO = 16;   // cuántas personas de un mismo sitio se devuelven
 const DIAS = 90;         // lo que se conserva del registro por horas
+const PASO = 8;          // durante cuántos segundos se dice de dónde viene quien acaba de cambiar de sitio y a dónde ha ido
+                         // quien se acaba de ir: así quien se queda le ve entrar por la puerta o salir por ella
 
 $t0 = microtime(true);
 header('Content-Type: application/json; charset=utf-8');
@@ -50,7 +52,12 @@ $ahora = time();
 foreach ($gente as $k => $v) if ($ahora - $v[0] > CADUCA) unset($gente[$k]);
 $lleno = false;
 if ($adios) unset($gente[$id]);
-elseif (isset($gente[$id]) || count($gente) < TOPE_GENTE) $gente[$id] = [$ahora, $sitio, $ancla, $x, $z];
+elseif (isset($gente[$id]) || count($gente) < TOPE_GENTE) {
+    // De cada persona: cuándo avisó, su sitio, delante de qué está, su posición y, si acaba de cambiar de sitio, de cuál viene y cuándo
+    $antes = $gente[$id] ?? null;
+    $viene = $antes && $antes[1] !== $sitio ? [$antes[1], $ahora] : ($antes && isset($antes[5]) ? [$antes[5], $antes[6]] : ['', 0]);
+    $gente[$id] = [$ahora, $sitio, $ancla, $x, $z, $viene[0], $viene[1]];
+}
 else $lleno = true;
 
 // Quién hay en cada sitio, y lo que eso supone de peticiones por segundo
@@ -60,11 +67,13 @@ $carga = 0.0; $juntas = 0;
 foreach ($porSitio as $n) { $carga += $n > 1 ? $n / RITMO_JUNTOS : $n / RITMO_SOLO; $juntas = max($juntas, $n); }
 $freno = max(1.0, $carga / CARGA_MAX);
 
-$otros = [];
+$otros = []; $idas = [];
 if (!$adios && !$lleno) foreach ($gente as $k => $v) {
-    if ($k === $id || $v[1] !== $sitio) continue;
-    $otros[] = [substr((string)$k, 0, 6), $v[2], $v[3], $v[4]];
-    if (count($otros) >= TOPE_SITIO) break;
+    if ($k === $id) continue;
+    $reciente = ($v[5] ?? '') !== '' && $ahora - ($v[6] ?? 0) <= PASO;
+    // Quien está aquí, con el sitio del que viene si acaba de llegar; quien acaba de irse de aquí, con el sitio al que ha ido
+    if ($v[1] === $sitio && count($otros) < TOPE_SITIO) $otros[] = [substr((string)$k, 0, 6), $v[2], $v[3], $v[4], $reciente ? $v[5] : ''];
+    elseif ($reciente && $v[5] === $sitio && count($idas) < TOPE_SITIO) $idas[] = [substr((string)$k, 0, 6), $v[1]];
 }
 $ritmo = round(($otros ? RITMO_JUNTOS : RITMO_SOLO) * $freno, 1);
 
@@ -96,4 +105,4 @@ fflush($fp);
 flock($fp, LOCK_UN);
 fclose($fp);
 
-echo json_encode(['n' => count($gente) + ($lleno ? 1 : 0), 'o' => $otros, 'r' => $ritmo]);
+echo json_encode(['n' => count($gente) + ($lleno ? 1 : 0), 'o' => $otros, 'i' => $idas, 'r' => $ritmo]);

@@ -18,7 +18,7 @@ window.genteDelCampus = (campus) => {
   const recuerda = (valor) => { try { if (valor) localStorage.setItem(CLAVE, valor); else localStorage.removeItem(CLAVE); } catch { /* sin almacén, vale para esta visita */ } };
   let activo = true;
   try { activo = localStorage.getItem(CLAVE) !== 'no'; } catch { /* sin almacén */ }
-  let total = 0, otros = [], sitioEnviado = '', reloj = 0, fallos = 0, dormido = false, ultima = Date.now(), enCurso = false;
+  let total = 0, otros = [], idas = [], sitioEnviado = '', reloj = 0, fallos = 0, dormido = false, ultima = Date.now(), enCurso = false;
 
   // ───── El rótulo: cuánta gente hay. En la plaza lo dice entero; en lo demás, solo el número ─────
   const T = window.TEXTOS?.T || ((k, d) => k); // los textos, en el idioma elegido (textos.js)
@@ -115,12 +115,18 @@ window.genteDelCampus = (campus) => {
     f.cara.append(...piezas);
     setTimeout(() => { for (const b of piezas) b.remove(); }, NUBE + 150);
   };
-  // Quitar la figura de alguien: con nube si se ha ido de verdad y se le ve; sin ella si es quien mira el que cambia de sitio
-  const quita = (quien, seVa = false) => {
+  // Quitar la figura de alguien: si ha entrado por una puerta de este corredor, anda hasta ella y se desvanece en ella
+  // («puerta»: dónde está); si se ha ido de otra forma, con nube; sin nada si es quien mira el que cambia de sitio
+  const quita = (quien, seVa = false, puerta = '') => {
     const f = figuras.get(quien);
     figuras.delete(quien);
     if (!f) return;
     if (!seVa || QUIETO.matches || f.e.classList.contains('oculto') || !f.e.isConnected) { f.e.remove(); return; }
+    if (puerta) {
+      f.e.classList.remove('llega', 'por-puerta'); f.e.classList.add('a-la-puerta'); f.e.style.transform = puerta;
+      setTimeout(() => { f.e.classList.add('se-va'); setTimeout(() => f.e.remove(), 450); }, 1700);
+      return;
+    }
     f.e.classList.remove('llega'); f.e.classList.add('se-va'); nube(f);
     setTimeout(() => f.e.remove(), NUBE + 150);
   };
@@ -128,6 +134,16 @@ window.genteDelCampus = (campus) => {
   let llegoYo = true; // quien mira acaba de entrar en el sitio: los que ya estaban no llegan, están
 
   const lee = () => { try { return campus.sitio(); } catch { return null; } };
+  // La puerta de este corredor por la que se va a otro sitio: en la calle, la de cada edificio (p-<edificio>); en el pasillo
+  // de un edificio, la de cada aula (a-<edificio>-<aula>). -1 si a ese sitio no se va por una puerta de aquí
+  const puertaDe = (s, otro) => {
+    if (!s || s.tipo !== 'corredor' || !otro) return -1;
+    if (s.id === 'calle' && otro.startsWith('p-')) return s.anclas.indexOf(otro.slice(2));
+    if (s.id.startsWith('p-') && otro.startsWith('a-' + s.id.slice(2) + '-')) return s.anclas.indexOf(otro.slice(s.id.length + 1));
+    return -1;
+  };
+  // Dónde queda esa puerta, a ras de la pared, como en campus.js al entrar por ella
+  const enPuerta = (s, j) => `translate3d(${Math.round((j % 2 ? 1 : -1) * (s.ancho / 2 - 30))}px, ${Math.round(s.suelo)}px, ${-Math.round(s.zDe(j))}px)`;
   // Dónde va la figura de cada persona en la escena en la que se está. Nadie queda justo donde está quien mira:
   // en la plaza, cada figura va a unos pasos de donde está su persona, hacia el poste; en una calle o un pasillo, unos pasos más adelante
   const coloca = (s, o, f) => {
@@ -170,20 +186,28 @@ window.genteDelCampus = (campus) => {
       const quien = o[0];
       let f = figuras.get(quien);
       if (f && Math.abs(f.ojos - s.ojos) > 2) { quita(quien); f = null; }
-      let llega = false;
-      if (!f) { f = hazFigura(quien, s.ojos); figuras.set(quien, f); llega = !llegoYo; }
+      let llega = false, puerta = -1;
+      if (!f) { f = hazFigura(quien, s.ojos); figuras.set(quien, f); llega = !llegoYo; if (llega) puerta = puertaDe(s, o[4]); }
       if (!coloca(s, o, f)) { quita(quien); continue; }
       vistos.add(quien);
       if (f.e.parentNode !== s.mundo) { f.e.classList.add('nueva'); s.mundo.append(f.e); }
-      if (f.e.style.transform !== f.t) f.e.style.transform = f.t;
+      if (puerta >= 0 && !QUIETO.matches) {
+        // Quien sale de un edificio o de un aula aparece en su puerta y echa a andar hasta su sitio
+        const g = f; g.andando = true; g.e.style.transform = enPuerta(s, puerta); g.e.classList.add('por-puerta');
+        requestAnimationFrame(() => requestAnimationFrame(() => { g.e.classList.remove('nueva'); g.e.style.transform = g.t; g.andando = false; setTimeout(() => g.e.classList.remove('por-puerta'), 700); }));
+      } else if (!f.andando && f.e.style.transform !== f.t) f.e.style.transform = f.t;
       const mira = `rotateY(${Math.round(f.mira)}deg)`;
       if (f.cara.style.transform !== mira) f.cara.style.transform = mira;
       f.e.classList.toggle('oculto', !f.visto);
-      if (llega && f.visto && !QUIETO.matches) { const g = f; g.e.classList.add('llega'); nube(g); setTimeout(() => g.e.classList.remove('llega'), NUBE + 150); }
+      if (llega && puerta < 0 && f.visto && !QUIETO.matches) { const g = f; g.e.classList.add('llega'); nube(g); setTimeout(() => g.e.classList.remove('llega'), NUBE + 150); }
       if (f.e.classList.contains('nueva')) requestAnimationFrame(() => requestAnimationFrame(() => f.e.classList.remove('nueva')));
     }
     // Quien ya no está en el sitio se ha ido (salvo si lo que falla es el servidor: entonces nadie se va, se deja de ver)
-    for (const k of [...figuras.keys()]) if (!vistos.has(k)) quita(k, !fallos && !llegoYo);
+    for (const k of [...figuras.keys()]) {
+      if (vistos.has(k)) continue;
+      const ida = idas.find((x) => x[0] === k), j = ida ? puertaDe(s, ida[1]) : -1;
+      quita(k, !fallos && !llegoYo, j >= 0 ? enPuerta(s, j) : '');
+    }
     llegoYo = false;
   };
 
@@ -214,11 +238,11 @@ window.genteDelCampus = (campus) => {
       if (!r.ok) throw new Error(String(r.status));
       const d = await r.json();
       if (sitioEnviado !== s.id) llegoYo = true;
-      fallos = 0; total = Number(d.n) || 0; otros = Array.isArray(d.o) ? d.o : []; sitioEnviado = s.id;
+      fallos = 0; total = Number(d.n) || 0; otros = Array.isArray(d.o) ? d.o : []; idas = Array.isArray(d.i) ? d.i : []; sitioEnviado = s.id;
       espera = Math.max(1.5, Math.min(60, Number(d.r) || 5));
     } catch {
       // Si el servidor no responde, el campus sigue como si no hubiera nadie y se insiste cada vez más despacio
-      fallos++; total = 0; otros = [];
+      fallos++; total = 0; otros = []; idas = [];
       espera = Math.min(120, 10 * 2 ** (fallos - 1)) * (0.8 + 0.4 * Math.random());
     }
     enCurso = false;

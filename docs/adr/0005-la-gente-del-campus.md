@@ -40,6 +40,13 @@ programa en algún sitio que reciba dónde está cada uno y se lo diga a los dem
   la figura se enciende o se apaga. Dentro del mismo sitio no hay nube: se desliza. No hay nube para quien ya estaba
   cuando llega quien mira, ni cuando lo que falla es el servidor, ni para quien queda a la espalda. Con las
   animaciones reducidas en el sistema, aparece y desaparece sin más.
+- **Quien entra o sale por una puerta** (1.20.3, lo aprobó Juanjo): si alguien que está en la calle entra en un
+  edificio, quien sigue en la calle ve su figura andar hasta la puerta de ese edificio y desvanecerse en ella; si sale
+  a la calle, aparece en esa puerta y echa a andar. Igual en el pasillo de un edificio con las puertas de sus aulas. La
+  nube queda para los saltos (el buscador, la dirección, volver a la plaza, cambiar de calle). Para eso el servidor
+  dice, durante 8 segundos (`PASO`), de qué sitio viene quien acaba de llegar (quinto dato de cada persona en `o`) y a
+  qué sitio ha ido quien acaba de irse (`i`); no guarda nada más de nadie. Las versiones anteriores del campus no leen
+  esos datos y siguen funcionando igual.
 - **Dónde se pone cada figura**: nunca justo donde está su persona, porque todo el mundo empieza en el mismo punto de
   la plaza y de cada calle y quedaría encima de quien mira. En la plaza va a unos pasos (de 560 a 900 píxeles) hacia el
   poste y algo a un lado, para que quien llega vea delante a quien acaba de llegar (1.19.1: con una dirección al azar,
@@ -87,6 +94,9 @@ programa en algún sitio que reciba dónde está cada uno y se lo diga a los dem
   plaza 9,4 MB (antes 6,5), calle 17,3 (11,9), pasillo 19,4 (16,2) y aula 28,6 (24,8 a 26,1), y por eso se descartó;
   con rectángulos cruzados, plaza 6,5, calle 11,9, pasillo 15,2 y aula 24,8, lo mismo que las figuras de cajas o algo
   menos. Tienen el doble de piezas (unas 45 por figura): no se ha medido lo que cuestan al mover la escena en un móvil.
+- **Las puertas** (1.20.3), probadas con dos navegadores (Chromium y Firefox): entrar en un edificio desde la calle y
+  salir a ella, entrar en un aula desde el pasillo y salir a él, y saltar a la plaza desde el pasillo (con nube). Quien
+  recarga la página es otra visita, con otro número: desaparece con nube y vuelve a aparecer con nube.
 - **Probado** con dos navegadores a la vez (Chromium y Firefox): se ven en la plaza, en la calle, en el mismo pasillo
   entrando por calles de distinto nivel y en la misma aula; la figura se mueve cuando la otra persona anda; al pedir
   no ser visto, al cerrar la pestaña o al cambiar de sitio, desaparece en el siguiente aviso. Capturas en Chromium,

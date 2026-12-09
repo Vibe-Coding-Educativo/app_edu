@@ -464,6 +464,9 @@ main:has(#plaza:not([hidden])) #pista { top: calc(var(--cab, 90px) + 64px); bott
 .figura.llega .cara-figura > i { animation: figura-aparece .4s ease-out .18s both; }
 @keyframes figura-aparece { from { opacity: 0; } to { opacity: 1; } }
 .figura.se-va .cara-figura > i { opacity: 0; transition: opacity .3s ease-in; }
+/* Quien entra en un edificio o un aula anda hasta su puerta y se desvanece en ella; quien sale aparece en ella */
+.figura.a-la-puerta { transition: transform 1.7s linear; }
+.figura.por-puerta .cara-figura > i { animation: figura-aparece .35s ease-out both; }
 /* El rótulo de cuánta gente hay: bajo el título, a la izquierda; en la plaza lo dice entero. En un móvil, donde ahí cae
    el primer cartel de la calle, va a la derecha, y en la plaza, abajo, encima del botón de dar la vuelta */
 #gente { position: absolute; left: clamp(10px, 2vw, 28px); top: calc(var(--cab, 70px) + 6px); z-index: 3; display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px 0 10px; border: 2px solid var(--borde); border-radius: 12px; background: var(--papel); color: var(--tinta); font: inherit; font-weight: 600; cursor: pointer; box-shadow: 0 4px 12px #0003; }
