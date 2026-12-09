@@ -37,12 +37,13 @@ para los dos sitios.
   un enlace a la ficha de la guía; se quitó al pasar la guía a ser solo del INTEF. Se despliega al tocarla, sin depender de pasar
   el ratón, para que funcione en el móvil. Si la fila aún no tiene semáforo, sale
   «Pendiente de evaluar», con la explicación de que se evalúa cada noche.
-- **Las rojas no se abren** (Juanjo, 24-11-2026, también las dos que ya había): la
-  tarjeta se ve, pero en lugar de «Visitar recurso» sale «Enlace desactivado», con la
-  explicación de que el enlace volverá cuando su autor lo arregle.
-  No se desactiva si el motivo empieza por «Admitida tras revisión manual»: Juanjo la
-  revisó y dijo que cumple. Lo rojo no entra en las altas nuevas (ADR 0053 del bot), y la
-  ayuda lo dice en los cinco idiomas.
+- **Las rojas se abren como las demás** (Juanjo, 09-12-2026: «he cambiado de opinión, que cada uno actúe en
+  conciencia»). Del 24-11 al 09-12-2026 la tarjeta de una roja salía con «Enlace desactivado» en lugar de «Visitar
+  recurso». Ahora el color, el motivo y la línea «Con alumnado: no debe usarse» bastan para que cada cual decida:
+  desactivar el enlace era decidir por quien lee, y no protegía a nadie en casos como IAGuar, que es para el equipo
+  directivo y no la usa el alumnado. Desde el mismo día el bot también admite altas rojas, con su color (ADR 0053 del
+  bot). El motivo de las que Juanjo revisó a mano sigue empezando por «Admitida tras revisión manual»; ya no cambia
+  nada en la web. La ayuda lo dice en los cinco idiomas.
 - **`avisar_correo {url, asunto, texto}`**: escribe al correo con que se dio de alta un
   recurso en el antiguo formulario, para avisar a su autor si no usa el bot. El bot no ve
   la dirección.

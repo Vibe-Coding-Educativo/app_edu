@@ -390,8 +390,6 @@ main:has(#plaza:not([hidden])) #pista { top: calc(var(--cab, 90px) + 64px); bott
 #ficha details a, #ficha .nota a { color: inherit; }
 #ficha .nota { margin: 10px 0 0; color: var(--tinta-suave); font-size: .86rem; }
 #ficha .privacidad .nota { margin-top: 0; }
-#ficha .abrir.desactivado { background: #9ca3af55; border-color: #9ca3af; color: var(--tinta-suave); cursor: not-allowed; }
-#ficha .abrir.desactivado:hover { background: #9ca3af55; color: var(--tinta-suave); }
 
 /* ───── El buscador ───── */
 #buscador { width: min(600px, calc(100% - 20px)); max-height: min(640px, calc(100% - 90px)); margin-top: 64px; padding: 0; border: 3px solid var(--borde); border-radius: 14px; background: var(--papel); color: var(--tinta); box-shadow: 0 18px 40px #0006; overflow: hidden; }

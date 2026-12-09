@@ -54,7 +54,7 @@ que hay.
   plaza reserva de 8 a 22 MB según hacia dónde se mire (antes, de 10 a 21), la calle de 12 a 21 (antes, de 14 a 24) y la
   vista desde lejos 28 (antes, 32).
 - **El semáforo de privacidad** (ADR 0002) es un punto de color en cada cuadro y un apartado en la ficha, con los
-  mismos textos que en la lista. Una aplicación en rojo no tiene enlace, salvo las admitidas tras revisión manual.
+  mismos textos que en la lista. Una aplicación en rojo se abre como las demás (desde la 1.24.0; antes no tenía enlace, ADR 0002).
 - **Cada sitio tiene su dirección** (`?nivel=primaria#matematicas/numeros/<clave>`), para compartir un edificio, un
   aula o una aplicación. Sin nada detrás, la dirección es la plaza; `?nivel=todos`, la calle de todo el campus. Un
   enlace de antes de la plaza con solo el edificio (`#matematicas`) lleva a ese edificio con todos los niveles.

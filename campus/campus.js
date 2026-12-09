@@ -77,7 +77,6 @@
   };
   const luces = (app) => { const v = String(app.semaforo || '').toUpperCase().split('/').map((x) => x.trim()).filter((x) => SEM[x]); return v.length ? v : ['GRIS']; };
   const nombreLuces = (app) => !app.semaforo ? T('sem_PENDIENTE') : luces(app).map((l, i) => (i ? SEM[l].nombre.toLowerCase() : SEM[l].nombre)).join(T('o'));
-  const desactivada = (app) => luces(app).includes('ROJO') && !String(app.motivo || '').startsWith('Admitida tras revisión manual');
   const clasesLuz = (app) => { const l = luces(app).map((x) => x.toLowerCase()); return l.length > 1 ? `${l[0]} y-${l[1]}` : l[0]; };
   const privacidad = (app) => {
     const l = luces(app), doble = l.length > 1, pendiente = !app.semaforo;
@@ -1391,9 +1390,7 @@
       crea('h2', { id: 'ficha-titulo' }, app.titulo), crea('p', { class: 'autor' }, app.autor), crea('p', {}, app.texto),
       crea('dl', {}, ...dato(T('tipo'), (app.tipos || []).map(Tn).join(', ')), ...dato(T('niveles'), app.niveles.map(Tn).join(', ')), ...dato(T('idiomas'), app.idiomas.join(', ')), ...dato(T('licencia'), app.licencia)),
       privacidad(app),
-      crea('div', { class: 'acciones' }, desactivada(app) ? crea('span', { class: 'abrir desactivado' }, T('desactivado'))
-        : crea('a', { class: 'abrir', href: app.url, target: '_blank', rel: 'noopener' }, T('abrir_app')), cerrar),
-      ...(desactivada(app) ? [crea('p', { class: 'nota' }, T('volvera'))] : []));
+      crea('div', { class: 'acciones' }, crea('a', { class: 'abrir', href: app.url, target: '_blank', rel: 'noopener' }, T('abrir_app')), cerrar));
     ficha.replaceChildren(...(app.img ? [crea('img', { src: `capturas/${app.id}.webp`, alt: '', width: 640, height: 400 })] : []), texto);
     cuadroFicha = cuadro || null; cerrando = false;
     ficha.showModal(); ficha.scrollTop = 0;
