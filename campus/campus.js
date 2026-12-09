@@ -152,6 +152,9 @@
     extintor: `<svg viewBox="0 0 70 150"><g ${TRAZO}><path d="M30 20h10v16H30zM18 14h30l-4 10H24z" fill="#3b4a6b"/><path d="M48 18c12 0 14 10 14 22" fill="none"/><rect x="16" y="34" width="38" height="110" rx="14" fill="#e0453f"/><rect x="22" y="62" width="26" height="32" rx="3" fill="#fffdf4" stroke-width="2"/></g></svg>`,
   };
 
+  // La calle de un nivel empieza a LV de la orilla de la calle de los niveles, y por cada bocacalle se ven los VISTOS
+  // primeros edificios de la suya
+  const LV = 300, VISTOS = 4;
   // ───── Los corredores: la calle del campus (al aire libre) y el pasillo de cada edificio ─────
   // Una puerta por elemento, alternando los lados, con su cartel. Las distancias son píxeles desde quien mira
   const hazCorredor = (seccion, exterior) => {
@@ -161,10 +164,19 @@
     const Z0 = exterior ? 640 : 520, BASE = exterior ? 440 : 300;
     let PASO = BASE;
     const zDe = (i) => Z0 + i * PASO, zBase = (i) => Z0 + i * BASE;
-    const c = { seccion, exterior, PASO, zDe, camara: { z: 0, x: 0, giro: 0 }, items: [], carteles: [], puertas: [], medidas: {}, alEntrar: null, alSalir: null, espaldas: false };
+    const c = { seccion, exterior, PASO, zDe, camara: { z: 0, x: 0, giro: 0, boca: -1 }, items: [], carteles: [], puertas: [], medidas: {}, alEntrar: null, alSalir: null, espaldas: false };
     const FONDO = BASE * 0.95, FRENTE = BASE * 1.4; // lo que mide cada edificio hacia atrás y a lo largo de la calle
     const ATRAS = exterior ? 1300 : 640, ZMIN = -200;
-    let atrasCruce = null; // en la calle de un nivel: la calle de los niveles que queda a la espalda // detrás de donde se empieza: a qué distancia queda la pared de la entrada y hasta dónde se puede retroceder
+    // «inicio»: dónde empieza el suelo; «zMin»: hasta dónde se puede retroceder (en la calle, un poco más allá de donde se
+    // pasa a la escena de detrás)
+    let inicio = -ATRAS, zMin = ZMIN, vistasBoca = [];
+    // Por la bocacalle en la que se entra se ve su calle entera: lo que se verá en ella al cruzar (de las demás, lo justo)
+    const bocaEntera = (b) => {
+      const v = vistasBoca[b];
+      if (!v || v.dataset.entera) return;
+      const w = vistaBoca(c.items[b], b, PASO, c.medidas, true); w.dataset.entera = '1';
+      v.replaceWith(w); vistasBoca[b] = w;
+    };
     let salida = null, trasGiro = 0;
     // Hacia dónde se mira: de espaldas es hacia la entrada. «junto» da el ángulo equivalente más cercano al actual, para no girar de más
     c.deEspaldas = () => Math.cos(c.camara.giro * Math.PI / 180) < 0;
@@ -173,8 +185,8 @@
     c.tope = () => Math.max(0, zDe(c.items.length - 1) - Z0);
 
     // Una caja apoyada en el suelo contra una de las paredes: frente, tapa y los dos costados
-    const caja = (lado, z, w, h, d, clase) => {
-      const { Cw, Ch } = c.medidas;
+    const caja = (lado, z, w, h, d, clase, M = c.medidas) => {
+      const { Cw, Ch } = M;
       const g = crea('div', { class: `mueble ${clase}` });
       g.style.transform = `translate3d(${lado * Cw / 2}px, ${Ch / 2}px, ${-z}px) rotateY(${lado < 0 ? 90 : -90}deg)`;
       const cara = (cl, ancho, alto, t) => { const e = crea('div', { class: cl }); e.style.cssText = `width:${ancho}px;height:${alto}px;transform:${t}`; return e; };
@@ -189,52 +201,81 @@
       return e;
     };
     // Un dibujo plano de pie en el suelo, de cara a quien camina (una planta, un árbol), a «x» del centro
-    const dePie = (x, z, w, h, nombre, cruzado) => {
-      const { Ch } = c.medidas, g = crea('div', { class: 'adorno de-pie' });
+    const dePie = (x, z, w, h, nombre, cruzado, M = c.medidas) => {
+      const { Ch } = M, g = crea('div', { class: 'adorno de-pie' });
       g.style.transform = `translate3d(${x}px, ${Ch / 2}px, ${-z}px)`;
       for (const giro of cruzado ? [0, 90] : [0]) { const e = dibujo('hoja-plana', MUEBLE[nombre]); e.style.cssText = `width:${w}px;height:${h}px;left:${-w / 2}px;top:${-h}px;transform:rotateY(${giro}deg)`; g.append(e); }
       return g;
     };
 
-    c.mide = () => {
+    // Las medidas de la calle o del pasillo en esta pantalla
+    const medidas = () => {
       const V = lienzo.clientWidth, Vh = lienzo.clientHeight;
       const Cw = Math.round(Math.max(250, Math.min(exterior ? 980 : 900, V * (exterior ? 0.7 : 0.64))));
       const Ch = Math.round(Math.min(Vh * 0.64, 560));
       const sw = Math.round(Math.min(270, Cw * 0.56));
       const dh = Math.round(Ch * 0.74), T = Math.round(Cw / 3);
-      c.medidas = { Cw, Ch, sw, dh, dw: Math.round(dh * 0.5) };
-      for (const [k, v] of Object.entries({ Cw, Ch, L: largo, T, sw, dh, dw: c.medidas.dw, fw: FRENTE, fh: Ch * 1.7, fd: FONDO, A: ATRAS, fs: Math.max(12, sw / 11.5) })) seccion.style.setProperty('--' + k, v + 'px');
+      return { Cw, Ch, sw, dh, dw: Math.round(dh * 0.5), T };
+    };
+    c.medidasDe = medidas;
+    const variables = (el, M, L) => {
+      for (const [k, v] of Object.entries({ Cw: M.Cw, Ch: M.Ch, L, T: M.T, sw: M.sw, dh: M.dh, dw: M.dw, fw: FRENTE, fh: M.Ch * 1.7, fd: FONDO, A: ATRAS, fs: Math.max(12, M.sw / 11.5) })) el.style.setProperty('--' + k, v + 'px');
+    };
+    // El suelo de una calle, de «desde» a «hasta», en tramos del ancho de una baldosa (el primero, más corto si hace
+    // falta). «n», los tramos de la calle entera: los del fondo se oscurecen un poco
+    const suelos = (desde, hasta, T, n) => {
+      const out = [];
+      for (let k = Math.floor(desde / T); k * T < hasta; k++) {
+        const z0 = Math.max(desde, k * T), l = (k + 1) * T - z0;
+        for (const clase of ['suelo bordillo', 'suelo']) {
+          const e = crea('div', { class: `plano ${clase}${k % 2 && clase !== 'suelo bordillo' ? ' par' : ''}` });
+          e.style.setProperty('--zc', z0 + l / 2 + 'px'); e.style.setProperty('--osc', (Math.max(0, k) / n * 0.12).toFixed(3));
+          if (l < T) { e.style.height = l + 1 + 'px'; e.style.top = -l / 2 + 'px'; }
+          out.push({ e, cerca: z0 });
+        }
+      }
+      return out;
+    };
+    // Los árboles, las farolas y los bancos de una calle, en la acera de enfrente de cada puerta. Van al borde de la calle y a
+    // su escala, delante de la línea de los edificios y por debajo de los carteles: así nunca quedan detrás de un edificio
+    // (Chrome no ordena bien lo que queda tapado) ni tapan un cartel. Sin repetir un patrón y siempre los mismos en cada
+    // visita; nada en la entrada de una bocacalle
+    const mueblesCalle = (items, zDeF, paso, M) => {
+      const { Cw, Ch } = M, alto = (f) => Math.round(Ch * f), out = [];
+      items.forEach((_, i) => {
+        const lado = i % 2 ? -1 : 1, z = zDeF(i);
+        const r = azar('acera' + i), k = Math.max(0.5, Math.min(1, Cw / 760)), ah = alto(0.6 * k * r(0.78, 1)), aw = ah * 0.6;
+        const libre = (zz) => !items.some((it, j) => it.boca && (j % 2 ? 1 : -1) === lado && Math.abs(zz - zDeF(j)) < Cw / 2 + 70);
+        const za = z + paso * r(-0.12, 0.12), zf = z + paso * r(0.3, 0.42), zb = z - paso * r(0.3, 0.42);
+        if (r() < 0.85 && libre(za)) out.push(dePie(lado * (Cw / 2 - aw * 0.3), za, aw, ah, r() < 0.4 ? 'abeto' : 'arbol', true, M));
+        const q = r();
+        if (q < 0.45 && libre(zf)) out.push(dePie(lado * (Cw / 2 - 22 * k), zf, alto(0.16 * k), alto(0.7 * k), 'farola', false, M));
+        else if (q >= 0.45 && q < 0.85 && libre(zb)) out.push(caja(lado, zb, 150 * k, alto(0.12), 44 * k, 'banco', M));
+      });
+      return out;
+    };
+    c.mide = () => {
+      const M = c.medidas = medidas(), { Cw, Ch, T } = M;
+      variables(seccion, M, largo);
       c.colocaCarteles();
       // El suelo, el techo y las paredes van por tramos del tamaño de una baldosa: el que queda junto a quien mira ya está fuera de la pantalla
       for (const t of tramos) t.e.remove();
       for (const a of adornos) a.remove();
       tramos = []; adornos = [];
       const n = Math.ceil(largo / T);
-      for (let k = -Math.ceil((atrasCruce ? LV : ATRAS) / T); k < n; k++) for (const clase of exterior ? ['suelo bordillo', 'suelo'] : ['suelo', 'techo', 'lado izq', 'lado der']) {
-        const e = crea('div', { class: `plano ${clase}${k % 2 && clase !== 'suelo bordillo' ? ' par' : ''}${clase === 'techo' && k % 3 === 1 ? ' luz' : ''}` });
-        e.style.setProperty('--zc', k * T + T / 2 + 'px'); e.style.setProperty('--osc', (Math.max(0, k) / n * (exterior ? 0.12 : 0.36)).toFixed(3));
+      if (exterior) { tramos = suelos(inicio, largo, T, n); for (const t of tramos) mundo.prepend(t.e); }
+      else for (let k = -Math.ceil(ATRAS / T); k < n; k++) for (const clase of ['suelo', 'techo', 'lado izq', 'lado der']) {
+        const e = crea('div', { class: `plano ${clase}${k % 2 ? ' par' : ''}${clase === 'techo' && k % 3 === 1 ? ' luz' : ''}` });
+        e.style.setProperty('--zc', k * T + T / 2 + 'px'); e.style.setProperty('--osc', (Math.max(0, k) / n * 0.36).toFixed(3));
         mundo.prepend(e); tramos.push({ e, cerca: k * T });
       }
       // El mobiliario: frente a cada puerta, en la pared de enfrente
       const pon = (...es) => { for (const e of es) { mundo.append(e); adornos.push(e); } };
       const alto = (f) => Math.round(Ch * f);
-      c.items.forEach((_, i) => {
+      if (exterior) pon(...mueblesCalle(c.items, zDe, PASO, M));
+      else c.items.forEach((_, i) => {
         const lado = i % 2 ? -1 : 1, z = zDe(i);
-        if (exterior) {
-          // Los árboles, al borde de la calle y a su escala: en una pantalla estrecha la calle lo es también
-          // Los árboles van en la acera, delante de la línea de los edificios y por debajo de los carteles: así nunca quedan detrás
-          // de un edificio (Chrome no ordena bien lo que queda tapado) ni tapan un cartel
-          // Sin repetir un patrón: cada tramo con su árbol (o sin él), un poco más alto o más bajo, y una farola, un banco o nada,
-          // siempre los mismos en cada visita. Nunca más altos que antes, para no tapar los carteles
-          const r = azar('acera' + i), k = Math.max(0.5, Math.min(1, Cw / 760)), ah = alto(0.6 * k * r(0.78, 1)), aw = ah * 0.6;
-          // Nada en la entrada de una bocacalle
-          const libre = (zz) => !c.items.some((it, j) => it.boca && (j % 2 ? 1 : -1) === lado && Math.abs(zz - zDe(j)) < Cw / 2 + 70);
-          const za = z + PASO * r(-0.12, 0.12), zf = z + PASO * r(0.3, 0.42), zb = z - PASO * r(0.3, 0.42);
-          if (r() < 0.85 && libre(za)) pon(dePie(lado * (Cw / 2 - aw * 0.3), za, aw, ah, r() < 0.4 ? 'abeto' : 'arbol', true));
-          const q = r();
-          if (q < 0.45 && libre(zf)) pon(dePie(lado * (Cw / 2 - 22 * k), zf, alto(0.16 * k), alto(0.7 * k), 'farola'));
-          else if (q >= 0.45 && q < 0.85 && libre(zb)) pon(caja(lado, zb, 150 * k, alto(0.12), 44 * k, 'banco'));
-        } else if (i % 3 === 0) {
+        if (i % 3 === 0) {
           pon(caja(lado, z, 230, alto(0.6), 30, 'taquillas'), dePie(lado * (Cw / 2 - 40), z + 170, alto(0.17), alto(0.31), 'planta'));
         } else if (i % 3 === 1) {
           pon(enPared(lado, z, alto(0.42), alto(0.28), alto(0.42), 'tablon'), caja(lado, z, 170, alto(0.13), 46, 'banco'));
@@ -245,15 +286,12 @@
       if (!exterior) pon(dePie(-(Cw / 2 - 44), 250, alto(0.18), alto(0.33), 'planta2'), dePie(Cw / 2 - 44, 330, alto(0.17), alto(0.31), 'planta'));
     };
     // Los carteles miran a quien viene: de cara a la entrada o, si se ha dado la vuelta, de cara al fondo
-    c.colocaCarteles = () => {
-      const { Cw, Ch, sw } = c.medidas;
-      c.carteles.forEach((el, i) => {
-        const lado = i % 2 ? 1 : -1;
-        // El de una bocacalle, sobre un poste en su esquina del fondo: en la de delante quedaba encima de quien llega
-        const z = c.items[i]?.boca ? zDe(i) + Cw / 2 + sw / 2 + 20 : zDe(i);
-        el.style.transform = `translate3d(${lado * (Cw / 2 - sw / 2 - 4)}px, ${-Ch / 2 + Ch * 0.1}px, ${-z}px)${c.espaldas ? ' rotateY(180deg)' : ''}`;
-      });
+    // El de una bocacalle, sobre un poste en su esquina del fondo: en la de delante quedaba encima de quien llega
+    const sitioCartel = (it, i, z, M, espaldas) => {
+      const { Cw, Ch, sw } = M, lado = i % 2 ? 1 : -1, zz = it?.boca ? z + Cw / 2 + sw / 2 + 20 : z;
+      return `translate3d(${lado * (Cw / 2 - sw / 2 - 4)}px, ${-Ch / 2 + Ch * 0.1}px, ${-zz}px)${espaldas ? ' rotateY(180deg)' : ''}`;
     };
+    c.colocaCarteles = () => { c.carteles.forEach((el, i) => { el.style.transform = sitioCartel(c.items[i], i, zDe(i), c.medidas, c.espaldas); }); };
     c.pinta = (modo) => {
       mundo.classList.toggle('anda', modo === 'anda'); mundo.classList.toggle('suelta', modo === 'suelta');
       mundo.style.transform = `translateZ(0px) rotateX(0deg) rotateY(${c.camara.giro}deg) translate3d(${-c.camara.x}px, 0px, ${c.camara.z}px)`;
@@ -270,10 +308,19 @@
         for (const t of tramos) t.e.classList.toggle('oculto', t.cerca - c.camara.z < 12);
         c.puertas.forEach((p, i) => p.classList.toggle('oculto', zDe(i) - c.medidas.dw / 2 - c.camara.z < 12));
       }
+      c.alPintar?.(modo);
     };
     // Llevar la cámara a un sitio. En el modo de reserva se mueve fotograma a fotograma, para ir quitando lo que queda atrás
     c.lleva = (destino, ms = 900) => new Promise((ok) => {
-      if (!seguro) { if ('giro' in destino) destino.giro = junto(destino.giro); Object.assign(c.camara, destino); c.pinta(ms < 400 ? 'anda' : undefined); setTimeout(ok, quieto ? 0 : ms); return; }
+      if (!seguro) {
+        if ('giro' in destino) destino.giro = junto(destino.giro);
+        Object.assign(c.camara, destino);
+        // Lo que dura el paso, el que se pide
+        mundo.style.transitionDuration = ms >= 400 ? ms + 'ms' : '';
+        c.pinta(ms < 400 ? 'anda' : undefined);
+        setTimeout(() => { mundo.style.transitionDuration = ''; ok(); }, quieto ? 0 : ms);
+        return;
+      }
       cancelAnimationFrame(animacion);
       const z0 = c.camara.z, z1 = destino.z ?? c.camara.z, t0 = performance.now();
       c.camara.giro = 0; c.camara.x = 0;
@@ -306,9 +353,20 @@
       const s = Math.sin(c.camara.giro * Math.PI / 180);
       if (Math.abs(s) < 0.8) return -1;
       let mejor = -1, d = PASO * 0.95;
-      c.items.forEach((_, i) => { const k = Math.abs(zDe(i) - c.camara.z); if (i % 2 === (s > 0 ? 1 : 0) && k < d) { d = k; mejor = i; } });
+      c.items.forEach((it, i) => { const k = Math.abs(zDe(i) - c.camara.z); if (!it.boca && i % 2 === (s > 0 ? 1 : 0) && k < d) { d = k; mejor = i; } });
       return mejor;
     };
+    // La bocacalle que se tiene delante, girado hacia ella y en su entrada
+    c.bocaDelante = () => {
+      const s = Math.sin(c.camara.giro * Math.PI / 180);
+      if (Math.abs(s) < 0.7) return -1;
+      // Se entra aunque no se esté justo delante: en el móvil la bocacalle es estrecha y un paso la salta
+      let mejor = -1, d = Math.max(c.medidas.Cw / 2 - 30, PASO / 2 - 20);
+      c.items.forEach((it, i) => { const k = Math.abs(zDe(i) - c.camara.z); if (it.boca && i % 2 === (s > 0 ? 1 : 0) && k < d) { d = k; mejor = i; } });
+      return mejor;
+    };
+    c.limites = () => [zMin, c.tope()];
+    c.bocaEntera = bocaEntera;
     let empuje = 0, empujeDe = -1;
     c.anda = (z, modo = 'anda') => {
       if (ocupado) return;
@@ -320,58 +378,83 @@
         return;
       }
       empuje = 0;
-      // Quien sigue andando de cara a la puerta de la entrada, sale por ella
-      if (z < ZMIN - 30 && modo !== 'suelta' && c.alSalir && c.deEspaldas()) { c.sale(); return; }
-      z = Math.max(seguro ? 0 : ZMIN, Math.min(c.tope(), z));
+      // Quien sigue andando de cara a la puerta de la entrada, sale por ella. En la calle no hay puerta: andando hacia atrás se
+      // pasa a la escena de la que sale (salvo en el modo de reserva)
+      if (z < ZMIN - 30 && modo !== 'suelta' && c.alSalir && c.deEspaldas() && (!exterior || seguro)) { c.sale(); return; }
+      z = Math.max(seguro ? 0 : zMin, Math.min(c.tope(), z));
+      // Fuera de una bocacalle se anda por el medio de la calle
+      if (c.camara.boca < 0 && c.camara.x) c.camara.x = Math.abs(c.camara.x) < 8 ? 0 : c.camara.x * 0.5;
       if (seguro && modo !== 'suelta') c.lleva({ z }, 280); else { cancelAnimationFrame(animacion); c.camara.z = z; c.pinta(modo); }
+      c.alMover?.(modo);
+    };
+    // Avanzar «d» hacia donde se mira (hacia atrás, si es negativo). En la calle de los niveles, de cara a una bocacalle, se
+    // entra por ella andando; dentro de ella se anda a lo largo de ella, y al pasar de su orilla se está en su calle (1.23.0)
+    c.avanza = (d, modo = 'anda') => {
+      if (ocupado || !d) return;
+      const cam = c.camara, s = Math.sin(cam.giro * Math.PI / 180);
+      if (exterior && !seguro) {
+        if (cam.boca >= 0) {
+          const l = cam.boca % 2 ? 1 : -1, dir = Math.abs(s) >= 0.3 ? Math.sign(s) : -l;
+          let x = Math.max(-c.medidas.Cw / 2 - LV, Math.min(c.medidas.Cw / 2 + LV, cam.x + d * dir));
+          if (x * l <= 0) { x = 0; cam.boca = -1; }
+          cam.x = x; cancelAnimationFrame(animacion); c.pinta(modo); c.alMover?.(modo);
+          return;
+        }
+        const b = d > 0 ? c.bocaDelante() : -1;
+        if (b >= 0) {
+          cam.boca = b; cam.z = zDe(b); cam.x = (b % 2 ? 1 : -1) * Math.min(d, 200); bocaEntera(b);
+          cancelAnimationFrame(animacion); c.pinta(modo); c.alMover?.(modo);
+          return;
+        }
+      }
+      c.anda(cam.z + d * (c.deEspaldas() ? -1 : 1), modo);
     };
 
     // Montar el corredor con sus puertas: cada elemento es { nombre, sub, color }
     c.vacia = () => { mundo.replaceChildren(); c.carteles = []; c.puertas = []; };
-    // La calle de los niveles y las de cada nivel se ven unas desde otras tal como son (1.22.1): desde la de los niveles, por
-    // cada bocacalle se ven los primeros edificios de su calle, y desde el principio de la calle de un nivel, a la espalda,
-    // la de los niveles con sus edificios. La calle de un nivel empieza a LV de la orilla de la de los niveles
-    const LV = 300, VISTOS = 4;
-    const xCalc = (k, px = 0) => `calc(var(--Cw) * ${k} + ${px}px)`;
-    const suelo = (w, h, t) => { const e = crea('div', { class: 'plano boca-suelo' }); e.style.cssText = `width:${w};height:${h};transform:${t}`; return e; };
-    // Los primeros edificios de una calle, con sus puertas y sus carteles, en las medidas de esa calle
-    const primeros = (edifs, k) => edifs.slice(0, k).flatMap((e, j) => {
-      const lado = j % 2 ? 'der' : 'izq', l = j % 2 ? 1 : -1;
-      const puerta = crea('div', { class: `puerta-aula ${lado} quieta` }, crea('span', { class: 'hoja' }, crea('i')));
-      puerta.style.setProperty('--color', e.color); puerta.style.setProperty('--zc', zBase(j) + 'px');
-      const cartel = crea('div', { class: 'cartel quieto' }, crea('b', {}, e.nombre), crea('span', {}, e.sub));
-      cartel.style.setProperty('--color', e.color);
-      cartel.style.transform = `translate3d(calc((var(--Cw) / 2 - var(--sw) / 2 - 4px) * ${l}), calc(var(--Ch) * -.4), ${-zBase(j)}px)`;
-      return [...bloque(lado, zBase(j), e.nombre, e.color), puerta, cartel];
-    });
-    // Una bocacalle de la calle de los niveles, en su sitio de esa calle: el suelo de la calle que sale y sus primeros edificios
-    const bocacalle = (j, it, paso, k) => {
-      const s = j % 2 ? 1 : -1, zc = Z0 + j * paso, largo = LV + zBase(k - 1) + 900;
-      const piezas = [suelo(largo + 'px', 'var(--Cw)', `translate3d(${s < 0 ? xCalc(-0.5, -largo) : xCalc(0.5)}, calc(var(--Ch) / 2 + 1px), calc(${-zc}px - var(--Cw) / 2)) rotateX(90deg)`)];
-      const calleSuya = crea('div', { class: 'asomo' }, ...primeros(it.edificios, k));
-      calleSuya.style.transform = `translate3d(${xCalc(s / 2, s * LV)}, 0px, ${-zc}px) rotateY(${-90 * s}deg)`;
-      return [...piezas, calleSuya];
-    };
+    // Cada calle se ve desde las demás tal como es (1.23.0): una calle vista desde otra se dibuja con lo mismo que por dentro
+    // (sus edificios, puertas, carteles, árboles, farolas, bancos y suelo), en su sitio y a su escala
     // Los edificios de la calle de los niveles: entre una bocacalle y la siguiente del mismo lado, uno sin puerta, tan ancho
-    // como cabe
+    // como cabe; antes de las dos primeras, uno que llega hasta el principio de la calle, si cabe
     const entreBocas = (items, paso, Cw) => items.flatMap((it, j) => {
       const lado = j % 2 ? 'der' : 'izq', zc = Z0 + j * paso, kw = (2 * paso - Cw - 60) / FRENTE, color = (k) => PALETA[(j * 3 + k) % PALETA.length];
-      return [{ lado, zc: zc + paso, semilla: 'entre' + it.nombre, color: color(1), kw }, ...(j < 2 ? [{ lado, zc: zc - paso, semilla: 'antes' + it.nombre, color: color(2), kw }] : [])];
+      const es = [{ lado, zc: zc + paso, semilla: 'entre' + it.nombre, color: color(1), kw }];
+      const z0 = 30, z1 = zc - Cw / 2 - 30;
+      if (j < 2 && z1 - z0 > 200) es.push({ lado, zc: (z0 + z1) / 2, semilla: 'antes' + it.nombre, color: color(2), kw: (z1 - z0) / FRENTE });
+      return es;
     });
-    // La calle de los niveles vista desde el principio de la calle de su bocacalle «b»: lo que hay a menos de 2,6 pasos
-    const cruceVisto = ({ bocas, b, paso, Cw, titulo, sub }) => {
-      const s = b % 2 ? 1 : -1, zc = Z0 + b * paso, W = paso * 2.6 + Cw;
-      const g = crea('div', { class: 'asomo' }, suelo('var(--Cw)', 2 * W + 'px', `translate3d(${xCalc(-0.5)}, calc(var(--Ch) / 2 + 1px), ${-(zc + W)}px) rotateX(90deg)`));
-      for (const e of entreBocas(bocas, paso, Cw)) if (Math.abs(e.zc - zc) < paso * 2.6) g.append(...bloque(e.lado, e.zc, e.semilla, e.color, e.kw));
-      bocas.forEach((it, j) => { if (j !== b && Math.abs(Z0 + j * paso - zc) < paso * 2.6) g.append(...bocacalle(j, it, paso, 2)); });
-      // Sus dos extremos: al fondo, su letrero, y al principio, el seto de la plaza (sin la verja ni su letrero, que quedan
-      // lejos y Chrome los pintaba encima de los edificios que los tapan)
-      const fin = crea('div', { class: 'plano fondo' }, crea('div', { class: 'cartel-fondo' }, titulo, crea('small', {}, sub)));
-      fin.style.setProperty('--L', Z0 + (bocas.length - 1) * paso + 700 + 'px');
-      g.append(fin, crea('div', { class: 'plano fondo atras' }));
-      // Lo contrario de cómo se pone la calle de un nivel en la de los niveles
-      g.style.transform = `rotateY(${90 * s}deg) translate3d(${xCalc(-s / 2, -s * LV)}, 0px, ${zc}px)`;
+    // Una calle vista desde fuera, con sus medidas «M»: «d» dice sus elementos, su paso, su título y lo de debajo. Opciones:
+    // «limite», cuántos elementos se dibujan; «inicio», dónde empieza su suelo; «hijos», si se ven las calles de sus
+    // bocacalles; «sin», la bocacalle que no se dibuja (la calle en la que se está)
+    c.vista = (d, M, op = {}) => {
+      const g = crea('div', { class: 'vista-calle' }), n = d.items.length, zV = (i) => Z0 + i * d.paso, largoV = zV(n - 1) + 700;
+      const lim = Math.min(n, op.limite ?? n), hasta = lim < n ? zV(lim - 1) + d.paso * 0.6 : largoV;
+      variables(g, M, largoV);
+      const its = d.items.slice(0, lim), els = suelos(op.inicio ?? 0, hasta, M.T, Math.ceil(largoV / M.T)).map((t) => t.e);
+      if (lim === n) els.push(crea('div', { class: 'plano fondo' }, crea('div', { class: 'cartel-fondo' }, d.titulo, crea('small', {}, d.sub))));
+      its.forEach((it, i) => {
+        const lado = i % 2 ? 'der' : 'izq';
+        if (it.boca) { if (op.hijos !== false && i !== op.sin) els.push(vistaBoca(it, i, d.paso, M)); }
+        else {
+          els.push(...bloque(lado, zV(i), it.nombre, it.color));
+          const puerta = crea('div', { class: `puerta-aula ${lado}` }, crea('span', { class: 'hoja' }, crea('i')));
+          puerta.style.setProperty('--color', it.color); puerta.style.setProperty('--zc', zV(i) + 'px');
+          els.push(puerta);
+        }
+        const cartel = crea('div', { class: 'cartel' + (it.boca ? ' boca' : '') }, crea('b', {}, it.nombre), crea('span', {}, it.sub));
+        cartel.style.setProperty('--color', it.color); cartel.style.transform = sitioCartel(it, i, zV(i), M, false);
+        els.push(cartel);
+      });
+      if (its[0]?.boca) for (const e of entreBocas(d.items, d.paso, M.Cw)) if (e.zc < hasta + d.paso) els.push(...bloque(e.lado, e.zc, e.semilla, e.color, e.kw));
+      els.push(...mueblesCalle(its, zV, d.paso, M));
+      g.append(...els);
       return g;
+    };
+    // La calle de una bocacalle, en su sitio de la calle de los niveles: sus primeros edificios
+    const vistaBoca = (it, j, paso, M, entera) => {
+      const v = c.vista(it.calle, M, { limite: entera ? undefined : VISTOS, inicio: inicioBoca(M.Cw), hijos: false });
+      v.style.transform = deHijo(unionBoca(j, paso, M.Cw));
+      return v;
     };
     // Un edificio de la calle: un bloque con fachada, parte de atrás y dos flancos. Cada cara va suelta y solo se dibuja
     // si mira a la cámara: Chrome no ordena bien las que quedan detrás. Cada edificio, distinto de los demás y siempre
@@ -393,20 +476,15 @@
     };
     c.monta = (items, titulo, sub, opciones = {}) => {
       mundo.replaceChildren(); tramos = []; adornos = [];
-      PASO = c.PASO = opciones.paso || BASE; atrasCruce = opciones.atras || null;
+      PASO = c.PASO = opciones.paso || BASE; inicio = opciones.inicio ?? -ATRAS; zMin = opciones.zMin ?? ZMIN;
       c.items = items; c.carteles = []; c.puertas = []; c.espaldas = false;
       if (exterior) mundo.append(crea('div', { class: 'plano terreno' }));
       largo = zDe(items.length - 1) + (exterior ? 700 : 560);
       mundo.append(crea('div', { class: 'plano fondo' }, crea('div', { class: 'cartel-fondo' }, titulo, crea('small', {}, sub)), crea('div', { class: 'ventana' })));
-      // Detrás de donde se empieza: en la calle, el seto que cierra el campus; en un pasillo, la pared de la entrada con la puerta de salir
-      if (atrasCruce) { salida = null; mundo.append(cruceVisto(atrasCruce)); }
-      else if (exterior) {
-        salida = crea('button', { type: 'button', class: 'puerta-campus verja', tabIndex: -1 }, crea('i'), crea('i'));
-        salida.setAttribute('aria-label', T('volver_plaza'));
-        salida.addEventListener('click', () => c.sale());
-        const [letrero, debajo] = opciones.salida || [T('a_la_plaza'), T('para_cambiar')];
-        mundo.append(crea('div', { class: 'plano fondo atras' }, crea('div', { class: 'cartel-fondo salida' }, letrero, crea('small', {}, debajo)), salida));
-      } else {
+      // Detrás de donde se empieza: en un pasillo, la pared de la entrada con la puerta de salir. En la calle no hay nada que
+      // la cierre (1.23.0): detrás se ve la escena de la que sale, que pone «opciones.detras»
+      if (exterior) salida = null;
+      else {
         salida = crea('button', { type: 'button', class: 'puerta-campus', tabIndex: -1 }, crea('i'), crea('i'));
         salida.setAttribute('aria-label', T('salir_campus'));
         salida.addEventListener('click', () => c.sale());
@@ -414,8 +492,7 @@
       }
       items.forEach((it, i) => {
         const lado = i % 2 ? 'der' : 'izq';
-        if (exterior && it.boca) mundo.append(...bocacalle(i, it, PASO, VISTOS));
-        else if (exterior) mundo.append(...bloque(lado, zDe(i), it.nombre, it.color));
+        if (exterior && !it.boca) mundo.append(...bloque(lado, zDe(i), it.nombre, it.color));
         // La puerta se ve de lado; quien la nombra, también para el teclado y los lectores de pantalla, es el cartel
         const puerta = crea('button', { type: 'button', class: `puerta-aula ${lado}${it.boca ? ' boca' : ''}`, tabIndex: -1 }, crea('span', { class: 'hoja' }, crea('i')));
         puerta.setAttribute('aria-hidden', 'true');
@@ -432,9 +509,17 @@
         // Con el tabulador, se avanza hasta el cartel que tiene el foco
         cartel.addEventListener('focus', () => { if (!ocupado && cartel.matches(':focus-visible')) { c.camara.giro = junto(0); c.anda(zDe(i) - Z0); } });
       });
-      if (exterior && items[0]?.boca) for (const e of entreBocas(items, PASO, opciones.Cw)) mundo.append(...bloque(e.lado, e.zc, e.semilla, e.color, e.kw));
-      Object.assign(c.camara, { z: 0, x: 0, giro: 0 });
-      c.mide(); c.pinta('suelta');
+      const M = medidas();
+      if (exterior && items[0]?.boca) for (const e of entreBocas(items, PASO, M.Cw)) mundo.append(...bloque(e.lado, e.zc, e.semilla, e.color, e.kw));
+      Object.assign(c.camara, { z: 0, x: 0, giro: 0, boca: -1 });
+      c.mide();
+      // Lo que se ve de las otras calles: por cada bocacalle, la suya, y detrás, la escena de la que sale esta
+      if (exterior) {
+        vistasBoca = items.map((it, j) => it.boca ? vistaBoca(it, j, PASO, c.medidas) : null);
+        mundo.append(...vistasBoca.filter(Boolean));
+        if (opciones.detras) mundo.append(opciones.detras(c.medidas));
+      }
+      c.pinta('suelta');
     };
 
     // Entrar: se camina hasta la puerta, se gira hacia ella, se abre y se pasa
@@ -442,12 +527,20 @@
       if (ocupado || seccion.hidden) return;
       ocupado = true; ocultaPista();
       const lado = i % 2 ? 1 : -1;
+      // Por una bocacalle se entra andando, sin cortes: hasta pasar su orilla, y la calle sigue (1.23.0)
+      if (c.items[i]?.boca && !seguro && c.alUnir) {
+        if (c.camara.boca !== i) { if (c.camara.boca >= 0) await c.lleva({ x: 0 }, 450); await c.lleva({ z: zDe(i), x: 0, giro: 90 * lado }, 1000); }
+        c.camara.boca = i; bocaEntera(i);
+        await c.lleva({ x: lado * (c.medidas.Cw / 2 + 80), giro: 90 * lado }, 800);
+        ocupado = false;
+        await c.alUnir();
+        return;
+      }
       if (seguro) { await c.lleva({ z: zDe(i) - Z0 }, 700); c.puertas[i].classList.add('abierta'); await espera(950); }
       else {
         c.puertas[i].classList.add('abierta');
         await c.lleva({ z: zDe(i), x: 0, giro: 90 * lado }, 1000);
-        if (c.items[i]?.boca) await c.lleva({ x: lado * (c.medidas.Cw / 2 + LV) }, 900);
-        else await c.lleva({ x: lado * (c.medidas.Cw / 2 - 30) }, 380);
+        await c.lleva({ x: lado * (c.medidas.Cw / 2 - 30) }, 380);
       }
       seccion.classList.add('fuera');
       await espera(300);
@@ -461,18 +554,33 @@
       const lado = i % 2 ? 1 : -1, pie = Math.max(0, zDe(i) - Z0), animado = andando !== false && !quieto;
       c.puertas[i]?.classList.remove('abierta'); c.mide();
       if (animado) {
-        Object.assign(c.camara, seguro ? { z: pie, x: 0, giro: 0 } : { z: zDe(i), x: 0, giro: -90 * lado }); c.pinta('suelta');
+        Object.assign(c.camara, seguro ? { z: pie, x: 0, giro: 0, boca: -1 } : { z: zDe(i), x: 0, giro: -90 * lado, boca: -1 }); c.pinta('suelta');
         seccion.classList.add('fuera');
         await cuadro();
         seccion.classList.remove('fuera');
       }
-      Object.assign(c.camara, { z: pie, x: 0, giro: 0 }); c.pinta(animado ? undefined : 'suelta');
+      Object.assign(c.camara, { z: pie, x: 0, giro: 0, boca: -1 }); c.pinta(animado ? undefined : 'suelta');
       c.carteles[i]?.focus({ preventScroll: true });
       await espera(animado ? 900 : 0);
     };
     return c;
   };
   const calle = hazCorredor($('#campus'), true), pas = hazCorredor($('#pasillo'), false), plazaSec = $('#plaza');
+  // ───── Las uniones (1.23.0): de la plaza salen la avenida y las dos calles de los niveles, y de cada calle de los niveles, la
+  // de cada nivel. Cada unión dice dónde empieza la calle en la escena de la que sale («ox», «oz»), hacia dónde va
+  // («phi») y a qué escala se ve («k»: la plaza y las calles tienen los ojos a distinta altura). Así cada escena puede
+  // dibujar la de al lado tal como es, y al cruzar la unión se pasa de una a otra sin que se note: quien mira queda en el
+  // mismo sitio y mirando a lo mismo. «umbral»: dónde se cruza, en la calle
+  const deHijo = (J) => `translate3d(${J.ox}px, 0px, ${J.oz}px) rotateY(${J.phi}deg) scale3d(${J.k}, ${J.k}, ${J.k})`;
+  const dePadre = (J) => `scale3d(${1 / J.k}, ${1 / J.k}, ${1 / J.k}) rotateY(${-J.phi}deg) translate3d(${-J.ox}px, 0px, ${-J.oz}px)`;
+  const giraXZ = (x, z, g) => { const r = g * Math.PI / 180, co = Math.cos(r), si = Math.sin(r); return [x * co + z * si, -x * si + z * co]; };
+  // Dónde está quien mira en la calle, sabiendo dónde está en la escena de la que sale, y al revés
+  const alHijo = (J, cam) => { const [X, Z] = giraXZ(cam.x - J.ox, -cam.z - J.oz, -J.phi); return { x: X / J.k, z: -Z / J.k, giro: cam.giro + J.phi }; };
+  const alPadre = (J, cam) => { const [X, Z] = giraXZ(cam.x * J.k, -cam.z * J.k, J.phi); return { x: X + J.ox, z: -(Z + J.oz), giro: cam.giro - J.phi }; };
+  // La calle de la bocacalle «b» de una calle de los niveles: empieza a LV de su orilla, y se pasa a ella un poco después
+  const unionBoca = (b, paso, Cw) => { const s = b % 2 ? 1 : -1; return { ox: s * (Cw / 2 + LV), oz: -(640 + b * paso), phi: -90 * s, k: 1, umbral: -LV + 40 }; };
+  // Su suelo empieza donde acaba el bordillo de la calle de los niveles
+  const inicioBoca = (Cw) => Math.round(-LV + 0.078 * Cw) + 1;
   const corredor = () => (edificio ? pas : calle);
   const muestraEscena = (cual) => { for (const s of [plazaSec, calle.seccion, pas.seccion, aula]) s.hidden = s !== cual; };
 
@@ -516,20 +624,37 @@
   // Lo ancho que es una calle (como en «mide») decide lo separadas que van: cada bocacalle es tan ancha como una calle
   const anchoCalle = () => Math.round(Math.max(250, Math.min(980, lienzo.clientWidth * 0.7)));
   const pasoCruce = (Cw) => Math.max(440, Math.round((Cw + 520) / 2));
-  const bocasDe = (lado) => nivelesDe(lado).map((n) => ({ nombre: T('calle_de', { n: Tn(n) }), sub: apl(cuentaNiveles([n])), n: cuentaNiveles([n]), color: COLOR_NIVEL[n] || '#9ca3af', boca: true,
-    edificios: filtraPara(n).E.map((e) => ({ nombre: e.nombre, sub: apl(e.n), color: e.color })) }));
+  // Lo que lleva cada calle: sus elementos, su paso, su título y lo de debajo
+  const datosNivel = (n) => {
+    const { E: es, TOTAL: t } = filtraPara(n);
+    return { items: es.map((e) => ({ nombre: e.nombre, sub: apl(e.n), n: e.n, color: e.color })), paso: 440, titulo: 'Vibe Coding Educativo', sub: `${n ? Tn(n) + ' · ' : ''}${T('edif_n', { n: es.length })} · ${apl(t)}` };
+  };
+  const bocasDe = (lado) => nivelesDe(lado).map((n) => ({ nombre: T('calle_de', { n: Tn(n) }), sub: apl(cuentaNiveles([n])), n: cuentaNiveles([n]), color: COLOR_NIVEL[n] || '#9ca3af', boca: true, calle: datosNivel(n) }));
+  const datosCruce = (lado) => {
+    const ns = nivelesDe(lado);
+    return { items: bocasDe(lado), paso: pasoCruce(anchoCalle()), titulo: T('calle_niveles'), sub: `${T('calles_n', { n: ns.length })} · ${apl(cuentaNiveles(ns))}` };
+  };
+  // De dónde sale la calle en la que se está: la avenida y las calles de los niveles, de la plaza; la de un nivel, de su
+  // calle de los niveles, por la bocacalle «b»
+  const padreDe = () => {
+    if (cruce) return { tipo: 'plaza', d: cruce, J: unionPlaza(cruce) };
+    if (!nivel) return { tipo: 'plaza', d: 'norte', J: unionPlaza('norte') };
+    const lado = ladoDe(nivel), b = nivelesDe(lado).indexOf(nivel), Cw = anchoCalle();
+    return { tipo: 'cruce', lado, b, J: unionBoca(b, pasoCruce(Cw), Cw) };
+  };
   const montaCalle = () => {
-    const Cw = anchoCalle(), paso = pasoCruce(Cw);
-    if (cruce) {
-      const ns = nivelesDe(cruce);
-      calle.monta(bocasDe(cruce), T('calle_niveles'), `${T('calles_n', { n: ns.length })} · ${apl(cuentaNiveles(ns))}`, { paso, Cw });
-      return;
-    }
-    // La calle de un nivel sale de la de los niveles, que se ve a su espalda
-    const ns = nivel ? nivelesDe(ladoDe(nivel)) : [];
-    const atras = nivel ? { bocas: bocasDe(ladoDe(nivel)), b: ns.indexOf(nivel), paso, Cw, titulo: T('calle_niveles'), sub: `${T('calles_n', { n: ns.length })} · ${apl(cuentaNiveles(ns))}` } : null;
-    calle.monta(E.map((e) => ({ nombre: e.nombre, sub: apl(e.n), n: e.n, color: e.color })), 'Vibe Coding Educativo', `${nivel ? Tn(nivel) + ' · ' : ''}${T('edif_n', { n: E.length })} · ${apl(TOTAL)}`,
-      atras ? { atras } : {});
+    const p = padreDe(), d = cruce ? datosCruce(cruce) : datosNivel(nivel);
+    let recorta = null;
+    calle.alPintar = null;
+    calle.monta(d.items, d.titulo, d.sub, {
+      paso: d.paso, inicio: p.tipo === 'cruce' ? inicioBoca(anchoCalle()) : 0, zMin: p.J.umbral - 60,
+      // Detrás, la escena de la que sale: la plaza o la calle de los niveles
+      detras: (M) => {
+        if (p.tipo === 'cruce') { const v = calle.vista(datosCruce(p.lado), M, { sin: p.b }); v.style.transform = dePadre(p.J); return v; }
+        const v = plazaVista(p.d); v.el.style.transform = dePadre(p.J); recorta = v.recorta; return v.el;
+      },
+    });
+    if (recorta) { calle.alPintar = (modo) => recorta(alPadre(p.J, calle.camara), modo); calle.alPintar('suelta'); }
   };
   // La plaza es una escena en perspectiva como la calle: el poste en medio, un seto alrededor y, por las tres salidas
   // (delante y a los lados), las calles con sus edificios. Quien mira empieza en la entrada, de cara al poste, y puede
@@ -552,14 +677,20 @@
   const plano = (clase, w, h, t, extra = {}) => { const e = crea('div', { class: 'plano ' + clase, ...extra }); e.style.cssText = `width:${w}px;height:${h}px;transform-origin:0 0;transform:${t}`; return e; };
   const montaPlaza = () => {
     const V = plazaSec.clientWidth || innerWidth, Vh = plazaSec.clientHeight || innerHeight;
-    const G = PL.G = Math.round(Vh * 0.44), { D, P, S } = PL, C = -D; // C: el centro de la plaza, donde está el poste
+    const G = PL.G = Math.round(Vh * 0.44);
+    // Las calles que salen de la plaza se ven tal como son (1.23.0): a su escala, con los ojos a la misma altura. Sus caminos
+    // son tan anchos como ellas, con su bordillo («Wc», la mitad del camino; «Ac», con el bordillo), y la plaza crece si
+    // hace falta para que quede seto entre uno y otro
+    const M = calle.medidasDe(), k = PL.k = G / (M.Ch / 2), Wc = PL.Wc = Math.round(M.Cw * k / 2), Ac = PL.Ac = Math.round(M.Cw * 1.156 * k / 2);
+    PL.P = Math.max(1100, Ac + 420);
+    const { D, P, S } = PL, C = -D; // C: el centro de la plaza, donde está el poste
     const cab = $('header').getBoundingClientRect().bottom;
     plazaSec.style.setProperty('--G', G + 'px');
     plazaSec.style.setProperty('--pw', Math.round(Math.min(600, V * 0.94)) + 'px');
     plazaSec.style.setProperty('--ph', Math.round(Vh - cab - Vh * 0.06 - 14) + 'px');
     const suelo = (clase, x0, z0, w, d, y = G) => plano(clase, w, d, `translate3d(${x0}px, ${y}px, ${z0}px) rotateX(90deg)`);
     const piezas = []; sitiosP = [];
-    const en = (e, x, z) => { sitiosP.push({ e, x, z }); return e; };
+    const en = (e, x, z) => { e.dataset.p = sitiosP.length; sitiosP.push({ e, x, z }); return e; };
     // El terreno, la plaza (con su bordillo) y las cuatro salidas: la avenida, las dos calles de los lados y la entrada
     const terreno = crea('div', { class: 'plano terreno-plaza' }); terreno.style.transform = `translate3d(0, ${G + 3}px, ${C}px) rotateX(90deg) scale(44)`;
     const A = 260, L = 3200;
@@ -571,13 +702,17 @@
     piezas.push(terreno);
     for (const [x0, z0, w, d] of [[-P - 24, C - P - 24, 2 * P + 48, 24], [-P - 24, C + P, 2 * P + 48, 24], [-P - 24, C - P, 24, 2 * P], [P, C - P, 24, 2 * P]]) baldosas('pl-bordillo', x0, z0, w, d);
     baldosas('pl-suelo', -P, C - P, 2 * P, 2 * P);
-    baldosas('pl-camino', -A, C - P - L, 2 * A, L); baldosas('pl-camino', -P - L, C - A, L, 2 * A); baldosas('pl-camino', P, C - A, L, 2 * A); baldosas('pl-camino', -A, C + P, 2 * A, L);
+    baldosas('pl-camino', -A, C + P, 2 * A, L); // el de la entrada
+    // Los de las calles, hasta donde empieza cada una: el camino y, a sus lados, el bordillo
+    const Sl = SALE_P - 24;
+    baldosas('pl-camino', -Wc, C - P - SALE_P, 2 * Wc, Sl); for (const x0 of [-Ac, Wc]) baldosas('pl-bordillo', x0, C - P - SALE_P, Ac - Wc, Sl);
+    for (const x0 of [-P - SALE_P, P + 24]) { baldosas('pl-camino', x0, C - Wc, Sl, 2 * Wc); for (const z0 of [C - Ac, C + Wc]) baldosas('pl-bordillo', x0, z0, Sl, Ac - Wc); }
     // El seto alrededor, con un hueco en cada salida
     const h = Math.round(G * 0.22);
     const seto = (x0, z0, largo, giro) => en(plano('pl-seto', largo, h, `translate3d(${x0}px, ${G - h}px, ${z0}px) rotateY(${giro}deg)`), giro ? x0 : x0 + largo / 2, giro ? z0 - largo / 2 : z0);
     for (const lado of [-1, 1]) {
-      piezas.push(seto(lado < 0 ? -P : A, C - P, P - A, 0), seto(lado < 0 ? -P : A, C + P, P - A, 0)); // delante y detrás
-      piezas.push(seto(lado * P, C + P, P - A, 90), seto(lado * P, C - A, P - A, 90)); // los lados
+      piezas.push(seto(lado < 0 ? -P : Ac, C - P, P - Ac, 0), seto(lado < 0 ? -P : A, C + P, P - A, 0)); // delante y detrás
+      piezas.push(seto(lado * P, C + P, P - Ac, 90), seto(lado * P, C - Ac, P - Ac, 90)); // los lados
     }
     // Los edificios: alrededor de la plaza, detrás del seto, y a lo largo de las tres calles. Cada uno con su ancho, su fondo,
     // su altura, sus ventanas y su cornisa. Solo tienen las caras que se pueden ver: la de delante, con ventanas y puerta,
@@ -618,14 +753,18 @@
         t += ancho + r(30, 130);
       }
     };
-    const b = 90, E1 = P + b + 480; // dónde empieza la línea de fachadas tras el seto y dónde acaban las de la plaza
-    fila('x', -P - 420, -A - 50, C - P - b, -1); fila('x', A + 50, P + 420, C - P - b, -1); // delante
+    // Los de alrededor de la plaza no llegan más allá de 610 del seto: las calles empiezan a SALE_P
+    const b = 90;
+    fila('x', -P - 420, -Ac - 50, C - P - b, -1); fila('x', Ac + 50, P + 420, C - P - b, -1); // delante
     fila('x', -P - 420, -A - 50, C + P + b, 1, 1.7, 3.2, true); fila('x', A + 50, P + 420, C + P + b, 1, 1.7, 3.2, true); // detrás
-    fila('z', C - P - 40, C - A - 50, -P - b, -1); fila('z', C + A + 50, C + P + 40, -P - b, -1); // izquierda
-    fila('z', C - P - 40, C - A - 50, P + b, 1); fila('z', C + A + 50, C + P + 40, P + b, 1); // derecha
-    fila('z', C - P - 2300, C - E1, -A - 50, -1, 1.5, 2.8); fila('z', C - P - 2300, C - E1, A + 50, 1, 1.5, 2.8); // la avenida
-    fila('x', -P - 2100, -E1, C - A - 50, -1, 1.5, 2.8); fila('x', -P - 2100, -E1, C + A + 50, 1, 1.5, 2.8); // la calle de la izquierda
-    fila('x', E1, P + 2100, C - A - 50, -1, 1.5, 2.8); fila('x', E1, P + 2100, C + A + 50, 1, 1.5, 2.8); // la de la derecha
+    fila('z', C - P - 40, C - Ac - 50, -P - b, -1); fila('z', C + Ac + 50, C + P + 40, -P - b, -1); // izquierda
+    fila('z', C - P - 40, C - Ac - 50, P + b, 1); fila('z', C + Ac + 50, C + P + 40, P + b, 1); // derecha
+    // Las tres calles, tal como son: la avenida, al frente, y las de los niveles, a los lados (1.23.0)
+    for (const d of ['norte', 'oeste', 'este']) {
+      const J = unionPlaza(d), v = calle.vista(d === 'norte' ? datosNivel('') : datosCruce(d), M);
+      v.dataset.hijo = d; v.style.transform = deHijo(J);
+      piezas.push(en(v, J.ox, J.oz));
+    }
     // Árboles, farolas, bancos y macetas, de pie en el suelo, repartidos sin simetría
     const dePie = (nombre, x, z, alto, giro = 0, cruzado = false) => {
       const [vw, vh] = MUEBLE[nombre].match(/viewBox="0 0 (\d+) (\d+)"/).slice(1).map(Number), w = alto * vw / vh;
@@ -640,7 +779,7 @@
       let t = r(40, 160);
       while (t < 2 * P - 220) {
         const x = x0 + dx * t, z = z0 + dz * t;
-        const enSalida = Math.abs(x) < A + 90 || Math.abs(z - C) < A + 90;
+        const enSalida = Math.abs(x) < (z < C ? Ac : A) + 90 || Math.abs(z - C) < Ac + 90;
         if (!enSalida) borde.push([x, z, giro]);
         t += r(230, 420);
       }
@@ -738,29 +877,33 @@
     pintaP('suelta');
   };
   // Quien mira: la escena se mueve y gira al revés. No se sale de la plaza ni se atraviesa el poste
-  const acotaP = () => {
+  const acotaP = (cam = pcam) => {
     const { D, P } = PL, m = 140;
-    let wz = -pcam.z;
+    let wz = -cam.z;
     // Por el camino de la entrada se puede andar desde el hueco del seto hasta un poco más atrás de donde se llega
     // El hueco del seto es tan ancho como el camino: quien lo cruza por un lado se queda dentro del camino
     const hueco = 260, camino = hueco - 30, fondo = -ENTRADA_P.z + 60; // 260: la mitad del ancho del camino («A» en montaPlaza)
-    // Por los otros tres caminos se anda hasta llegar a su calle (1.22.0): la avenida, al frente, y las de los niveles, a los lados
-    const hasta = P + SALE_P + 100;
-    if (wz > -D + P - m && Math.abs(pcam.x) <= hueco) { pcam.x = Math.max(-camino, Math.min(camino, pcam.x)); wz = Math.min(fondo, wz); }
-    else if (wz < -D - P + m && Math.abs(pcam.x) <= hueco) { pcam.x = Math.max(-camino, Math.min(camino, pcam.x)); wz = Math.max(-D - hasta, wz); }
-    else if (Math.abs(pcam.x) > P - m && Math.abs(wz + D) <= hueco) { wz = Math.max(-D - camino, Math.min(-D + camino, wz)); pcam.x = Math.max(-hasta, Math.min(hasta, pcam.x)); }
-    else { pcam.x = Math.max(-P + m, Math.min(P - m, pcam.x)); wz = Math.max(-D - P + m, Math.min(-D + P - m, wz)); }
-    const dx = pcam.x, dz = wz + D, d = Math.hypot(dx, dz), R = 240;
-    if (d < R) { const k = d ? R / d : 1; pcam.x = d ? dx * k : 0; wz = -D + (d ? dz * k : R); }
-    pcam.z = -wz;
+    // Por los otros tres caminos se anda hasta su calle (1.22.0), y un poco más: al pasar de su principio se está en ella
+    const hc = PL.Ac, cc = PL.Wc - 30, hasta = P + SALE_P + 100;
+    if (wz > -D + P - m && Math.abs(cam.x) <= hueco) { cam.x = Math.max(-camino, Math.min(camino, cam.x)); wz = Math.min(fondo, wz); }
+    else if (wz < -D - P + m && Math.abs(cam.x) <= hc) { cam.x = Math.max(-cc, Math.min(cc, cam.x)); wz = Math.max(-D - hasta, wz); }
+    else if (Math.abs(cam.x) > P - m && Math.abs(wz + D) <= hc) { wz = Math.max(-D - cc, Math.min(-D + cc, wz)); cam.x = Math.max(-hasta, Math.min(hasta, cam.x)); }
+    else {
+      // Quien choca con el seto cerca de un camino se desliza hacia él, como al rozar una esquina: en el móvil los caminos son estrechos
+      const sx = Math.abs(cam.x) - (P - m), sz = -D - P + m - wz, cerca = hc + 320;
+      cam.x = Math.max(-P + m, Math.min(P - m, cam.x)); wz = Math.max(-D - P + m, Math.min(-D + P - m, wz));
+      if (sx > 0 && Math.abs(wz + D) < cerca) wz += Math.sign(-D - wz) * Math.min(Math.abs(wz + D), sx);
+      if (sz > 0 && Math.abs(cam.x) < cerca) cam.x -= Math.sign(cam.x) * Math.min(Math.abs(cam.x), sz);
+    }
+    const dx = cam.x, dz = wz + D, d = Math.hypot(dx, dz), R = 240;
+    if (d < R) { const k = d ? R / d : 1; cam.x = d ? dx * k : 0; wz = -D + (d ? dz * k : R); }
+    cam.z = -wz;
   };
-  // Quien sale de la plaza por un camino llega a su calle: pasado el seto, a SALE_P
-  const SALE_P = 380;
-  const salePorCamino = () => {
-    if (ocupado || !plaza) return;
-    const { D, P } = PL, wz = -pcam.z;
-    const d = wz < -D - P - SALE_P ? 'norte' : pcam.x < -P - SALE_P ? 'oeste' : pcam.x > P + SALE_P ? 'este' : '';
-    if (d) vaAndando(d);
+  // Dónde empieza cada calle que sale de la plaza: a SALE_P de su seto, pasados los edificios que la rodean
+  const SALE_P = 650;
+  const unionPlaza = (d) => {
+    const { D, P, k } = PL, C = -D;
+    return d === 'norte' ? { ox: 0, oz: C - P - SALE_P, phi: 0, k, umbral: 0 } : { ox: (d === 'oeste' ? -1 : 1) * (P + SALE_P), oz: C, phi: d === 'oeste' ? 90 : -90, k, umbral: 0 };
   };
   // Dónde se aparece en la plaza al volver de una calle: en la boca de su camino, de cara al poste
   const bocaP = (d) => {
@@ -768,20 +911,46 @@
     return d === 'norte' ? { x: 0, z: D + P - 220, giro: 180 } : { x: (d === 'oeste' ? -1 : 1) * (P - 220), z: D, giro: d === 'oeste' ? 90 : -90 };
   };
   // Qué se ve desde un sitio: lo que no queda detrás de quien mira, y del poste, la cara que tiene delante
-  const vistoDesde = (cam) => {
+  const vistoDesde = (cam, sitios = sitiosP) => {
     const g = cam.giro * Math.PI / 180, fx = Math.sin(g), fz = -Math.cos(g), cx = cam.x, cz = -cam.z;
     const ve = (x, z) => (x - cx) * fx + (z - cz) * fz > -60;
-    return { piezas: sitiosP.map((p) => ve(p.x, p.z)), delante: cz > -PL.D, poste: ve(0, -PL.D), fuera: cz > PL.Za, arco: ve(0, PL.Za), entrada: (cx - PL.Bx) * PL.Nx + (cz - PL.Zs) * PL.Nz > 0 && ve(PL.Bx, PL.Zs), dorso: (cx - PL.Bx) * PL.Nx + (cz - PL.Zs) * PL.Nz <= 0 && ve(PL.Bx, PL.Zs) };
+    return { piezas: sitios.map((p) => ve(p.x, p.z)), delante: cz > -PL.D, poste: ve(0, -PL.D), fuera: cz > PL.Za, arco: ve(0, PL.Za), entrada: (cx - PL.Bx) * PL.Nx + (cz - PL.Zs) * PL.Nz > 0 && ve(PL.Bx, PL.Zs), dorso: (cx - PL.Bx) * PL.Nx + (cz - PL.Zs) * PL.Nz <= 0 && ve(PL.Bx, PL.Zs) };
   };
   let vistoAntes = null;
-  const aplicaVisto = (v, w = v) => {
-    sitiosP.forEach((p, i) => p.e.classList.toggle('oculto', !v.piezas[i] && !w.piezas[i]));
+  const refsP = () => ({ sitios: sitiosP, postes: carasPoste, arcos: arcoPartes, tablon: posteEntrada, dorso: dorsoTablon });
+  const aplicaVisto = (v, w = v, r = refsP()) => {
+    r.sitios.forEach((p, i) => p.e.classList.toggle('oculto', !v.piezas[i] && !w.piezas[i]));
     const poste = v.poste || w.poste;
-    carasPoste[0]?.classList.toggle('oculto', !poste || (!v.delante && !w.delante)); carasPoste[1]?.classList.toggle('oculto', !poste || (v.delante && w.delante));
+    r.postes[0]?.classList.toggle('oculto', !poste || (!v.delante && !w.delante)); r.postes[1]?.classList.toggle('oculto', !poste || (v.delante && w.delante));
     // El arco: por fuera se ve su cara de la bienvenida; por dentro, la del nombre. El poste de la entrada, solo desde fuera y de frente
     const arco = v.arco || w.arco;
-    arcoPartes[0]?.classList.toggle('oculto', !arco || (v.fuera && w.fuera)); arcoPartes[1]?.classList.toggle('oculto', !arco || (!v.fuera && !w.fuera));
-    posteEntrada?.classList.toggle('oculto', !v.entrada && !w.entrada); dorsoTablon?.classList.toggle('oculto', !v.dorso && !w.dorso);
+    r.arcos[0]?.classList.toggle('oculto', !arco || (v.fuera && w.fuera)); r.arcos[1]?.classList.toggle('oculto', !arco || (!v.fuera && !w.fuera));
+    r.tablon?.classList.toggle('oculto', !v.entrada && !w.entrada); r.dorso?.classList.toggle('oculto', !v.dorso && !w.dorso);
+  };
+  // La plaza vista desde una calle que sale de ella: una copia de la suya, sin la calle «excluye» (en la que se está), y que
+  // se recorta igual, según dónde estaría quien mira en la plaza
+  const plazaVista = (excluye) => {
+    const g = crea('div', { class: 'vista-plaza' }), sitios = [];
+    g.inert = true;
+    for (const v of ['--G', '--pw', '--ph']) g.style.setProperty(v, plazaSec.style.getPropertyValue(v));
+    for (const e of mundoP.children) {
+      if (e.dataset.hijo === excluye || !(e.dataset.p !== undefined || e.matches('.ancla-poste, .pl-arco'))) continue;
+      const k = e.cloneNode(true);
+      for (const o of [k, ...k.querySelectorAll('.oculto')]) o.classList.remove('oculto');
+      g.append(k);
+      if (k.dataset.p !== undefined) { const p = sitiosP[k.dataset.p]; sitios.push({ e: k, x: p.x, z: p.z }); }
+    }
+    const r = { sitios, postes: [g.querySelector('.poste:not(.espalda)'), g.querySelector('.poste.espalda')], arcos: [g.querySelector('.pl-arco.dentro'), g.querySelector('.pl-arco:not(.dentro)')],
+      tablon: g.querySelector('.tablon'), dorso: g.querySelector('.tablon-dorso') };
+    let antes = null, reloj = 0;
+    const recorta = (cam, modo) => {
+      const v = vistoDesde(cam, sitios);
+      clearTimeout(reloj);
+      if (modo === 'suelta' || quieto || !antes) aplicaVisto(v, v, r);
+      else { aplicaVisto(antes, v, r); reloj = setTimeout(() => aplicaVisto(v, v, r), modo === 'anda' ? 320 : 1000); }
+      antes = v;
+    };
+    return { el: g, recorta };
   };
   const pintaP = (modo) => {
     mundoP.classList.toggle('anda', modo === 'anda'); mundoP.classList.toggle('suelta', modo === 'suelta');
@@ -835,7 +1004,7 @@
   });
   const andaP = (paso, modo = 'anda') => {
     const g = pcam.giro * Math.PI / 180;
-    pcam.x += paso * Math.sin(g); pcam.z += paso * Math.cos(g); acotaP(); pintaP(modo); alCruzar(); salePorCamino();
+    pcam.x += paso * Math.sin(g); pcam.z += paso * Math.cos(g); acotaP(); pintaP(modo); alCruzar(); programaUnion(modo);
   };
   const llevaP = (destino, ms) => { if ('giro' in destino) destino.giro = juntoP(destino.giro); Object.assign(pcam, destino); pintaP(); antesFuera = fueraP(); return espera(ms); };
   let plaza = true; // en la plaza de la entrada, antes de elegir calle
@@ -864,16 +1033,54 @@
       ok();
     }));
   });
-  // Salir de la plaza andando por uno de sus caminos: el de delante lleva a la avenida; los de los lados, a las calles de los niveles
-  const vaAndando = async (d) => {
-    ocupado = true; ocultaPista();
-    if (!quieto) { plazaSec.classList.add('fuera'); await espera(380); }
-    ocupado = false;
-    if (d === 'norte') await entraCalle(''); else await entraCruce(d);
-    plazaSec.classList.remove('fuera');
-    if (!quieto) { calle.seccion.classList.add('fuera'); await cuadro(); calle.seccion.classList.remove('fuera'); }
-    diPista('campus', T(tactil ? 'pista_calle_t' : 'pista_calle_r'));
+  // ───── Andar de una escena a otra (1.23.0): al cruzar una unión se pasa a la escena de al lado, con quien mira en el mismo
+  // sitio y mirando a lo mismo. La escena nueva se monta en el acto, sin fundido: ya se estaba viendo
+  const vaA = (lugar, cam) => {
+    edificio = null; dentro = null;
+    if (lugar.plaza) {
+      plaza = true; cruce = ''; nivel = ''; filtra();
+      calle.alPintar = null; calle.vacia();
+      Object.assign(pcam, { x: cam.x, z: cam.z, giro: cam.giro }); acotaP();
+      muestraEscena(plazaSec); antesFuera = fueraP(); pintaP('suelta');
+    } else {
+      plaza = false; cruce = lugar.cruce || ''; nivel = lugar.nivel || ''; filtra();
+      muestraEscena(calle.seccion); montaCalle();
+      Object.assign(calle.camara, { x: cam.x, z: cam.z, giro: cam.giro, boca: cam.boca ?? -1 });
+      if (cam.boca >= 0) calle.bocaEntera(cam.boca);
+      calle.pinta('suelta');
+    }
+    ponTitulo(); guiaCorredor(); ponDireccion(undefined, true);
   };
+  // Si quien anda ha cruzado una unión, a la escena de al lado
+  const compruebaUnion = () => {
+    if (ocupado || edificio || seguro || document.querySelector('dialog[open]')) return false;
+    if (plaza) {
+      for (const d of ['norte', 'oeste', 'este']) {
+        const J = unionPlaza(d), h = alHijo(J, pcam);
+        if (h.z > J.umbral + 20 && Math.abs(h.x) < anchoCalle() / 2) { vaA(d === 'norte' ? { nivel: '' } : { cruce: d }, h); return true; }
+      }
+      return false;
+    }
+    const cam = calle.camara;
+    if (cruce && cam.boca >= 0) {
+      const J = unionBoca(cam.boca, calle.PASO, calle.medidas.Cw), h = alHijo(J, cam);
+      if (h.z > J.umbral + 20) { vaA({ nivel: nivelesDe(cruce)[cam.boca] }, h); return true; }
+      return false;
+    }
+    const p = padreDe();
+    if (cam.z < p.J.umbral - 20) {
+      const q = alPadre(p.J, cam);
+      if (p.tipo === 'plaza') vaA({ plaza: true }, q); else vaA({ cruce: p.lado }, { ...q, boca: p.b });
+      return true;
+    }
+    return false;
+  };
+  // Se mira al acabar el paso, para no cortar su movimiento
+  let relojUnion = 0;
+  const programaUnion = (modo) => { clearTimeout(relojUnion); relojUnion = setTimeout(compruebaUnion, modo === 'suelta' ? 0 : 320); };
+  calle.alMover = programaUnion;
+  // Por una bocacalle: al llegar a su calle, se sigue andando hasta donde empieza
+  calle.alUnir = async () => { if (compruebaUnion()) { ocupado = true; await calle.lleva({ z: 0, x: 0 }, 900); ocupado = false; } };
   // De la calle de un nivel se vuelve a la de los niveles, delante de su bocacalle
   const vuelveCruce = async (n) => {
     const lado = ladoDe(n), i = nivelesDe(lado).indexOf(n);
@@ -884,20 +1091,23 @@
     calle.seccion.classList.remove('fuera');
     ocupado = true; await calle.reaparece(Math.max(0, i), true); ocupado = false;
   };
-  // Desde el poste se camina hacia el lado al que apunta el cartel y se aparece al principio de su calle
+  // Desde el poste se camina hacia el lado al que apunta el cartel, por su camino, hasta su calle; para la de un nivel, se
+  // sigue por la calle de los niveles hasta su bocacalle
   const vaCalle = async (n, lado) => {
     if (ocupado) return;
-    ocupado = true; ocultaPista();
-    if (!quieto) {
-      // Al lado del poste, de cara a su calle, y luego hacia ella hasta salir de la plaza
-      const g = { izq: -90, der: 90, recto: 0 }[lado], s = lado === 'izq' ? -1 : 1;
-      await llevaP(lado === 'recto' ? { x: 420, z: PL.D, giro: g } : { x: s * 420, z: PL.D, giro: g }, 950);
-      plazaSec.classList.add('fuera');
-      await llevaP(lado === 'recto' ? { z: PL.D + 900 } : { x: s * 1300 }, 450);
-    }
-    await entraCalle(n);
-    plazaSec.classList.remove('fuera');
-    if (!quieto) { calle.seccion.classList.add('fuera'); await cuadro(); calle.seccion.classList.remove('fuera'); }
+    ocultaPista();
+    const d = lado === 'recto' ? 'norte' : lado === 'izq' ? 'oeste' : 'este', s = d === 'oeste' ? -1 : 1;
+    if (quieto) { if (n) await entraCalle(n); else if (d === 'norte') await entraCalle(''); else await entraCruce(d); return; }
+    ocupado = true;
+    // Al lado del poste, de cara a su calle, y luego por su camino hasta ella
+    const g = { norte: 0, oeste: -90, este: 90 }[d], { D, P } = PL;
+    await llevaP(d === 'norte' ? { x: 420, z: D, giro: g } : { x: s * 420, z: D, giro: g }, 950);
+    mundoP.style.transitionDuration = '1.6s';
+    await llevaP(d === 'norte' ? { x: 0, z: D + P + SALE_P + 60 } : { x: s * (P + SALE_P + 60), z: D }, 1600);
+    mundoP.style.transitionDuration = '';
+    ocupado = false;
+    compruebaUnion();
+    if (n && cruce) await calle.entra(nivelesDe(cruce).indexOf(n));
     diPista('campus', T(tactil ? 'pista_calle_t' : 'pista_calle_r'));
   };
   // Volver a la plaza, desde la calle o desde la dirección
@@ -924,7 +1134,7 @@
     if (plaza) { botonVuelta.hidden = false; botonVuelta.querySelector('span').textContent = deEspaldasP() ? T(fueraP() ? 'mira_arco' : 'mira_poste') : T('vuelta'); return; }
     const c = corredor();
     botonVuelta.hidden = !!dentro || seguro;
-    botonVuelta.querySelector('span').textContent = T(c.espaldas ? 'mira_fondo' : edificio || nivel ? 'mira_salida' : 'mira_plaza');
+    botonVuelta.querySelector('span').textContent = T(c.espaldas ? 'mira_fondo' : edificio ? 'mira_salida' : nivel ? 'mira_atras' : 'mira_plaza');
   };
   botonVuelta.addEventListener('click', () => {
     if (!plaza) { corredor().daLaVuelta(); return; }
@@ -1228,26 +1438,24 @@
     raiz.setProperty('--my', ((e.clientX / innerWidth - 0.5) * 7).toFixed(2) + 'deg');
     raiz.setProperty('--mx', ((0.5 - e.clientY / innerHeight) * 4).toFixed(2) + 'deg');
   });
-  // Arrastrar: en un corredor se avanza (hacia abajo, como tirando del suelo) y se mira a los lados; en el aula se gira o, de cerca, se mueve la vista
+  // Arrastrar en el aula: se gira o, de cerca, se mueve la vista; con dos dedos, se acerca o se aleja
   let arrastre = null, tragar = false, pellizco = null;
   const dedos = new Map(); // los dedos que hay sobre el aula: con dos, se acerca o se aleja
   const centroA = () => { const r = aula.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
   const separa = () => { const [a, b] = [...dedos.values()]; return { d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2 }; };
-  const empieza = (escena, c) => (e) => {
+  const empieza = (e) => {
     if (e.button || ocupado) return;
-    if (!c) {
-      if (e.isPrimary) dedos.clear();
-      dedos.set(e.pointerId, [e.clientX, e.clientY]);
-      if (dedos.size === 2) {
-        if (arrastre?.mov && cerca.s <= 1.02) pintaA(cara * alfa);
-        arrastre = null; tragar = true; pellizco = { d: separa().d, s: cerca.s }; ocultaPista(); return;
-      }
-      if (dedos.size > 2) return;
+    if (e.isPrimary) dedos.clear();
+    dedos.set(e.pointerId, [e.clientX, e.clientY]);
+    if (dedos.size === 2) {
+      if (arrastre?.mov && cerca.s <= 1.02) pintaA(cara * alfa);
+      arrastre = null; tragar = true; pellizco = { d: separa().d, s: cerca.s }; ocultaPista(); return;
     }
-    arrastre = { x: e.clientX, y: e.clientY, id: e.pointerId, z: c?.camara.z, giro: c?.camara.giro, mira: c?.deEspaldas() ? -1 : 1, cx: cerca.x, cy: cerca.y, mov: false, d: 0 };
+    if (dedos.size > 2) return;
+    arrastre = { x: e.clientX, y: e.clientY, id: e.pointerId, cx: cerca.x, cy: cerca.y, mov: false, d: 0 };
   };
-  const mueve = (escena, c) => (e) => {
-    if (!c && dedos.has(e.pointerId)) dedos.set(e.pointerId, [e.clientX, e.clientY]);
+  const mueve = (e) => {
+    if (dedos.has(e.pointerId)) dedos.set(e.pointerId, [e.clientX, e.clientY]);
     if (pellizco) {
       if (dedos.size < 2) return;
       const ahora = separa(), [ox, oy] = centroA();
@@ -1256,13 +1464,12 @@
     }
     if (!arrastre || e.pointerId !== arrastre.id) return;
     const dx = e.clientX - arrastre.x, dy = e.clientY - arrastre.y;
-    if (!arrastre.mov) { if (Math.hypot(dx, dy) < 9) return; arrastre.mov = true; escena.setPointerCapture(arrastre.id); ocultaPista(); }
-    if (c) { if (!seguro) c.camara.giro = arrastre.giro - dx / escena.clientWidth * 200; c.anda(arrastre.z + dy * 2.4 * arrastre.mira, 'suelta'); }
-    else if (cerca.s > 1.02) { cerca.x = arrastre.cx - dx / cerca.s; cerca.y = arrastre.cy - dy / cerca.s; acota(); pintaA(cara * alfa, 'suelta'); }
+    if (!arrastre.mov) { if (Math.hypot(dx, dy) < 9) return; arrastre.mov = true; aula.setPointerCapture(arrastre.id); ocultaPista(); }
+    if (cerca.s > 1.02) { cerca.x = arrastre.cx - dx / cerca.s; cerca.y = arrastre.cy - dy / cerca.s; acota(); pintaA(cara * alfa, 'suelta'); }
     else { arrastre.d = -dx / aula.clientWidth * alfa * 1.25; pintaA(cara * alfa + arrastre.d, 'suelta'); }
   };
-  const acaba = (escena, c) => (e) => {
-    if (!c) dedos.delete(e.pointerId);
+  const acaba = (e) => {
+    dedos.delete(e.pointerId);
     if (pellizco) {
       if (dedos.size) return;
       pellizco = null; setTimeout(() => { tragar = false; }, 80);
@@ -1273,42 +1480,130 @@
     const { mov, d } = arrastre; arrastre = null;
     if (!mov) return;
     tragar = true; setTimeout(() => { tragar = false; }, 80);
-    if (c) c.pinta('anda');
-    else if (cerca.s > 1.02) return;
+    if (cerca.s > 1.02) return;
     else mira(cara + (Math.abs(d) > alfa * 0.16 ? Math.sign(d) * Math.max(1, Math.round(Math.abs(d) / alfa)) : 0));
   };
-  for (const [escena, c] of [[calle.seccion, calle], [pas.seccion, pas], [aula, null]]) {
-    escena.addEventListener('pointerdown', empieza(escena, c));
-    escena.addEventListener('pointermove', mueve(escena, c));
-    escena.addEventListener('pointerup', acaba(escena, c));
-    escena.addEventListener('pointercancel', acaba(escena, c));
-    // Lo que se suelta tras arrastrar no cuenta como una pulsación
-    escena.addEventListener('click', (e) => { if (tragar) { e.stopPropagation(); e.preventDefault(); } }, true);
-    const rueda = (e) => (e.deltaMode ? e.deltaY * 33 : e.deltaY);
-    // En un corredor la rueda avanza; en el aula acerca y aleja (también el gesto de dos dedos del panel táctil, que llega como rueda con Control)
-    escena.addEventListener('wheel', (e) => {
-      e.preventDefault(); if (ocupado) return;
-      ocultaPista();
-      if (c) c.anda(c.camara.z + rueda(e) * 0.9 * (c.deEspaldas() ? -1 : 1));
-      else { const [ox, oy] = centroA(); acerca(cerca.s * Math.exp(-rueda(e) * (e.ctrlKey ? 0.01 : 0.0022)), e.clientX - ox, e.clientY - oy, 'anda'); }
-    }, { passive: false });
-  }
+  // En el aula: girar, acercarse y, de cerca, mover la vista
+  aula.addEventListener('pointerdown', empieza);
+  aula.addEventListener('pointermove', mueve);
+  aula.addEventListener('pointerup', acaba);
+  aula.addEventListener('pointercancel', acaba);
+  const rueda = (e) => (e.deltaMode ? e.deltaY * 33 : e.deltaY);
+  // En un corredor y en la plaza la rueda avanza; en el aula acerca y aleja (también el gesto de dos dedos del panel táctil, que llega como rueda con Control)
+  aula.addEventListener('wheel', (e) => {
+    e.preventDefault(); if (ocupado) return;
+    ocultaPista();
+    const [ox, oy] = centroA(); acerca(cerca.s * Math.exp(-rueda(e) * (e.ctrlKey ? 0.01 : 0.0022)), e.clientX - ox, e.clientY - oy, 'anda');
+  }, { passive: false });
+  for (const c of [calle, pas]) c.seccion.addEventListener('wheel', (e) => { e.preventDefault(); if (ocupado) return; ocultaPista(); c.avanza(rueda(e) * 0.9); }, { passive: false });
+  plazaSec.addEventListener('wheel', (e) => { e.preventDefault(); if (ocupado) return; ocultaPista(); andaP(rueda(e) * 0.9); }, { passive: false });
+  // En la plaza y en los corredores, arrastrar avanza (hacia abajo, como tirando del suelo) y gira. Se escucha en todo el
+  // lienzo, no en cada escena: andando se puede pasar de una a otra sin soltar (1.23.0)
   {
     let a = null;
-    plazaSec.addEventListener('pointerdown', (e) => { if (e.button || ocupado) return; a = { x: e.clientX, y: e.clientY, id: e.pointerId, giro: pcam.giro, px: pcam.x, pz: pcam.z, mov: false }; });
-    plazaSec.addEventListener('pointermove', (e) => {
+    const escenaDe = (e) => e.target.closest?.('#plaza, #campus, #pasillo');
+    lienzo.addEventListener('pointerdown', (e) => { if (e.button || ocupado || dentro || !escenaDe(e)) return; a = { id: e.pointerId, x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, mov: false }; });
+    lienzo.addEventListener('pointermove', (e) => {
       if (!a || e.pointerId !== a.id) return;
-      const dx = e.clientX - a.x, dy = e.clientY - a.y;
-      if (!a.mov) { if (Math.hypot(dx, dy) < 9) return; a.mov = true; plazaSec.setPointerCapture(a.id); ocultaPista(); }
-      pcam.giro = a.giro - dx / plazaSec.clientWidth * 200;
-      const g = pcam.giro * Math.PI / 180;
-      pcam.x = a.px + dy * 2.4 * Math.sin(g); pcam.z = a.pz + dy * 2.4 * Math.cos(g); acotaP(); pintaP('suelta'); salePorCamino();
+      if (!a.mov) { if (Math.hypot(e.clientX - a.x0, e.clientY - a.y0) < 9) return; a.mov = true; lienzo.setPointerCapture(a.id); ocultaPista(); }
+      const dx = e.clientX - a.x, dy = e.clientY - a.y, w = lienzo.clientWidth || 1;
+      a.x = e.clientX; a.y = e.clientY;
+      if (ocupado || dentro) return;
+      if (plaza) {
+        pcam.giro -= dx / w * 200;
+        const g = pcam.giro * Math.PI / 180;
+        pcam.x += dy * 2.4 * Math.sin(g); pcam.z += dy * 2.4 * Math.cos(g); acotaP(); pintaP('suelta'); programaUnion('suelta');
+      } else {
+        const c = corredor();
+        if (!seguro) c.camara.giro -= dx / w * 200;
+        if (Math.abs(dy) > 0.01) c.avanza(dy * 2.4, 'suelta'); else c.pinta('suelta');
+      }
     });
-    const suelta = (e) => { if (!a || e.pointerId !== a.id) return; const mov = a.mov; a = null; if (mov) { tragar = true; setTimeout(() => { tragar = false; }, 80); pintaP('anda'); alCruzar(); } };
-    plazaSec.addEventListener('pointerup', suelta); plazaSec.addEventListener('pointercancel', suelta);
-    plazaSec.addEventListener('click', (e) => { if (tragar) { e.stopPropagation(); e.preventDefault(); } }, true);
-    plazaSec.addEventListener('wheel', (e) => { e.preventDefault(); if (ocupado) return; ocultaPista(); andaP((e.deltaMode ? e.deltaY * 33 : e.deltaY) * 0.9); }, { passive: false });
+    const suelta = (e) => {
+      if (!a || e.pointerId !== a.id) return;
+      const mov = a.mov; a = null;
+      if (!mov) return;
+      tragar = true; setTimeout(() => { tragar = false; }, 80);
+      if (plaza) { pintaP('anda'); alCruzar(); } else if (!dentro) corredor().pinta('anda');
+    };
+    lienzo.addEventListener('pointerup', suelta); lienzo.addEventListener('pointercancel', suelta);
+    // Lo que se suelta tras arrastrar no cuenta como una pulsación
+    lienzo.addEventListener('click', (e) => { if (tragar) { e.stopPropagation(); e.preventDefault(); } }, true);
   }
+  // Pulsar el suelo lleva hasta ese punto, como en un mapa de calles (1.23.0). El punto sale de la perspectiva: la misma
+  // distancia del ojo a la pantalla (700) y la altura de los ojos sobre el suelo de cada escena
+  const delSuelo = (e, ojos, cam) => {
+    const r = lienzo.getBoundingClientRect(), dy = e.clientY - (r.top + r.height / 2);
+    if (dy < 6) return null;
+    const d = 700 * ojos / dy, lat = (e.clientX - (r.left + r.width / 2)) * d / 700, g = cam.giro * Math.PI / 180;
+    return { x: cam.x + d * Math.sin(g) + lat * Math.cos(g), z: cam.z + d * Math.cos(g) - lat * Math.sin(g) };
+  };
+  const pasoDe = (d) => Math.round(Math.max(450, Math.min(2200, 350 + d * 0.45)));
+  // En la plaza: hasta el punto; si está en una de sus calles, hasta su principio, y por ella
+  const irEnPlaza = async (p) => {
+    for (const d of ['norte', 'oeste', 'este']) {
+      const J = unionPlaza(d), h = alHijo(J, { ...p, giro: 0 });
+      if (h.z > J.umbral + 20 && Math.abs(h.x) < anchoCalle() * 0.58) {
+        const q = alPadre(J, { x: Math.max(-anchoCalle() / 2 + 40, Math.min(anchoCalle() / 2 - 40, h.x)), z: J.umbral + 30, giro: 0 });
+        ocupado = true;
+        mundoP.style.transitionDuration = pasoDe(Math.hypot(q.x - pcam.x, q.z - pcam.z)) + 'ms';
+        await llevaP({ x: q.x, z: q.z }, pasoDe(Math.hypot(q.x - pcam.x, q.z - pcam.z)));
+        mundoP.style.transitionDuration = ''; ocupado = false;
+        if (compruebaUnion()) await irEnCalle(alHijo(J, { ...p, giro: 0 }));
+        return;
+      }
+    }
+    // Junto al poste se para a una distancia a la que se leen sus carteles
+    const q = { ...pcam, x: p.x, z: p.z }, dp = Math.hypot(q.x, q.z - PL.D), CERCA = 560;
+    if (dp < CERCA) { const vx = pcam.x, vz = pcam.z - PL.D, v = Math.hypot(vx, vz) || 1; q.x = vx / v * CERCA; q.z = PL.D + vz / v * CERCA; }
+    acotaP(q);
+    const ms = pasoDe(Math.hypot(q.x - pcam.x, q.z - pcam.z));
+    ocupado = true; mundoP.style.transitionDuration = ms + 'ms';
+    await llevaP({ x: q.x, z: q.z }, ms);
+    mundoP.style.transitionDuration = ''; ocupado = false;
+    alCruzar();
+  };
+  // En una calle o en un pasillo: a lo largo de él hasta el punto. En la calle de los niveles, si está en una bocacalle, por
+  // ella; si queda detrás del principio de la calle, a la escena de la que sale
+  const irEnCalle = async (p) => {
+    const c = corredor(), cam = c.camara, M = c.medidas, l = Math.abs(p.x) > M.Cw / 2 ? Math.sign(p.x) : 0;
+    const b = !edificio && cruce && l ? c.items.findIndex((it, i) => it.boca && (i % 2 ? 1 : -1) === l && Math.abs(p.z - c.zDe(i)) < M.Cw / 2) : -1;
+    ocupado = true;
+    if (b >= 0) {
+      if (cam.boca !== b) {
+        if (cam.boca >= 0) await c.lleva({ x: 0 }, 450);
+        cam.boca = -1; await c.lleva({ z: c.zDe(b), x: 0, giro: 90 * l }, pasoDe(Math.abs(c.zDe(b) - cam.z)));
+      }
+      cam.boca = b; c.bocaEntera(b);
+      const J = unionBoca(b, c.PASO, M.Cw), h = alHijo(J, { ...p, giro: 0 }), x = l * Math.min(Math.abs(p.x), M.Cw / 2 + (h.z > J.umbral + 20 ? 80 : 0));
+      await c.lleva({ x }, pasoDe(Math.abs(x - cam.x)));
+      ocupado = false;
+      if (compruebaUnion()) await irEnCalle(h);
+      return;
+    }
+    if (cam.boca >= 0) { await c.lleva({ x: 0 }, 450); cam.boca = -1; }
+    const [zMin, tope] = c.limites();
+    if (!edificio) {
+      const pd = padreDe();
+      if (p.z < pd.J.umbral - 20) {
+        await c.lleva({ z: pd.J.umbral - 30, x: 0 }, pasoDe(Math.abs(cam.z - pd.J.umbral)));
+        ocupado = false;
+        if (compruebaUnion()) { const q = alPadre(pd.J, { ...p, giro: 0 }); if (plaza) await irEnPlaza(q); else await irEnCalle(q); }
+        return;
+      }
+    }
+    const z = Math.max(edificio ? 0 : zMin, Math.min(tope, p.z));
+    await c.lleva({ z, x: 0 }, pasoDe(Math.abs(z - cam.z)));
+    ocupado = false;
+  };
+  lienzo.addEventListener('click', (e) => {
+    if (ocupado || dentro || seguro || document.querySelector('dialog[open]')) return;
+    if (!e.target.closest?.('#plaza, #campus, #pasillo') || e.target.closest('button, a, input, .cartel, .tablon, nav')) return;
+    ocultaPista();
+    if (plaza) { const p = delSuelo(e, PL.G, pcam); if (p) irEnPlaza(p); return; }
+    const c = corredor(), p = delSuelo(e, c.medidas.Ch / 2, c.camara);
+    if (p) irEnCalle(p);
+  });
   $('.zoom .mas').addEventListener('click', () => acerca(cerca.s * 1.6));
   $('.zoom .menos').addEventListener('click', () => acerca(cerca.s / 1.6));
   $('.gira.izq').addEventListener('click', () => mira(cara - 1));
@@ -1336,7 +1631,7 @@
       else if (de && e.key === 'ArrowLeft') mueveVista(-1, 0); else if (de && e.key === 'ArrowRight') mueveVista(1, 0);
       else if (de && e.key === 'ArrowUp') mueveVista(0, -1); else if (de && e.key === 'ArrowDown') mueveVista(0, 1);
       else if (e.key === 'ArrowLeft') mira(cara - 1); else if (e.key === 'ArrowRight') mira(cara + 1); else if (e.key === 'Escape') sal(); else return;
-    } else if (e.key === 'ArrowUp') c.anda(c.camara.z + c.PASO * (c.deEspaldas() ? -1 : 1)); else if (e.key === 'ArrowDown') c.anda(c.camara.z - c.PASO * (c.deEspaldas() ? -1 : 1));
+    } else if (e.key === 'ArrowUp') c.avanza(c.PASO); else if (e.key === 'ArrowDown') c.avanza(-c.PASO);
     else if (e.key === 'Escape' && edificio) salEdificio();
     else if (e.key === 'Escape') calle.alSalir();
     else if (seguro) return;
@@ -1451,9 +1746,11 @@
     clearTimeout(trasMedir);
     trasMedir = setTimeout(() => {
       if (plaza) { montaPlaza(); return; }
+      // La plaza se vuelve a montar siempre: desde las calles se ve
+      montaPlaza();
       if (dentro) { const k = ((cara % N) + N) % N; montaAula(dentro); mira(Math.min(k, N - 1), 'suelta'); }
-      // En la calle de los niveles y en la de un nivel, lo que se ve de la otra depende del ancho: se vuelven a montar
-      else if (!edificio && (cruce || nivel)) { const cam = { ...calle.camara }; montaCalle(); Object.assign(calle.camara, cam); calle.pinta('suelta'); }
+      // Lo que se ve de las otras escenas depende del ancho: la calle se vuelve a montar
+      else if (!edificio) { const cam = { ...calle.camara }; montaCalle(); Object.assign(calle.camara, cam); calle.pinta('suelta'); }
       else { corredor().mide(); corredor().pinta('suelta'); }
     }, 150);
   });

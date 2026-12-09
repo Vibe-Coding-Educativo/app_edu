@@ -62,11 +62,11 @@ main { position: fixed; inset: 0; }
 .corredor { perspective: 700px; --ojo: 700px; background: var(--fondo-pasillo); }
 #pasillo { --pared-baja: color-mix(in srgb, var(--color, #a9cdf2) 46%, var(--muro-base)); --zocalo: color-mix(in srgb, var(--color, #6c8db6) 60%, #1d2b4a); }
 /* El suelo, el techo y las paredes van por tramos, para poder quitar los que quedan detrás de quien mira */
-.corredor .suelo, .corredor .techo { width: var(--Cw); height: calc(var(--T) + 1px); left: calc(var(--Cw) / -2); top: calc(var(--T) / -2); }
+:is(.corredor, .vista-calle) .suelo, .corredor .techo { width: var(--Cw); height: calc(var(--T) + 1px); left: calc(var(--Cw) / -2); top: calc(var(--T) / -2); }
 /* Suelo, techo y paredes del pasillo: planos de un solo color, con lo que cambia (la franja del centro, la mitad baja de la pared,
    el zócalo, la luz) en otro plano liso un poco por delante. Un plano liso no gasta memoria gráfica; dibujados con franjas, sí */
-.corredor .suelo, .corredor .techo, .lado { --o: calc(var(--osc) * 100%); }
-.corredor .suelo { transform: translate3d(0, calc(var(--Ch) / 2), calc(var(--zc) * -1)) rotateX(90deg); }
+:is(.corredor, .vista-calle) .suelo, .corredor .techo, .lado { --o: calc(var(--osc) * 100%); }
+:is(.corredor, .vista-calle) .suelo { transform: translate3d(0, calc(var(--Ch) / 2), calc(var(--zc) * -1)) rotateX(90deg); }
 #pasillo .suelo, .corredor .techo, .lado { transform-style: preserve-3d; }
 #pasillo .suelo::before, .corredor .techo.luz::before, .lado::before, .lado::after { content: ''; position: absolute; transform: translateZ(1px); }
 #pasillo .suelo { --f1: var(--suelo-a); --f2: var(--suelo-b); background: color-mix(in srgb, rgb(10 18 48) var(--o), var(--f1)); }
@@ -117,12 +117,12 @@ main { position: fixed; inset: 0; }
 :root.noche #campus { background: var(--estrellas), radial-gradient(circle 26px at 78% 16%, #fdf6d8 0 96%, #fdf6d800), linear-gradient(var(--cielo-a) 0, var(--cielo-b) 50%, var(--hierba) 50%); }
 /* El suelo de la calle va en planos de un solo color (el camino y, debajo y algo más ancho, el bordillo; la hierba la pone el terreno):
    el navegador no gasta memoria gráfica en un plano liso, y con franjas dibujadas la calle no cabía en la de un móvil */
-#campus .suelo { --base: var(--camino-a); background: color-mix(in srgb, rgb(10 18 48) calc(var(--osc) * 100%), var(--base)); }
-#campus .suelo.par { --base: var(--camino-b); }
-#campus .suelo.bordillo { --base: var(--bordillo); width: calc(var(--Cw) * 1.156); left: calc(var(--Cw) * -.578); transform: translate3d(0, calc(var(--Ch) / 2 + 1px), calc(var(--zc) * -1)) rotateX(90deg); }
-#campus .fondo { width: calc(var(--Cw) * 3.4); left: calc(var(--Cw) * -1.7); padding-top: 12%; background: linear-gradient(#0000 0 68%, var(--seto) 0); }
-#campus .fondo .ventana { display: none; }
-#campus .cartel-fondo { font-size: calc(var(--Cw) / 15); box-shadow: 0 6px 0 #1d2b4a33; }
+:is(#campus, .vista-calle) .suelo { --base: var(--camino-a); background: color-mix(in srgb, rgb(10 18 48) calc(var(--osc) * 100%), var(--base)); }
+:is(#campus, .vista-calle) .suelo.par { --base: var(--camino-b); }
+:is(#campus, .vista-calle) .suelo.bordillo { --base: var(--bordillo); width: calc(var(--Cw) * 1.156); left: calc(var(--Cw) * -.578); transform: translate3d(0, calc(var(--Ch) / 2 + 1px), calc(var(--zc) * -1)) rotateX(90deg); }
+:is(#campus, .vista-calle) .fondo { width: calc(var(--Cw) * 3.4); left: calc(var(--Cw) * -1.7); padding-top: 12%; background: linear-gradient(#0000 0 68%, var(--seto) 0); }
+:is(#campus, .vista-calle) .fondo .ventana { display: none; }
+:is(#campus, .vista-calle) .cartel-fondo { font-size: calc(var(--Cw) / 15); box-shadow: 0 6px 0 #1d2b4a33; }
 /* Cada edificio es un bloque: fachada, parte de atrás, dos flancos y azotea. Cada cara mira hacia fuera y solo se dibuja de frente */
 /* El muro, su contorno y su zócalo son planos de un solo color, que no gastan memoria gráfica; solo se dibujan las piezas
    pequeñas (ventanas, tejado, toldo), cada una en su plano, un poco por delante del muro */
@@ -556,11 +556,10 @@ button.p-rotulo { cursor: pointer; } button.p-rotulo:hover { background: #ffe08a
 
 /* ───── La calle de los niveles (1.22.0): en vez de edificios, una bocacalle por nivel, con su calle saliendo a un lado ───── */
 .puerta-aula.boca { display: none; }
-.boca-suelo { left: 0; top: 0; transform-origin: 0 0; }
-.boca-suelo { background: var(--camino-a); }
-/* Lo que se ve de una calle desde otra: los primeros edificios de la calle de un nivel por su bocacalle, o la calle de los
-   niveles a la espalda de la de un nivel. Es el mismo dibujo que dentro de cada calle, puesto en su sitio */
-.asomo { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; transform-style: preserve-3d; pointer-events: none; }
+/* Lo que se ve de una escena desde otra (1.23.0): una calle vista desde la plaza o desde otra calle, y la plaza vista desde
+   una calle. Es el mismo dibujo que dentro de cada una, puesto en su sitio y a su escala; no se puede pulsar */
+.vista-calle, .vista-plaza { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; transform-style: preserve-3d; pointer-events: none; }
+.vista-calle .cartel { transition: none; }
 /* Su nombre, en un letrero sobre un poste en la esquina, como el de una calle */
 .cartel.boca { overflow: visible; }
 .cartel.boca::after { content: ''; position: absolute; left: calc(50% - 5px); top: 100%; width: 10px; height: calc(var(--Ch) * .72); border: 2px solid #1d2b4a; border-top: 0; background: #6b7487; }

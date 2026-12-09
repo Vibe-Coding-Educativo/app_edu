@@ -310,3 +310,47 @@ misma traza de memoria, a 317×566 y densidad 3,4: en la calle de los niveles, m
 con reserva (las fachadas con ventanas de la 1.22.0 gastaban más); en la calle de un nivel, de espaldas, de 19 a
 16 MB. Probado en Chromium y Firefox, en escritorio y móvil: asomarse a una bocacalle, entrar, darse la vuelta y
 volver andando, y el plano en la avenida a distintas alturas.
+
+### Se va de una escena a otra andando, sin cortes (1.23.0)
+
+Se pidió que la navegación fuera «suave y continuada, como Google Maps, sin esas verjas que separan calles». Había dos
+caminos: un solo mundo con todo el campus a la vez, o mantener cada calle como una escena aparte y que el paso de una a
+otra no se note. Se eligió el segundo: a la vista es lo mismo, se aprovecha lo que había y el móvil sigue dibujando solo
+lo cercano. El primero suponía rehacer todo el exterior y un riesgo serio de ir a tirones en el móvil.
+
+- **Uniones.** De la plaza salen la avenida y las dos calles de los niveles; de cada calle de los niveles, la de cada
+  nivel. Cada unión dice dónde empieza la calle en la escena de la que sale, hacia dónde va y a qué escala se ve: la
+  plaza y las calles tienen los ojos a distinta altura (el 44 % del alto de la pantalla en la plaza, la mitad del alto
+  de la calle en ella), así que la calle se dibuja en la plaza aumentada en esa proporción, y la plaza en la calle,
+  reducida. La perspectiva (700 px) y la línea del horizonte son las mismas en las dos escenas. Con eso, quien cruza
+  una unión queda en el mismo sitio y mirando a lo mismo en la escena nueva, que se monta en el acto, sin fundido.
+- **Cada escena dibuja las de al lado tal como son**, con el mismo código: la plaza, sus tres calles enteras (con
+  árboles, farolas, bancos, carteles y suelo); cada calle, la plaza a su espalda (una copia de la de verdad, que se
+  recorta igual que ella según dónde estaría quien mira en la plaza) o la calle de los niveles; la calle de los
+  niveles, los primeros edificios de cada bocacalle, y la calle entera por la que se entra. Ya no hay verjas, ni los
+  edificios genéricos que la plaza ponía a los lados de sus caminos. Los caminos de la plaza son tan anchos como su
+  calle, con su bordillo; la plaza crece si hace falta para que quede seto entre uno y otro (en pantallas grandes y
+  altas), y las calles empiezan a 650 de su seto, pasados los edificios que la rodean.
+- **En la calle de los niveles se entra en una bocacalle girándose hacia ella y andando**, y al pasar de su orilla se
+  está en su calle; andando hacia atrás desde el principio de una calle se vuelve a la escena de la que sale. Para no
+  cambiar de escena una y otra vez en el mismo sitio, se pasa a la calle un poco después de su principio y se vuelve
+  un poco antes. El cambio se hace al acabar cada paso, para no cortar su movimiento.
+- **Pulsar el suelo lleva hasta ese punto.** El punto sale de la perspectiva (dónde se ha pulsado por debajo del
+  horizonte y la altura de los ojos). En la plaza se va hasta él; en una calle o un pasillo, a lo largo de ellos. Si
+  está en otra calle (una que sale de la plaza, una bocacalle) se va hasta su unión y se sigue por ella; si queda
+  detrás del principio de la calle, se vuelve a la escena de la que sale. Arrastrar y la rueda siguen igual, y el
+  arrastre se escucha en todo el lienzo, no en cada escena, para poder pasar de una a otra sin soltar. Los carteles
+  siguen llevando de un toque: los del poste, andando por su camino (y, para un nivel, por su bocacalle).
+- Lo que sigue llevando de un salto, con fundido, es lo que no se hace andando: el plano, el buscador, la dirección y
+  el botón de volver.
+
+Comprobado comparando la imagen justo antes y justo después de cada cambio de escena, en el mismo sitio: plaza y
+avenida, plaza y calle de los niveles, calle de los niveles y calle de un nivel, en los dos sentidos, en Chromium y
+Firefox, en escritorio y móvil. Fuera de los rótulos de arriba y la barra de abajo, la diferencia es del 0 al 0,5 % de
+los píxeles. No se dibuja la plaza dentro de la calle de los niveles vista desde la calle de un nivel: quedaría al fondo
+de lado, y al cruzar se mira hacia la bocacalle.
+
+Memoria gráfica medida en Chromium (en uso / con reserva): la plaza pasa de 14/20 a 24/31 MB, porque dibuja sus tres
+calles enteras; las calles quedan como estaban (avenida 11/15, calle de los niveles 9/13, calle de un nivel 9/14, de
+espaldas 8/27). Se probó a dibujar desde la plaza solo los seis primeros edificios de cada calle (17/23 MB), pero al
+entrar en la avenida su fondo aparecía de golpe, y se descartó: 31 MB sigue siendo poco para un móvil.
