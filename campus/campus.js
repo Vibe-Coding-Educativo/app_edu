@@ -154,6 +154,20 @@
   // La calle de un nivel empieza a LV de la orilla de la calle de los niveles, y por cada bocacalle se ven los VISTOS
   // primeros edificios de la suya
   const LV = 300, VISTOS = 4;
+  // El código QR de una dirección, en negro sobre blanco aunque sea de noche (si no, los lectores no lo reconocen). Lo
+  // calcula qrcode-generator (MIT, en vendor/); el dibujo es un solo trazo
+  const qrSvg = (texto) => {
+    const q = qrcode(0, 'M'); q.addData(texto); q.make();
+    const n = q.getModuleCount(), NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'), fondo = document.createElementNS(NS, 'rect'), trazo = document.createElementNS(NS, 'path');
+    let d = '';
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (q.isDark(y, x)) d += `M${x + 2} ${y + 2}h1v1h-1z`;
+    svg.setAttribute('viewBox', `0 0 ${n + 4} ${n + 4}`); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('shape-rendering', 'crispEdges');
+    fondo.setAttribute('width', n + 4); fondo.setAttribute('height', n + 4); fondo.setAttribute('fill', '#fff');
+    trazo.setAttribute('d', d); trazo.setAttribute('fill', '#000');
+    svg.append(fondo, trazo);
+    return svg;
+  };
+  let compartir = () => {};
   // ───── Los corredores: la calle del campus (al aire libre) y el pasillo de cada edificio ─────
   // Una puerta por elemento, alternando los lados, con su cartel. Las distancias son píxeles desde quien mira
   const hazCorredor = (seccion, exterior) => {
@@ -163,7 +177,7 @@
     const Z0 = exterior ? 640 : 520, BASE = exterior ? 440 : 300;
     let PASO = BASE;
     const zDe = (i) => Z0 + i * PASO, zBase = (i) => Z0 + i * BASE;
-    const c = { seccion, exterior, PASO, zDe, camara: { z: 0, x: 0, giro: 0, boca: -1 }, items: [], carteles: [], puertas: [], medidas: {}, alEntrar: null, alSalir: null, espaldas: false };
+    const c = { seccion, exterior, PASO, zDe, camara: { z: 0, x: 0, giro: 0, boca: -1 }, items: [], carteles: [], puertas: [], placas: [], medidas: {}, alEntrar: null, alSalir: null, espaldas: false };
     const FONDO = BASE * 0.95, FRENTE = BASE * 1.4; // lo que mide cada edificio hacia atrás y a lo largo de la calle
     const ATRAS = exterior ? 1300 : 640, ZMIN = -200;
     // «inicio»: dónde empieza el suelo; «zMin»: hasta dónde se puede retroceder (en la calle, un poco más allá de donde se
@@ -218,7 +232,7 @@
     };
     c.medidasDe = medidas;
     const variables = (el, M, L) => {
-      for (const [k, v] of Object.entries({ Cw: M.Cw, Ch: M.Ch, L, T: M.T, sw: M.sw, dh: M.dh, dw: M.dw, fw: FRENTE, fh: M.Ch * 1.7, fd: FONDO, A: ATRAS, fs: Math.max(12, M.sw / 11.5) })) el.style.setProperty('--' + k, v + 'px');
+      for (const [k, v] of Object.entries({ Cw: M.Cw, Ch: M.Ch, L, T: M.T, sw: M.sw, dh: M.dh, dw: M.dw, fw: FRENTE, fh: M.Ch * 1.7, fd: FONDO, A: ATRAS, fs: Math.max(12, M.sw / 11.5), pw: Math.round(M.dw * 0.5) })) el.style.setProperty('--' + k, v + 'px');
     };
     // El suelo de una calle, de «desde» a «hasta», en tramos del ancho de una baldosa (el primero, más corto si hace
     // falta). «n», los tramos de la calle entera: los del fondo se oscurecen un poco
@@ -306,6 +320,7 @@
       if (seguro) {
         for (const t of tramos) t.e.classList.toggle('oculto', t.cerca - c.camara.z < 12);
         c.puertas.forEach((p, i) => p.classList.toggle('oculto', zDe(i) - c.medidas.dw / 2 - c.camara.z < 12));
+        c.placas.forEach((p, i) => p?.classList.toggle('oculto', zDe(i) - c.medidas.dw / 2 - c.camara.z < 12));
       }
       c.alPintar?.(modo);
     };
@@ -476,7 +491,7 @@
     c.monta = (items, titulo, sub, opciones = {}) => {
       mundo.replaceChildren(); tramos = []; adornos = [];
       PASO = c.PASO = opciones.paso || BASE; inicio = opciones.inicio ?? -ATRAS; zMin = opciones.zMin ?? ZMIN;
-      c.items = items; c.carteles = []; c.puertas = []; c.espaldas = false;
+      c.items = items; c.carteles = []; c.puertas = []; c.placas = []; c.espaldas = false;
       if (exterior) mundo.append(crea('div', { class: 'plano terreno' }));
       largo = zDe(items.length - 1) + (exterior ? 700 : 560);
       mundo.append(crea('div', { class: 'plano fondo' }, crea('div', { class: 'cartel-fondo' }, titulo, crea('small', {}, sub)), crea('div', { class: 'ventana' })));
@@ -500,6 +515,15 @@
         cartel.style.setProperty('--color', it.color);
         mundo.append(puerta, cartel);
         c.puertas.push(puerta); c.carteles.push(cartel);
+        // En la puerta, una placa con el código QR del sitio: al tocarla, se comparte (1.25.0)
+        if (it.ir) {
+          const placa = crea('button', { type: 'button', class: `placa-qr ${lado}` }, qrSvg(new URL(it.ir, location.href).href), crea('span', {}, it.placa));
+          placa.setAttribute('aria-label', `${it.placa}: ${it.nombre}`);
+          placa.style.setProperty('--zc', zDe(i) + 'px');
+          placa.addEventListener('click', () => compartir(it.ir, it.titulo));
+          placa.addEventListener('focus', () => { if (!ocupado && placa.matches(':focus-visible')) { c.camara.giro = junto(0); c.anda(zDe(i) - Z0); } });
+          mundo.append(placa); c.placas[i] = placa;
+        }
         for (const e of [puerta, cartel]) {
           e.addEventListener('click', () => c.entra(i));
           e.addEventListener('pointerenter', () => { puerta.classList.add('marcada'); cartel.classList.add('marcada'); });
@@ -535,6 +559,7 @@
         await c.alUnir();
         return;
       }
+      c.placas[i]?.classList.add('abierta');
       if (seguro) { await c.lleva({ z: zDe(i) - Z0 }, 700); c.puertas[i].classList.add('abierta'); await espera(950); }
       else {
         c.puertas[i].classList.add('abierta');
@@ -551,7 +576,7 @@
     // Volver a aparecer delante de la puerta «i», de espaldas a ella, y girarse hacia el corredor
     c.reaparece = async (i, andando) => {
       const lado = i % 2 ? 1 : -1, pie = Math.max(0, zDe(i) - Z0), animado = andando !== false && !quieto;
-      c.puertas[i]?.classList.remove('abierta'); c.mide();
+      c.puertas[i]?.classList.remove('abierta'); c.placas[i]?.classList.remove('abierta'); c.mide();
       if (animado) {
         Object.assign(c.camara, seguro ? { z: pie, x: 0, giro: 0, boca: -1 } : { z: zDe(i), x: 0, giro: -90 * lado, boca: -1 }); c.pinta('suelta');
         seccion.classList.add('fuera');
@@ -622,11 +647,18 @@
   // Las bocacalles de la calle de los niveles de un lado, cada una con los edificios de su calle, para verlos al asomarse.
   // Lo ancho que es una calle (como en «mide») decide lo separadas que van: cada bocacalle es tan ancha como una calle
   const anchoCalle = () => Math.round(Math.max(250, Math.min(980, lienzo.clientWidth * 0.7)));
+  // La placa de la puerta de un edificio o de un aula: la dirección de ese sitio, con el nivel por el que se va, y el título con
+  // que se comparte (1.25.0)
+  const placaDe = (n, e, a) => ({
+    ir: `?nivel=${n ? clave(n) : 'todos'}#${e.id}${a ? '/' + a.id : ''}`,
+    placa: T(a ? 'placa_aula' : 'placa_edif'),
+    titulo: [a?.nombre, e.nombre, T('campus')].filter(Boolean).join(' · '),
+  });
   const pasoCruce = (Cw) => Math.max(440, Math.round((Cw + 520) / 2));
   // Lo que lleva cada calle: sus elementos, su paso, su título y lo de debajo
   const datosNivel = (n) => {
     const { E: es, TOTAL: t } = filtraPara(n);
-    return { items: es.map((e) => ({ nombre: e.nombre, sub: apl(e.n), n: e.n, color: e.color })), paso: 440, titulo: 'Vibe Coding Educativo', sub: `${n ? Tn(n) + ' · ' : ''}${T('edif_n', { n: es.length })} · ${apl(t)}` };
+    return { items: es.map((e) => ({ nombre: e.nombre, sub: apl(e.n), n: e.n, color: e.color, ...placaDe(n, e) })), paso: 440, titulo: 'Vibe Coding Educativo', sub: `${n ? Tn(n) + ' · ' : ''}${T('edif_n', { n: es.length })} · ${apl(t)}` };
   };
   const bocasDe = (lado) => nivelesDe(lado).map((n) => ({ nombre: T('calle_de', { n: Tn(n) }), sub: apl(cuentaNiveles([n])), n: cuentaNiveles([n]), color: COLOR_NIVEL[n] || '#9ca3af', boca: true, calle: datosNivel(n) }));
   const datosCruce = (lado) => {
@@ -1158,7 +1190,7 @@
   const abreEdificio = async (e, andando) => {
     edificio = e; dentro = null;
     muestraEscena(pas.seccion);
-    pas.monta(e.aulas.map((a) => ({ nombre: a.nombre, sub: apl(a.n), n: a.n, color: a.color })), e.nombre, `${T('aulas_n', { n: e.aulas.length })} · ${apl(e.n)}`);
+    pas.monta(e.aulas.map((a) => ({ nombre: a.nombre, sub: apl(a.n), n: a.n, color: a.color, ...placaDe(nivel, e, a) })), e.nombre, `${T('aulas_n', { n: e.aulas.length })} · ${apl(e.n)}`);
     pas.seccion.style.setProperty('--color', e.color);
     ponTitulo(); guiaCorredor();
     if (andando && !quieto) { pas.seccion.classList.add('fuera'); await cuadro(); pas.seccion.classList.remove('fuera'); await espera(350); }
@@ -1426,6 +1458,20 @@
     reloj = setTimeout(ocultaPista, 8000);
   };
   pista.addEventListener('click', ocultaPista);
+  // Un aviso corto, que se puede repetir (el de «Enlace copiado»)
+  const avisa = (texto) => {
+    clearTimeout(reloj);
+    pista.textContent = texto; pista.hidden = false; pista.classList.add('fuera');
+    requestAnimationFrame(() => pista.classList.remove('fuera'));
+    reloj = setTimeout(ocultaPista, 3000);
+  };
+  // Compartir un sitio desde su placa: en un móvil, con el menú de compartir del sistema; en el ordenador, copiando el
+  // enlace (1.25.0)
+  compartir = async (ir, titulo) => {
+    const url = new URL(ir, location.href).href;
+    if (tactil && navigator.share) { try { await navigator.share({ title: titulo, text: titulo, url }); } catch { /* cancelado */ } return; }
+    try { await navigator.clipboard.writeText(url); avisa(T('copiado')); } catch { avisa(url); }
+  };
 
   // ───── Ratón, dedo y teclado ─────
   // La vista sigue un poco al ratón, como al mover la cabeza

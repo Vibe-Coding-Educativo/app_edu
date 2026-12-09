@@ -102,6 +102,19 @@ main { position: fixed; inset: 0; }
 .izq .hoja::after { left: 9%; } .der .hoja::after { right: 9%; }
 .puerta-aula:hover .hoja, .puerta-aula.marcada .hoja { background: color-mix(in srgb, var(--color) 80%, #fff); }
 
+/* La placa de compartir, en la hoja de la puerta, debajo de la ventanita, como el rótulo de un aula (1.25.0). Va aparte de
+   la puerta (un botón no puede ir dentro de otro) y se esconde cuando la puerta se abre. El QR, negro sobre blanco también
+   de noche y sin el trazo de los iconos, para que los lectores lo reconozcan */
+.placa-qr { position: absolute; left: calc(var(--pw) / -2); top: calc(var(--pw) * -.62); width: var(--pw); padding: calc(var(--pw) * .07); border: 2px solid #1d2b4a; border-radius: 5px;
+  background: #fffdf4; color: #1d2b4a; font: inherit; font-size: max(7px, calc(var(--pw) * .1)); font-weight: 700; line-height: 1.1; text-align: center; cursor: pointer; }
+.placa-qr svg { display: block; width: 100%; height: auto; stroke: none; }
+.placa-qr svg rect { fill: #fff; stroke: none; } .placa-qr svg path { fill: #000; stroke: none; }
+.placa-qr span { display: block; margin-top: .3em; text-wrap: balance; }
+.placa-qr:hover { background: #ffe08a; }
+.placa-qr.izq { transform: translate3d(calc(var(--Cw) / -2 + 2px), calc(var(--Ch) / 2 - 20px - var(--dh) / 2), calc(var(--zc) * -1)) rotateY(90deg) translate3d(0, calc(var(--dh) * .1), 6px); }
+.placa-qr.der { transform: translate3d(calc(var(--Cw) / 2 - 2px), calc(var(--Ch) / 2 - 20px - var(--dh) / 2), calc(var(--zc) * -1)) rotateY(-90deg) translate3d(0, calc(var(--dh) * .1), 6px); }
+.placa-qr.abierta { visibility: hidden; }
+
 /* El cartel de cada aula sale de la pared y mira al pasillo, para que se lea */
 .cartel { position: absolute; left: calc(var(--sw) / -2); top: 0; width: var(--sw); padding: .45em .6em .55em; border: 3px solid #1d2b4a; border-top: .7em solid var(--color); border-radius: 8px; background: var(--cartel); color: var(--tinta-cartel);
   font-size: var(--fs); line-height: 1.15; text-align: left; cursor: pointer; transition: opacity .3s, background .15s; }

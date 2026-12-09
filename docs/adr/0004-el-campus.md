@@ -362,3 +362,31 @@ Se eligió entre seis capturas del campus (la plaza, la avenida, la entrada, la 
 de la entrada de día, porque es la única que dice qué es (el rótulo de bienvenida) y lleva el logotipo. Es
 `campus/redes.jpg`, de 1200 × 630, sacada del propio campus sin los botones. Las dos páginas la usan, con su título y su
 descripción. Si el campus cambia mucho de aspecto, se vuelve a sacar igual.
+
+### Las placas para compartir (1.25.0)
+
+Juanjo quería poder compartir un edificio o un aula, y que se hiciera dentro del mundo virtual, sin más botones: «no
+quiero mas botones». Cada sitio ya tenía su dirección, pero solo se podía copiar de la barra del navegador.
+
+- **Una placa con el código QR del sitio en cada puerta**: en la de cada edificio de la calle («Comparte este
+  edificio») y en la de cada aula del pasillo («Comparte esta aula»). Se descartó un botón «Compartir» en la cabecera.
+  La placa va en la hoja de la puerta, debajo de la ventanita, como el rótulo de un aula. Se probó primero en la pared,
+  junto a la puerta, pero en el pasillo pisaba las taquillas y los tablones, que van a 300 píxeles de cada puerta.
+  Va aparte de la puerta, porque un botón no puede ir dentro de otro, y se esconde al abrirse la puerta.
+- **Al tocarla**: en una pantalla táctil, el menú de compartir del sistema (Telegram, WhatsApp, correo…), con el título
+  «Aula · Edificio · Campus de Vibe Coding Educativo»; en el ordenador, el enlace se copia y sale «Enlace copiado». La
+  dirección lleva el nivel por el que se va (`?nivel=secundaria#matematicas/numeros`), para enseñar lo mismo que se ve.
+  El QR también sirve para escanearlo de una pantalla proyectada.
+- **El QR, negro sobre blanco también de noche**, porque los lectores no reconocen bien los invertidos. Lo calcula
+  [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) 2.0.4 (Kazuhiko Arase, MIT), copiado sin
+  cambios en `campus/vendor/qrcode-generator/` con su licencia: el mismo que usa el Generador de códigos QR de Juanjo.
+  Se dibuja como un SVG de un solo trazo.
+- **Quedan fuera** las aplicaciones sueltas, la plaza y las calles: no tienen puerta.
+- **Cómo se sabe que existe**: lo explica «Qué es el campus», en los cinco idiomas.
+
+**Validación.** Probado en Chromium y Firefox, en ordenador y en móvil, de día y de noche: el QR de una captura se lee
+con OpenCV y da la dirección del aula; tocar la placa copia el enlace en el ordenador y abre el menú de compartir en
+el móvil (Chromium; el Firefox de las pruebas no simula el dedo y se probó con clic, que copia). Memoria gráfica en la
+pantalla del móvil de Juanjo (317 × 566, densidad 3,4), reservada con `cc/tile_memory`, antes y después: calle, de 13 a
+16 MB; calle tras tres pasos, de 21 a 23; pasillo, de 19 a 24; pasillo tras dos pasos, de 40 a 37 (la medida varía
+unos MB de una vez a otra). Lejos de los 88 MB en que fallaba.

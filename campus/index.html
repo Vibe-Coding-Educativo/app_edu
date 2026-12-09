@@ -25,7 +25,7 @@
 <link rel="icon" href="icono-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="icono-180.png">
 <script>/* El tema, antes de pintar nada, para que no parpadee: el que se eligió en esta visita, si el sistema no ha cambiado el suyo */ try { const o = matchMedia('(prefers-color-scheme: dark)').matches ? 'noche' : 'dia', g = JSON.parse(sessionStorage.getItem('campus-tema') || 'null'); if ((g && g.sistema === o ? g.tema : o) === 'noche') document.documentElement.classList.add('noche'); } catch { /* nada */ }</script>
-<link rel="stylesheet" href="estilos.css?v=1.24.0">
+<link rel="stylesheet" href="estilos.css?v=1.25.0">
 </head>
 <body>
 <main>
@@ -90,9 +90,10 @@
   <div class="elige" role="group" aria-labelledby="elige-tema"><b id="elige-tema" data-t="tema">Día o noche</b><span class="opciones" id="opciones-tema"></span></div>
   <p data-t-html="cred_1_html">Es el <a href="../">repositorio de aplicaciones educativas</a> de Vibe Coding Educativo, para recorrerlo andando: cada edificio es un tema, cada aula un apartado y cada cuadro una aplicación hecha por docentes. Desde la plaza de la entrada se va a la calle de todo el campus o a la de un nivel educativo, que solo tiene lo de ese nivel. Las aplicaciones son las mismas que en el repositorio en forma de lista.</p>
   <p data-t="cred_2">El punto de color de cada cuadro es su semáforo de privacidad. Cada aplicación nueva la coloca en su aula el Bot de IA Educativa al darla de alta: si alguna está fuera de sitio, se puede decir en el grupo.</p>
+  <p data-t="cred_placas">Para compartir un edificio o un aula, toca la placa con el código QR que hay junto a su puerta: en el móvil se abre el menú de compartir y en el ordenador se copia el enlace.</p>
   <p data-t="cred_3">Las figuras de colores son las demás personas que están ahora en el campus: el botón de la gente dice cuántas hay y deja ir sin ver ni ser visto.</p>
   <p data-t="cred_4">Los títulos y las descripciones de las aplicaciones están en el idioma en que las escribieron sus autores.</p>
-  <p class="menudo" data-t-html="cred_menudo_html" data-v="1.24.0">Una iniciativa del grupo <a href="https://t.me/vceduca" target="_blank" rel="noopener">Vibe Coding Educativo</a>. Hecho con IA (Claude Code), con la dirección y la revisión de Juan José de Haro. Versión 1.24.0 · <a href="https://github.com/Vibe-Coding-Educativo/app_edu/" target="_blank" rel="noopener">Código</a> con licencia <a href="../LICENSE.txt" target="_blank">GNU AGPL v3</a> · Contenidos: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a> · Las capturas son de cada aplicación · Letra Lexend (<a href="fuentes/OFL.txt" target="_blank">OFL</a>).</p>
+  <p class="menudo" data-t-html="cred_menudo_html" data-v="1.25.0">Una iniciativa del grupo <a href="https://t.me/vceduca" target="_blank" rel="noopener">Vibe Coding Educativo</a>. Hecho con IA (Claude Code), con la dirección y la revisión de Juan José de Haro. Versión 1.25.0 · <a href="https://github.com/Vibe-Coding-Educativo/app_edu/" target="_blank" rel="noopener">Código</a> con licencia <a href="../LICENSE.txt" target="_blank">GNU AGPL v3</a> · Contenidos: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a> · Las capturas son de cada aplicación · Letra Lexend (<a href="fuentes/OFL.txt" target="_blank">OFL</a>).</p>
   <div class="botones"><a class="abrir" href="../" data-t="ver_lista">Verlo en forma de lista</a><button type="button" class="cerrar" data-t="cerrar">Cerrar</button></div>
 </dialog>
 
@@ -105,8 +106,9 @@
   <div class="botones"><button type="button" id="gente-cambia">No ver ni que me vean</button><button type="button" class="cerrar" data-t="cerrar">Cerrar</button></div>
 </dialog>
 
-<script src="textos.js?v=1.24.0"></script>
-<script src="gente.js?v=1.24.0"></script>
-<script src="campus.js?v=1.24.0"></script>
+<script src="vendor/qrcode-generator/qrcode.js?v=2.0.4"></script>
+<script src="textos.js?v=1.25.0"></script>
+<script src="gente.js?v=1.25.0"></script>
+<script src="campus.js?v=1.25.0"></script>
 </body>
 </html>
