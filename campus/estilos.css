@@ -367,7 +367,8 @@ main:has(#plaza:not([hidden])) #pista { top: calc(var(--cab, 90px) + 64px); bott
   #guia.entera:not(.abierta) button { min-height: 40px; padding: 0 11px; gap: 6px; font-size: .8rem; }
   #guia.entera button.pliega { display: flex; background: var(--tinta); color: var(--papel); font-weight: 700; border-radius: 10px; padding: 0 10px 0 7px; gap: 3px; }
   #guia.entera button.pliega[hidden] { display: none; }
-  #guia.entera button.pliega svg { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  #guia.entera button.pliega svg { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s ease; }
+  #guia.entera button.pliega[aria-expanded=true] svg { transform: rotate(180deg); }
   #guia.entera:not(.abierta) button.pliega { position: sticky; right: 0; margin-left: auto; box-shadow: -10px 0 10px -4px #0005; }
   header { padding: 8px; gap: 6px; } .titulo { padding: 5px 12px 6px; } #volver { padding: 0 10px 0 6px; }
 }

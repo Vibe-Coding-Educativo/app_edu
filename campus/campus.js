@@ -1180,17 +1180,20 @@
     ocultaPista(); llevaP({ giro: deEspaldasP() ? 0 : 180 }, 900);
   });
   botonLejos.addEventListener('click', () => abrePlano());
-  // En un móvil, la lista de abajo de la calle o del pasillo va plegada en una fila que se desplaza con el dedo, para no
-  // tapar media pantalla (1.25.3); el botón del final la despliega entera o la vuelve a plegar, y lo elegido se recuerda.
+  // En un móvil, la lista de abajo de la calle o del pasillo se puede plegar en una fila que se desplaza con el dedo, para
+  // no tapar media pantalla (1.25.3; de serie, desplegada desde 1.25.4); el botón del final la pliega o la despliega, y lo
+  // elegido se recuerda.
   // Si caben todas en la fila, no hace falta: el botón no sale
   const pliega = crea('button', { type: 'button', class: 'pliega' });
   const movil = matchMedia('(max-width: 640px)');
-  let abierta = false;
-  try { abierta = localStorage.getItem('campus-guia') === 'abierta'; } catch { /* sin almacén */ }
+  let abierta = true; // de serie, desplegada (1.25.4)
+  try { abierta = localStorage.getItem('campus-guia') !== 'plegada'; } catch { /* sin almacén */ }
+  // La flecha es una sola y gira al desplegar; el rótulo cambia
+  pliega.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>';
+  const rotuloPliega = crea('span'); pliega.append(rotuloPliega);
   const ponPliega = () => {
     const ab = guia.classList.contains('abierta');
-    pliega.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ab ? 'm6 9 6 6 6-6' : 'm6 15 6-6 6 6'}"/></svg>`;
-    pliega.append(crea('span', {}, T(ab ? 'ver_menos' : 'ver_todo')));
+    rotuloPliega.textContent = T(ab ? 'ver_menos' : 'ver_todo');
     pliega.setAttribute('aria-expanded', String(ab));
   };
   const ajustaPliega = () => {
@@ -1200,10 +1203,32 @@
     pliega.hidden = !sobra; guia.classList.toggle('abierta', sobra && abierta);
     ponPliega();
   };
+  // Al desplegar, la rejilla sube desde abajo como un cajón y las pastillas aparecen poco a poco; al plegar, baja y deja
+  // la fila. Los botones de encima suben y bajan con ella, porque se apoyan en su alto («--pie»)
+  const suave = matchMedia('(prefers-reduced-motion: no-preference)');
+  let cajon = null;
+  const aparecen = () => {
+    [...guia.children].forEach((b, k) => b !== pliega && b.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }],
+      { duration: 260, delay: Math.min(k, 12) * 18, easing: 'ease-out', fill: 'backwards' }));
+  };
   pliega.addEventListener('click', () => {
     abierta = !guia.classList.contains('abierta');
     try { localStorage.setItem('campus-guia', abierta ? 'abierta' : 'plegada'); } catch { /* sin almacén */ }
-    guia.classList.toggle('abierta', abierta); guia.scrollLeft = 0; ponPliega();
+    cajon?.cancel();
+    const antes = guia.offsetHeight;
+    if (!suave.matches) { guia.classList.toggle('abierta', abierta); guia.scrollLeft = 0; ponPliega(); return; }
+    if (abierta) {
+      guia.classList.add('abierta'); guia.scrollLeft = 0; ponPliega();
+      cajon = guia.animate([{ height: antes + 'px' }, { height: guia.offsetHeight + 'px' }], { duration: 340, easing: 'cubic-bezier(.2, .8, .2, 1)' });
+      aparecen();
+    } else {
+      // El alto de la fila, para saber hasta dónde baja el cajón
+      guia.classList.remove('abierta'); const fila = guia.offsetHeight; guia.classList.add('abierta');
+      pliega.setAttribute('aria-expanded', 'false');
+      // Se queda en el alto de la fila hasta cambiar a ella, para que no vuelva un instante al de la rejilla
+      const c = cajon = guia.animate([{ height: antes + 'px' }, { height: fila + 'px' }], { duration: 300, easing: 'cubic-bezier(.4, 0, .2, 1)', fill: 'forwards' });
+      c.onfinish = () => { guia.classList.remove('abierta'); guia.scrollLeft = 0; ponPliega(); c.cancel(); if (cajon === c) cajon = null; aparecen(); };
+    }
   });
   movil.addEventListener('change', ajustaPliega);
   new ResizeObserver(ajustaPliega).observe(lienzo);

@@ -421,3 +421,11 @@ de 225 en su móvil. Lo elegido se recuerda en el navegador («campus-guia»). E
 píxeles o menos y si las pastillas no caben en la fila; en la tableta y el ordenador la lista sigue entera. Validación:
 Chromium a 317 × 566 (densidad 3,4) y Firefox a 390, en la calle de todo el campus y en un pasillo de noche, plegar,
 desplegar, recargar (se mantiene) y volver a plegar, sin errores.
+
+**1.25.4.** La lista de abajo sale desplegada de serie, como antes de 1.25.3, y se pliega con «Ver menos»; si se pliega,
+se recuerda (Juanjo: «por defecto desplegado»). El cambio entre las dos formas es suave: al desplegar, la rejilla sube
+desde abajo como un cajón y las pastillas aparecen poco a poco; al plegar, baja hasta el alto de la fila y la fila
+aparece; la flecha del botón gira, y los botones de encima suben y bajan con la lista. Juanjo pidió suavizarlo y que las
+transiciones se hagan siempre así sin que tenga que pedirlo. Con «movimiento reducido» en el sistema, el cambio es
+inmediato. Validación: alto de la lista medido cada 15 ms al plegar y desplegar en Chromium y Firefox a 317 de ancho,
+sin saltos (antes, en Chromium, volvía un instante al alto entero al acabar de plegar).
