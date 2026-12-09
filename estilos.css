@@ -401,3 +401,19 @@ html.dark .semaforo-sin_evaluar, html.dark .semaforo-pendiente { background: rgb
 .semaforo-significado { font-weight: 600; }
 .semaforo-leyenda { margin-top: 0.75rem; display: grid; gap: 0.4rem; font-size: 0.8rem; color: #4b5563; list-style: none; padding: 0; }
 html.dark .semaforo-leyenda { color: #d1d5db; }
+
+/* El botón del campus: con los colores del campus (cielo y hierba) y un dibujo de su calle, para que se vea que es otra
+   cosa distinta de la lista y despierte la curiosidad; un brillo pasa por encima de vez en cuando */
+.campus-3d { position: relative; overflow: hidden; gap: 10px; padding: 4px 14px 4px 4px; color: #fff; text-shadow: 0 1px 2px #0005;
+  background: linear-gradient(100deg, #2f8fe0 0%, #3fb4e8 45%, #3fae6a 100%); box-shadow: 0 3px 0 #1f6e3f, 0 6px 16px #2f8fe055; transition: transform .15s, box-shadow .15s; }
+.campus-3d:hover, .campus-3d:focus-visible { transform: translateY(-2px); box-shadow: 0 5px 0 #1f6e3f, 0 10px 22px #2f8fe077; }
+.campus-3d::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(100deg, #fff0 35%, #fff8 50%, #fff0 65%); transform: translateX(-110%); animation: campus-brillo 4.5s 1.2s infinite; }
+@keyframes campus-brillo { 0%, 70% { transform: translateX(-110%); } 100% { transform: translateX(110%); } }
+@media (prefers-reduced-motion: reduce) { .campus-3d::after { animation: none; display: none; } .campus-3d { transition: none; } }
+.campus-3d .mini { width: 58px; height: 38px; flex: none; border-radius: 7px; box-shadow: inset 0 0 0 2px #fff8; }
+.campus-3d .txt { display: grid; line-height: 1.1; text-align: left; }
+.campus-3d .txt small { font-weight: 500; font-size: .74rem; opacity: .95; }
+.campus-3d .d3 { font-size: .7rem; font-weight: 800; padding: 1px 6px; border-radius: 6px; background: #ffd34d; color: #1d2b4a; text-shadow: none; letter-spacing: .03em; }
+/* En una tableta comparte fila con la búsqueda y los demás botones: sin el subtítulo, con el dibujo más pequeño y Favoritos solo con su corazón, como en el móvil, para que la búsqueda no se quede sin sitio */
+@media (min-width: 640px) and (max-width: 1150px) { #btn-favorites-text { display: none; } .campus-3d .txt small { display: none; } .campus-3d .mini { width: 44px; height: 29px; } .campus-3d { padding-block: 5px; } }
+@media (max-width: 360px) { .campus-3d .txt small { font-size: .66rem; white-space: nowrap; } }

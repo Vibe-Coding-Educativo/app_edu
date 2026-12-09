@@ -39,7 +39,8 @@ document.addEventListener('DOMContentLoaded', () => {
             btn_filters: 'Filtros',
             btn_filters_title: 'Mostrar/ocultar filtros',
             btn_help_title: 'Ayuda',
-            btn_campus: 'Ver como campus',
+            btn_campus: 'Pasea por el campus',
+            btn_campus_sub: 'Recorre las apps edificio a edificio',
             btn_campus_title: 'Recorrer el repositorio como un campus',
             reset_filters: 'Limpiar Filtros',
             apply_filters: 'Aplicar filtros',
@@ -106,7 +107,8 @@ document.addEventListener('DOMContentLoaded', () => {
             btn_filters: 'Filtres',
             btn_filters_title: 'Mostra/amaga filtres',
             btn_help_title: 'Ajuda',
-            btn_campus: 'Veure com a campus',
+            btn_campus: 'Passeja pel campus',
+            btn_campus_sub: 'Recorre les apps edifici a edifici',
             btn_campus_title: 'Recórrer el repositori com un campus (en castellà)',
             reset_filters: 'Neteja filtres',
             apply_filters: 'Aplica filtres',
@@ -173,7 +175,8 @@ document.addEventListener('DOMContentLoaded', () => {
             btn_filters: 'Filtros',
             btn_filters_title: 'Amosar/agochar filtros',
             btn_help_title: 'Axuda',
-            btn_campus: 'Ver como campus',
+            btn_campus: 'Pasea polo campus',
+            btn_campus_sub: 'Percorre as apps edificio a edificio',
             btn_campus_title: 'Percorrer o repositorio como un campus (en castelán)',
             reset_filters: 'Limpar filtros',
             apply_filters: 'Aplicar filtros',
@@ -240,7 +243,8 @@ document.addEventListener('DOMContentLoaded', () => {
             btn_filters: 'Iragazkiak',
             btn_filters_title: 'Iragazkiak erakutsi/ezkutatu',
             btn_help_title: 'Laguntza',
-            btn_campus: 'Ikusi campus gisa',
+            btn_campus: 'Ibili campusean',
+            btn_campus_sub: 'Aplikazioak eraikinez eraikin',
             btn_campus_title: 'Biltegia campus baten moduan ibili (gaztelaniaz)',
             reset_filters: 'Iragazkiak garbitu',
             apply_filters: 'Iragazkiak aplikatu',
@@ -307,7 +311,8 @@ document.addEventListener('DOMContentLoaded', () => {
             btn_filters: 'Filters',
             btn_filters_title: 'Show/hide filters',
             btn_help_title: 'Help',
-            btn_campus: 'View as a campus',
+            btn_campus: 'Walk around the campus',
+            btn_campus_sub: 'Explore the apps building by building',
             btn_campus_title: 'Walk through the repository as a campus (in Spanish)',
             reset_filters: 'Clear Filters',
             apply_filters: 'Apply Filters',
@@ -388,7 +393,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const btnFiltersText = document.getElementById('btn-filters-text'); if (btnFiltersText) btnFiltersText.textContent = t('btn_filters');
         if (elements.toggleFiltersBtn) elements.toggleFiltersBtn.title = t('btn_filters_title');
         const campusLink = document.getElementById('campus-link');
-        if (campusLink) { campusLink.title = t('btn_campus_title'); document.getElementById('btn-campus-text').textContent = t('btn_campus'); }
+        if (campusLink) { campusLink.title = t('btn_campus_title'); document.getElementById('btn-campus-text').textContent = t('btn_campus'); document.getElementById('btn-campus-sub').textContent = t('btn_campus_sub'); }
         const helpBtn = document.getElementById('help-btn');
         if (helpBtn) {
             const helpLabel = t('btn_help_title');
