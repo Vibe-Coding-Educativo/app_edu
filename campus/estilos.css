@@ -11,8 +11,8 @@
   --cielo-a: #8fc9f2; --cielo-b: #e6f5fd; --hierba: #8fc77a; --camino-a: #e9dcc0; --camino-b: #dfd0b0; --bordillo: #b9ad93; --seto: #4f9d62;
   --taquilla: #7fb0dd; --taquilla-b: #5f93c4; --madera-mueble: #d9a465; --cristal-a: #bfe3f7; --cristal-b: #e8f7fc;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
+/* De noche: lo pone textos.js (html.noche), al abrir el del sistema y luego lo que se elija */
+:root.noche {
     color-scheme: dark;
     --tinta: #eef2ff; --tinta-suave: #b8c3e4; --papel: #131d3d; --borde: #4a5b92; --fondo: #0a1230;
     --pared: #2c3a6b; --pared-baja: #223060; --zocalo: #141d3f; --techo: #1a2346; --luz-techo: #ffe9a0;
@@ -21,7 +21,6 @@
     --foco: #ffd24d;
     --cielo-a: #060b22; --cielo-b: #27356b; --hierba: #23422f; --camino-a: #4b4538; --camino-b: #403b30; --bordillo: #2c2a25; --seto: #1f4a30;
     --taquilla: #3d5f8c; --taquilla-b: #2c4a73; --madera-mueble: #7a5a3a; --cristal-a: #ffe9a0; --cristal-b: #ffd24d;
-  }
 }
 
 * { box-sizing: border-box; }
@@ -83,7 +82,7 @@ main { position: fixed; inset: 0; }
   display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 6%; padding-top: 5%; }
 .fondo .ventana { width: 42%; height: 40%; border: 10px solid #fffdf4; background: linear-gradient(#8fd0ef, #e8f7fc); box-shadow: inset 0 0 0 3px #1d2b4a33; position: relative; }
 .fondo .ventana::before { content: ''; position: absolute; left: calc(50% - 4px); top: 0; bottom: 0; width: 8px; background: #fffdf4; }
-@media (prefers-color-scheme: dark) { .fondo .ventana { background: linear-gradient(#0a1230, #2b3d78); } }
+:root.noche .fondo .ventana { background: linear-gradient(#0a1230, #2b3d78); }
 
 /* Las puertas, en las paredes de los lados */
 .puerta-aula { position: absolute; left: calc(var(--dw) / -2); top: calc(var(--dh) / -2); width: var(--dw); height: var(--dh); padding: 0; border: 0; background: #fffdf4; transform-style: preserve-3d; cursor: pointer; }
@@ -112,7 +111,7 @@ main { position: fixed; inset: 0; }
 
 /* ───── La calle del campus: al aire libre, con la fachada de cada edificio ───── */
 #campus { background: radial-gradient(ellipse 16% 9% at 22% 20%, #fffc 0 60%, #fff0), radial-gradient(ellipse 12% 7% at 30% 23%, #fffc 0 60%, #fff0), radial-gradient(ellipse 15% 8% at 76% 14%, #fffc 0 60%, #fff0), linear-gradient(var(--cielo-a) 0, var(--cielo-b) 50%, var(--hierba) 50%); }
-@media (prefers-color-scheme: dark) { #campus { background: radial-gradient(circle 26px at 78% 16%, #fdf6d8 0 96%, #fdf6d800), linear-gradient(var(--cielo-a) 0, var(--cielo-b) 50%, var(--hierba) 50%); } }
+:root.noche #campus { background: radial-gradient(circle 26px at 78% 16%, #fdf6d8 0 96%, #fdf6d800), linear-gradient(var(--cielo-a) 0, var(--cielo-b) 50%, var(--hierba) 50%); }
 /* El suelo de la calle va en planos de un solo color (el camino y, debajo y algo más ancho, el bordillo; la hierba la pone el terreno):
    el navegador no gasta memoria gráfica en un plano liso, y con franjas dibujadas la calle no cabía en la de un móvil */
 #campus .suelo { --base: var(--camino-a); background: color-mix(in srgb, rgb(10 18 48) calc(var(--osc) * 100%), var(--base)); }
@@ -206,7 +205,7 @@ main { position: fixed; inset: 0; }
 /* ───── La plaza de la entrada: el campus al fondo, a los lados de la avenida, y en medio un poste con un cartel por calle ───── */
 #plaza { perspective: 700px; --ojo: 700px; touch-action: none; cursor: grab;
   background: radial-gradient(ellipse 16% 9% at 22% 20%, #fffc 0 60%, #fff0), radial-gradient(ellipse 12% 7% at 30% 23%, #fffc 0 60%, #fff0), radial-gradient(ellipse 15% 8% at 76% 14%, #fffc 0 60%, #fff0), linear-gradient(var(--cielo-a) 0, var(--cielo-b) 50%, var(--hierba) 50%); }
-@media (prefers-color-scheme: dark) { #plaza { background: radial-gradient(circle 26px at 78% 16%, #fdf6d8 0 96%, #fdf6d800), linear-gradient(var(--cielo-a) 0, var(--cielo-b) 50%, var(--hierba) 50%); } }
+:root.noche #plaza { background: radial-gradient(circle 26px at 78% 16%, #fdf6d8 0 96%, #fdf6d800), linear-gradient(var(--cielo-a) 0, var(--cielo-b) 50%, var(--hierba) 50%); }
 /* Todo lo grande, de un solo color: el terreno, la plaza, los caminos, el seto y el muro de cada cara de los edificios */
 .terreno-plaza { width: 600px; height: 600px; left: -300px; top: -300px; background: var(--hierba); }
 .pl-suelo { background: var(--camino-b); } .pl-bordillo { background: var(--bordillo); } .pl-camino { background: var(--camino-a); }
@@ -296,7 +295,7 @@ main { position: fixed; inset: 0; }
 .pared.con-ventana .ventana { width: 62%; height: 50%; border: 10px solid #fffdf4; background: linear-gradient(#8fd0ef, #e8f7fc); box-shadow: inset 0 0 0 3px #1d2b4a33, 0 8px 12px #0000002a; position: relative; margin-bottom: 6%; }
 .pared.con-ventana .ventana::before { content: ''; position: absolute; left: calc(50% - 4px); top: 0; bottom: 0; width: 8px; background: #fffdf4; }
 .pared.con-ventana .ventana::after { content: ''; position: absolute; top: calc(50% - 4px); left: 0; right: 0; height: 8px; background: #fffdf4; }
-@media (prefers-color-scheme: dark) { .pared.con-ventana .ventana { background: linear-gradient(#0a1230, #2b3d78); } }
+:root.noche .pared.con-ventana .ventana { background: linear-gradient(#0a1230, #2b3d78); }
 
 .gira { position: absolute; top: calc(50% - 28px); z-index: 2; width: 56px; height: 56px; display: grid; place-items: center; border: 2px solid var(--borde); border-radius: 50%; background: var(--papel); color: var(--tinta); cursor: pointer; box-shadow: 0 4px 10px #0003; }
 .gira svg { width: 28px; height: 28px; }
@@ -343,7 +342,7 @@ main:has(#plaza:not([hidden])) #pista { top: calc(var(--cab, 90px) + 64px); bott
 #ficha .acciones { display: flex; gap: 10px; flex-wrap: wrap; }
 #ficha .abrir, #ficha .cerrar { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 18px; border: 2px solid var(--borde); border-radius: 10px; font-weight: 600; text-decoration: none; cursor: pointer; }
 #ficha .abrir { background: #1d2b4a; color: #fff; border-color: #1d2b4a; } #ficha .abrir:hover { background: #ffe08a; color: #1d2b4a; }
-@media (prefers-color-scheme: dark) { #ficha .abrir { background: #ffe08a; color: #1d2b4a; border-color: #ffe08a; } }
+:root.noche #ficha .abrir { background: #ffe08a; color: #1d2b4a; border-color: #ffe08a; }
 #ficha .cerrar { background: var(--papel); color: var(--tinta); }
 
 @media (max-width: 640px) {
@@ -444,7 +443,7 @@ main:has(#plaza:not([hidden])) #pista { top: calc(var(--cab, 90px) + 64px); bott
 #creditos .botones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
 #creditos .abrir, #creditos .cerrar { min-height: 44px; padding: 0 16px; display: inline-flex; align-items: center; border: 2px solid var(--borde); border-radius: 10px; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }
 #creditos .abrir { background: #1d2b4a; color: #fff; border-color: #1d2b4a; } #creditos .abrir:hover { background: #ffe08a; color: #1d2b4a; }
-@media (prefers-color-scheme: dark) { #creditos .abrir { background: #ffe08a; color: #1d2b4a; border-color: #ffe08a; } }
+:root.noche #creditos .abrir { background: #ffe08a; color: #1d2b4a; border-color: #ffe08a; }
 #creditos .cerrar { background: var(--papel); color: var(--tinta); }
 #fallo { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 4; width: min(440px, calc(100% - 40px)); margin: 0; padding: 18px 20px; border: 3px solid var(--borde); border-radius: 12px; background: var(--papel); color: var(--tinta); line-height: 1.5; text-align: center; box-shadow: 0 10px 30px #0005; }
 #fallo a { color: inherit; font-weight: 600; }
@@ -479,3 +478,31 @@ main:has(#plaza:not([hidden])) #pista { top: calc(var(--cab, 90px) + 64px); bott
   #gente:has(span:empty) { width: 40px; }
   main:has(#plaza:not([hidden])) #gente { left: 8px; right: auto; top: auto; bottom: calc(var(--pie, 0px) + 56px); }
 }
+
+/* ───── La llegada (1.20.0): el arco por fuera, con el escudo del grupo y la bienvenida, y el poste del idioma y del tema ───── */
+.mundo.lento { transition-duration: 2.3s; }
+.pl-arco.fuera i { top: calc(var(--e) + var(--ha) * .14); cursor: pointer; }
+.pl-arco.fuera .bienvenida { position: absolute; left: 0; right: 0; top: calc(var(--e) * .92); height: calc(var(--ha) * .27); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  padding: calc(var(--e) * .06) 4% 0; border: 4px solid #1d2b4a; border-radius: 10px; background: #2f9e62; color: #fff; font: inherit; line-height: 1.1; text-align: center; cursor: pointer;
+  transform: translateZ(2px); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.pl-arco.fuera .bienvenida small { font-size: 19px; font-weight: 500; }
+.pl-arco.fuera .bienvenida span { max-width: 74%; font-size: 30px; font-weight: 700; text-wrap: balance; }
+.pl-arco.fuera .bienvenida:hover { background: #38ad6e; }
+.pl-arco.fuera .escudo { position: absolute; left: calc(50% - var(--e) / 2); top: 0; width: var(--e); height: var(--e); border: 5px solid #1d2b4a; border-radius: 50%; background: #f1ebdd; overflow: hidden;
+  transform: translateZ(5px); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.pl-arco.fuera .escudo img { display: block; width: 100%; height: 100%; }
+.pl-arco.fuera .escudo:hover { border-color: #ffe08a; }
+.poste-entrada { width: var(--pe, 380px); }
+.poste-entrada .base { height: clamp(24px, 6vh, 60px); }
+@media (max-width: 699px) { .poste-entrada { --fs: clamp(.66rem, 1.9vh, .8rem); } .poste-entrada .tablas { column-gap: 8px; } .poste-entrada .tabla > span { padding-inline: .35em; } }
+.poste-entrada .tablas { column-gap: 12px; }
+.poste-entrada .tabla.cabecera { cursor: default; pointer-events: none; width: 100%; }
+.poste-entrada .tabla > span { text-align: center; } .poste-entrada .tabla b { justify-content: center; }
+.poste-entrada .tabla .flecha { width: 1.2em; height: 1.2em; flex: none; } .poste-entrada .tabla .flecha svg { width: 100%; height: 100%; stroke: #1d2b4a; stroke-width: 2; stroke-linecap: round; }
+.poste-entrada .tabla.activa > span { background: #ffe08a; box-shadow: inset 0 0 0 3px #1d2b4a; }
+/* En la ventana de información, las mismas elecciones */
+.elige { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 6px 0; }
+.elige b { min-width: 7.5em; }
+.elige .opciones { display: flex; flex-wrap: wrap; gap: 6px; }
+.elige button { padding: 5px 11px; border: 2px solid var(--borde); border-radius: 9px; background: var(--papel); color: var(--tinta); cursor: pointer; }
+.elige button[aria-pressed="true"] { background: #ffe08a; color: #1d2b4a; border-color: #1d2b4a; font-weight: 700; }

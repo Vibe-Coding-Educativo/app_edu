@@ -12,6 +12,8 @@
     e.append(...hijos);
     return e;
   };
+  // Los textos, en el idioma elegido (textos.js): T, los de la interfaz; Tn, los nombres de edificios, aulas, paredes y niveles
+  const { T } = window.TEXTOS, Tn = window.TEXTOS.N;
   const dibujo = (clase, svg) => { const e = crea('div', { class: clase }); e.innerHTML = svg; e.setAttribute('aria-hidden', 'true'); return e; };
 
   // ───── Los datos: los recursos del repositorio (../datos/recursos.json, que escribe el bot) y su sitio en el campus
@@ -45,10 +47,12 @@
     const edificios = (clas.edificios || []).map((e) => ({ ...e, aulas: (e.aulas || []).map((a) => ({ ...a, paredes: (a.paredes || [])
       .map((p) => ({ ...p, apps: (p.apps || []).filter((id) => recursos[id] && (puestos.add(id), recursos[id].img = !(id in sinCaptura), true)) })).filter((p) => p.apps.length) }))
       .filter((a) => a.paredes.length) })).filter((e) => e.aulas.length);
+    // Los nombres, en el idioma elegido; los identificadores (las direcciones, la gente) siguen siendo los mismos
+    for (const e of edificios) { e.nombre = Tn(e.nombre); e.frase = Tn(e.frase || ''); e.zona = Tn(e.zona || ''); for (const a of e.aulas) { a.nombre = Tn(a.nombre); for (const p of a.paredes) p.rotulo = Tn(p.rotulo); } }
     // Lo que el bot todavía no ha colocado espera en su propio edificio, al principio de la calle
     const nuevas = Object.keys(recursos).filter((id) => !puestos.has(id));
-    if (nuevas.length) edificios.unshift({ id: 'novedades', nombre: 'Novedades', zona: 'Para dar clase', color: '#e0457b', frase: 'Lo último que ha llegado, todavía sin colocar en su aula.',
-      aulas: [{ id: 'recien', nombre: 'Recién llegadas', paredes: [{ rotulo: 'Recién llegadas', apps: nuevas }] }] });
+    if (nuevas.length) edificios.unshift({ id: 'novedades', nombre: T('novedades'), zona: Tn('Para dar clase'), color: '#e0457b', frase: T('novedades_frase'),
+      aulas: [{ id: 'recien', nombre: T('recien'), paredes: [{ rotulo: T('recien'), apps: nuevas }] }] });
     return { edificios, recursos };
   };
   let CAMPUS;
@@ -57,7 +61,7 @@
     if (!CAMPUS.edificios.length) throw new Error('sin recursos');
   } catch (error) {
     console.error(error);
-    $('#sub').textContent = 'No se ha podido abrir';
+    $('#sub').textContent = T('no_abre');
     $('#fallo').hidden = false;
     for (const e of document.querySelectorAll('#buscar, #mandos, #completa')) e.hidden = true;
     return;
@@ -66,28 +70,28 @@
   let E = TODO, TOTAL = 0, nivel = ''; // «nivel»: el nivel educativo por el que se ha entrado; vacío, todos
   // El semáforo de privacidad, con los textos y los colores del repositorio tradicional (su ADR 2)
   const SEM = {
-    VERDE: { nombre: 'Verde', que: 'No trata datos personales.', alumnado: 'se puede usar sin introducir datos personales, siguiendo las advertencias del INTEF.' },
-    AMARILLO: { nombre: 'Amarillo', que: 'Trata datos personales.', alumnado: 'solo con permiso del centro y sin introducir datos personales reales del alumnado.' },
-    ROJO: { nombre: 'Rojo', que: 'Sigue a quien la usa con analítica comercial: su enlace está desactivado.', alumnado: 'no debe usarse.' },
-    GRIS: { nombre: 'Sin evaluar', que: 'No es una aplicación web, su enlace no funciona o aún no se ha revisado.' },
+    VERDE: { nombre: T('sem_VERDE'), que: T('que_VERDE'), alumnado: T('alu_VERDE') },
+    AMARILLO: { nombre: T('sem_AMARILLO'), que: T('que_AMARILLO'), alumnado: T('alu_AMARILLO') },
+    ROJO: { nombre: T('sem_ROJO'), que: T('que_ROJO'), alumnado: T('alu_ROJO') },
+    GRIS: { nombre: T('sem_GRIS'), que: T('que_GRIS') },
   };
   const luces = (app) => { const v = String(app.semaforo || '').toUpperCase().split('/').map((x) => x.trim()).filter((x) => SEM[x]); return v.length ? v : ['GRIS']; };
-  const nombreLuces = (app) => !app.semaforo ? 'Pendiente de evaluar' : luces(app).map((l) => SEM[l].nombre).join(' o ').replace(/ o A/, ' o a');
+  const nombreLuces = (app) => !app.semaforo ? T('sem_PENDIENTE') : luces(app).map((l, i) => (i ? SEM[l].nombre.toLowerCase() : SEM[l].nombre)).join(T('o'));
   const desactivada = (app) => luces(app).includes('ROJO') && !String(app.motivo || '').startsWith('Admitida tras revisión manual');
   const clasesLuz = (app) => { const l = luces(app).map((x) => x.toLowerCase()); return l.length > 1 ? `${l[0]} y-${l[1]}` : l[0]; };
   const privacidad = (app) => {
     const l = luces(app), doble = l.length > 1, pendiente = !app.semaforo;
     const pastilla = crea('span', { class: 'semaforo' }, crea('i'), nombreLuces(app));
-    const que = pendiente ? 'Se evalúa cada noche: aparecerá mañana.' : doble ? 'Depende de cómo se use: sin registrarse no trata datos personales; con registro, sí.' : SEM[l[0]].que;
-    const alumnado = doble ? 'sin registrarse, como una verde; con registro, hace falta el permiso del centro.' : SEM[l[0]].alumnado;
-    const caja = crea('div', { class: 'privacidad ' + clasesLuz(app) }, crea('p', {}, crea('strong', {}, 'Privacidad: '), pastilla, ' ', que));
-    if (alumnado && !pendiente) caja.append(crea('p', {}, crea('strong', {}, 'Con alumnado: '), alumnado));
+    const que = pendiente ? T('que_PENDIENTE') : doble ? T('que_DOBLE') : SEM[l[0]].que;
+    const alumnado = doble ? T('alu_DOBLE') : SEM[l[0]].alumnado;
+    const caja = crea('div', { class: 'privacidad ' + clasesLuz(app) }, crea('p', {}, crea('strong', {}, T('privacidad') + ': '), pastilla, ' ', que));
+    if (alumnado && !pendiente) caja.append(crea('p', {}, crea('strong', {}, T('con_alumnado') + ' '), alumnado));
     if (!pendiente) {
-      const nota = crea('p', { class: 'nota' }, 'Evaluación técnica orientativa con el ',
-        crea('a', { href: 'https://intef.es/wp-content/uploads/2026/07/Orientaciones_sobre_el_uso_de_herramientas_digital.pdf', target: '_blank', rel: 'noopener' }, 'anexo I del INTEF'), ', no oficial.');
-      const fecha = app.fsem ? new Date(app.fsem + 'T12:00').toLocaleDateString('es', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
-      caja.append(crea('details', {}, crea('summary', {}, 'Por qué tiene este color'),
-        ...(app.motivo ? [crea('p', {}, app.motivo)] : []), ...(fecha ? [crea('p', {}, `Evaluada el ${fecha}.`)] : []), nota));
+      const nota = crea('p', { class: 'nota' }, T('nota_a'),
+        crea('a', { href: 'https://intef.es/wp-content/uploads/2026/07/Orientaciones_sobre_el_uso_de_herramientas_digital.pdf', target: '_blank', rel: 'noopener' }, T('nota_enlace')), T('nota_b'));
+      const fecha = app.fsem ? window.TEXTOS.fecha(new Date(app.fsem + 'T12:00')) : '';
+      caja.append(crea('details', {}, crea('summary', {}, T('por_que')),
+        ...(app.motivo ? [crea('p', {}, app.motivo)] : []), ...(fecha ? [crea('p', {}, T('evaluada', { f: fecha }))] : []), nota));
     }
     return caja;
   };
@@ -112,7 +116,7 @@
     TOTAL = new Set(E.flatMap((e) => e.aulas.flatMap((a) => a.paredes.flatMap((p) => p.apps)))).size;
   };
   filtra();
-  const apl = (n) => (n === 1 ? '1 aplicación' : `${n} aplicaciones`);
+  const apl = (n) => (n === 1 ? T('apl_1') : T('apl_n', { n }));
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const tactil = matchMedia('(pointer: coarse)').matches;
   const espera = (ms) => new Promise((ok) => setTimeout(ok, quieto ? 0 : ms));
@@ -128,21 +132,21 @@
   let ocupado = false; // mientras dura la animación de entrar o salir
 
   // ───── Dibujos del mobiliario (SVG planos, con el mismo trazo que el resto) ─────
-  const T = 'stroke="#1d2b4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
+  const TRAZO = 'stroke="#1d2b4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
   const MUEBLE = {
-    planta: `<svg viewBox="0 0 120 220"><g ${T}><path d="M60 150C40 110 14 96 8 60c22 6 40 26 52 60M60 150c-6-50 0-98 4-140 20 40 16 96-4 140M60 150c20-40 46-54 52-90-22 6-40 26-52 60" fill="#5fae6b"/><path d="M60 150C52 120 30 110 22 92M60 150c10-34 30-44 40-62" fill="none"/><path d="M28 150h64l-9 62H37z" fill="#c8734a"/><path d="M22 138h76v16H22z" fill="#de8a5c"/></g></svg>`,
-    planta2: `<svg viewBox="0 0 120 220"><g ${T}><circle cx="60" cy="74" r="44" fill="#4f9d62"/><circle cx="34" cy="104" r="26" fill="#6dbb78"/><circle cx="88" cy="106" r="24" fill="#6dbb78"/><path d="M60 110v44" fill="none" stroke-width="6"/><path d="M30 152h60l-8 60H38z" fill="#7a8fb8"/><path d="M24 140h72v16H24z" fill="#93a8cf"/></g></svg>`,
-    estanteria: `<svg viewBox="0 0 170 300"><g ${T}><rect x="6" y="6" width="158" height="288" rx="4" fill="#b98350"/><rect x="18" y="18" width="134" height="58" fill="#7c5330"/><rect x="18" y="88" width="134" height="58" fill="#7c5330"/><rect x="18" y="158" width="134" height="58" fill="#7c5330"/><rect x="18" y="228" width="134" height="54" fill="#7c5330"/><g stroke-width="2"><rect x="24" y="28" width="14" height="48" fill="#e8695d"/><rect x="38" y="34" width="12" height="42" fill="#f2b632"/><rect x="50" y="24" width="16" height="52" fill="#5aa3dc"/><rect x="66" y="32" width="12" height="44" fill="#58b89a"/><rect x="84" y="40" width="40" height="12" fill="#a48be0"/><rect x="88" y="52" width="44" height="12" fill="#fffdf4"/><rect x="82" y="64" width="50" height="12" fill="#f08a4b"/><rect x="24" y="100" width="18" height="46" fill="#58b89a"/><rect x="42" y="96" width="12" height="50" fill="#d1568a"/><rect x="54" y="104" width="14" height="42" fill="#fffdf4"/><circle cx="112" cy="124" r="20" fill="#5aa3dc"/><path d="M98 118c8-8 16 4 24-4M100 132c10 6 18-6 26 0" fill="none" stroke="#58b89a" stroke-width="4"/><rect x="26" y="170" width="52" height="46" rx="3" fill="#f2b632"/><rect x="90" y="176" width="14" height="40" fill="#e8695d"/><rect x="104" y="168" width="12" height="48" fill="#a48be0"/><rect x="116" y="172" width="16" height="44" fill="#5aa3dc"/><rect x="26" y="240" width="116" height="42" rx="3" fill="#d8c3a0"/><path d="M70 256h28" fill="none"/></g></g></svg>`,
-    globo: `<svg viewBox="0 0 130 250"><g ${T}><path d="M65 150v70M30 232c10-16 60-16 70 0z" fill="#b98350"/><path d="M24 40a58 58 0 1 0 84 78" fill="none" stroke-width="5"/><circle cx="62" cy="80" r="50" fill="#6db8e6"/><path d="M30 60c14-14 30-4 34 8s-10 18-22 14-18-12-12-22zM70 94c12-4 26 4 24 16s-18 14-26 6-6-18 2-22zM78 40c8 0 16 6 18 14-8 4-18 0-18-14z" fill="#6dbb78" stroke-width="2"/></g></svg>`,
-    perchero: `<svg viewBox="0 0 130 280"><g ${T}><path d="M65 14v246M30 268c10-14 60-14 70 0z" fill="#b98350" stroke-width="5"/><path d="M65 34c-18 0-30-8-36-18M65 34c18 0 30-8 36-18M65 60c-16 0-24-6-30-12M65 60c16 0 24-6 30-12" fill="none" stroke-width="5"/><path d="M22 60h34v70c0 10-34 10-34 0z" fill="#e8695d"/><path d="M28 60c0-16 22-16 22 0" fill="none"/><rect x="28" y="92" width="22" height="20" rx="3" fill="#fffdf4" stroke-width="2"/><path d="M78 52l28 10-4 84H76z" fill="#5aa3dc"/><path d="M90 58v84" fill="none" stroke-width="2"/></g></svg>`,
-    pupitre: `<svg viewBox="0 0 200 170"><g ${T}><path d="M150 60h36v18h-36zM156 78v84M180 78v84M150 116h36" fill="#58b89a"/><path d="M10 64h126v16H10z" fill="#d9a465"/><path d="M20 80v82M126 80v82" fill="none" stroke-width="6"/><path d="M26 92h94v26H26z" fill="#b98350"/><path d="M48 52h44l6 12H42z" fill="#fffdf4" stroke-width="2"/><rect x="100" y="48" width="8" height="16" fill="#e8695d" stroke-width="2"/></g></svg>`,
-    arbol: `<svg viewBox="0 0 220 360"><g ${T}><path d="M100 220h24l8 134H92z" fill="#8a5a36"/><circle cx="110" cy="96" r="78" fill="#4f9d62"/><circle cx="58" cy="158" r="50" fill="#63b274"/><circle cx="166" cy="162" r="48" fill="#63b274"/><circle cx="112" cy="186" r="46" fill="#57a868"/></g></svg>`,
-    abeto: `<svg viewBox="0 0 200 360"><g ${T}><path d="M90 290h20v64H90z" fill="#8a5a36"/><path d="M100 8l52 96h-28l44 86h-30l46 104H16l46-104H32l44-86H48z" fill="#3f8f5f"/></g></svg>`,
-    farola: `<svg viewBox="0 0 80 360"><g ${T}><path d="M36 70h8v278h-8z" fill="#3b4a6b"/><path d="M24 352h32" stroke-width="8"/><path d="M18 30h44l-8 40H26z" fill="#ffe9a0"/><path d="M12 30h56M30 14h20l6 16H24z" fill="#3b4a6b"/></g></svg>`,
-    tablon: `<svg viewBox="0 0 240 160"><g ${T}><rect x="4" y="4" width="232" height="152" rx="6" fill="#c99a62" stroke-width="6" stroke="#8a5a36"/><g stroke-width="2"><rect x="20" y="20" width="56" height="70" fill="#fffdf4" transform="rotate(-4 48 55)"/><rect x="92" y="18" width="60" height="44" fill="#ffe08a"/><rect x="166" y="24" width="52" height="64" fill="#bfe3f7" transform="rotate(5 192 56)"/><rect x="88" y="76" width="66" height="62" fill="#f9c7d4" transform="rotate(-3 121 107)"/><rect x="24" y="104" width="50" height="38" fill="#c9eac0"/><rect x="170" y="102" width="46" height="40" fill="#fffdf4"/><path d="M30 36h34M30 46h28M30 56h34M100 30h42M100 40h30M174 40h34M174 50h26M98 92h44M98 102h36M98 112h44" fill="none" stroke="#47557388"/></g><g stroke-width="2"><circle cx="48" cy="24" r="5" fill="#e8695d"/><circle cx="122" cy="22" r="5" fill="#5aa3dc"/><circle cx="192" cy="28" r="5" fill="#58b89a"/><circle cx="121" cy="80" r="5" fill="#f2b632"/></g></g></svg>`,
-    reloj: `<svg viewBox="0 0 100 100"><g ${T}><circle cx="50" cy="50" r="44" fill="#fffdf4" stroke-width="7"/><path d="M50 50V22M50 50l18 10" fill="none" stroke-width="5"/><g stroke-width="2"><path d="M50 10v8M50 82v8M10 50h8M82 50h8"/></g></g></svg>`,
-    banco: `<svg viewBox="0 0 240 110"><g ${T}><path d="M22 58v46M218 58v46M40 104h-26M226 104h-26" fill="none" stroke-width="6"/><rect x="8" y="10" width="224" height="16" rx="4" fill="#d9a465"/><rect x="8" y="32" width="224" height="16" rx="4" fill="#d9a465"/><rect x="2" y="54" width="236" height="14" rx="4" fill="#c8975c"/><path d="M30 26v6M210 26v6M30 48v6M210 48v6" stroke-width="5"/></g></svg>`,
-    extintor: `<svg viewBox="0 0 70 150"><g ${T}><path d="M30 20h10v16H30zM18 14h30l-4 10H24z" fill="#3b4a6b"/><path d="M48 18c12 0 14 10 14 22" fill="none"/><rect x="16" y="34" width="38" height="110" rx="14" fill="#e0453f"/><rect x="22" y="62" width="26" height="32" rx="3" fill="#fffdf4" stroke-width="2"/></g></svg>`,
+    planta: `<svg viewBox="0 0 120 220"><g ${TRAZO}><path d="M60 150C40 110 14 96 8 60c22 6 40 26 52 60M60 150c-6-50 0-98 4-140 20 40 16 96-4 140M60 150c20-40 46-54 52-90-22 6-40 26-52 60" fill="#5fae6b"/><path d="M60 150C52 120 30 110 22 92M60 150c10-34 30-44 40-62" fill="none"/><path d="M28 150h64l-9 62H37z" fill="#c8734a"/><path d="M22 138h76v16H22z" fill="#de8a5c"/></g></svg>`,
+    planta2: `<svg viewBox="0 0 120 220"><g ${TRAZO}><circle cx="60" cy="74" r="44" fill="#4f9d62"/><circle cx="34" cy="104" r="26" fill="#6dbb78"/><circle cx="88" cy="106" r="24" fill="#6dbb78"/><path d="M60 110v44" fill="none" stroke-width="6"/><path d="M30 152h60l-8 60H38z" fill="#7a8fb8"/><path d="M24 140h72v16H24z" fill="#93a8cf"/></g></svg>`,
+    estanteria: `<svg viewBox="0 0 170 300"><g ${TRAZO}><rect x="6" y="6" width="158" height="288" rx="4" fill="#b98350"/><rect x="18" y="18" width="134" height="58" fill="#7c5330"/><rect x="18" y="88" width="134" height="58" fill="#7c5330"/><rect x="18" y="158" width="134" height="58" fill="#7c5330"/><rect x="18" y="228" width="134" height="54" fill="#7c5330"/><g stroke-width="2"><rect x="24" y="28" width="14" height="48" fill="#e8695d"/><rect x="38" y="34" width="12" height="42" fill="#f2b632"/><rect x="50" y="24" width="16" height="52" fill="#5aa3dc"/><rect x="66" y="32" width="12" height="44" fill="#58b89a"/><rect x="84" y="40" width="40" height="12" fill="#a48be0"/><rect x="88" y="52" width="44" height="12" fill="#fffdf4"/><rect x="82" y="64" width="50" height="12" fill="#f08a4b"/><rect x="24" y="100" width="18" height="46" fill="#58b89a"/><rect x="42" y="96" width="12" height="50" fill="#d1568a"/><rect x="54" y="104" width="14" height="42" fill="#fffdf4"/><circle cx="112" cy="124" r="20" fill="#5aa3dc"/><path d="M98 118c8-8 16 4 24-4M100 132c10 6 18-6 26 0" fill="none" stroke="#58b89a" stroke-width="4"/><rect x="26" y="170" width="52" height="46" rx="3" fill="#f2b632"/><rect x="90" y="176" width="14" height="40" fill="#e8695d"/><rect x="104" y="168" width="12" height="48" fill="#a48be0"/><rect x="116" y="172" width="16" height="44" fill="#5aa3dc"/><rect x="26" y="240" width="116" height="42" rx="3" fill="#d8c3a0"/><path d="M70 256h28" fill="none"/></g></g></svg>`,
+    globo: `<svg viewBox="0 0 130 250"><g ${TRAZO}><path d="M65 150v70M30 232c10-16 60-16 70 0z" fill="#b98350"/><path d="M24 40a58 58 0 1 0 84 78" fill="none" stroke-width="5"/><circle cx="62" cy="80" r="50" fill="#6db8e6"/><path d="M30 60c14-14 30-4 34 8s-10 18-22 14-18-12-12-22zM70 94c12-4 26 4 24 16s-18 14-26 6-6-18 2-22zM78 40c8 0 16 6 18 14-8 4-18 0-18-14z" fill="#6dbb78" stroke-width="2"/></g></svg>`,
+    perchero: `<svg viewBox="0 0 130 280"><g ${TRAZO}><path d="M65 14v246M30 268c10-14 60-14 70 0z" fill="#b98350" stroke-width="5"/><path d="M65 34c-18 0-30-8-36-18M65 34c18 0 30-8 36-18M65 60c-16 0-24-6-30-12M65 60c16 0 24-6 30-12" fill="none" stroke-width="5"/><path d="M22 60h34v70c0 10-34 10-34 0z" fill="#e8695d"/><path d="M28 60c0-16 22-16 22 0" fill="none"/><rect x="28" y="92" width="22" height="20" rx="3" fill="#fffdf4" stroke-width="2"/><path d="M78 52l28 10-4 84H76z" fill="#5aa3dc"/><path d="M90 58v84" fill="none" stroke-width="2"/></g></svg>`,
+    pupitre: `<svg viewBox="0 0 200 170"><g ${TRAZO}><path d="M150 60h36v18h-36zM156 78v84M180 78v84M150 116h36" fill="#58b89a"/><path d="M10 64h126v16H10z" fill="#d9a465"/><path d="M20 80v82M126 80v82" fill="none" stroke-width="6"/><path d="M26 92h94v26H26z" fill="#b98350"/><path d="M48 52h44l6 12H42z" fill="#fffdf4" stroke-width="2"/><rect x="100" y="48" width="8" height="16" fill="#e8695d" stroke-width="2"/></g></svg>`,
+    arbol: `<svg viewBox="0 0 220 360"><g ${TRAZO}><path d="M100 220h24l8 134H92z" fill="#8a5a36"/><circle cx="110" cy="96" r="78" fill="#4f9d62"/><circle cx="58" cy="158" r="50" fill="#63b274"/><circle cx="166" cy="162" r="48" fill="#63b274"/><circle cx="112" cy="186" r="46" fill="#57a868"/></g></svg>`,
+    abeto: `<svg viewBox="0 0 200 360"><g ${TRAZO}><path d="M90 290h20v64H90z" fill="#8a5a36"/><path d="M100 8l52 96h-28l44 86h-30l46 104H16l46-104H32l44-86H48z" fill="#3f8f5f"/></g></svg>`,
+    farola: `<svg viewBox="0 0 80 360"><g ${TRAZO}><path d="M36 70h8v278h-8z" fill="#3b4a6b"/><path d="M24 352h32" stroke-width="8"/><path d="M18 30h44l-8 40H26z" fill="#ffe9a0"/><path d="M12 30h56M30 14h20l6 16H24z" fill="#3b4a6b"/></g></svg>`,
+    tablon: `<svg viewBox="0 0 240 160"><g ${TRAZO}><rect x="4" y="4" width="232" height="152" rx="6" fill="#c99a62" stroke-width="6" stroke="#8a5a36"/><g stroke-width="2"><rect x="20" y="20" width="56" height="70" fill="#fffdf4" transform="rotate(-4 48 55)"/><rect x="92" y="18" width="60" height="44" fill="#ffe08a"/><rect x="166" y="24" width="52" height="64" fill="#bfe3f7" transform="rotate(5 192 56)"/><rect x="88" y="76" width="66" height="62" fill="#f9c7d4" transform="rotate(-3 121 107)"/><rect x="24" y="104" width="50" height="38" fill="#c9eac0"/><rect x="170" y="102" width="46" height="40" fill="#fffdf4"/><path d="M30 36h34M30 46h28M30 56h34M100 30h42M100 40h30M174 40h34M174 50h26M98 92h44M98 102h36M98 112h44" fill="none" stroke="#47557388"/></g><g stroke-width="2"><circle cx="48" cy="24" r="5" fill="#e8695d"/><circle cx="122" cy="22" r="5" fill="#5aa3dc"/><circle cx="192" cy="28" r="5" fill="#58b89a"/><circle cx="121" cy="80" r="5" fill="#f2b632"/></g></g></svg>`,
+    reloj: `<svg viewBox="0 0 100 100"><g ${TRAZO}><circle cx="50" cy="50" r="44" fill="#fffdf4" stroke-width="7"/><path d="M50 50V22M50 50l18 10" fill="none" stroke-width="5"/><g stroke-width="2"><path d="M50 10v8M50 82v8M10 50h8M82 50h8"/></g></g></svg>`,
+    banco: `<svg viewBox="0 0 240 110"><g ${TRAZO}><path d="M22 58v46M218 58v46M40 104h-26M226 104h-26" fill="none" stroke-width="6"/><rect x="8" y="10" width="224" height="16" rx="4" fill="#d9a465"/><rect x="8" y="32" width="224" height="16" rx="4" fill="#d9a465"/><rect x="2" y="54" width="236" height="14" rx="4" fill="#c8975c"/><path d="M30 26v6M210 26v6M30 48v6M210 48v6" stroke-width="5"/></g></svg>`,
+    extintor: `<svg viewBox="0 0 70 150"><g ${TRAZO}><path d="M30 20h10v16H30zM18 14h30l-4 10H24z" fill="#3b4a6b"/><path d="M48 18c12 0 14 10 14 22" fill="none"/><rect x="16" y="34" width="38" height="110" rx="14" fill="#e0453f"/><rect x="22" y="62" width="26" height="32" rx="3" fill="#fffdf4" stroke-width="2"/></g></svg>`,
   };
 
   // ───── Los corredores: la calle del campus (al aire libre) y el pasillo de cada edificio ─────
@@ -369,14 +373,14 @@
       // Detrás de donde se empieza: en la calle, el seto que cierra el campus; en un pasillo, la pared de la entrada con la puerta de salir
       if (exterior) {
         salida = crea('button', { type: 'button', class: 'puerta-campus verja', tabIndex: -1 }, crea('i'), crea('i'));
-        salida.setAttribute('aria-label', 'Volver a la plaza');
+        salida.setAttribute('aria-label', T('volver_plaza'));
         salida.addEventListener('click', () => c.sale());
-        mundo.append(crea('div', { class: 'plano fondo atras' }, crea('div', { class: 'cartel-fondo salida' }, 'A la plaza', crea('small', {}, 'para cambiar de calle')), salida));
+        mundo.append(crea('div', { class: 'plano fondo atras' }, crea('div', { class: 'cartel-fondo salida' }, T('a_la_plaza'), crea('small', {}, T('para_cambiar'))), salida));
       } else {
         salida = crea('button', { type: 'button', class: 'puerta-campus', tabIndex: -1 }, crea('i'), crea('i'));
-        salida.setAttribute('aria-label', 'Salir al campus');
+        salida.setAttribute('aria-label', T('salir_campus'));
         salida.addEventListener('click', () => c.sale());
-        mundo.append(crea('div', { class: 'plano fondo atras' }, crea('div', { class: 'cartel-fondo salida' }, 'Salida', crea('small', {}, 'al campus')), salida));
+        mundo.append(crea('div', { class: 'plano fondo atras' }, crea('div', { class: 'cartel-fondo salida' }, T('salida'), crea('small', {}, T('al_campus'))), salida));
       }
       items.forEach((it, i) => {
         const lado = i % 2 ? 'der' : 'izq';
@@ -464,14 +468,14 @@
 
   // El título de arriba, el botón de volver y la dirección dicen dónde se está
   const ponTitulo = () => {
-    const [t, s, v] = dentro ? [dentro.nombre, `${edificio.nombre} · ${apl(dentro.n)}`, 'Pasillo']
-      : edificio ? [edificio.nombre, `${edificio.aulas.length} aulas · ${apl(edificio.n)}`, 'Calle']
-        : plaza ? ['Campus de Vibe Coding Educativo', `Plaza de entrada · ${apl(Object.keys(REC).length)}`, '']
-          : [nivel ? `Calle de ${nivel}` : 'Todo el campus', `${E.length} edificios · ${apl(TOTAL)}`, 'Plaza'];
+    const [t, s, v] = dentro ? [dentro.nombre, `${edificio.nombre} · ${apl(dentro.n)}`, T('pasillo')]
+      : edificio ? [edificio.nombre, `${T('aulas_n', { n: edificio.aulas.length })} · ${apl(edificio.n)}`, T('calle')]
+        : plaza ? [T('campus'), `${T(fueraP() ? 'entrada' : 'plaza')} · ${apl(Object.keys(REC).length)}`, '']
+          : [nivel ? T('calle_de', { n: Tn(nivel) }) : T('todo'), `${T('edif_n', { n: E.length })} · ${apl(TOTAL)}`, T('plaza')];
     $('#rotulo').textContent = t; $('#sub').textContent = s;
     $('#volver').hidden = !v; $('#volver span').textContent = v;
     ponLejos();
-    document.title = `${t} · Maqueta`;
+    document.title = t === T('campus') ? t : `${t} · ${T('campus')}`;
   };
   const ponDireccion = (recurso, sustituye) => {
     const h = edificio ? '#' + edificio.id + (dentro ? '/' + dentro.id + (recurso ? '/' + recurso : '') : '') : '', q = plaza ? '' : '?nivel=' + (nivel ? clave(nivel) : 'todos');
@@ -486,14 +490,14 @@
   const botonLejos = $('#lejos');
   const ponLejos = () => {
     botonLejos.hidden = plaza || !!edificio || !!dentro;
-    botonLejos.querySelector('span').textContent = calle.aerea ? 'Bajar a la calle' : 'Ver desde lejos';
+    botonLejos.querySelector('span').textContent = T(calle.aerea ? 'bajar' : 'lejos');
     botonLejos.classList.toggle('abajo', calle.aerea);
     ponVuelta();
   };
   // ───── La plaza de la entrada: un poste con un cartel por calle, la de todo el campus y la de cada nivel educativo ─────
   // Cada calle es la misma, solo con lo que sirve para su nivel (ADR 0004)
   const COLOR_NIVEL = { Infantil: '#f08a4b', Primaria: '#f2b632', Secundaria: '#58b89a', Bachillerato: '#5aa3dc', FP: '#a48be0', Universidad: '#7b83d9', 'Personas adultas': '#d1568a', Profesorado: '#e8695d' };
-  const montaCalle = () => calle.monta(E.map((e) => ({ nombre: e.nombre, sub: apl(e.n), n: e.n, color: e.color })), 'Vibe Coding Educativo', `${nivel ? nivel + ' · ' : ''}${E.length} edificios · ${apl(TOTAL)}`);
+  const montaCalle = () => calle.monta(E.map((e) => ({ nombre: e.nombre, sub: apl(e.n), n: e.n, color: e.color })), 'Vibe Coding Educativo', `${nivel ? Tn(nivel) + ' · ' : ''}${T('edif_n', { n: E.length })} · ${apl(TOTAL)}`);
   // La plaza es una escena en perspectiva como la calle: el poste en medio, un seto alrededor y, por las tres salidas
   // (delante y a los lados), las calles con sus edificios. Quien mira empieza en la entrada, de cara al poste, y puede
   // andar, girarse y darse la vuelta. Todo lo grande son planos de un solo color (ADR 0004, «La memoria gráfica»)
@@ -501,12 +505,17 @@
   // Se llega a la plaza a unos 950 píxeles del poste, cerca del seto de la entrada, para verlo entero con la plaza alrededor;
   // andando se puede uno acercar hasta tenerlo casi encima
   const INICIO_P = { x: 0, z: -250, giro: 0 };
+  // Al abrir el campus se llega por fuera, por el camino, delante del arco de la entrada y de cara a él (1.20.0). Dónde
+  // depende del ancho de la pantalla, para que el arco quepa: lo calcula montaPlaza
+  let ENTRADA_P = { x: 0, z: -2200, giro: 0 };
   const pcam = { ...INICIO_P }; // dónde está quien mira: «z», lo que ha andado hacia el poste desde donde está el poste a 700
   const PL = { D: 700, P: 1100, S: 420, G: 300 }; // distancia al poste, medio lado de la plaza, lado de un edificio y altura de los ojos
   const juntoP = (g, actual = pcam.giro) => g + 360 * Math.round((actual - g) / 360);
   const deEspaldasP = () => Math.cos(pcam.giro * Math.PI / 180) < 0;
   // Lo que queda a la espalda de quien mira no se dibuja: Safari lo pinta al revés encima de lo demás. «sitiosP» guarda dónde está cada pieza
-  let sitiosP = [], carasPoste = [], trasMoverP = 0;
+  let sitiosP = [], carasPoste = [], arcoPartes = [], posteEntrada = null, trasMoverP = 0;
+  // Fuera de la plaza: en el camino de la entrada, pasado el seto
+  const fueraP = () => -pcam.z > -PL.D + PL.P + 30;
   const plano = (clase, w, h, t, extra = {}) => { const e = crea('div', { class: 'plano ' + clase, ...extra }); e.style.cssText = `width:${w}px;height:${h}px;transform-origin:0 0;transform:${t}`; return e; };
   const montaPlaza = () => {
     const V = plazaSec.clientWidth || innerWidth, Vh = plazaSec.clientHeight || innerHeight;
@@ -542,21 +551,23 @@
     // y los dos costados, lisos; la de atrás no se ve nunca. Lo que queda a la espalda no se dibuja
     const r = azar('plaza'), colores = TODO.map((e) => e.color);
     let ultimo = '';
-    const edificio = (cx, cz, fx, fz, ancho, fondo, alto, mira) => {
+    const edificio = (cx, cz, fx, fz, ancho, fondo, alto, mira, todas = false) => {
       // «mira»: hacia dónde da la fachada (0: +z, 90: +x, 180: -z, 270: -x)
       let color; do color = colores[Math.floor(r(0, colores.length))]; while (color === ultimo && colores.length > 1); ultimo = color;
       const y = G - alto, cols = Math.max(2, Math.min(4, Math.round(ancho / 125))), filas = Math.max(2, Math.min(5, Math.floor((alto - G * 0.62) / (G * 0.4))));
       const tono = Math.round(r(24, 44)), cornisa = r(4, 10).toFixed(1) + '%', cuadradas = r() < 0.4;
       const caras = { 0: [cx - fx / 2, cz + fz / 2, fx], 90: [cx + fx / 2, cz + fz / 2, fz], 180: [cx + fx / 2, cz - fz / 2, fx], 270: [cx - fx / 2, cz - fz / 2, fz] };
-      for (const g of [mira, (mira + 90) % 360, (mira + 270) % 360]) {
+      // Los de detrás de la plaza se ven también desde el camino de la entrada: esos llevan también la cara de atrás
+      for (const g of [mira, (mira + 90) % 360, (mira + 270) % 360, ...(todas ? [(mira + 180) % 360] : [])]) {
         const [x0, z0, w] = caras[g], frente = g === mira;
         const cara = plano('pl-cara' + (frente ? ' frente' : ''), Math.round(w), Math.round(alto), `translate3d(${Math.round(x0)}px, ${Math.round(y)}px, ${Math.round(z0)}px) rotateY(${g}deg)`);
         cara.style.cssText += `;--color:${color};--tono-m:${tono}%;--cornisa:${cornisa}`;
-        if (frente) {
+        // La fachada lleva ventanas y puerta; la cara de atrás, cuando la hay, solo ventanas
+        if (frente || g === (mira + 180) % 360) {
           const v = crea('div', { class: 'ventanas' + (cuadradas ? ' cuadradas' : '') }, ...Array.from({ length: cols * filas }, () => crea('i')));
           v.style.setProperty('--cols', cols); v.style.setProperty('--filas', filas);
-          cara.append(v, crea('div', { class: 'portal' }));
-          cara.style.setProperty('--px', Math.round(r(22, 62)) + '%');
+          cara.append(v);
+          if (frente) { cara.append(crea('div', { class: 'portal' })); cara.style.setProperty('--px', Math.round(r(22, 62)) + '%'); }
         }
         const rad = g * Math.PI / 180, mx = x0 + Math.cos(rad) * w / 2, mz = z0 - Math.sin(rad) * w / 2;
         piezas.push(en(cara, mx, mz));
@@ -564,19 +575,19 @@
     };
     // Una fila de edificios a lo largo de una línea: «eje» x o z, de «desde» a «hasta», con la fachada en la línea y el
     // fondo hacia «fuera» (+1 o -1)
-    const fila = (eje, desde, hasta, linea, fuera, bajos = 1.7, altos = 3.2) => {
+    const fila = (eje, desde, hasta, linea, fuera, bajos = 1.7, altos = 3.2, todas = false) => {
       let t = desde + r(0, 60);
       while (t < hasta - 240) {
         const ancho = Math.min(r(300, 500), hasta - t), fondo = r(300, 470), alto = G * r(bajos, altos), sale = r(0, 50);
         const c = t + ancho / 2, d = linea + fuera * (fondo / 2 + sale);
-        if (eje === 'x') edificio(c, d, ancho, fondo, ancho, fondo, alto, fuera < 0 ? 0 : 180);
-        else edificio(d, c, fondo, ancho, ancho, fondo, alto, fuera < 0 ? 90 : 270);
+        if (eje === 'x') edificio(c, d, ancho, fondo, ancho, fondo, alto, fuera < 0 ? 0 : 180, todas);
+        else edificio(d, c, fondo, ancho, ancho, fondo, alto, fuera < 0 ? 90 : 270, todas);
         t += ancho + r(30, 130);
       }
     };
     const b = 90, E1 = P + b + 480; // dónde empieza la línea de fachadas tras el seto y dónde acaban las de la plaza
     fila('x', -P - 420, -A - 50, C - P - b, -1); fila('x', A + 50, P + 420, C - P - b, -1); // delante
-    fila('x', -P - 420, -A - 50, C + P + b, 1); fila('x', A + 50, P + 420, C + P + b, 1); // detrás
+    fila('x', -P - 420, -A - 50, C + P + b, 1, 1.7, 3.2, true); fila('x', A + 50, P + 420, C + P + b, 1, 1.7, 3.2, true); // detrás
     fila('z', C - P - 40, C - A - 50, -P - b, -1); fila('z', C + A + 50, C + P + 40, -P - b, -1); // izquierda
     fila('z', C - P - 40, C - A - 50, P + b, 1); fila('z', C + A + 50, C + P + 40, P + b, 1); // derecha
     fila('z', C - P - 2300, C - E1, -A - 50, -1, 1.5, 2.8); fila('z', C - P - 2300, C - E1, A + 50, 1, 1.5, 2.8); // la avenida
@@ -605,30 +616,62 @@
     borde.forEach(([x, z, giro]) => { const q = r(); if (q < 0.3) arbol(x, z); else if (q < 0.58) piezas.push(dePie('banco', x, z, G * 0.32, giro)); else if (q < 0.72) piezas.push(dePie(r() < 0.5 ? 'planta' : 'planta2', x, z, G * r(0.4, 0.55))); });
     // Farolas alrededor del poste, a distancias y ángulos desiguales; árboles a lo largo del camino de la entrada
     for (const ang of [35, 128, 215, 305]) { const a = (ang + r(-20, 20)) * Math.PI / 180, d = r(430, 620); piezas.push(dePie('farola', Math.sin(a) * d, C + Math.cos(a) * d, G * r(1.2, 1.4), 0, true)); }
-    for (let z = C + P + 750; z < C + P + 2300; z += r(550, 800)) { if (r() < 0.8) arbol(-A - r(100, 240), z); if (r() < 0.6) arbol(A + r(100, 240), z + r(-150, 150)); }
-    // La entrada, detrás de donde se empieza: un arco con el nombre del campus, que se ve al darse la vuelta
-    const arco = crea('div', { class: 'plano pl-arco' }, crea('i'), crea('i'), crea('b', {}, 'Campus de Vibe Coding Educativo'));
-    const ha = Math.round(G * 1.45);
-    arco.style.cssText = `width:${2 * A + 120}px;height:${ha}px;transform-origin:0 0;transform:translate3d(${A + 60}px, ${G - ha}px, ${C + P + 450}px) rotateY(180deg)`;
-    piezas.push(en(arco, 0, C + P + 450));
+    for (let z = C + P + 850; z < C + P + 2300; z += r(550, 800)) { if (r() < 0.8) arbol(-A - r(100, 240), z); if (r() < 0.6) arbol(A + r(100, 240), z + r(-150, 150)); }
+    // La entrada: un arco en el camino. Por fuera, el escudo del grupo y la bienvenida, que es lo primero que se ve al llegar;
+    // por dentro, el nombre del campus, que se ve al darse la vuelta en la plaza. Cada cara se dibuja solo desde su lado
+    const Za = PL.Za = C + P + 450, ha = Math.round(G * 1.6), wa = 2 * A + 120, es = Math.round(ha * 0.36);
+    const arcoDentro = crea('div', { class: 'plano pl-arco' }, crea('i'), crea('i'), crea('b', {}, T('campus')));
+    arcoDentro.style.cssText = `width:${wa}px;height:${ha}px;transform-origin:0 0;transform:translate3d(${A + 60}px, ${G - ha}px, ${Za}px) rotateY(180deg)`;
+    const escudo = crea('a', { class: 'escudo', href: 'https://vibe-coding-educativo.github.io/', target: '_blank', rel: 'noopener', title: T('escudo') }, crea('img', { src: 'escudo.webp', alt: T('escudo'), width: 240, height: 240 }));
+    const bienvenida = crea('button', { type: 'button', class: 'bienvenida', title: T('entrar') }, crea('small', {}, T('bienvenida')), crea('span', {}, T('campus_bien')));
+    bienvenida.addEventListener('click', () => entraPlaza());
+    const arcoFuera = crea('div', { class: 'plano pl-arco fuera' }, crea('i'), crea('i'), bienvenida, escudo);
+    arcoFuera.style.cssText = `width:${wa}px;height:${ha + es}px;--e:${es}px;--ha:${ha}px;transform-origin:0 0;transform:translate3d(${-A - 60}px, ${G - ha - es}px, ${Za + 4}px)`;
+    for (const i of arcoFuera.querySelectorAll('i')) i.addEventListener('click', () => entraPlaza());
+    arcoPartes = [arcoDentro, arcoFuera];
+    piezas.push(arcoDentro, arcoFuera);
+    // Delante del arco, a la izquierda del camino, un poste para elegir el idioma y si es de día o de noche
+    // En una pantalla estrecha, el poste va en medio del camino, por debajo de la bienvenida; en una ancha, a la izquierda
+    const estrecha = V < 700, pe = Math.round(estrecha ? Math.min(240, V * 0.64) : Math.min(380, V * 0.42)), Zs = PL.Zs = Za + 150, xs = estrecha ? 0 : -Math.round(pe / 2 + 50);
+    // Desde donde se llega cabe al menos la bienvenida; en una pantalla estrecha, sin los pilares
+    const dArco = Math.max(1000, Math.min(1800, 560 * 700 / (V * 0.94)));
+    ENTRADA_P = { x: 0, z: -Math.round(Math.max(Za + dArco, Zs + 640)), giro: 0 };
+    plazaSec.style.setProperty('--pe', pe + 'px');
+    const cabecera = (texto) => crea('div', { class: 'tabla todo cabecera' }, crea('span', {}, crea('b', {}, texto)));
+    const opcion = (texto, activa, alPulsar, icono = '', color = '#8fb3d9') => {
+      const b = crea('button', { type: 'button', class: 'tabla' + (activa ? ' activa' : '') }, crea('span', {}, crea('b', {}, ...(icono ? [dibujo('flecha', icono)] : []), texto)));
+      b.style.setProperty('--color', color);
+      b.setAttribute('aria-pressed', String(activa));
+      b.addEventListener('click', alPulsar);
+      return b;
+    };
+    const SOL = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5" fill="#f2b632"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>';
+    const LUNA = '<svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" fill="#ffe08a"/></svg>';
+    const idiomas = window.TEXTOS.IDIOMAS.map((l) => opcion(window.TEXTOS.NOMBRE_IDIOMA[l], l === window.TEXTOS.idioma, () => eligeIdioma(l)));
+    for (const [b, l] of idiomas.map((b, i) => [b, window.TEXTOS.IDIOMAS[i]])) b.lang = l;
+    const temas = [['dia', SOL, '#f2b632'], ['noche', LUNA, '#6f7fb8']].map(([t, ic, co]) => { const b = opcion(T(t), window.TEXTOS.tema() === t, () => window.TEXTOS.eligeTema(t), ic, co); b.dataset.tema = t; return b; });
+    posteEntrada = crea('nav', { class: 'poste poste-entrada', 'aria-label': `${T('idioma')} · ${T('tema')}` }, crea('i', { class: 'palo' }),
+      cabecera(T('idioma')), crea('div', { class: 'tablas' }, ...idiomas), cabecera(T('tema')), crea('div', { class: 'tablas' }, ...temas), crea('i', { class: 'base' }));
+    const anclaE = crea('div', { class: 'ancla-poste' }, posteEntrada); anclaE.style.transform = `translate3d(${xs}px, ${G}px, ${Zs}px)`;
+    piezas.push(anclaE);
     // El poste, en medio: por delante, los carteles; por detrás, los mismos, para leerlos desde el otro lado
     const niveles = NIVELES.map((n) => [n, Object.values(REC).filter((r) => r.niveles.includes(n)).length]).filter(([, k]) => k);
     const cara = (detras) => {
       const cartel = (n, cuenta, lado) => {
         // Visto desde detrás, lo que está a la izquierda queda a la derecha: el cartel apunta al otro lado
         const visto = detras ? (lado === 'izq' ? 'der' : 'izq') : lado;
-        const b = crea('button', { type: 'button', class: 'tabla ' + visto }, crea('span', {}, crea('b', {}, n), crea('small', {}, apl(cuenta))));
+        const b = crea('button', { type: 'button', class: 'tabla ' + visto }, crea('span', {}, crea('b', {}, Tn(n)), crea('small', {}, apl(cuenta))));
         b.style.setProperty('--color', COLOR_NIVEL[n] || '#9ca3af');
         b.addEventListener('click', () => vaCalle(n, lado));
         return b;
       };
       const todo = crea('button', { type: 'button', class: 'tabla todo' }, crea('span', {},
-        crea('b', {}, dibujo('flecha', '<svg viewBox="0 0 24 24"><path d="M12 20V5M5 11l7-7 7 7"/></svg>'), 'Todo el campus'), crea('small', {}, `${TODO.length} edificios · ${apl(Object.keys(REC).length)}`)));
+        crea('b', {}, dibujo('flecha', '<svg viewBox="0 0 24 24"><path d="M12 20V5M5 11l7-7 7 7"/></svg>'), T('todo')), crea('small', {}, `${T('edif_n', { n: TODO.length })} · ${apl(Object.keys(REC).length)}`)));
       todo.addEventListener('click', () => vaCalle('', 'recto'));
       // Por detrás, el orden de las columnas se invierte, para que cada nivel siga apuntando a su calle
       const filas = [];
       for (let k = 0; k < niveles.length; k += 2) { const par = niveles.slice(k, k + 2).map(([n, c], m) => cartel(n, c, m ? 'der' : 'izq')); filas.push(...(detras ? par.reverse() : par)); }
-      const nav = crea('nav', { class: 'poste' + (detras ? ' espalda' : ''), 'aria-label': 'Calles del campus' }, crea('i', { class: 'palo' }), todo, crea('div', { class: 'tablas' }, ...filas), crea('i', { class: 'base' }));
+      const nav = crea('nav', { class: 'poste' + (detras ? ' espalda' : ''), 'aria-label': T('calles') }, crea('i', { class: 'palo' }), todo, crea('div', { class: 'tablas' }, ...filas), crea('i', { class: 'base' }));
       if (detras) { nav.setAttribute('aria-hidden', 'true'); for (const b of nav.querySelectorAll('button')) b.tabIndex = -1; }
       return nav;
     };
@@ -641,8 +684,11 @@
   // Quien mira: la escena se mueve y gira al revés. No se sale de la plaza ni se atraviesa el poste
   const acotaP = () => {
     const { D, P } = PL, m = 140;
-    pcam.x = Math.max(-P + m, Math.min(P - m, pcam.x));
-    let wz = -pcam.z; wz = Math.max(-D - P + m, Math.min(-D + P - m, wz));
+    let wz = -pcam.z;
+    // Por el camino de la entrada se puede andar desde el hueco del seto hasta un poco más atrás de donde se llega
+    const camino = 260 - 60, fondo = -ENTRADA_P.z + 250;
+    if (wz > -D + P - m && Math.abs(pcam.x) <= camino) wz = Math.min(fondo, wz);
+    else { pcam.x = Math.max(-P + m, Math.min(P - m, pcam.x)); wz = Math.max(-D - P + m, Math.min(-D + P - m, wz)); }
     const dx = pcam.x, dz = wz + D, d = Math.hypot(dx, dz), R = 240;
     if (d < R) { const k = d ? R / d : 1; pcam.x = d ? dx * k : 0; wz = -D + (d ? dz * k : R); }
     pcam.z = -wz;
@@ -651,13 +697,17 @@
   const vistoDesde = (cam) => {
     const g = cam.giro * Math.PI / 180, fx = Math.sin(g), fz = -Math.cos(g), cx = cam.x, cz = -cam.z;
     const ve = (x, z) => (x - cx) * fx + (z - cz) * fz > -60;
-    return { piezas: sitiosP.map((p) => ve(p.x, p.z)), delante: cz > -PL.D, poste: ve(0, -PL.D) };
+    return { piezas: sitiosP.map((p) => ve(p.x, p.z)), delante: cz > -PL.D, poste: ve(0, -PL.D), fuera: cz > PL.Za, arco: ve(0, PL.Za), entrada: cz > PL.Zs + 20 && ve(0, PL.Zs) };
   };
   let vistoAntes = null;
   const aplicaVisto = (v, w = v) => {
     sitiosP.forEach((p, i) => p.e.classList.toggle('oculto', !v.piezas[i] && !w.piezas[i]));
     const poste = v.poste || w.poste;
     carasPoste[0]?.classList.toggle('oculto', !poste || (!v.delante && !w.delante)); carasPoste[1]?.classList.toggle('oculto', !poste || (v.delante && w.delante));
+    // El arco: por fuera se ve su cara de la bienvenida; por dentro, la del nombre. El poste de la entrada, solo desde fuera y de frente
+    const arco = v.arco || w.arco;
+    arcoPartes[0]?.classList.toggle('oculto', !arco || (v.fuera && w.fuera)); arcoPartes[1]?.classList.toggle('oculto', !arco || (!v.fuera && !w.fuera));
+    posteEntrada?.classList.toggle('oculto', !v.entrada && !w.entrada);
   };
   const pintaP = (modo) => {
     mundoP.classList.toggle('anda', modo === 'anda'); mundoP.classList.toggle('suelta', modo === 'suelta');
@@ -668,8 +718,28 @@
     else { aplicaVisto(vistoAntes, ahora); trasMoverP = setTimeout(() => aplicaVisto(ahora), modo === 'anda' ? 320 : 1000); }
     vistoAntes = ahora;
     mundoP.style.transform = `translateZ(0px) rotateY(${pcam.giro}deg) translate3d(${-pcam.x}px, 0px, ${pcam.z}px)`;
-    if (plaza) ponVuelta();
+    if (plaza) { ponVuelta(); if (fueraP() !== estabaFuera) { estabaFuera = fueraP(); ponTitulo(); } }
   };
+  let estabaFuera = null;
+  // Entrar: se cruza el arco andando hasta la plaza, de cara al poste
+  const entraPlaza = async () => {
+    if (ocupado || !fueraP()) return;
+    ocupado = true; ocultaPista();
+    mundoP.classList.add('lento');
+    await llevaP({ ...INICIO_P }, quieto ? 0 : 2300);
+    mundoP.classList.remove('lento');
+    ocupado = false;
+    diPista('plaza', T(tactil ? 'pista_plaza_t' : 'pista_plaza_r'));
+  };
+  // El idioma: se recarga la página para rehacer todo con los textos nuevos, y se vuelve al mismo sitio
+  const eligeIdioma = (l) => {
+    if (!window.TEXTOS.cambiaIdioma(l)) return;
+    try { sessionStorage.setItem('campus-sitio', JSON.stringify(plaza ? { x: pcam.x, z: pcam.z, giro: pcam.giro } : null)); } catch { /* nada */ }
+    location.reload();
+  };
+  window.TEXTOS.alCambiarTema(() => {
+    for (const b of document.querySelectorAll('[data-tema]')) { const si = b.dataset.tema === window.TEXTOS.tema(); b.classList.toggle('activa', si); b.setAttribute('aria-pressed', String(si)); }
+  });
   const andaP = (paso, modo = 'anda') => {
     const g = pcam.giro * Math.PI / 180;
     pcam.x += paso * Math.sin(g); pcam.z += paso * Math.cos(g); acotaP(); pintaP(modo);
@@ -703,7 +773,7 @@
     await entraCalle(n);
     plazaSec.classList.remove('fuera');
     if (!quieto) { calle.seccion.classList.add('fuera'); await cuadro(); calle.seccion.classList.remove('fuera'); }
-    diPista('campus', tactil ? 'Toca un cartel para entrar en su edificio. Para avanzar por la calle, desliza el dedo hacia abajo' : 'Pulsa un cartel para entrar en su edificio. Para avanzar por la calle, usa la rueda del ratón');
+    diPista('campus', T(tactil ? 'pista_calle_t' : 'pista_calle_r'));
   };
   // Volver a la plaza, desde la calle o desde la dirección
   const vuelvePlaza = async (andando = true, deDireccion) => {
@@ -724,10 +794,10 @@
   // El botón de darse la vuelta, en la calle y en los pasillos
   const botonVuelta = $('#vuelta');
   const ponVuelta = () => {
-    if (plaza) { botonVuelta.hidden = false; botonVuelta.querySelector('span').textContent = deEspaldasP() ? 'Mirar al poste' : 'Dar la vuelta'; return; }
+    if (plaza) { botonVuelta.hidden = false; botonVuelta.querySelector('span').textContent = deEspaldasP() ? T(fueraP() ? 'mira_arco' : 'mira_poste') : T('vuelta'); return; }
     const c = corredor();
     botonVuelta.hidden = !!dentro || seguro || c.aerea;
-    botonVuelta.querySelector('span').textContent = c.espaldas ? 'Mirar al fondo' : edificio ? 'Mirar a la salida' : 'Mirar a la plaza';
+    botonVuelta.querySelector('span').textContent = T(c.espaldas ? 'mira_fondo' : edificio ? 'mira_salida' : 'mira_plaza');
   };
   botonVuelta.addEventListener('click', () => {
     if (!plaza) { corredor().daLaVuelta(); return; }
@@ -736,14 +806,14 @@
   });
   botonLejos.addEventListener('click', async () => {
     if (ocupado) return;
-    if (calle.aerea) await calle.baja(); else { await calle.sube(); diPista('lejos', tactil ? 'Toca un edificio para bajar hasta su puerta' : 'Pulsa un edificio para bajar hasta su puerta'); }
+    if (calle.aerea) await calle.baja(); else { await calle.sube(); diPista('lejos', T(tactil ? 'pista_lejos_t' : 'pista_lejos_r')); }
   });
   // Abajo, una pastilla por puerta del corredor en el que se está
   const guiaCorredor = () => {
     const c = corredor();
     guia.hidden = plaza;
     if (plaza) { guia.replaceChildren(); return; }
-    guia.setAttribute('aria-label', edificio ? 'Aulas del edificio' : 'Edificios del campus');
+    guia.setAttribute('aria-label', T(edificio ? 'aulas_edif' : 'edifs'));
     guia.replaceChildren(...c.items.map((it, i) => {
       const b = crea('button', { type: 'button' }, crea('i'), it.nombre, crea('small', {}, String(it.n)));
       b.style.setProperty('--color', it.color);
@@ -755,11 +825,11 @@
   const abreEdificio = async (e, andando) => {
     edificio = e; dentro = null;
     muestraEscena(pas.seccion);
-    pas.monta(e.aulas.map((a) => ({ nombre: a.nombre, sub: apl(a.n), n: a.n, color: a.color })), e.nombre, `${e.aulas.length} aulas · ${apl(e.n)}`);
+    pas.monta(e.aulas.map((a) => ({ nombre: a.nombre, sub: apl(a.n), n: a.n, color: a.color })), e.nombre, `${T('aulas_n', { n: e.aulas.length })} · ${apl(e.n)}`);
     pas.seccion.style.setProperty('--color', e.color);
     ponTitulo(); guiaCorredor();
     if (andando && !quieto) { pas.seccion.classList.add('fuera'); await cuadro(); pas.seccion.classList.remove('fuera'); await espera(350); }
-    diPista('pasillo', tactil ? 'Toca un cartel para entrar en su aula. Para avanzar, desliza el dedo hacia abajo' : 'Pulsa un cartel para entrar en su aula. Para avanzar por el pasillo, usa la rueda del ratón');
+    diPista('pasillo', T(tactil ? 'pista_pasillo_t' : 'pista_pasillo_r'));
   };
   calle.alEntrar = (i) => abreEdificio(E[i], true);
   pas.alEntrar = (i) => muestraAula(edificio.aulas[i], true);
@@ -805,10 +875,10 @@
     const W = Math.round(Math.min(movil ? V * 0.9 : V * 0.72, 1300));
     const H = Math.round(Math.min(Vh * (movil ? 0.68 : 0.66), 640));
     medidaA = { W, H };
-    paredesAula = [{ tipo: 'salida', nombre: 'Puerta' }];
+    paredesAula = [{ tipo: 'salida', nombre: T('puerta') }];
     for (const g of a.paredes) {
       const trozos = reparte(g.apps, W, H, movil);
-      trozos.forEach((apps, k) => paredesAula.push({ tipo: 'cuadros', nombre: g.rotulo, parte: trozos.length > 1 ? `${k + 1} de ${trozos.length}` : '', apps }));
+      trozos.forEach((apps, k) => paredesAula.push({ tipo: 'cuadros', nombre: g.rotulo, parte: trozos.length > 1 ? T('parte', { k: k + 1, n: trozos.length }) : '', apps }));
     }
     while (paredesAula.length < 4) paredesAula.push({ tipo: 'ventana' });
     N = paredesAula.length; alfa = 360 / N;
@@ -828,11 +898,11 @@
       e.style.transform = `rotateY(${-i * alfa}deg) translateZ(${-apotema}px)`;
       if (p.tipo === 'salida') {
         e.classList.add('salida');
-        const puerta = crea('button', { type: 'button', class: 'puerta-salida' }, crea('b', {}, 'Pasillo'));
+        const puerta = crea('button', { type: 'button', class: 'puerta-salida' }, crea('b', {}, T('pasillo')));
         puerta.addEventListener('click', sal);
         const lista = crea('ul');
         for (const g of a.paredes) lista.append(crea('li', {}, crea('span', {}, g.rotulo), crea('span', {}, String(g.apps.length))));
-        e.append(puerta, crea('div', { class: 'pizarra' }, crea('b', {}, a.nombre), `${apl(a.n)}, por las paredes:`, lista));
+        e.append(puerta, crea('div', { class: 'pizarra' }, crea('b', {}, a.nombre), T('por_paredes', { a: apl(a.n) }), lista));
       } else if (p.tipo === 'ventana') {
         e.classList.add('con-ventana'); e.append(crea('div', { class: 'ventana' }));
       } else {
@@ -844,8 +914,8 @@
           const app = { id, ...REC[id] };
           const boton = crea('button', { type: 'button', class: 'cuadro' },
             app.img ? crea('img', { src: `capturas/${app.id}.webp`, alt: '', width: 640, height: 400, draggable: false }) : crea('div', { class: 'lamina' }, app.nombre),
-            crea('span', {}, app.nombre), crea('i', { class: 'luz ' + clasesLuz(app), title: 'Privacidad: ' + nombreLuces(app).toLowerCase() }));
-          boton.setAttribute('aria-label', `${app.nombre}. Privacidad: ${nombreLuces(app).toLowerCase()}`);
+            crea('span', {}, app.nombre), crea('i', { class: 'luz ' + clasesLuz(app), title: T('privacidad') + ': ' + nombreLuces(app).toLowerCase() }));
+          boton.setAttribute('aria-label', `${app.nombre}. ${T('privacidad')}: ${nombreLuces(app).toLowerCase()}`);
           boton.dataset.id = id;
           boton.addEventListener('click', () => abreFicha(app, boton.firstElementChild));
           cuadros.append(boton);
@@ -870,7 +940,7 @@
       mundoA.append(e);
     }
     // Abajo, una pastilla por pared
-    guia.setAttribute('aria-label', 'Paredes del aula'); guia.classList.remove('entera');
+    guia.setAttribute('aria-label', T('paredes')); guia.classList.remove('entera');
     guia.replaceChildren(...paredesAula.flatMap((p, k) => {
       if (p.tipo === 'ventana') return [];
       const b = crea('button', { type: 'button' }, p.nombre, ...(p.parte ? [crea('small', {}, p.parte)] : []), ...(p.apps ? [crea('small', {}, String(p.apps.length))] : []));
@@ -942,7 +1012,7 @@
       fondo = 0; mira(1);
       await espera(900);
     } else { fondo = 0; mira(1, 'suelta'); }
-    diPista('aula', tactil ? 'Desliza el dedo hacia los lados para ver las otras paredes. Separa dos dedos para acercarte a los cuadros' : 'Arrastra hacia los lados para ver las otras paredes. Con la rueda del ratón te acercas a los cuadros');
+    diPista('aula', T(tactil ? 'pista_aula_t' : 'pista_aula_r'));
   };
 
   // Salir del aula: se mira a la puerta, se camina hacia ella y se aparece en el pasillo, de espaldas a esa puerta
@@ -981,15 +1051,15 @@
   };
   const abreFicha = (app, cuadro) => {
     const dato = (t, v) => v ? [crea('dt', {}, t), crea('dd', {}, v)] : [];
-    const cerrar = crea('button', { type: 'button', class: 'cerrar' }, 'Cerrar');
+    const cerrar = crea('button', { type: 'button', class: 'cerrar' }, T('cerrar'));
     cerrar.addEventListener('click', cierraFicha);
     const texto = crea('div', { class: 'texto' },
       crea('h2', { id: 'ficha-titulo' }, app.titulo), crea('p', { class: 'autor' }, app.autor), crea('p', {}, app.texto),
-      crea('dl', {}, ...dato('Tipo', (app.tipos || []).join(', ')), ...dato('Niveles', app.niveles.join(', ')), ...dato('Idiomas', app.idiomas.join(', ')), ...dato('Licencia', app.licencia)),
+      crea('dl', {}, ...dato(T('tipo'), (app.tipos || []).map(Tn).join(', ')), ...dato(T('niveles'), app.niveles.map(Tn).join(', ')), ...dato(T('idiomas'), app.idiomas.join(', ')), ...dato(T('licencia'), app.licencia)),
       privacidad(app),
-      crea('div', { class: 'acciones' }, desactivada(app) ? crea('span', { class: 'abrir desactivado' }, 'Enlace desactivado')
-        : crea('a', { class: 'abrir', href: app.url, target: '_blank', rel: 'noopener' }, 'Abrir la aplicación'), cerrar),
-      ...(desactivada(app) ? [crea('p', { class: 'nota' }, 'El enlace volverá en cuanto su autor lo arregle.')] : []));
+      crea('div', { class: 'acciones' }, desactivada(app) ? crea('span', { class: 'abrir desactivado' }, T('desactivado'))
+        : crea('a', { class: 'abrir', href: app.url, target: '_blank', rel: 'noopener' }, T('abrir_app')), cerrar),
+      ...(desactivada(app) ? [crea('p', { class: 'nota' }, T('volvera'))] : []));
     ficha.replaceChildren(...(app.img ? [crea('img', { src: `capturas/${app.id}.webp`, alt: '', width: 640, height: 400 })] : []), texto);
     cuadroFicha = cuadro || null; cerrando = false;
     ficha.showModal(); ficha.scrollTop = 0;
@@ -1150,7 +1220,7 @@
   const completa = $('#completa');
   if (document.fullscreenEnabled) {
     completa.addEventListener('click', () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()));
-    document.addEventListener('fullscreenchange', () => { const t = document.fullscreenElement ? 'Salir de la pantalla completa' : 'Ver a pantalla completa'; completa.setAttribute('aria-label', t); completa.title = t; });
+    document.addEventListener('fullscreenchange', () => { const t = T(document.fullscreenElement ? 'sal_completa' : 'completa'); completa.setAttribute('aria-label', t); completa.title = t; });
   } else completa.hidden = true;
 
   // La dirección lleva el edificio, el aula y la aplicación abierta, para volver atrás con el navegador y para compartir
@@ -1186,7 +1256,7 @@
   const busca = () => {
     const palabras = llano(campo.value).split(/\s+/).filter((x) => x.length > 1 || /\d/.test(x));
     salen.replaceChildren(); salen.scrollTop = 0;
-    if (!palabras.length) { aviso.textContent = `Escribe qué buscas: un tema, el nombre de una aplicación o quien la hizo.${nivel ? ` Se busca solo en ${nivel}.` : ''}`; return; }
+    if (!palabras.length) { aviso.textContent = T('busca_vacio') + (nivel ? T('busca_nivel', { n: Tn(nivel) }) : ''); return; }
     const vale = (t) => palabras.every((w) => llano(t).includes(w));
     // Dónde cuelga cada aplicación: puede estar en más de un aula
     const donde = new Map();
@@ -1196,15 +1266,15 @@
     }
     const lugares = [];
     for (const e of E) {
-      if (vale(e.nombre)) lugares.push({ t: e.nombre, s: `Edificio · ${e.aulas.length} aulas · ${apl(e.n)}`, h: '#' + e.id, color: e.color });
-      for (const a of e.aulas) if (vale(a.nombre + ' ' + a.paredes.map((p) => p.rotulo).join(' '))) lugares.push({ t: a.nombre, s: `Aula de ${e.nombre} · ${apl(a.n)}`, h: `#${e.id}/${a.id}`, color: a.color });
+      if (vale(e.nombre)) lugares.push({ t: e.nombre, s: `${T('edificio')} · ${T('aulas_n', { n: e.aulas.length })} · ${apl(e.n)}`, h: '#' + e.id, color: e.color });
+      for (const a of e.aulas) if (vale(a.nombre + ' ' + a.paredes.map((p) => p.rotulo).join(' '))) lugares.push({ t: a.nombre, s: `${T('aula_de', { e: e.nombre })} · ${apl(a.n)}`, h: `#${e.id}/${a.id}`, color: a.color });
     }
     // Lo que coincide con el nombre va antes que lo que solo coincide con la descripción
     const apps = [...donde.keys()].map((id) => {
       const r = REC[id], cabecera = llano(r.nombre + ' ' + r.titulo); let n = 0;
       for (const w of palabras) { if (cabecera.includes(w)) n += 3; else if (r.busca.includes(w)) n += 1; else return null; }
       return { id, r, n };
-    }).filter(Boolean).sort((x, y) => y.n - x.n || x.r.nombre.localeCompare(y.r.nombre, 'es'));
+    }).filter(Boolean).sort((x, y) => y.n - x.n || x.r.nombre.localeCompare(y.r.nombre, window.TEXTOS.idioma));
     const TOPE = 60;
     for (const l of lugares) {
       const b = crea('button', { type: 'button', class: 'resultado lugar' }, crea('span', { class: 'puerta' }), crea('span', { class: 'que' }, crea('b', {}, l.t), crea('small', {}, l.s)));
@@ -1214,14 +1284,15 @@
       const s = donde.get(id);
       const b = crea('button', { type: 'button', class: 'resultado' },
         r.img ? crea('img', { src: `capturas/${id}.webp`, alt: '', width: 64, height: 40, loading: 'lazy' }) : crea('span', { class: 'sin-foto' }),
-        crea('span', { class: 'que' }, crea('b', {}, r.nombre + '\u00a0', crea('i', { class: 'punto ' + clasesLuz(r), title: 'Privacidad: ' + nombreLuces(r).toLowerCase() })),
+        crea('span', { class: 'que' }, crea('b', {}, r.nombre + '\u00a0', crea('i', { class: 'punto ' + clasesLuz(r), title: T('privacidad') + ': ' + nombreLuces(r).toLowerCase() })),
           crea('small', {}, s.map((x) => `${x.e.nombre} › ${x.a.nombre}`).join('  ·  '))));
       b.addEventListener('click', () => ir(`#${s[0].e.id}/${s[0].a.id}/${id}`)); salen.append(b);
     }
-    const partes = [apps.length ? apl(apps.length) : '', lugares.length ? (lugares.length === 1 ? '1 sitio del campus' : `${lugares.length} sitios del campus`) : ''].filter(Boolean);
-    aviso.replaceChildren(partes.length ? partes.join(' y ') + (nivel ? ` en ${nivel}` : '') + (apps.length > TOPE ? `. Se ven las ${TOPE} primeras: añade otra palabra para afinar.` : '.')
-      : `Nada con esas palabras${nivel ? ` en ${nivel}` : ''}. Prueba con una sola palabra, o más corta.`);
-    if (nivel) { const todos = crea('button', { type: 'button', class: 'enlace' }, 'Buscar en todos los niveles'); todos.addEventListener('click', async () => { await ponNivel(''); busca(); campo.focus(); }); aviso.append(' ', todos); }
+    const partes = [apps.length ? apl(apps.length) : '', lugares.length ? (lugares.length === 1 ? T('sitio_1') : T('sitio_n', { n: lugares.length })) : ''].filter(Boolean);
+    const enNivel = nivel ? T('nada_nivel', { n: Tn(nivel) }) : '';
+    aviso.replaceChildren(partes.length ? partes.join(T('y')) + enNivel + (apps.length > TOPE ? T('primeras', { n: TOPE }) : '.')
+      : T('nada') + enNivel + T('nada_b'));
+    if (nivel) { const todos = crea('button', { type: 'button', class: 'enlace' }, T('todos_niveles')); todos.addEventListener('click', async () => { await ponNivel(''); busca(); campo.focus(); }); aviso.append(' ', todos); }
   };
   const abreBuscador = () => { if (ocupado || document.querySelector('dialog[open]')) return; ocultaPista(); buscador.showModal(); campo.select(); busca(); };
   $('#buscar').addEventListener('click', abreBuscador);
@@ -1272,7 +1343,16 @@
     },
   });
 
-  muestraEscena(plazaSec); montaPlaza(); ponTitulo(); guiaCorredor();
+  // Se llega por fuera, delante del arco; tras cambiar de idioma, al mismo sitio en que se estaba
+  let vuelta = null;
+  try { vuelta = JSON.parse(sessionStorage.getItem('campus-sitio') || 'null'); sessionStorage.removeItem('campus-sitio'); } catch { /* nada */ }
+  muestraEscena(plazaSec); montaPlaza();
+  if (!location.hash && !location.search) { Object.assign(pcam, vuelta || ENTRADA_P); acotaP(); pintaP('suelta'); }
+  ponTitulo(); guiaCorredor();
+  // Las mismas elecciones, en la ventana de información, para cambiarlas desde cualquier sitio
+  $('#opciones-idioma').replaceChildren(...window.TEXTOS.IDIOMAS.map((l) => { const b = crea('button', { type: 'button', lang: l }, window.TEXTOS.NOMBRE_IDIOMA[l]); b.setAttribute('aria-pressed', String(l === window.TEXTOS.idioma)); b.addEventListener('click', () => eligeIdioma(l)); return b; }));
+  $('#opciones-tema').replaceChildren(...['dia', 'noche'].map((t) => { const b = crea('button', { type: 'button' }, T(t)); b.dataset.tema = t; b.addEventListener('click', () => window.TEXTOS.eligeTema(t)); return b; }));
+  window.TEXTOS.ponTema();
   if (location.hash || location.search) segunDireccion();
-  else diPista('plaza', tactil ? 'Toca un cartel del poste para ir a su calle. Para moverte por la plaza, desliza el dedo' : 'Pulsa un cartel del poste para ir a su calle. Para moverte por la plaza, usa la rueda del ratón o arrastra');
+  else if (!vuelta) diPista('entrada', T(tactil ? 'pista_entrada_t' : 'pista_entrada_r'));
 })();

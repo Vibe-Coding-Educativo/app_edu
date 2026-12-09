@@ -60,7 +60,24 @@ que hay.
 - **Sin motor gráfico ni bibliotecas**: elementos normales de la página colocados con las transformaciones 3D de CSS.
   Así los rótulos son texto, se llega a todo con el teclado y no hay nada que descargar de terceros. La letra
   (Lexend, licencia OFL) va en `campus/fuentes/`.
-- **Solo en castellano**, de momento: los nombres de edificios, aulas y paredes son datos y habría que traducirlos.
+- **Se llega por fuera** (1.20.0, 09-12-2026): por el camino, delante del arco de la entrada, con el poste de la plaza
+  a la vista a través de él. Por fuera, el arco lleva el escudo del grupo, que enlaza con la web de Vibe Coding
+  Educativo, y la bienvenida («Te damos la bienvenida al Campus de Vibe Coding Educativo»); por dentro, el nombre del
+  campus. Se entra pulsando el arco o andando. Lo pidió Juanjo; dónde se llega depende del ancho de la pantalla, para
+  que la bienvenida quepa entera. Una dirección con un sitio sigue llevando a ese sitio, y «Plaza» lleva a la plaza.
+- **En cinco idiomas** (1.20.0): castellano, català, galego, euskara e inglés. Al abrir sale el del navegador, y el
+  elegido se guarda en el dispositivo con la misma clave que la lista (`lang`), así que cambiarlo en una vista lo
+  cambia en la otra. Se elige en un poste delante del arco, con la lengua activa resaltada, y en la ventana de
+  información. Los textos están en `campus/textos.js`: los de la página, en una tabla por idioma, y los nombres de
+  la clasificación (zonas, niveles, tipos, edificios, frases, aulas y paredes), en una tabla con una fila por nombre.
+  Un nombre que no esté en ella sale en castellano. Los títulos y las descripciones de las aplicaciones no se
+  traducen, porque son de quien las hizo, ni sus nombres cortos de `nombres`, que son nombres propios. Al cambiar de
+  idioma se recarga la página, para rehacer todo con los textos nuevos, y se vuelve al mismo sitio.
+- **De día o de noche** (1.20.0): al abrir, el tema del sistema; el elegido a mano, en el mismo poste o en la
+  ventana de información, se mantiene, también al recargar, hasta que el sistema cambie el suyo, y entonces manda el
+  del sistema. Lo fijó Juanjo: «Cuando hay cambio del sistema se cambia solo pero mientras se mantiene el del
+  usuario». Se guarda en `sessionStorage` con el tema del sistema de aquel momento, así que otra visita empieza con el
+  del sistema.
 
 ### Los datos
 
@@ -157,3 +174,14 @@ ancho, el título baja a su propia línea cuando hay botón de volver; los mando
 de categorías, y el nivel, bajo los botones de la cabecera; las categorías caben en tres columnas de 317 a 430
 píxeles, y la vista desde lejos se encaja entre la cabecera y el botón de bajar, con rótulos de solo el nombre.
 Probado en Chromium y Firefox a 317, 390, 820 y 1313 píxeles de ancho; falta verlo en el móvil donde falló.
+
+### La llegada y los idiomas (1.20.0)
+
+Medido en una pantalla de 317 × 566 con la densidad de un móvil: al llegar, delante del arco, se reservan 12 MB; en
+la plaza y la calle, lo mismo que en la 1.19 (hasta 24). Los edificios del borde de la plaza que dan al camino de la
+entrada llevan también su cara de atrás, con ventanas, para que no se vean huecos al llegar: unos 10 planos más.
+
+Probado en Chromium, Firefox y WebKit, en escritorio y móvil, y a 317 píxeles: llegar, cambiar de idioma y de tema,
+entrar por el arco y andando, dar la vuelta, ir a una calle, a un edificio, a un aula y abrir una ficha, en
+castellano, catalán e inglés. En catalán, «de» se apostrofa ante vocal («Carrer d’Infantil»). El WebKit de las
+pruebas no pinta el suelo de la plaza, como ya pasaba antes; falta verlo en un iPhone.

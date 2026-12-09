@@ -21,17 +21,18 @@ window.genteDelCampus = (campus) => {
   let total = 0, otros = [], sitioEnviado = '', reloj = 0, fallos = 0, dormido = false, ultima = Date.now(), enCurso = false;
 
   // ───── El rótulo: cuánta gente hay. En la plaza lo dice entero; en lo demás, solo el número ─────
-  const frase = (n) => (n > 1 ? `${n} personas en el campus` : 'Ahora solo estás tú');
+  const T = window.TEXTOS?.T || ((k, d) => k); // los textos, en el idioma elegido (textos.js)
+  const frase = (n) => (n > 1 ? T('gente_n', { n }) : T('gente_solo'));
   const ponRotulo = () => {
     const s = lee();
     boton.hidden = false;
     boton.classList.toggle('apagado', !activo);
     boton.classList.toggle('largo', !!s && s.tipo === 'plaza' && activo && total > 0);
-    const dice = !activo ? 'La gente del campus está oculta' : total ? frase(total) : 'No se sabe cuánta gente hay ahora';
+    const dice = !activo ? T('gente_oculta') : total ? frase(total) : T('gente_nose');
     texto.textContent = !activo || !total ? '' : s && s.tipo === 'plaza' ? frase(total) : String(total);
-    boton.setAttribute('aria-label', dice + '. Saber más'); boton.title = dice;
-    cuantos.textContent = !activo ? 'Ahora no ves a nadie y nadie te ve.' : total > 1 ? `Ahora hay ${total} personas en el campus, contándote a ti.` : total ? 'Ahora solo estás tú en el campus.' : 'Ahora no se puede saber cuánta gente hay.';
-    cambia.textContent = activo ? 'No ver ni que me vean' : 'Ver y que me vean';
+    boton.setAttribute('aria-label', dice + '. ' + T('saber_mas')); boton.title = dice;
+    cuantos.textContent = !activo ? T('gente_cuantos_no') : total > 1 ? T('gente_cuantos_n', { n: total }) : total ? T('gente_cuantos_solo') : T('gente_cuantos_nose');
+    cambia.textContent = T(activo ? 'gente_no' : 'gente_si');
   };
 
   // ───── Las figuras: piezas lisas de un solo color, cada una en su plano, que no gastan memoria gráfica (ADR 0004) ─────
