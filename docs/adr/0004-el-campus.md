@@ -67,7 +67,7 @@ que hay.
   que la bienvenida quepa entera. Una dirección con un sitio sigue llevando a ese sitio, y «Plaza» lleva a la plaza.
 - **En cinco idiomas** (1.20.0): castellano, català, galego, euskara e inglés. Al abrir sale el del navegador, y el
   elegido se guarda en el dispositivo con la misma clave que la lista (`lang`), así que cambiarlo en una vista lo
-  cambia en la otra. Se elige en un poste delante del arco, con la lengua activa resaltada, y en la ventana de
+  cambia en la otra. Se elige en un tablón delante del arco, con la lengua activa resaltada, y en la ventana de
   información. Los textos están en `campus/textos.js`: los de la página, en una tabla por idioma, y los nombres de
   la clasificación (zonas, niveles, tipos, edificios, frases, aulas y paredes), en una tabla con una fila por nombre.
   Un nombre que no esté en ella sale en castellano. Los títulos y las descripciones de las aplicaciones no se
@@ -185,3 +185,14 @@ Probado en Chromium, Firefox y WebKit, en escritorio y móvil, y a 317 píxeles:
 entrar por el arco y andando, dar la vuelta, ir a una calle, a un edificio, a un aula y abrir una ficha, en
 castellano, catalán e inglés. En catalán, «de» se apostrofa ante vocal («Carrer d’Infantil»). El WebKit de las
 pruebas no pinta el suelo de la plaza, como ya pasaba antes; falta verlo en un iPhone.
+
+**1.20.2.** El poste del idioma y del día o la noche tapaba parte de la entrada (lo vio Juanjo). Ahora es un tablón
+bajo, en el camino, colocado tan cerca de donde se llega que su borde de arriba queda por debajo del pie del arco y
+por encima de los botones de abajo: no tapa el arco ni lo que se ve a través de él. Para eso se llega algo más lejos
+del arco cuando la pantalla es baja. A un lado del arco se probó y no cabía en casi ninguna pantalla sin quedar
+diminuto. Andando, el tablón se rodea por su derecha; al pulsar el arco, también. Los árboles del camino no se ponen
+a menos de 600 de donde se llega, para que no tapen nada. De noche hay estrellas, que son, como las nubes de día,
+puntos fijos del fondo, sin piezas nuevas en la escena; también en las ventanas de los pasillos. El campus tiene su
+propio icono de pestaña (`campus/icono.svg`, con copias en PNG): el arco verde con el camino, distinto del de la
+lista. Probado en Chromium, Firefox y WebKit a 317, 412, 820, 1024, 1366 y 1920 píxeles de ancho.
+

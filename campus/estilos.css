@@ -19,6 +19,9 @@
     --suelo-a: #4b4538; --suelo-b: #403b30; --madera-a: #6a4f35; --madera-b: #5a422c;
     --muro-base: #1c2850; --fondo-pasillo: #1c2752; --hueco: #ffe08a;
     --foco: #ffd24d;
+    /* De noche, estrellas: como las nubes de día, puntos fijos en el fondo del cielo, sin piezas nuevas en la escena */
+    --estrellas: radial-gradient(circle 1.5px at 33.1% 8.6%, #fff 0 70%, #fff0), radial-gradient(circle 1.5px at 80.8% 6.1%, #fff 0 70%, #fff0), radial-gradient(circle 1px at 5.6% 21.1%, #fff 0 70%, #fff0), radial-gradient(circle 1.5px at 54.9% 4.6%, #fff 0 70%, #fff0), radial-gradient(circle 1px at 62.5% 27.7%, #dfe8ff99 0 70%, #fff0), radial-gradient(circle 1.5px at 6.8% 11.7%, #ffffffcc 0 70%, #fff0), radial-gradient(circle 1.5px at 42.2% 25.8%, #fff 0 70%, #fff0), radial-gradient(circle 1px at 11.9% 27.1%, #fff 0 70%, #fff0), radial-gradient(circle 1.2px at 67.3% 20.8%, #fff4d699 0 70%, #fff0), radial-gradient(circle 1px at 36.7% 12.9%, #fff 0 70%, #fff0), radial-gradient(circle 1.2px at 57.1% 25.1%, #fff4d6cc 0 70%, #fff0), radial-gradient(circle 1.5px at 60.5% 5.2%, #fff4d6 0 70%, #fff0), radial-gradient(circle 1.2px at 74.7% 8.7%, #fff4d6 0 70%, #fff0), radial-gradient(circle 1.5px at 94.4% 5.4%, #dfe8ffcc 0 70%, #fff0), radial-gradient(circle 1.2px at 34.7% 17.4%, #dfe8ff99 0 70%, #fff0), radial-gradient(circle 1.2px at 8.6% 6.1%, #fff4d6 0 70%, #fff0), radial-gradient(circle 1.5px at 7.8% 32.9%, #dfe8ff99 0 70%, #fff0), radial-gradient(circle 1.5px at 29.3% 19.0%, #fff 0 70%, #fff0), radial-gradient(circle 1.5px at 92.3% 17.6%, #ffffff99 0 70%, #fff0), radial-gradient(circle 1.2px at 14.4% 12.9%, #fff4d6 0 70%, #fff0), radial-gradient(circle 1.2px at 18.0% 19.7%, #ffffff99 0 70%, #fff0), radial-gradient(circle 1.2px at 84.9% 14.3%, #ffffff99 0 70%, #fff0), radial-gradient(circle 1px at 93.9% 8.6%, #fff 0 70%, #fff0), radial-gradient(circle 2px at 65.2% 2.5%, #dfe8ff 0 70%, #fff0), radial-gradient(circle 1.2px at 27.2% 2.2%, #dfe8ffcc 0 70%, #fff0), radial-gradient(circle 1px at 60.5% 16.0%, #dfe8ff 0 70%, #fff0), radial-gradient(circle 2px at 45.8% 40.3%, #dfe8ff99 0 70%, #fff0), radial-gradient(circle 1.2px at 40.2% 19.3%, #fff4d6 0 70%, #fff0), radial-gradient(circle 1.2px at 20.3% 45.3%, #fff 0 70%, #fff0), radial-gradient(circle 1px at 34.6% 4.3%, #dfe8ff 0 70%, #fff0), radial-gradient(circle 1.5px at 53.5% 43.8%, #fff 0 70%, #fff0), radial-gradient(circle 1px at 85.9% 29.0%, #ffffffcc 0 70%, #fff0), radial-gradient(circle 1.2px at 13.1% 23.5%, #fff4d699 0 70%, #fff0), radial-gradient(circle 1.2px at 74.0% 34.6%, #fff 0 70%, #fff0), radial-gradient(circle 1px at 36.7% 32.4%, #dfe8ffcc 0 70%, #fff0), radial-gradient(circle 1.5px at 95.9% 40.0%, #ffffffcc 0 70%, #fff0), radial-gradient(circle 1.5px at 23.4% 25.8%, #fff 0 70%, #fff0), radial-gradient(circle 2px at 60.9% 36.7%, #fff 0 70%, #fff0), radial-gradient(circle 1px at 80.6% 34.6%, #ffffff99 0 70%, #fff0), radial-gradient(circle 1.2px at 26.9% 32.5%, #fff4d6cc 0 70%, #fff0), radial-gradient(circle 1px at 23.2% 12.0%, #fff 0 70%, #fff0), radial-gradient(circle 1.5px at 48.3% 45.4%, #ffffff99 0 70%, #fff0), radial-gradient(circle 1.5px at 13.5% 19.1%, #ffffff99 0 70%, #fff0), radial-gradient(circle 1.5px at 87.3% 21.1%, #fff 0 70%, #fff0);
+    --estrellas-v: radial-gradient(circle 1.2px at 78.9% 58.4%, #fff4d699 0 70%, #fff0), radial-gradient(circle 1px at 73.4% 6.9%, #fff 0 70%, #fff0), radial-gradient(circle 1.2px at 4.6% 36.3%, #ffffff99 0 70%, #fff0), radial-gradient(circle 1.5px at 65.1% 22.3%, #dfe8ff 0 70%, #fff0), radial-gradient(circle 1.5px at 4.1% 48.4%, #fff 0 70%, #fff0), radial-gradient(circle 2px at 43.6% 52.6%, #fff 0 70%, #fff0), radial-gradient(circle 1px at 26.2% 19.0%, #dfe8ffcc 0 70%, #fff0);
     --cielo-a: #060b22; --cielo-b: #27356b; --hierba: #23422f; --camino-a: #4b4538; --camino-b: #403b30; --bordillo: #2c2a25; --seto: #1f4a30;
     --taquilla: #3d5f8c; --taquilla-b: #2c4a73; --madera-mueble: #7a5a3a; --cristal-a: #ffe9a0; --cristal-b: #ffd24d;
 }
@@ -82,7 +85,7 @@ main { position: fixed; inset: 0; }
   display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 6%; padding-top: 5%; }
 .fondo .ventana { width: 42%; height: 40%; border: 10px solid #fffdf4; background: linear-gradient(#8fd0ef, #e8f7fc); box-shadow: inset 0 0 0 3px #1d2b4a33; position: relative; }
 .fondo .ventana::before { content: ''; position: absolute; left: calc(50% - 4px); top: 0; bottom: 0; width: 8px; background: #fffdf4; }
-:root.noche .fondo .ventana { background: linear-gradient(#0a1230, #2b3d78); }
+:root.noche .fondo .ventana { background: var(--estrellas-v), linear-gradient(#0a1230, #2b3d78); }
 
 /* Las puertas, en las paredes de los lados */
 .puerta-aula { position: absolute; left: calc(var(--dw) / -2); top: calc(var(--dh) / -2); width: var(--dw); height: var(--dh); padding: 0; border: 0; background: #fffdf4; transform-style: preserve-3d; cursor: pointer; }
@@ -111,7 +114,7 @@ main { position: fixed; inset: 0; }
 
 /* ───── La calle del campus: al aire libre, con la fachada de cada edificio ───── */
 #campus { background: radial-gradient(ellipse 16% 9% at 22% 20%, #fffc 0 60%, #fff0), radial-gradient(ellipse 12% 7% at 30% 23%, #fffc 0 60%, #fff0), radial-gradient(ellipse 15% 8% at 76% 14%, #fffc 0 60%, #fff0), linear-gradient(var(--cielo-a) 0, var(--cielo-b) 50%, var(--hierba) 50%); }
-:root.noche #campus { background: radial-gradient(circle 26px at 78% 16%, #fdf6d8 0 96%, #fdf6d800), linear-gradient(var(--cielo-a) 0, var(--cielo-b) 50%, var(--hierba) 50%); }
+:root.noche #campus { background: var(--estrellas), radial-gradient(circle 26px at 78% 16%, #fdf6d8 0 96%, #fdf6d800), linear-gradient(var(--cielo-a) 0, var(--cielo-b) 50%, var(--hierba) 50%); }
 /* El suelo de la calle va en planos de un solo color (el camino y, debajo y algo más ancho, el bordillo; la hierba la pone el terreno):
    el navegador no gasta memoria gráfica en un plano liso, y con franjas dibujadas la calle no cabía en la de un móvil */
 #campus .suelo { --base: var(--camino-a); background: color-mix(in srgb, rgb(10 18 48) calc(var(--osc) * 100%), var(--base)); }
@@ -205,7 +208,7 @@ main { position: fixed; inset: 0; }
 /* ───── La plaza de la entrada: el campus al fondo, a los lados de la avenida, y en medio un poste con un cartel por calle ───── */
 #plaza { perspective: 700px; --ojo: 700px; touch-action: none; cursor: grab;
   background: radial-gradient(ellipse 16% 9% at 22% 20%, #fffc 0 60%, #fff0), radial-gradient(ellipse 12% 7% at 30% 23%, #fffc 0 60%, #fff0), radial-gradient(ellipse 15% 8% at 76% 14%, #fffc 0 60%, #fff0), linear-gradient(var(--cielo-a) 0, var(--cielo-b) 50%, var(--hierba) 50%); }
-:root.noche #plaza { background: radial-gradient(circle 26px at 78% 16%, #fdf6d8 0 96%, #fdf6d800), linear-gradient(var(--cielo-a) 0, var(--cielo-b) 50%, var(--hierba) 50%); }
+:root.noche #plaza { background: var(--estrellas), radial-gradient(circle 26px at 78% 16%, #fdf6d8 0 96%, #fdf6d800), linear-gradient(var(--cielo-a) 0, var(--cielo-b) 50%, var(--hierba) 50%); }
 /* Todo lo grande, de un solo color: el terreno, la plaza, los caminos, el seto y el muro de cada cara de los edificios */
 .terreno-plaza { width: 600px; height: 600px; left: -300px; top: -300px; background: var(--hierba); }
 .pl-suelo { background: var(--camino-b); } .pl-bordillo { background: var(--bordillo); } .pl-camino { background: var(--camino-a); }
@@ -295,7 +298,7 @@ main { position: fixed; inset: 0; }
 .pared.con-ventana .ventana { width: 62%; height: 50%; border: 10px solid #fffdf4; background: linear-gradient(#8fd0ef, #e8f7fc); box-shadow: inset 0 0 0 3px #1d2b4a33, 0 8px 12px #0000002a; position: relative; margin-bottom: 6%; }
 .pared.con-ventana .ventana::before { content: ''; position: absolute; left: calc(50% - 4px); top: 0; bottom: 0; width: 8px; background: #fffdf4; }
 .pared.con-ventana .ventana::after { content: ''; position: absolute; top: calc(50% - 4px); left: 0; right: 0; height: 8px; background: #fffdf4; }
-:root.noche .pared.con-ventana .ventana { background: linear-gradient(#0a1230, #2b3d78); }
+:root.noche .pared.con-ventana .ventana { background: var(--estrellas-v), linear-gradient(#0a1230, #2b3d78); }
 
 .gira { position: absolute; top: calc(50% - 28px); z-index: 2; width: 56px; height: 56px; display: grid; place-items: center; border: 2px solid var(--borde); border-radius: 50%; background: var(--papel); color: var(--tinta); cursor: pointer; box-shadow: 0 4px 10px #0003; }
 .gira svg { width: 28px; height: 28px; }
@@ -498,14 +501,21 @@ main:has(#plaza:not([hidden])) #pista { top: calc(var(--cab, 90px) + 64px); bott
   transform: translateZ(5px); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .pl-arco.fuera .escudo img { display: block; width: 100%; height: 100%; }
 .pl-arco.fuera .escudo:hover { border-color: #ffe08a; }
-.poste-entrada { width: var(--pe, 380px); }
-.poste-entrada .base { height: clamp(24px, 6vh, 60px); }
-@media (max-width: 699px) { .poste-entrada { --fs: clamp(.66rem, 1.9vh, .8rem); } .poste-entrada .tablas { column-gap: 8px; } .poste-entrada .tabla > span { padding-inline: .35em; } }
-.poste-entrada .tablas { column-gap: 12px; }
-.poste-entrada .tabla.cabecera { cursor: default; pointer-events: none; width: 100%; }
-.poste-entrada .tabla > span { text-align: center; } .poste-entrada .tabla b { justify-content: center; }
-.poste-entrada .tabla .flecha { width: 1.2em; height: 1.2em; flex: none; } .poste-entrada .tabla .flecha svg { width: 100%; height: 100%; stroke: #1d2b4a; stroke-width: 2; stroke-linecap: round; }
-.poste-entrada .tabla.activa > span { background: #ffe08a; box-shadow: inset 0 0 0 3px #1d2b4a; }
+/* El tablón de la entrada: el idioma y el día o la noche, en placas sobre una tabla de madera con dos patas cortas */
+.tablon { position: absolute; left: 0; bottom: var(--pata); transform: translateX(-50%); width: var(--tw); display: grid; grid-template-columns: 3.2fr 1fr; gap: .4em;
+  padding: .45em; border: 3px solid #1d2b4a; border-radius: .5em; background: #8a5a36; font-size: var(--tf); line-height: 1.1;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden; filter: drop-shadow(0 3px 0 #1d2b4a40); }
+.tablon .grupo { display: flex; flex-direction: column; gap: .3em; min-width: 0; }
+.tablon .grupo > b { color: #fffdf4; font-size: .92em; text-align: center; }
+.tablon .placas { display: grid; gap: .3em; }
+.tablon .placas.idiomas { grid-template-columns: repeat(3, 1fr); }
+.tablon .placa { display: flex; align-items: center; justify-content: center; gap: .25em; min-width: 0; padding: .45em .1em; border: 2px solid #1d2b4a; border-radius: .35em;
+  background: #fffdf4; color: #1d2b4a; font: inherit; white-space: nowrap; cursor: pointer; }
+.tablon .placa:hover, .tablon .placa:focus-visible { background: #fff1c2; outline: none; }
+.tablon .placa.activa { background: #ffe08a; font-weight: 700; box-shadow: inset 0 0 0 2px #1d2b4a; }
+.tablon .placa .icono { width: 1.15em; height: 1.15em; flex: none; } .tablon .placa .icono svg { display: block; width: 100%; height: 100%; stroke: #1d2b4a; stroke-width: 2; stroke-linecap: round; }
+.tablon .pata { position: absolute; top: 100%; width: 10px; height: var(--pata); border: 3px solid #1d2b4a; border-top: 0; background: #6e4528; }
+.tablon .pata:nth-last-child(2) { left: 12%; } .tablon .pata:last-child { right: 12%; }
 /* En la ventana de información, las mismas elecciones */
 .elige { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 6px 0; }
 .elige b { min-width: 7.5em; }

@@ -614,9 +614,8 @@
     }
     // Los dibujos (árboles, bancos, macetas) son lo que más memoria gráfica gasta: los justos, y no todos los huecos llevan uno
     borde.forEach(([x, z, giro]) => { const q = r(); if (q < 0.3) arbol(x, z); else if (q < 0.58) piezas.push(dePie('banco', x, z, G * 0.32, giro)); else if (q < 0.72) piezas.push(dePie(r() < 0.5 ? 'planta' : 'planta2', x, z, G * r(0.4, 0.55))); });
-    // Farolas alrededor del poste, a distancias y ángulos desiguales; árboles a lo largo del camino de la entrada
+    // Farolas alrededor del poste, a distancias y ángulos desiguales; 
     for (const ang of [35, 128, 215, 305]) { const a = (ang + r(-20, 20)) * Math.PI / 180, d = r(430, 620); piezas.push(dePie('farola', Math.sin(a) * d, C + Math.cos(a) * d, G * r(1.2, 1.4), 0, true)); }
-    for (let z = C + P + 850; z < C + P + 2300; z += r(550, 800)) { if (r() < 0.8) arbol(-A - r(100, 240), z); if (r() < 0.6) arbol(A + r(100, 240), z + r(-150, 150)); }
     // La entrada: un arco en el camino. Por fuera, el escudo del grupo y la bienvenida, que es lo primero que se ve al llegar;
     // por dentro, el nombre del campus, que se ve al darse la vuelta en la plaza. Cada cara se dibuja solo desde su lado
     const Za = PL.Za = C + P + 450, ha = Math.round(G * 1.6), wa = 2 * A + 120, es = Math.round(ha * 0.36);
@@ -630,29 +629,38 @@
     for (const i of arcoFuera.querySelectorAll('i')) i.addEventListener('click', () => entraPlaza());
     arcoPartes = [arcoDentro, arcoFuera];
     piezas.push(arcoDentro, arcoFuera);
-    // Delante del arco, a la izquierda del camino, un poste para elegir el idioma y si es de día o de noche
-    // En una pantalla estrecha, el poste va en medio del camino, por debajo de la bienvenida; en una ancha, a la izquierda
-    const estrecha = V < 700, pe = Math.round(estrecha ? Math.min(240, V * 0.64) : Math.min(380, V * 0.42)), Zs = PL.Zs = Za + 150, xs = estrecha ? 0 : -Math.round(pe / 2 + 50);
-    // Desde donde se llega cabe al menos la bienvenida; en una pantalla estrecha, sin los pilares
-    const dArco = Math.max(1000, Math.min(1800, 560 * 700 / (V * 0.94)));
-    ENTRADA_P = { x: 0, z: -Math.round(Math.max(Za + dArco, Zs + 640)), giro: 0 };
-    plazaSec.style.setProperty('--pe', pe + 'px');
-    const cabecera = (texto) => crea('div', { class: 'tabla todo cabecera' }, crea('span', {}, crea('b', {}, texto)));
-    const opcion = (texto, activa, alPulsar, icono = '', color = '#8fb3d9') => {
-      const b = crea('button', { type: 'button', class: 'tabla' + (activa ? ' activa' : '') }, crea('span', {}, crea('b', {}, ...(icono ? [dibujo('flecha', icono)] : []), texto)));
-      b.style.setProperty('--color', color);
+    // Un tablón para elegir el idioma y si es de día o de noche, que no tape la entrada (1.20.1): va delante, bajo, en el
+    // camino, tan cerca que su borde de arriba queda por debajo del pie del arco, y encima de los botones de abajo. Se
+    // pasa por su derecha. (A un lado del arco no cabe en casi ninguna pantalla sin quedar diminuto)
+    const horizonte = Vh / 2 - 92; // lo que hay de pantalla entre el horizonte y los botones de abajo
+    let da = Math.max(1000, Math.min(2000, 560 * 700 / (V * 0.8)));
+    const dp = Math.max(520, 700 * G / horizonte); da = Math.max(da, dp / 0.55);
+    const alto = G * (1 - dp / da), tw = Math.min(480, 0.8 * V * dp / 700), fs = Math.min(tw / 27, (alto - 14) / 6.6), bx = Math.min(0, 200 - tw / 2), pata = 10, giro = 0;
+    const Zs = PL.Zs = Za + da - dp;
+    // Árboles a los lados del camino de la entrada, pero no a menos de 600 de donde se llega: tan cerca, taparían el
+    // arco y el tablón. Detrás de quien llega, otros, para cuando se da la vuelta
+    for (let z = Za + 400; z < Za + 2600; z += r(550, 800)) {
+      if (Math.abs(z - (Za + da)) < 600) continue;
+      if (r() < 0.8) arbol(-A - r(100, 240), z); if (r() < 0.6) arbol(A + r(100, 240), z + r(-150, 150));
+    }
+    Object.assign(PL, { Bx: bx, Bw: tw });
+    ENTRADA_P = { x: 0, z: -Math.round(Za + da), giro: 0 };
+    const opcion = (texto, activa, alPulsar, icono = '') => {
+      const b = crea('button', { type: 'button', class: 'placa' + (activa ? ' activa' : '') }, ...(icono ? [dibujo('icono', icono)] : []), crea('span', {}, texto));
       b.setAttribute('aria-pressed', String(activa));
       b.addEventListener('click', alPulsar);
       return b;
     };
     const SOL = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5" fill="#f2b632"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>';
     const LUNA = '<svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" fill="#ffe08a"/></svg>';
-    const idiomas = window.TEXTOS.IDIOMAS.map((l) => opcion(window.TEXTOS.NOMBRE_IDIOMA[l], l === window.TEXTOS.idioma, () => eligeIdioma(l)));
-    for (const [b, l] of idiomas.map((b, i) => [b, window.TEXTOS.IDIOMAS[i]])) b.lang = l;
-    const temas = [['dia', SOL, '#f2b632'], ['noche', LUNA, '#6f7fb8']].map(([t, ic, co]) => { const b = opcion(T(t), window.TEXTOS.tema() === t, () => window.TEXTOS.eligeTema(t), ic, co); b.dataset.tema = t; return b; });
-    posteEntrada = crea('nav', { class: 'poste poste-entrada', 'aria-label': `${T('idioma')} · ${T('tema')}` }, crea('i', { class: 'palo' }),
-      cabecera(T('idioma')), crea('div', { class: 'tablas' }, ...idiomas), cabecera(T('tema')), crea('div', { class: 'tablas' }, ...temas), crea('i', { class: 'base' }));
-    const anclaE = crea('div', { class: 'ancla-poste' }, posteEntrada); anclaE.style.transform = `translate3d(${xs}px, ${G}px, ${Zs}px)`;
+    const idiomas = window.TEXTOS.IDIOMAS.map((l) => { const b = opcion(window.TEXTOS.NOMBRE_IDIOMA[l], l === window.TEXTOS.idioma, () => eligeIdioma(l)); b.lang = l; return b; });
+    const temas = [['dia', SOL], ['noche', LUNA]].map(([t, ic]) => { const b = opcion(T(t), window.TEXTOS.tema() === t, () => window.TEXTOS.eligeTema(t), ic); b.dataset.tema = t; return b; });
+    posteEntrada = crea('nav', { class: 'tablon', 'aria-label': `${T('idioma')} · ${T('tema')}` },
+      crea('div', { class: 'grupo' }, crea('b', {}, T('idioma')), crea('div', { class: 'placas idiomas' }, ...idiomas)),
+      crea('div', { class: 'grupo' }, crea('b', {}, T('tema')), crea('div', { class: 'placas' }, ...temas)),
+      crea('i', { class: 'pata' }), crea('i', { class: 'pata' }));
+    posteEntrada.style.cssText = `--tw:${Math.round(tw)}px;--tf:${fs.toFixed(1)}px;--pata:${Math.round(pata)}px`;
+    const anclaE = crea('div', { class: 'ancla-poste' }, posteEntrada); anclaE.style.transform = `translate3d(${Math.round(bx)}px, ${G}px, ${Math.round(Zs)}px) rotateY(${giro}deg)`;
     piezas.push(anclaE);
     // El poste, en medio: por delante, los carteles; por detrás, los mismos, para leerlos desde el otro lado
     const niveles = NIVELES.map((n) => [n, Object.values(REC).filter((r) => r.niveles.includes(n)).length]).filter(([, k]) => k);
@@ -686,8 +694,12 @@
     const { D, P } = PL, m = 140;
     let wz = -pcam.z;
     // Por el camino de la entrada se puede andar desde el hueco del seto hasta un poco más atrás de donde se llega
-    const camino = 260 - 60, fondo = -ENTRADA_P.z + 250;
-    if (wz > -D + P - m && Math.abs(pcam.x) <= camino) wz = Math.min(fondo, wz);
+    const camino = 240, fondo = -ENTRADA_P.z + 250;
+    if (wz > -D + P - m && Math.abs(pcam.x) <= camino) {
+      wz = Math.min(fondo, wz);
+      // El tablón de la entrada, cuando está en el camino, se rodea por su derecha
+      if (Math.abs(wz - PL.Zs) < 70 && pcam.x > PL.Bx - PL.Bw / 2 - 40 && pcam.x < PL.Bx + PL.Bw / 2 + 40) pcam.x = PL.Bx + PL.Bw / 2 + 40;
+    }
     else { pcam.x = Math.max(-P + m, Math.min(P - m, pcam.x)); wz = Math.max(-D - P + m, Math.min(-D + P - m, wz)); }
     const dx = pcam.x, dz = wz + D, d = Math.hypot(dx, dz), R = 240;
     if (d < R) { const k = d ? R / d : 1; pcam.x = d ? dx * k : 0; wz = -D + (d ? dz * k : R); }
@@ -697,7 +709,7 @@
   const vistoDesde = (cam) => {
     const g = cam.giro * Math.PI / 180, fx = Math.sin(g), fz = -Math.cos(g), cx = cam.x, cz = -cam.z;
     const ve = (x, z) => (x - cx) * fx + (z - cz) * fz > -60;
-    return { piezas: sitiosP.map((p) => ve(p.x, p.z)), delante: cz > -PL.D, poste: ve(0, -PL.D), fuera: cz > PL.Za, arco: ve(0, PL.Za), entrada: cz > PL.Zs + 20 && ve(0, PL.Zs) };
+    return { piezas: sitiosP.map((p) => ve(p.x, p.z)), delante: cz > -PL.D, poste: ve(0, -PL.D), fuera: cz > PL.Za, arco: ve(0, PL.Za), entrada: cz > PL.Zs + 20 && ve(PL.Bx, PL.Zs) };
   };
   let vistoAntes = null;
   const aplicaVisto = (v, w = v) => {
@@ -725,9 +737,12 @@
   const entraPlaza = async () => {
     if (ocupado || !fueraP()) return;
     ocupado = true; ocultaPista();
+    // Si el tablón está en medio, se pasa por su derecha y después se cruza el arco
+    const rodea = -pcam.z > PL.Zs + 40;
     mundoP.classList.add('lento');
-    await llevaP({ ...INICIO_P }, quieto ? 0 : 2300);
-    mundoP.classList.remove('lento');
+    if (rodea) { mundoP.style.transitionDuration = '1.1s'; await llevaP({ x: PL.Bx + PL.Bw / 2 + 60, z: -(PL.Zs - 120) }, quieto ? 0 : 1100); mundoP.style.transitionDuration = '1.6s'; }
+    await llevaP({ ...INICIO_P }, quieto ? 0 : (rodea ? 1600 : 2300));
+    mundoP.classList.remove('lento'); mundoP.style.transitionDuration = '';
     ocupado = false;
     diPista('plaza', T(tactil ? 'pista_plaza_t' : 'pista_plaza_r'));
   };
