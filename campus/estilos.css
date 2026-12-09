@@ -520,6 +520,11 @@ main:has(#plaza:not([hidden])) #pista { top: calc(var(--cab, 90px) + 64px); bott
 .tablon.alto { grid-template-columns: 1fr; } .tablon.alto .placas.idiomas { grid-template-columns: 1fr; }
 .tablon .pata { position: absolute; top: 100%; width: 10px; height: var(--pata); border: 3px solid #1d2b4a; border-top: 0; background: #6e4528; }
 .tablon .pata:nth-last-child(2) { left: 12%; } .tablon .pata:last-child { right: 12%; }
+.pl-arco.dentro .bienvenida { cursor: default; } .pl-arco.dentro .bienvenida:hover { background: #2f9e62; } .pl-arco.dentro i { cursor: default; }
+.tablon-dorso { position: absolute; left: 0; bottom: var(--pata); width: var(--tw); transform: translateX(-50%) translateZ(-2px) rotateY(180deg); border: 3px solid #1d2b4a; border-radius: .5em;
+  background: repeating-linear-gradient(#7a4d2c 0 18px, #6a4226 18px 20px); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.tablon-dorso .pata { position: absolute; top: 100%; width: 10px; height: var(--pata); border: 3px solid #1d2b4a; border-top: 0; background: #6e4528; }
+.tablon-dorso .pata:first-child { left: 12%; } .tablon-dorso .pata:last-child { right: 12%; }
 /* En la ventana de información, las mismas elecciones */
 .elige { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 6px 0; }
 .elige b { min-width: 7.5em; }

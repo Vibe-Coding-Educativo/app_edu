@@ -206,3 +206,10 @@ ilegible: queda a la derecha, fuera de la vista, y el aviso de la llegada dice q
 el dedo hacia la izquierda. Ya no hay que rodearlo al andar. Probado en Chromium y Firefox a 317, 412, 820, 1024,
 1180, 1366 y 1920 píxeles de ancho.
 
+**1.20.5.** Desde la plaza, al darse la vuelta, el arco se ve como por fuera pero de espaldas: el escudo, la banda a
+la misma altura con el nombre del campus y, al otro lado del camino, el dorso de madera del tablón (lo pidió Juanjo:
+«debería verse lo mismo pero de espaldas»). Al cruzar el arco hacia fuera se sigue andando solo hasta donde se llega
+al abrir el campus: pegado al arco, al darse la vuelta solo se veía la plaza por el hueco y parecía que no se había
+salido. Y el hueco del seto deja pasar por todo su ancho: antes, a más de 200 del centro, se chocaba con una pared
+que no se veía. Probado en Chromium y Firefox, en escritorio y móvil, con la rueda y arrastrando.
+

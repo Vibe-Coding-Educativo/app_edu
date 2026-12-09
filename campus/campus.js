@@ -513,7 +513,7 @@
   const juntoP = (g, actual = pcam.giro) => g + 360 * Math.round((actual - g) / 360);
   const deEspaldasP = () => Math.cos(pcam.giro * Math.PI / 180) < 0;
   // Lo que queda a la espalda de quien mira no se dibuja: Safari lo pinta al revés encima de lo demás. «sitiosP» guarda dónde está cada pieza
-  let sitiosP = [], carasPoste = [], arcoPartes = [], posteEntrada = null, trasMoverP = 0;
+  let sitiosP = [], carasPoste = [], arcoPartes = [], posteEntrada = null, dorsoTablon = null, trasMoverP = 0;
   // Fuera de la plaza: en el camino de la entrada, pasado el seto
   const fueraP = () => -pcam.z > -PL.D + PL.P + 30;
   const plano = (clase, w, h, t, extra = {}) => { const e = crea('div', { class: 'plano ' + clase, ...extra }); e.style.cssText = `width:${w}px;height:${h}px;transform-origin:0 0;transform:${t}`; return e; };
@@ -617,10 +617,12 @@
     // Farolas alrededor del poste, a distancias y ángulos desiguales; 
     for (const ang of [35, 128, 215, 305]) { const a = (ang + r(-20, 20)) * Math.PI / 180, d = r(430, 620); piezas.push(dePie('farola', Math.sin(a) * d, C + Math.cos(a) * d, G * r(1.2, 1.4), 0, true)); }
     // La entrada: un arco en el camino. Por fuera, el escudo del grupo y la bienvenida, que es lo primero que se ve al llegar;
-    // por dentro, el nombre del campus, que se ve al darse la vuelta en la plaza. Cada cara se dibuja solo desde su lado
+    // por dentro, lo mismo visto de espaldas (el escudo, por las dos caras, y el nombre del campus), que se ve al darse la
+    // vuelta en la plaza. Cada cara se dibuja solo desde su lado
     const Za = PL.Za = C + P + 450, ha = Math.round(G * 1.6), wa = 2 * A + 120, es = Math.round(ha * 0.36);
-    const arcoDentro = crea('div', { class: 'plano pl-arco' }, crea('i'), crea('i'), crea('b', {}, T('campus')));
-    arcoDentro.style.cssText = `width:${wa}px;height:${ha}px;transform-origin:0 0;transform:translate3d(${A + 60}px, ${G - ha}px, ${Za}px) rotateY(180deg)`;
+    const escudoDentro = crea('a', { class: 'escudo', href: 'https://vibe-coding-educativo.github.io/', target: '_blank', rel: 'noopener', title: T('escudo') }, crea('img', { src: 'escudo.webp', alt: T('escudo'), width: 240, height: 240 }));
+    const arcoDentro = crea('div', { class: 'plano pl-arco fuera dentro' }, crea('i'), crea('i'), crea('div', { class: 'bienvenida' }, crea('span', {}, T('campus_bien'))), escudoDentro);
+    arcoDentro.style.cssText = `width:${wa}px;height:${ha + es}px;--e:${es}px;--ha:${ha}px;transform-origin:0 0;transform:translate3d(${A + 60}px, ${G - ha - es}px, ${Za - 4}px) rotateY(180deg)`;
     const escudo = crea('a', { class: 'escudo', href: 'https://vibe-coding-educativo.github.io/', target: '_blank', rel: 'noopener', title: T('escudo') }, crea('img', { src: 'escudo.webp', alt: T('escudo'), width: 240, height: 240 }));
     const bienvenida = crea('button', { type: 'button', class: 'bienvenida', title: T('entrar') }, crea('small', {}, T('bienvenida')), crea('span', {}, T('campus_bien')));
     bienvenida.addEventListener('click', () => entraPlaza());
@@ -668,7 +670,12 @@
       crea('div', { class: 'grupo' }, crea('b', {}, T('tema')), crea('div', { class: 'placas' }, ...temas)),
       crea('i', { class: 'pata' }), crea('i', { class: 'pata' }));
     posteEntrada.style.cssText = `--tw:${Math.round(tw)}px;--tf:${fs.toFixed(1)}px;--pata:${Math.round(pata)}px`;
-    const anclaE = crea('div', { class: 'ancla-poste' }, posteEntrada); anclaE.style.transform = `translate3d(${Math.round(bx)}px, ${G}px, ${Math.round(Zs)}px) rotateY(${giro}deg)`;
+    // Por detrás, la tabla de madera con sus patas, para verla desde la plaza o al salir
+    dorsoTablon = crea('div', { class: 'tablon-dorso', 'aria-hidden': 'true' }, crea('i', { class: 'pata' }), crea('i', { class: 'pata' }));
+    dorsoTablon.style.cssText = posteEntrada.style.cssText;
+    requestAnimationFrame(() => { dorsoTablon.style.height = posteEntrada.offsetHeight + 'px'; });
+    const rad = giro * Math.PI / 180; Object.assign(PL, { Nx: Math.sin(rad), Nz: Math.cos(rad) }); // hacia dónde mira su cara
+    const anclaE = crea('div', { class: 'ancla-poste' }, posteEntrada, dorsoTablon); anclaE.style.transform = `translate3d(${Math.round(bx)}px, ${G}px, ${Math.round(Zs)}px) rotateY(${giro}deg)`;
     piezas.push(anclaE);
     // El poste, en medio: por delante, los carteles; por detrás, los mismos, para leerlos desde el otro lado
     const niveles = NIVELES.map((n) => [n, Object.values(REC).filter((r) => r.niveles.includes(n)).length]).filter(([, k]) => k);
@@ -702,10 +709,9 @@
     const { D, P } = PL, m = 140;
     let wz = -pcam.z;
     // Por el camino de la entrada se puede andar desde el hueco del seto hasta un poco más atrás de donde se llega
-    const camino = 200, fondo = -ENTRADA_P.z + 250;
-    if (wz > -D + P - m && Math.abs(pcam.x) <= camino) {
-      wz = Math.min(fondo, wz);
-    }
+    // El hueco del seto es tan ancho como el camino: quien lo cruza por un lado se queda dentro del camino
+    const hueco = 260, camino = hueco - 30, fondo = -ENTRADA_P.z + 60; // 260: la mitad del ancho del camino («A» en montaPlaza)
+    if (wz > -D + P - m && Math.abs(pcam.x) <= hueco) { pcam.x = Math.max(-camino, Math.min(camino, pcam.x)); wz = Math.min(fondo, wz); }
     else { pcam.x = Math.max(-P + m, Math.min(P - m, pcam.x)); wz = Math.max(-D - P + m, Math.min(-D + P - m, wz)); }
     const dx = pcam.x, dz = wz + D, d = Math.hypot(dx, dz), R = 240;
     if (d < R) { const k = d ? R / d : 1; pcam.x = d ? dx * k : 0; wz = -D + (d ? dz * k : R); }
@@ -715,7 +721,7 @@
   const vistoDesde = (cam) => {
     const g = cam.giro * Math.PI / 180, fx = Math.sin(g), fz = -Math.cos(g), cx = cam.x, cz = -cam.z;
     const ve = (x, z) => (x - cx) * fx + (z - cz) * fz > -60;
-    return { piezas: sitiosP.map((p) => ve(p.x, p.z)), delante: cz > -PL.D, poste: ve(0, -PL.D), fuera: cz > PL.Za, arco: ve(0, PL.Za), entrada: cz > PL.Zs + 20 && ve(PL.Bx, PL.Zs) };
+    return { piezas: sitiosP.map((p) => ve(p.x, p.z)), delante: cz > -PL.D, poste: ve(0, -PL.D), fuera: cz > PL.Za, arco: ve(0, PL.Za), entrada: (cx - PL.Bx) * PL.Nx + (cz - PL.Zs) * PL.Nz > 0 && ve(PL.Bx, PL.Zs), dorso: (cx - PL.Bx) * PL.Nx + (cz - PL.Zs) * PL.Nz <= 0 && ve(PL.Bx, PL.Zs) };
   };
   let vistoAntes = null;
   const aplicaVisto = (v, w = v) => {
@@ -725,7 +731,7 @@
     // El arco: por fuera se ve su cara de la bienvenida; por dentro, la del nombre. El poste de la entrada, solo desde fuera y de frente
     const arco = v.arco || w.arco;
     arcoPartes[0]?.classList.toggle('oculto', !arco || (v.fuera && w.fuera)); arcoPartes[1]?.classList.toggle('oculto', !arco || (!v.fuera && !w.fuera));
-    posteEntrada?.classList.toggle('oculto', !v.entrada && !w.entrada);
+    posteEntrada?.classList.toggle('oculto', !v.entrada && !w.entrada); dorsoTablon?.classList.toggle('oculto', !v.dorso && !w.dorso);
   };
   const pintaP = (modo) => {
     mundoP.classList.toggle('anda', modo === 'anda'); mundoP.classList.toggle('suelta', modo === 'suelta');
@@ -738,7 +744,18 @@
     mundoP.style.transform = `translateZ(0px) rotateY(${pcam.giro}deg) translate3d(${-pcam.x}px, 0px, ${pcam.z}px)`;
     if (plaza) { ponVuelta(); if (fueraP() !== estabaFuera) { estabaFuera = fueraP(); ponTitulo(); } }
   };
-  let estabaFuera = null;
+  let estabaFuera = null, antesFuera = null;
+  // Salir: quien cruza el arco hacia fuera sigue andando hasta donde se llega, para ver el arco entero al darse la vuelta
+  // (pegado a él, solo se vería la plaza a través del hueco, como si no se hubiera salido)
+  const alCruzar = async () => {
+    const f = fueraP(), antes = antesFuera; antesFuera = f;
+    if (!f || antes !== false || ocupado || !deEspaldasP() || -pcam.z > -ENTRADA_P.z - 80) return;
+    ocupado = true; antesFuera = true;
+    mundoP.classList.add('lento'); mundoP.style.transitionDuration = '1.4s';
+    await llevaP({ x: 0, z: ENTRADA_P.z }, quieto ? 0 : 1400);
+    mundoP.classList.remove('lento'); mundoP.style.transitionDuration = '';
+    ocupado = false;
+  };
   // Entrar: se cruza el arco andando hasta la plaza, de cara al poste
   const entraPlaza = async () => {
     if (ocupado || !fueraP()) return;
@@ -760,9 +777,9 @@
   });
   const andaP = (paso, modo = 'anda') => {
     const g = pcam.giro * Math.PI / 180;
-    pcam.x += paso * Math.sin(g); pcam.z += paso * Math.cos(g); acotaP(); pintaP(modo);
+    pcam.x += paso * Math.sin(g); pcam.z += paso * Math.cos(g); acotaP(); pintaP(modo); alCruzar();
   };
-  const llevaP = (destino, ms) => { if ('giro' in destino) destino.giro = juntoP(destino.giro); Object.assign(pcam, destino); pintaP(); return espera(ms); };
+  const llevaP = (destino, ms) => { if ('giro' in destino) destino.giro = juntoP(destino.giro); Object.assign(pcam, destino); pintaP(); antesFuera = fueraP(); return espera(ms); };
   let plaza = true; // en la plaza de la entrada, antes de elegir calle
   // Ir a una calle: la de todo el campus («») o la de un nivel. Antes se vacía la calle anterior y se dejan pasar un par de
   // fotogramas, para que el navegador suelte su memoria gráfica (ADR 0004, 1.15.2)
@@ -1198,7 +1215,7 @@
       const g = pcam.giro * Math.PI / 180;
       pcam.x = a.px + dy * 2.4 * Math.sin(g); pcam.z = a.pz + dy * 2.4 * Math.cos(g); acotaP(); pintaP('suelta');
     });
-    const suelta = (e) => { if (!a || e.pointerId !== a.id) return; const mov = a.mov; a = null; if (mov) { tragar = true; setTimeout(() => { tragar = false; }, 80); pintaP('anda'); } };
+    const suelta = (e) => { if (!a || e.pointerId !== a.id) return; const mov = a.mov; a = null; if (mov) { tragar = true; setTimeout(() => { tragar = false; }, 80); pintaP('anda'); alCruzar(); } };
     plazaSec.addEventListener('pointerup', suelta); plazaSec.addEventListener('pointercancel', suelta);
     plazaSec.addEventListener('click', (e) => { if (tragar) { e.stopPropagation(); e.preventDefault(); } }, true);
     plazaSec.addEventListener('wheel', (e) => { e.preventDefault(); if (ocupado) return; ocultaPista(); andaP((e.deltaMode ? e.deltaY * 33 : e.deltaY) * 0.9); }, { passive: false });
@@ -1366,7 +1383,7 @@
   try { vuelta = JSON.parse(sessionStorage.getItem('campus-sitio') || 'null'); sessionStorage.removeItem('campus-sitio'); } catch { /* nada */ }
   muestraEscena(plazaSec); montaPlaza();
   if (!location.hash && !location.search) { Object.assign(pcam, vuelta || ENTRADA_P); acotaP(); pintaP('suelta'); }
-  ponTitulo(); guiaCorredor();
+  antesFuera = fueraP(); ponTitulo(); guiaCorredor();
   // Las mismas elecciones, en la ventana de información, para cambiarlas desde cualquier sitio
   $('#opciones-idioma').replaceChildren(...window.TEXTOS.IDIOMAS.map((l) => { const b = crea('button', { type: 'button', lang: l }, window.TEXTOS.NOMBRE_IDIOMA[l]); b.setAttribute('aria-pressed', String(l === window.TEXTOS.idioma)); b.addEventListener('click', () => eligeIdioma(l)); return b; }));
   $('#opciones-tema').replaceChildren(...['dia', 'noche'].map((t) => { const b = crea('button', { type: 'button' }, T(t)); b.dataset.tema = t; b.addEventListener('click', () => window.TEXTOS.eligeTema(t)); return b; }));
