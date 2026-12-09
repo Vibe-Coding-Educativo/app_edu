@@ -885,7 +885,7 @@
     dorsoTablon.style.cssText = posteEntrada.style.cssText;
     requestAnimationFrame(() => { dorsoTablon.style.height = posteEntrada.offsetHeight + 'px'; });
     const rad = giro * Math.PI / 180; Object.assign(PL, { Nx: Math.sin(rad), Nz: Math.cos(rad) }); // hacia dónde mira su cara
-    const anclaE = crea('div', { class: 'ancla-poste' }, posteEntrada, dorsoTablon); anclaE.style.transform = `translate3d(${Math.round(bx)}px, ${G}px, ${Math.round(Zs)}px) rotateY(${giro}deg)`;
+    const anclaE = crea('div', { class: 'ancla-poste ancla-tablon' }, posteEntrada, dorsoTablon); anclaE.style.transform = `translate3d(${Math.round(bx)}px, ${G}px, ${Math.round(Zs)}px) rotateY(${giro}deg)`;
     piezas.push(anclaE);
     // El poste, en medio: por delante, los carteles; por detrás, los mismos, para leerlos desde el otro lado
     const niveles = NIVELES.map((n) => [n, Object.values(REC).filter((r) => r.niveles.includes(n)).length]).filter(([, k]) => k);
@@ -1643,6 +1643,27 @@
     return { x: cam.x + d * Math.sin(g) + lat * Math.cos(g), z: cam.z + d * Math.cos(g) - lat * Math.sin(g) };
   };
   const pasoDe = (d) => Math.round(Math.max(450, Math.min(2200, 350 + d * 0.45)));
+  // Si la pulsación cae dentro del tablón tal como se ve (con sus patas), es para él, aunque el navegador la dé al fondo
+  // de la escena: así no se va andando al suelo que queda detrás
+  const enTablon = (e) => {
+    if (!posteEntrada || posteEntrada.classList.contains('oculto')) return false;
+    return [posteEntrada, ...posteEntrada.querySelectorAll('.pata')].some((el) => {
+      const r = el.getBoundingClientRect();
+      return r.width && e.clientX >= r.left - 6 && e.clientX <= r.right + 6 && e.clientY >= r.top - 6 && e.clientY <= r.bottom + 6;
+    });
+  };
+  // Al pulsar el tablón de la entrada (no una de sus placas) desde fuera, se va hasta delante de él, de cara y a una
+  // distancia a la que cabe entero en la pantalla y se lee (1.25.6): antes se iba al punto del suelo que quedaba detrás
+  const irAlTablon = async () => {
+    const V = lienzo.clientWidth, H = lienzo.clientHeight, alto = posteEntrada.offsetHeight + PL.G * 0.22;
+    const d = Math.max(700 * PL.Bw / (0.8 * V), 700 * alto / (0.62 * H), 2 * (PL.Bx - 230) + 10);
+    const q = { x: PL.Bx + PL.Nx * d, z: -(PL.Zs + PL.Nz * d), giro: -Math.round(Math.atan2(PL.Nx, PL.Nz) * 180 / Math.PI) };
+    acotaP(q);
+    const ms = Math.max(700, pasoDe(Math.hypot(q.x - pcam.x, q.z - pcam.z)));
+    ocupado = true; mundoP.style.transitionDuration = ms + 'ms';
+    await llevaP(q, ms);
+    mundoP.style.transitionDuration = ''; ocupado = false;
+  };
   // En la plaza: hasta el punto; si está en una de sus calles, hasta su principio, y por ella
   const irEnPlaza = async (p) => {
     for (const d of ['norte', 'oeste', 'este']) {
@@ -1702,6 +1723,7 @@
   };
   lienzo.addEventListener('click', (e) => {
     if (ocupado || dentro || seguro || document.querySelector('dialog[open]')) return;
+    if (plaza && fueraP() && !e.target.closest?.('.placa') && (e.target.closest?.('.ancla-tablon') || enTablon(e))) { ocultaPista(); irAlTablon(); return; }
     if (!e.target.closest?.('#plaza, #campus, #pasillo') || e.target.closest('button, a, input, .cartel, .tablon, nav')) return;
     ocultaPista();
     if (plaza) { const p = delSuelo(e, PL.G, pcam); if (p) irEnPlaza(p); return; }

@@ -438,3 +438,13 @@ queda una fila de pastillas: queda solo el botón, que dice qué lista muestra y
 a la vista, el botón dice «Ocultar». Validación: Chromium a 317 × 566 y a 915 × 412, y Firefox a 915 × 412, de noche,
 ocultar y mostrar en la calle de todo el campus y en la de Primaria; alto medido en cada fotograma, sin saltos; en el
 ordenador, sin botón.
+
+**1.25.6.** Pulsar el tablón de la entrada desde fuera, en cualquier parte que no sea una de sus placas (el marco, un
+rótulo, las patas), lleva andando hasta delante de él, de cara y a la distancia a la que cabe entero en la pantalla y se
+lee. Juanjo vio que al pulsarlo se iba por detrás («Si hago clic en el cartel desde fuera debo ir delante para leerlo»):
+el tablón no hacía nada con la pulsación, y la que el navegador daba al fondo de la escena (en una escena en 3D el
+navegador no siempre acierta qué hay debajo del dedo) se tomaba como pulsar el suelo, y el suelo de ese punto queda
+detrás del tablón. Ahora, lo que cae dentro del tablón tal como se ve en pantalla, con sus patas, cuenta como pulsarlo.
+Las placas siguen eligiendo el idioma o el tema sin moverse. Validación: toques en el rótulo y en una pata a 317 × 566
+y clic en el rótulo y en una pata en Chromium y Firefox (390), ordenador y móvil apaisado: se queda delante, centrado; un
+toque en una placa cambia el idioma y no mueve.
