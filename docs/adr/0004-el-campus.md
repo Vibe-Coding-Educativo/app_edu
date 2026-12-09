@@ -241,3 +241,17 @@ Probado en Chromium y Firefox en escritorio, móvil y tableta y a 317 píxeles, 
 idiomas: abrir el plano, «Ver todo», acercar con la rueda, ir a un edificio pulsando (en el móvil, con el dedo), a la
 plaza y salir con «Entrada» y «Lista»; con cinco visitantes simulados, sus puntos salen en su calle, su edificio o la
 plaza.
+
+**1.21.1.** Lo que vio Juanjo en el plano:
+- La entrada costaba de pulsar: el arco era una raya de pocos píxeles. Ahora se pulsa en todo su tramo, del arco a
+  donde se llega, con el tablón dentro, y su nombre dice que allí se elige el idioma y el día o la noche.
+- El tablón se dibujaba girado al revés. Ahora va en su sitio y con su ancho, de cara a quien llega: el extremo
+  derecho queda más cerca de él, como en la escena.
+- Al arrastrar el plano con el ratón se seleccionaba el texto de los rótulos y a veces se arrastraba en vez de mover
+  el plano. Ahora el plano no deja seleccionar ni arrastrar texto.
+
+En pantallas anchas, los botones de la derecha van en dos filas: arriba, «Buscar», la información y la pantalla
+completa; debajo, «Plano» y «Dar la vuelta». Antes iban en tres filas de anchos distintos.
+
+Probado en Chromium y Firefox, en escritorio y móvil: pulsar la entrada con el plano entero a la vista y acercado,
+pulsar un edificio con el ratón y con el dedo, y arrastrar empezando sobre un rótulo.

@@ -152,7 +152,7 @@ main { position: fixed; inset: 0; }
 .terreno { width: 600px; height: 600px; left: -300px; top: -300px; background: var(--hierba); transform: translate3d(0, calc(var(--Ch) / 2 + 3px), calc(var(--L) / -2)) rotateX(90deg) scale(44); }
 .cartel-fondo { transition: opacity .3s; }
 #campus .fondo.atras .cartel-fondo { font-size: calc(var(--Cw) / 9); }
-#mandos { position: absolute; right: clamp(10px, 2vw, 28px); top: 76px; z-index: 3; display: grid; justify-items: end; gap: 8px; pointer-events: none; }
+#mandos { position: absolute; right: clamp(10px, 2vw, 28px); top: 76px; z-index: 3; display: flex; justify-content: flex-end; gap: 8px; pointer-events: none; } /* una fila bajo la de Buscar (1.21.1) */
 #lejos, #vuelta { pointer-events: auto; display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px 0 10px; border: 2px solid var(--borde); border-radius: 12px; background: var(--papel); color: var(--tinta); font-weight: 600; cursor: pointer; box-shadow: 0 4px 12px #0003; }
 #lejos[hidden], #vuelta[hidden] { display: none; }
 #lejos:hover, #vuelta:hover { background: #ffe08a; color: #1d2b4a; }
@@ -521,7 +521,7 @@ main:has(#plaza:not([hidden])) #pista { top: calc(var(--cab, 90px) + 64px); bott
 #plano .barra button svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
 #plano .barra button:disabled { opacity: .4; cursor: default; }
 #plano .barra button:not(:disabled):hover { background: #ffe08a; color: #1d2b4a; }
-#plano .marco { position: relative; flex: 1; min-height: 0; overflow: hidden; background: var(--hierba); touch-action: none; cursor: grab; }
+#plano .marco { position: relative; flex: 1; min-height: 0; overflow: hidden; background: var(--hierba); touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-user-drag: none; }
 #plano .leyenda { margin: 0; padding: 6px 12px; border-top: 2px solid var(--borde); font-size: .8rem; }
 #plano .mapa { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
 #plano .mapa > * { position: absolute; }
@@ -530,9 +530,13 @@ main:has(#plaza:not([hidden])) #pista { top: calc(var(--cab, 90px) + 64px); bott
 .p-plaza span { transform: translateY(32px); padding: 1px 8px; border-radius: 8px; background: color-mix(in srgb, var(--papel) 80%, transparent); }
 .p-plaza:hover { border-color: #ffd24d; }
 .p-poste { border: 3px solid #1d2b4a; border-radius: 50%; background: #8a5a36; pointer-events: none; }
-.p-arco { padding: 0; border: 3px solid #1d2b4a; border-radius: 4px; background: #2f9e62; cursor: pointer; }
-.p-arco span { position: absolute; left: 100%; top: 50%; transform: translate(8px, -50%); padding: 1px 7px; border-radius: 8px; background: color-mix(in srgb, var(--papel) 80%, transparent); color: var(--tinta); font-size: 13px; font-weight: 700; white-space: nowrap; }
-.p-tablon { border: 2px solid #1d2b4a; border-radius: 2px; background: #8a5a36; transform: rotate(-30deg); pointer-events: none; }
+.p-arco { border: 3px solid #1d2b4a; border-radius: 4px; background: #2f9e62; pointer-events: none; }
+.p-tablon { border: 2px solid #1d2b4a; border-radius: 2px; background: #8a5a36; transform: rotate(30deg); pointer-events: none; }
+.p-entrada { padding: 0; border: 2px dashed transparent; border-radius: 10px; background: transparent; color: var(--tinta); font: inherit; cursor: pointer; }
+.p-entrada:hover, .p-entrada:focus-visible { border-color: #1d2b4a; background: #ffe08a40; outline: none; }
+.p-entrada span { position: absolute; left: 50%; top: 40%; transform: translateX(-50%); display: grid; justify-items: center; width: max-content; padding: 2px 9px 3px; border-radius: 9px;
+  background: color-mix(in srgb, var(--papel) 85%, transparent); line-height: 1.15; }
+.p-entrada b { font-size: 13px; } .p-entrada small { font-size: 10px; font-weight: 600; }
 .p-edificio { display: grid; place-items: center; padding: 3px; border: 3px solid #1d2b4a; border-radius: 6px; background: color-mix(in srgb, var(--color) 70%, #fffdf4);
   box-shadow: inset 0 0 0 4px color-mix(in srgb, var(--color) 85%, #1d2b4a); color: #1d2b4a; font: inherit; font-size: 10.5px; font-weight: 700; line-height: 1.1; text-align: center; overflow-wrap: anywhere; cursor: pointer; }
 .p-edificio:hover, .p-edificio:focus-visible { background: #ffe08a; outline: none; }

@@ -1364,10 +1364,17 @@
     const plazaB = en(crea('button', { type: 'button', class: 'p-plaza', title: T('plaza') }, crea('span', {}, T('plaza'))), -PH, -PH, 2 * PH, 2 * PH);
     plazaB.addEventListener('click', () => irPlano('plaza'));
     piezas.push(plazaB, en(crea('i', { class: 'p-poste' }), -7, -PL.D * 0 - 7, 14, 14));
-    // La entrada: el arco y el tablón
-    const arco = en(crea('button', { type: 'button', class: 'p-arco', title: T('entrada') }, crea('span', {}, T('entrada'))), -PW / 2 - 14, t.yArco - 6, PW + 28, 12);
-    arco.addEventListener('click', () => irPlano('entrada'));
-    piezas.push(arco, en(crea('i', { class: 'p-tablon' }), PW / 2 + 22, (PL.Zs + PL.D) * PS - 4, 34, 8));
+    // La entrada: se pulsa en todo su tramo, del arco a donde se llega, con el tablón del idioma y del día o la noche,
+    // que es donde se cambian (un arco de pocos píxeles de alto costaba de acertar). El tablón, en su sitio, su ancho y
+    // su giro: de cara a quien llega, con el extremo derecho más cerca de él
+    const tx = PL.Bx * PS, tw = PL.Bw * PS, ty = (PL.Zs + PL.D) * PS, derecha = Math.max(PW / 2 + 70, tx + tw / 2 + 12);
+    const entrada = en(crea('button', { type: 'button', class: 'p-entrada', title: `${T('entrada')}: ${T('idioma')} · ${T('tema')}` },
+      crea('span', {}, crea('b', {}, T('entrada')), crea('small', {}, `${T('idioma')} · ${T('tema')}`))), -PW / 2 - 16, t.yArco - 12, derecha + PW / 2 + 16, t.yLlega + 34 - t.yArco);
+    entrada.addEventListener('click', () => irPlano('entrada'));
+    // El nombre, entre el tablón y donde se llega, para que el tablón no lo tape
+    entrada.firstChild.style.top = Math.round((ty + 8 + t.yLlega) / 2 - (t.yArco - 12) - 16) + 'px';
+    const tablon = en(crea('i', { class: 'p-tablon' }), tx - tw / 2, ty - 4, tw, 8);
+    piezas.push(entrada, en(crea('i', { class: 'p-arco' }), -PW / 2 - 14, t.yArco - 6, PW + 28, 12), tablon);
     for (const b of t.edifs) {
       const el = en(crea('button', { type: 'button', class: 'p-edificio', title: Tn(b.e.nombre) }, crea('span', {}, Tn(b.e.nombre))), b.x, b.y, PB, PB);
       el.style.setProperty('--color', b.e.color || '#9ca3af');
@@ -1441,7 +1448,10 @@
     await segunDireccion();
   };
   const arrastrePlano = { punteros: new Map(), movido: false };
+  // Al arrastrar con el ratón no se selecciona ni se arrastra el texto de los rótulos
+  marco.addEventListener('dragstart', (e) => e.preventDefault());
   marco.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse') e.preventDefault(); // que el ratón no empiece a seleccionar; el clic llega igual
     arrastrePlano.punteros.set(e.pointerId, { x: e.clientX, y: e.clientY });
     if (arrastrePlano.punteros.size === 1) { arrastrePlano.movido = false; arrastrePlano.inicio = { x: e.clientX, y: e.clientY }; }
   });
