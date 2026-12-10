@@ -101,6 +101,18 @@ main { position: fixed; inset: 0; }
 .hoja::after { content: ''; position: absolute; top: 54%; width: 12%; aspect-ratio: 1; border-radius: 50%; background: #1d2b4a; transform: translateZ(1px); }
 .izq .hoja::after { left: 9%; } .der .hoja::after { right: 9%; }
 .puerta-aula:hover .hoja, .puerta-aula.marcada .hoja { background: color-mix(in srgb, var(--color) 80%, #fff); }
+/* La salida de emergencia, al final del pasillo (1.27.0): hoja de metal claro con la barra roja para empujar y, encima, la
+   señal verde. Todo planos de un solo color, como las demás puertas */
+/* Por la puerta abierta se ve el exterior, como por la de salir del edificio */
+.puerta-aula.emergencia::before { background: linear-gradient(var(--cielo-a), var(--cielo-b) 64%, var(--hierba) 64%); }
+.emergencia .hoja { background: #d5ddd9; }
+.emergencia .hoja::before, .emergencia .hoja::after { display: none; }
+.emergencia .hoja i { left: 10%; right: 10%; top: 50%; height: 6%; background: #c8372d; }
+.puerta-aula.emergencia:hover .hoja, .puerta-aula.emergencia:focus-visible .hoja { background: #eef2f0; }
+.emergencia .senal { position: absolute; left: -6%; right: -6%; bottom: calc(100% + 10px); display: flex; align-items: center; gap: .35em; padding: .3em .45em;
+  border: 3px solid #fffdf4; border-radius: 4px; background: #1f9a52; color: #fff; font-size: calc(var(--dh) / 21); font-weight: 700; line-height: 1.05; text-align: left; transform: translateZ(1px); }
+.emergencia .senal svg { flex: none; height: 2em; width: auto; }
+.emergencia .senal b { min-width: 0; }
 
 /* La placa de compartir, con el código QR del sitio (1.25.0): dentro del edificio y dentro del aula, no en las puertas
    (1.26.0). El QR, negro sobre blanco también de noche y sin el trazo de los iconos, para que los lectores lo reconozcan */

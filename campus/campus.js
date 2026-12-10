@@ -156,6 +156,9 @@
   const LV = 300, VISTOS = 4;
   // El código QR de una dirección, en negro sobre blanco aunque sea de noche (si no, los lectores no lo reconocen). Lo
   // calcula qrcode-generator (MIT, en vendor/); el dibujo es un solo trazo
+  // La señal de salida de emergencia: una persona que corre hacia una puerta, en blanco sobre verde
+  const SENAL_EMERGENCIA = '<svg viewBox="0 0 48 32" aria-hidden="true"><rect x="31" y="3" width="13" height="26" fill="none" stroke="#fff" stroke-width="2.5"/>'
+    + '<circle cx="21" cy="6" r="3.2" fill="#fff"/><path d="M14.5 19 19 11M19 11l5 3.5 3.5-2M19 11l-6 .5-3 3.5M14.5 19l5 3v6M14.5 19l-3 5H6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const qrSvg = (texto) => {
     const q = qrcode(0, 'M'); q.addData(texto); q.make();
     const n = q.getModuleCount(), NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'), fondo = document.createElementNS(NS, 'rect'), trazo = document.createElementNS(NS, 'path');
@@ -494,7 +497,7 @@
     c.monta = (items, titulo, sub, opciones = {}) => {
       mundo.replaceChildren(); tramos = []; adornos = [];
       PASO = c.PASO = opciones.paso || BASE; inicio = opciones.inicio ?? -ATRAS; zMin = opciones.zMin ?? ZMIN;
-      c.items = items; c.carteles = []; c.puertas = []; c.placaFondo = null; c.espaldas = false;
+      c.items = items; c.carteles = []; c.puertas = []; c.placaFondo = null; c.puertaEmergencia = null; c.espaldas = false;
       if (exterior) mundo.append(crea('div', { class: 'plano terreno' }));
       largo = zDe(items.length - 1) + (exterior ? 700 : 560);
       const fondo = crea('div', { class: 'plano fondo' }, crea('div', { class: 'cartel-fondo' }, titulo, crea('small', {}, sub)), crea('div', { class: 'ventana' }));
@@ -536,6 +539,19 @@
         // Con el tabulador, se avanza hasta el cartel que tiene el foco
         cartel.addEventListener('focus', () => { if (!ocupado && cartel.matches(':focus-visible')) { c.camara.giro = junto(0); c.anda(zDe(i) - Z0); } });
       });
+      // En un pasillo, al final, en la pared donde tocaría la puerta siguiente, la salida de emergencia (1.27.0): con su
+      // señal verde encima y la barra para empujar, lleva directamente a la entrada del campus, delante del poste
+      if (!exterior) {
+        const lado = items.length % 2 ? 'der' : 'izq', z = largo - 170;
+        const senal = crea('span', { class: 'senal' }, crea('b', {}, T('emergencia')));
+        senal.insertAdjacentHTML('afterbegin', SENAL_EMERGENCIA);
+        const e = crea('button', { type: 'button', class: `puerta-aula emergencia ${lado}` }, crea('span', { class: 'hoja' }, crea('i')), senal);
+        e.setAttribute('aria-label', `${T('emergencia')}: ${T('a_entrada')}`);
+        e.title = `${T('emergencia')}: ${T('a_entrada')}`;
+        e.style.setProperty('--zc', z + 'px'); e.dataset.z = z;
+        e.addEventListener('click', () => c.emergencia());
+        mundo.append(e); c.puertaEmergencia = e;
+      }
       const M = medidas();
       if (exterior && items[0]?.boca) for (const e of entreBocas(items, PASO, M.Cw)) mundo.append(...bloque(e.lado, e.zc, e.semilla, e.color, e.kw));
       Object.assign(c.camara, { z: 0, x: 0, giro: 0, boca: -1 });
@@ -575,6 +591,22 @@
       seccion.classList.remove('fuera');
       ponDireccion();
       ocupado = false;
+    };
+    // Salir por la puerta de emergencia: se va hasta ella, se gira hacia ella, se abre y se pasa, y se está en la entrada
+    c.emergencia = async () => {
+      const p = c.puertaEmergencia;
+      if (ocupado || seccion.hidden || !p || !c.alEmergencia) return;
+      ocupado = true; ocultaPista();
+      const lado = p.classList.contains('der') ? 1 : -1, z = Number(p.dataset.z);
+      p.classList.add('abierta');
+      if (seguro) { await c.lleva({ z: Math.max(0, z - Z0) }, 700); await espera(950); }
+      else if (!quieto) {
+        await c.lleva({ z, x: 0, giro: 90 * lado, boca: -1 }, Math.max(1000, Math.min(2200, 500 + Math.abs(z - c.camara.z) * 0.6)));
+        await c.lleva({ x: lado * (c.medidas.Cw / 2 - 30) }, 380);
+      }
+      ocupado = false;
+      await c.alEmergencia();
+      p.classList.remove('abierta');
     };
     // Ponerse delante de la placa del fondo del pasillo, de frente, para escanear el código (1.25.8, 1.26.0): los ojos, a la
     // altura del código, y a la distancia con la que la placa cabe entera, con su aviso, entre la cabecera y lo de abajo (la
@@ -1312,6 +1344,7 @@
   calle.alEntrar = (i) => (cruce ? entraCalle(nivelesDe(cruce)[i]) : abreEdificio(E[i], true));
   pas.alEntrar = (i) => muestraAula(edificio.aulas[i], true);
   pas.alSalir = () => salEdificio();
+  pas.alEmergencia = () => vuelvePlaza(true);
   // Salir del edificio a la calle
   const salEdificio = async (andando = true) => {
     if (!edificio || dentro || ocupado) return;

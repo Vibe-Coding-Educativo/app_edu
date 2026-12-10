@@ -530,3 +530,20 @@ ya se está. Así queda:
 Validación: en Chromium a 317 × 566 (densidad 3,4), 1366 × 768 y 915 × 412 apaisado, y en Firefox a 390 × 844 en inglés,
 al tocar cada placa el enlace queda copiado, sale el aviso y dos lectores de QR (ZXing y OpenCV) leen el enlace en las
 capturas, sin errores de JavaScript.
+
+**1.27.0.** Cada edificio tiene una salida de emergencia que lleva directamente a la entrada del campus, a petición de
+Juanjo («en cada edificio puedes poner una salida de emergencia que lleve directamente a la entrada?»). Desde el fondo de
+un pasillo, volver a la plaza obligaba a deshacer todo el camino: el pasillo, la calle y, en las de los niveles, la de
+cada nivel. Así queda:
+
+- Es una puerta más del pasillo, al final, en la pared donde tocaría la siguiente aula y a 170 píxeles de la pared del
+  fondo: la del fondo ya tiene el rótulo, la placa con el código y la ventana. Lleva una hoja de metal claro con la barra
+  roja para empujar y, encima, la señal verde con una persona que corre hacia una puerta y «Salida de emergencia» en el
+  idioma elegido, para que se distinga de las aulas y de la salida a la calle. Por la puerta abierta se ve el exterior.
+- Al tocarla, se anda hasta ella, se gira, se abre y se pasa, como en las aulas, y se aparece en la plaza junto al seto de
+  la entrada, de cara al poste: el sitio desde el que se elige otra calle. Es el mismo paso que el de volver a la plaza
+  desde la dirección o el plano.
+- Es un botón con su nombre para el teclado y los lectores de pantalla.
+
+Validación: en Chromium, Firefox y WebKit, en escritorio, móvil y tableta, de día y de noche, se llega a la plaza sin
+errores; la señal cabe en los cinco idiomas (medida la anchura de su texto).
