@@ -14312,6 +14312,39 @@
    "semaforo": "SIN EVALUAR",
    "motivo_semaforo": "La página no se abre (error 403).",
    "fecha_semaforo": "2026-12-10"
+  },
+  {
+   "fecha": "2026-12-10T19:15:32.589Z",
+   "autor": "Joaquín Mesa",
+   "titulo": "Exportar cuestionarios de Google Form para Moodle",
+   "url": "https://educaptic.wordpress.com/2024/12/24/exportar-cuestionarios-de-google-form-para-moodle/",
+   "descripcion": "Entrada de blog que explica cómo pasar cuestionarios de Google Forms al Banco de preguntas de Moodle. Ofrece un script de Google Apps Script que vuelca preguntas, opciones y respuestas correctas a una hoja de cálculo, y detalla cómo convertirla con una IA al formato GIFT para importarla. Indica las limitaciones: las preguntas de cuadrícula y de párrafo requieren revisión manual.",
+   "plataforma": "",
+   "tipo": [
+    "Tutorial / Guía paso a paso",
+    "Herramienta de creación"
+   ],
+   "niveles": [
+    "Formación del profesorado"
+   ],
+   "areas": [
+    "Recursos para la docencia y la organización"
+   ],
+   "idiomas": [
+    "Español"
+   ],
+   "palabras_clave": [
+    "Moodle",
+    "Google Forms",
+    "cuestionarios",
+    "formato GIFT",
+    "Apps Script",
+    "banco de preguntas"
+   ],
+   "licencia": "CC BY-SA 4.0",
+   "semaforo": "SIN EVALUAR",
+   "motivo_semaforo": "La página no se abre (error 403).",
+   "fecha_semaforo": "2026-12-10"
   }
  ]
 }
