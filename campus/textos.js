@@ -32,6 +32,7 @@
       cred_2: 'El punto de color de cada cuadro es su semáforo de privacidad. Cada aplicación nueva la coloca en su aula el Bot de IA Educativa al darla de alta: si alguna está fuera de sitio, se puede decir en el grupo.',
       cred_placas: 'Para compartir un edificio o un aula, toca la placa con el código QR que hay junto a su puerta: en el móvil se abre el menú de compartir y en el ordenador se copia el enlace.',
       cred_3: 'Las figuras de colores son las demás personas que están ahora en el campus: el botón de la gente dice cuántas hay y deja ir sin ver ni ser visto.',
+      cred_instalar: 'Se puede instalar como una aplicación con la opción «Instalar» del navegador o, en el móvil, «Añadir a pantalla de inicio». Sin conexión también se abre, con lo último que se vio.',
       cred_4: 'Los títulos y las descripciones de las aplicaciones están en el idioma en que las escribieron sus autores.',
       cred_menudo_html: 'Una iniciativa del grupo <a href="https://vibe-coding-educativo.github.io/" target="_blank" rel="noopener">Vibe Coding Educativo</a>. Hecho con IA (Claude Code), con la dirección y la revisión de Juan José de Haro. Versión {v} · <a href="https://github.com/Vibe-Coding-Educativo/app_edu/" target="_blank" rel="noopener">Código</a> con licencia <a href="../LICENSE.txt" target="_blank">GNU AGPL v3</a> · Contenidos: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a> · Las capturas son de cada aplicación · Letra Lexend (<a href="fuentes/OFL.txt" target="_blank">OFL</a>).',
       ver_lista: 'Verlo en forma de lista',
@@ -89,6 +90,7 @@
       cred_2: "El punt de color de cada quadre és el seu semàfor de privacitat. Cada aplicació nova la col·loca a la seva aula el Bot d'IA Educativa en donar-la d'alta: si n'hi ha alguna fora de lloc, es pot dir al grup.",
       cred_placas: "Per compartir un edifici o una aula, toca la placa amb el codi QR que hi ha al costat de la porta: al mòbil s'obre el menú de compartir i a l'ordinador es copia l'enllaç.",
       cred_3: 'Les figures de colors són les altres persones que ara són al campus: el botó de la gent diu quantes n\'hi ha i permet anar-hi sense veure ni ser vist.',
+      cred_instalar: "Es pot instal·lar com una aplicació amb l'opció «Instal·la» del navegador o, al mòbil, «Afegeix a la pantalla d'inici». Sense connexió també s'obre, amb el que s'hi va veure l'última vegada.",
       cred_4: 'Els títols i les descripcions de les aplicacions són en la llengua en què les van escriure els seus autors.',
       cred_menudo_html: 'Una iniciativa del grup <a href="https://vibe-coding-educativo.github.io/" target="_blank" rel="noopener">Vibe Coding Educativo</a>. Fet amb IA (Claude Code), amb la direcció i la revisió de Juan José de Haro. Versió {v} · <a href="https://github.com/Vibe-Coding-Educativo/app_edu/" target="_blank" rel="noopener">Codi</a> amb llicència <a href="../LICENSE.txt" target="_blank">GNU AGPL v3</a> · Continguts: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ca" target="_blank" rel="noopener">CC BY-SA 4.0</a> · Les captures són de cada aplicació · Lletra Lexend (<a href="fuentes/OFL.txt" target="_blank">OFL</a>).',
       ver_lista: 'Veure-ho en forma de llista',
@@ -146,6 +148,7 @@
       cred_2: 'O punto de cor de cada cadro é o seu semáforo de privacidade. Cada aplicación nova colócaa na súa aula o Bot de IA Educativa ao dala de alta: se algunha está fóra de sitio, pódese dicir no grupo.',
       cred_placas: 'Para compartir un edificio ou unha aula, toca a placa co código QR que hai xunto á súa porta: no móbil ábrese o menú de compartir e no ordenador cópiase a ligazón.',
       cred_3: 'As figuras de cores son as demais persoas que están agora no campus: o botón da xente di cantas hai e permite ir sen ver nin ser visto.',
+      cred_instalar: 'Pódese instalar coma unha aplicación coa opción «Instalar» do navegador ou, no móbil, «Engadir á pantalla de inicio». Sen conexión tamén se abre, co último que se viu.',
       cred_4: 'Os títulos e as descricións das aplicacións están no idioma en que as escribiron os seus autores.',
       cred_menudo_html: 'Unha iniciativa do grupo <a href="https://vibe-coding-educativo.github.io/" target="_blank" rel="noopener">Vibe Coding Educativo</a>. Feito con IA (Claude Code), coa dirección e a revisión de Juan José de Haro. Versión {v} · <a href="https://github.com/Vibe-Coding-Educativo/app_edu/" target="_blank" rel="noopener">Código</a> con licenza <a href="../LICENSE.txt" target="_blank">GNU AGPL v3</a> · Contidos: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.gl" target="_blank" rel="noopener">CC BY-SA 4.0</a> · As capturas son de cada aplicación · Letra Lexend (<a href="fuentes/OFL.txt" target="_blank">OFL</a>).',
       ver_lista: 'Velo en forma de lista',
@@ -203,6 +206,7 @@
       cred_2: 'Koadro bakoitzeko koloretako puntua bere pribatutasun-semaforoa da. Aplikazio berri bakoitza IA Educativa bot-ak jartzen du bere gelan, alta ematean: bat lekuz kanpo badago, taldean esan daiteke.',
       cred_placas: 'Eraikin edo ikasgela bat partekatzeko, ukitu bere atearen ondoan dagoen QR kodea duen plaka: mugikorrean partekatzeko menua irekitzen da, eta ordenagailuan esteka kopiatzen da.',
       cred_3: 'Koloretako irudiak orain campusean dauden beste pertsonak dira: jendearen botoiak zenbat dauden esaten du, eta inor ikusi gabe eta inork ikusi gabe ibiltzeko aukera ematen du.',
+      cred_instalar: 'Aplikazio gisa instala daiteke nabigatzailearen «Instalatu» aukerarekin edo, mugikorrean, «Gehitu hasierako pantailan» aukerarekin. Konexiorik gabe ere irekitzen da, azken aldiz ikusitakoarekin.',
       cred_4: 'Aplikazioen izenburuak eta deskribapenak egileek idatzi zituzten hizkuntzan daude.',
       cred_menudo_html: '<a href="https://vibe-coding-educativo.github.io/" target="_blank" rel="noopener">Vibe Coding Educativo</a> taldearen ekimena. IArekin egina (Claude Code), Juan José de Haroren zuzendaritza eta berrikuspenarekin. {v} bertsioa · <a href="https://github.com/Vibe-Coding-Educativo/app_edu/" target="_blank" rel="noopener">Kodea</a>, <a href="../LICENSE.txt" target="_blank">GNU AGPL v3</a> lizentziarekin · Edukiak: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.eu" target="_blank" rel="noopener">CC BY-SA 4.0</a> · Pantaila-argazkiak aplikazio bakoitzarenak dira · Lexend letra (<a href="fuentes/OFL.txt" target="_blank">OFL</a>).',
       ver_lista: 'Zerrenda moduan ikusi',
@@ -260,6 +264,7 @@
       cred_2: 'The coloured dot on each picture is its privacy traffic light. Each new app is placed in its classroom by the Bot de IA Educativa when it is added: if one is in the wrong place, you can say so in the group.',
       cred_placas: 'To share a building or a classroom, tap the plaque with the QR code next to its door: on a phone the share menu opens, and on a computer the link is copied.',
       cred_3: 'The coloured figures are the other people on the campus right now: the people button says how many there are and lets you go around without seeing or being seen.',
+      cred_instalar: 'It can be installed as an app with the browser’s “Install” option or, on a phone, “Add to Home screen”. It also opens offline, with what was last seen.',
       cred_4: 'The titles and descriptions of the apps are in the language their authors wrote them in.',
       cred_menudo_html: 'An initiative of the <a href="https://vibe-coding-educativo.github.io/" target="_blank" rel="noopener">Vibe Coding Educativo</a> group. Made with AI (Claude Code), directed and reviewed by Juan José de Haro. Version {v} · <a href="https://github.com/Vibe-Coding-Educativo/app_edu/" target="_blank" rel="noopener">Code</a> licensed under <a href="../LICENSE.txt" target="_blank">GNU AGPL v3</a> · Content: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.en" target="_blank" rel="noopener">CC BY-SA 4.0</a> · Screenshots belong to each app · Lexend typeface (<a href="fuentes/OFL.txt" target="_blank">OFL</a>).',
       ver_lista: 'See it as a list',
@@ -512,6 +517,8 @@
   // Los textos fijos de la página: data-t (texto), data-t-html, data-t-aria, data-t-title y data-t-ph (el ejemplo de un campo)
   const ponPagina = () => {
     document.documentElement.lang = idioma;
+    const ficha = document.querySelector('link[rel="manifest"]'); // la de instalar, en el mismo idioma (ADR 0006)
+    if (ficha) ficha.href = `manifest.${idioma}.webmanifest`;
     for (const e of document.querySelectorAll('[data-t]')) e.textContent = T(e.dataset.t);
     for (const e of document.querySelectorAll('[data-t-html]')) e.innerHTML = T(e.dataset.tHtml, { v: e.dataset.v || '' });
     for (const e of document.querySelectorAll('[data-t-aria]')) e.setAttribute('aria-label', T(e.dataset.tAria));
@@ -538,6 +545,7 @@
   const ponTema = () => {
     document.documentElement.classList.toggle('noche', tema() === 'noche');
     document.documentElement.style.colorScheme = tema() === 'noche' ? 'dark' : 'light';
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', tema() === 'noche' ? '#0a1230' : '#cfe6f5'); // la barra de la ventana instalada
     avisos.forEach((f) => f());
   };
   const eligeTema = (t) => {

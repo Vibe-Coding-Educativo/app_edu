@@ -1,0 +1,42 @@
+{
+  "id": "./",
+  "lang": "gl",
+  "dir": "ltr",
+  "name": "Campus de Vibe Coding Educativo",
+  "short_name": "Campus VCE",
+  "description": "O repositorio de aplicacións educativas de Vibe Coding Educativo, para percorrelo coma un campus: un edificio por tema e unha aula por apartado.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#cfe6f5",
+  "theme_color": "#cfe6f5",
+  "categories": [
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "icono-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icono-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icono-mascara-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icono.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

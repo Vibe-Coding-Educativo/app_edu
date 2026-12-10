@@ -2293,3 +2293,13 @@
   if (location.hash || location.search) segunDireccion();
   else if (!vuelta) diPista('entrada', T(PL.alLado ? (tactil ? 'pista_entrada_t' : 'pista_entrada_r') : 'pista_entrada_lado_t'));
 })();
+
+// Instalable y sin conexión (ADR 0006): la copia la lleva sw.js. En la primera visita le decimos lo que ya se ha cargado,
+// porque llegó antes que ella, para que la próxima vez se pueda abrir sin red
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  const copia = () => navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then((r) => {
+    r.active?.postMessage({ guarda: [location.href, ...[...document.querySelectorAll('link[rel~="icon"], link[rel="apple-touch-icon"]')].map((l) => l.href),
+      ...performance.getEntriesByType('resource').map((x) => x.name)] });
+  }).catch(() => { /* sin copia: el campus funciona igual con conexión */ });
+  if (document.readyState === 'complete') copia(); else addEventListener('load', copia);
+}
