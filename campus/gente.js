@@ -173,11 +173,13 @@ window.genteDelCampus = (campus) => {
   let llegoYo = true; // quien mira acaba de entrar en el sitio: los que ya estaban no llegan, están
 
   const lee = () => { try { return campus.sitio(); } catch { return null; } };
-  // La puerta de este corredor por la que se va a otro sitio: en la calle, la de cada edificio (p-<edificio>); en el pasillo
-  // de un edificio, la de cada aula (a-<edificio>-<aula>). -1 si a ese sitio no se va por una puerta de aquí
+  // La puerta de este corredor por la que se va a otro sitio: en la calle de un nivel (calle-<nivel>), la de cada edificio
+  // (p-<nivel>-<edificio>); en el pasillo de un edificio, la de cada aula (a-<nivel>-<edificio>-<aula>). -1 si a ese sitio no
+  // se va por una puerta de aquí
   const puertaDe = (s, otro) => {
     if (!s || s.tipo !== 'corredor' || !otro) return -1;
-    if (s.id === 'calle' && otro.startsWith('p-')) return s.anclas.indexOf(otro.slice(2));
+    const pre = 'p-' + s.nivel + '-';
+    if (s.id.startsWith('calle-') && otro.startsWith(pre)) return s.anclas.indexOf(otro.slice(pre.length));
     if (s.id.startsWith('p-') && otro.startsWith('a-' + s.id.slice(2) + '-')) return s.anclas.indexOf(otro.slice(s.id.length + 1));
     return -1;
   };

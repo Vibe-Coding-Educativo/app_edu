@@ -22,8 +22,13 @@ programa en algún sitio que reciba dónde está cada uno y se lo diga a los dem
   el mundo en proporción. Los plazos, ese tope y los demás límites son constantes al principio de `gente.php`: se
   afinan allí, sin publicar una versión del campus. Si el servidor falla, el navegador insiste cada vez más despacio
   (10 segundos, 20, 40… hasta 2 minutos) y el campus sigue como si no hubiera nadie.
-- **Sitios**: la plaza, la calle (una sola, sea cual sea el nivel por el que se entró), el pasillo de cada edificio y
-  cada aula. En la plaza se dice la posición; en una calle o un pasillo, delante de qué edificio o aula se está y a
+- **Sitios**: la plaza, cada calle (la de todo el campus, la de cada nivel y las dos de los niveles), y el pasillo de
+  cada edificio y cada aula según la calle por la que se entró: `calle-<nivel>`, `p-<nivel>-<edificio>` y
+  `a-<nivel>-<edificio>-<aula>`, con `todos` como nivel de la calle de todo el campus (1.29.0). Hasta la 1.28.0 la calle
+  era una sola, sea cual sea el nivel, y el pasillo y el aula no llevaban el nivel: así se decidió cuando el campus tenía
+  una sola calle que se filtraba por nivel, y quedó anticuado cuando cada nivel pasó a tener su calle (1.23.0). Juanjo
+  se encontraba a una persona en cualquier calle a la que fuera, delante del mismo edificio. El servidor no cambia:
+  compara el sitio tal cual. En la plaza se dice la posición; en una calle o un pasillo, delante de qué edificio o aula se está y a
   qué distancia, porque la calle de un nivel tiene las puertas en otro sitio que la de todo el campus; en un aula, qué
   pared se mira (la primera aplicación que cuelga en ella).
 - **Las figuras** (`campus/gente.js`): una por persona, desde la 1.28.0 con el dibujo de las personas de IES Bilateria
@@ -73,6 +78,13 @@ programa en algún sitio que reciba dónde está cada uno y se lo diga a los dem
   distinga. Para colocar en el plano a quien está en una calle, cada navegador manda ahora también el nivel de su
   calle (`n`); el servidor lo guarda con lo demás y lo olvida igual, a los 12 segundos. Es una petición por cada vez
   que se abre el plano, que no cambia la carga.
+  **1.29.0.** Juanjo pidió que destacaran más, porque en el móvil costaba verlas, y propuso ondas. Cada punto es algo
+  mayor, lleva un halo fijo de su color y, al abrir el plano, salen de él tres ondas (unos 7 segundos); ni los puntos
+  ni el de quien mira encogen al alejar el plano, hasta 2,4 veces su tamaño. Ondas sin parar se descartaron por lo que
+  cuestan: con la pantalla de su móvil, el plano entero, seis personas y el procesador frenado a la sexta parte
+  (fotogramas por segundo, tres medidas de 5 s), sin nada animado 55-60, con el latido de quien mira 51-52, con una
+  onda continua 22-26 y con dos 20-24; con las tres ondas al abrir, 19-22 mientras duran y 47-54 después. Con
+  movimiento reducido, solo el halo.
 - Solo se aceptan peticiones que vienen del campus publicado (cabecera `Origin`) o de un servidor local en el puerto
   8377, para probar. Hay un tope de 400 personas apuntadas y de 16 devueltas por sitio.
 
@@ -151,6 +163,11 @@ No se miró Vilamussol, cuyo repositorio está en el NAS: el modelo son las pers
   figura), 20; con las de la 1.28.0 (una pieza por figura más los párpados), de 26 a 28. El tiempo del hilo principal,
   igual en los tres casos. Las de la 1.28.0 se probaron en Chromium, Firefox y WebKit, en ordenador, móvil y tableta,
   en la plaza, la calle, un pasillo y un aula, sin errores.
+- **Cada persona en su calle** (1.29.0), probado con `gente.php` funcionando en local y siete visitantes a la vez: dos
+  en la calle de Primaria se ven entre sí y no los ven quien está en la de Secundaria ni en la de todo el campus; dos
+  en el pasillo de Matemáticas entrando por Primaria se ven y no los ve quien está en el de Matemáticas de Secundaria;
+  el rótulo cuenta a los siete. Quien tenga abierta una versión anterior sigue mandando el sitio de antes hasta que
+  recargue: no coincide con nadie nuevo y en el plano sale en su sitio.
 - **Las puertas** (1.20.3), probadas con dos navegadores (Chromium y Firefox): entrar en un edificio desde la calle y
   salir a ella, entrar en un aula desde el pasillo y salir a él, y saltar a la plaza desde el pasillo (con nube). Quien
   recarga la página es otra visita, con otro número: desaparece con nube y vuelve a aparecer con nube.

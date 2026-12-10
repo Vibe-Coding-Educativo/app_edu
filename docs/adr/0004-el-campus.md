@@ -228,8 +228,9 @@ entera no cabe en la memoria gráfica de un móvil (ver «La memoria gráfica»)
 norte, la avenida de todo el campus; a cada lado de la plaza, una calle que reparte los niveles, con un ramal por
 nivel, los pares a la izquierda y los impares a la derecha, cada uno con sus edificios a los dos lados y en el orden
 en que salen andando; al sur, el camino de la entrada con el arco y el tablón. Cada edificio lleva su color y su
-nombre, y la plaza, el arco y los edificios se pueden pulsar: llevan allí como el buscador (por la dirección), y el
-arco, a donde se llega. Un punto rojo marca dónde está quien mira. Se abre centrado en ese punto, a un tamaño en que se
+nombre, y la plaza, el arco, los edificios y las calles se pueden pulsar: llevan allí como el buscador (por la
+dirección), el arco, a donde se llega, y una calle, al punto de ella que se ha tocado (1.29.0, lo pidió Juanjo: antes
+solo llevaban a una calle los rótulos con su nombre). Un punto rojo marca dónde está quien mira. Se abre centrado en ese punto, a un tamaño en que se
 leen los nombres; «Ver todo» enseña el campus entero; se mueve arrastrando y se acerca con los botones, pellizcando o
 con la rueda. Las demás personas salen como puntos en su sitio (ADR 0005), pintados una vez al abrirlo.
 

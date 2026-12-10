@@ -568,6 +568,9 @@ main:has(#plaza:not([hidden])) #pista { top: calc(var(--cab, 90px) + 64px); bott
 #plano .mapa { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
 #plano .mapa > * { position: absolute; }
 .p-calle { background: var(--camino-a); }
+/* Las calles se tocan para ir a ellas (1.29.0) */
+button.p-calle { padding: 0; border: 0; border-radius: 3px; font: inherit; cursor: pointer; }
+button.p-calle:hover { background: color-mix(in srgb, var(--camino-a) 60%, #ffd24d); }
 .p-plaza { display: grid; place-items: center; padding: 0; border: 4px solid var(--bordillo); border-radius: 6px; background: var(--camino-b); color: var(--tinta); font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
 .p-plaza span { transform: translateY(32px); padding: 1px 8px; border-radius: 8px; background: color-mix(in srgb, var(--papel) 80%, transparent); }
 .p-plaza:hover { border-color: #ffd24d; }
@@ -589,8 +592,18 @@ main:has(#plaza:not([hidden])) #pista { top: calc(var(--cab, 90px) + 64px); bott
 button.p-rotulo { cursor: pointer; } button.p-rotulo:hover { background: #ffe08a; }
 .p-rotulo.pequeño { padding: 1px 7px; border-width: 1px; font-size: 11px; font-weight: 600; box-shadow: none; }
 .p-gente { left: 0; top: 0; pointer-events: none; }
-.p-punto { position: absolute; width: 16px; height: 16px; margin: -8px 0 0 -8px; border: 3px solid #fff; box-shadow: 0 0 0 2px #1d2b4a; border-radius: 50%; background: var(--color); }
-.p-aqui { pointer-events: none; z-index: 2; }
+/* Cada persona, un punto de color con un halo fijo de su color y, al abrir el plano, tres ondas que salen de él, para
+   verla también en el móvil con el campus entero (1.29.0). Ondas sin parar hacían ir el plano a la mitad de fotogramas
+   en un móvil lento (ADR 0005); el halo no gasta nada. Ni el punto ni quien mira encogen al alejar el plano («--inv»,
+   que pone campus.js según el aumento) */
+.p-punto { position: absolute; width: 18px; height: 18px; margin: -9px 0 0 -9px; border: 3px solid #fff; border-radius: 50%; background: var(--color);
+  box-shadow: 0 0 0 2px #1d2b4a, 0 0 0 8px color-mix(in srgb, var(--color) 40%, transparent); transform: scale(var(--inv, 1)); }
+.p-punto::before, .p-punto::after { content: ''; position: absolute; inset: -6px; border: 3px solid var(--color); border-radius: 50%; box-shadow: 0 0 0 1px #1d2b4a55;
+  opacity: 0; animation: p-onda 2.4s ease-out var(--d, 0s) 3 both; }
+.p-punto::after { animation-delay: calc(var(--d, 0s) + 1.2s); }
+@keyframes p-onda { 0% { transform: scale(.7); opacity: .95; } 100% { transform: scale(2.7); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .p-punto::before, .p-punto::after { animation: none; } }
+.p-aqui { pointer-events: none; z-index: 2; transform: scale(var(--inv, 1)); }
 .p-aqui i { position: absolute; left: -11px; top: -11px; width: 22px; height: 22px; border: 3px solid #fff; border-radius: 50%; background: #e0423a; box-shadow: 0 0 0 3px #1d2b4a; animation: p-late 1.6s ease-in-out infinite; }
 .p-aqui span { position: absolute; left: 16px; top: -12px; padding: 2px 8px; border: 2px solid #1d2b4a; border-radius: 9px; background: #e0423a; color: #fff; font-size: 12px; font-weight: 700; white-space: nowrap; }
 @keyframes p-late { 50% { transform: scale(1.25); } }
