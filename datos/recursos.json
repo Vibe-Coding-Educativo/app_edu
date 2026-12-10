@@ -14244,6 +14244,41 @@
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
    "fecha_semaforo": "2026-12-10"
+  },
+  {
+   "fecha": "2026-12-10T18:48:07.725Z",
+   "autor": "Joaquín Mesa",
+   "titulo": "De Moodle al libro de calificaciones",
+   "url": "https://jmesa65.github.io/moodle-libro-calificaciones/",
+   "descripcion": "Herramienta web local que traslada las calificaciones por criterio de evaluación desde una hoja exportada de Moodle a las pestañas «CE» del libro de calificaciones del docente, y genera una hoja nueva (.xlsx u .ods) sin tocar el original. Ahorra al profesorado copiar notas a mano y evita errores. Se cargan las dos hojas, se elige la pestaña y el hueco de nota y se descarga el libro actualizado. Todo se procesa en el navegador, sin enviar datos del alumnado a ningún servidor.",
+   "plataforma": "",
+   "tipo": [
+    "Herramienta de creación"
+   ],
+   "niveles": [
+    "Secundaria",
+    "Bachillerato",
+    "Formación Profesional",
+    "Formación del profesorado"
+   ],
+   "areas": [
+    "Recursos para la docencia y la organización"
+   ],
+   "idiomas": [
+    "Español"
+   ],
+   "palabras_clave": [
+    "Moodle",
+    "calificaciones",
+    "criterios de evaluación",
+    "hoja de cálculo",
+    "evaluación",
+    "libro de notas"
+   ],
+   "licencia": "AGPL v3",
+   "semaforo": "VERDE",
+   "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
+   "fecha_semaforo": "2026-12-10"
   }
  ]
 }
