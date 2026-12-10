@@ -14279,6 +14279,39 @@
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
    "fecha_semaforo": "2026-12-10"
+  },
+  {
+   "fecha": "2026-12-10T18:54:36.254Z",
+   "autor": "Joaquín Mesa",
+   "titulo": "Estilo EducaAnd Adultos actualizado para eXeLearning 4.06",
+   "url": "https://educaptic.wordpress.com/2026/11/26/descarga-del-estilo-educaand-adultos-actualizado-para-exelearning-4-06/",
+   "descripcion": "Estilo visual (plantilla de diseño) para eXeLearning 4.06, adaptación del estilo corporativo EducaAnd Adultos creado por la Consejería de Educación de la Junta de Andalucía para eXeLearning 2.9. Permite que los materiales de Educación Permanente mantengan la imagen corporativa. Se descarga como fichero .ZIP desde un enlace de Google Drive y se instala en una instalación local o en línea de eXeLearning. La actualización se hizo con ayuda de IA.",
+   "plataforma": "",
+   "tipo": [
+    "Herramienta de creación"
+   ],
+   "niveles": [
+    "Formación para Adultos / Autoaprendizaje",
+    "Formación del profesorado"
+   ],
+   "areas": [
+    "Recursos para la docencia y la organización"
+   ],
+   "idiomas": [
+    "Español"
+   ],
+   "palabras_clave": [
+    "eXeLearning",
+    "estilo",
+    "plantilla",
+    "educación permanente",
+    "personas adultas",
+    "Andalucía"
+   ],
+   "licencia": "CC BY-SA 4.0",
+   "semaforo": "SIN EVALUAR",
+   "motivo_semaforo": "La página no se abre (error 403).",
+   "fecha_semaforo": "2026-12-10"
   }
  ]
 }
