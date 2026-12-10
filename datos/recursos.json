@@ -14210,6 +14210,40 @@
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
    "fecha_semaforo": "2026-12-10"
+  },
+  {
+   "fecha": "2026-12-10T18:45:52.355Z",
+   "autor": "Joaquín Mesa",
+   "titulo": "Taller del texto argumentativo",
+   "url": "https://jmesa65.github.io/taller-texto-argumentativo/",
+   "descripcion": "Aplicación web que guía paso a paso la escritura de un texto argumentativo de 200 a 250 palabras: pregunta, tesis, lluvia de ideas, argumentos con esquema ARE (afirmación, razonamiento, evidencia), conclusión y revisión con lista de comprobación. Incluye banco de preguntas, marcadores discursivos, modelos anotados y una guía de tipos de argumento, evidencias y refutación. El alumnado aprende a estructurar y justificar sus ideas, y puede descargar o copiar el texto final.",
+   "plataforma": "",
+   "tipo": [
+    "Tutorial / Guía paso a paso",
+    "Herramienta de creación"
+   ],
+   "niveles": [
+    "Bachillerato",
+    "Formación para Adultos / Autoaprendizaje"
+   ],
+   "areas": [
+    "Lenguaje y Comunicación"
+   ],
+   "idiomas": [
+    "Español"
+   ],
+   "palabras_clave": [
+    "texto argumentativo",
+    "tesis",
+    "argumentos",
+    "ARE",
+    "marcadores discursivos",
+    "escritura"
+   ],
+   "licencia": "AGPL v3",
+   "semaforo": "VERDE",
+   "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
+   "fecha_semaforo": "2026-12-10"
   }
  ]
 }
