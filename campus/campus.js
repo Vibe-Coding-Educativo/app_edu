@@ -957,28 +957,35 @@
     const rad = giro * Math.PI / 180; Object.assign(PL, { Nx: Math.sin(rad), Nz: Math.cos(rad) }); // hacia dónde mira su cara
     const anclaE = crea('div', { class: 'ancla-poste ancla-tablon' }, posteEntrada, dorsoTablon); anclaE.style.transform = `translate3d(${Math.round(bx)}px, ${G}px, ${Math.round(Zs)}px) rotateY(${giro}deg)`;
     piezas.push(anclaE);
-    // El poste, en medio: por delante, los carteles; por detrás, los mismos, para leerlos desde el otro lado
+    // El poste, en medio: cuatro caras, una hacia cada camino, con los mismos carteles; en cada una, cada flecha apunta
+    // a su calle tal como se ve desde ese lado (1.30.0). De lado no se leía: era un tablero plano con dos caras
     const niveles = NIVELES.map((n) => [n, Object.values(REC).filter((r) => r.niveles.includes(n)).length]).filter(([, k]) => k);
-    const cara = (detras) => {
-      const cartel = (n, cuenta, lado) => {
-        // Visto desde detrás, lo que está a la izquierda queda a la derecha: el cartel apunta al otro lado
-        const visto = detras ? (lado === 'izq' ? 'der' : 'izq') : lado;
-        const b = crea('button', { type: 'button', class: 'tabla ' + visto }, crea('span', {}, crea('b', {}, Tn(n)), crea('small', {}, apl(cuenta))));
+    // Hacia dónde queda cada camino (norte: la avenida; oeste y este: las calles de los niveles) mirando el poste desde cada cara
+    const RUMBOS = { sur: { norte: 'recto', oeste: 'izq', este: 'der' }, norte: { norte: 'atras', oeste: 'der', este: 'izq' },
+      este: { norte: 'der', oeste: 'recto', este: 'atras' }, oeste: { norte: 'izq', oeste: 'atras', este: 'recto' } };
+    const FLECHAS = { recto: 'M12 20V5M5 11l7-7 7 7', izq: 'M20 12H5M11 5l-7 7 7 7', der: 'M4 12h15M13 5l7 7-7 7', atras: 'M7 20V10a5 5 0 0 1 10 0v6M13 13l4 4 4-4' };
+    const flecha = (r) => dibujo('flecha', `<svg viewBox="0 0 24 24"><path d="${FLECHAS[r]}"/></svg>`);
+    const cara = (lado) => {
+      const rumbo = RUMBOS[lado];
+      const cartel = (n, cuenta, camino) => {
+        const r = rumbo[camino];
+        const b = crea('button', { type: 'button', class: 'tabla ' + r }, crea('span', {}, crea('b', {}, ...(r === 'recto' || r === 'atras' ? [flecha(r)] : []), Tn(n)), crea('small', {}, apl(cuenta))));
         b.style.setProperty('--color', COLOR_NIVEL[n] || '#9ca3af');
-        b.addEventListener('click', () => vaCalle(n, lado));
-        return b;
+        b.addEventListener('click', () => vaCalle(n, camino === 'oeste' ? 'izq' : 'der'));
+        return { b, r };
       };
       const todo = crea('button', { type: 'button', class: 'tabla todo' }, crea('span', {},
-        crea('b', {}, dibujo('flecha', '<svg viewBox="0 0 24 24"><path d="M12 20V5M5 11l7-7 7 7"/></svg>'), T('todo')), crea('small', {}, `${T('edif_n', { n: TODO.length })} · ${apl(Object.keys(REC).length)}`)));
+        crea('b', {}, flecha(rumbo.norte), T('todo')), crea('small', {}, `${T('edif_n', { n: TODO.length })} · ${apl(Object.keys(REC).length)}`)));
       todo.addEventListener('click', () => vaCalle('', 'recto'));
-      // Por detrás, el orden de las columnas se invierte, para que cada nivel siga apuntando a su calle
-      const filas = [];
-      for (let k = 0; k < niveles.length; k += 2) { const par = niveles.slice(k, k + 2).map(([n, c], m) => cartel(n, c, m ? 'der' : 'izq')); filas.push(...(detras ? par.reverse() : par)); }
-      const nav = crea('nav', { class: 'poste' + (detras ? ' espalda' : ''), 'aria-label': T('calles') }, crea('i', { class: 'palo' }), todo, crea('div', { class: 'tablas' }, ...filas), crea('i', { class: 'base' }));
-      if (detras) { nav.setAttribute('aria-hidden', 'true'); for (const b of nav.querySelectorAll('button')) b.tabIndex = -1; }
+      // Dos columnas: a la izquierda, lo que queda a la izquierda o de frente; a la derecha, lo que queda a la derecha o detrás
+      const carteles = niveles.map(([n, c], k) => cartel(n, c, k % 2 ? 'este' : 'oeste')), cols = [[], []];
+      for (const t of carteles) cols[t.r === 'izq' || t.r === 'recto' ? 0 : 1].push(t.b);
+      cols.forEach((col, i) => col.forEach((b, f) => { b.style.gridColumn = i + 1; b.style.gridRow = f + 1; }));
+      const nav = crea('nav', { class: 'poste', 'data-cara': lado, 'aria-label': T('calles') }, crea('i', { class: 'palo' }), todo, crea('div', { class: 'tablas' }, ...cols.flat()), crea('i', { class: 'base' }));
+      if (lado !== 'sur') { nav.setAttribute('aria-hidden', 'true'); for (const b of nav.querySelectorAll('button')) b.tabIndex = -1; }
       return nav;
     };
-    carasPoste = [cara(false), cara(true)];
+    carasPoste = CARAS.map(cara);
     const ancla = crea('div', { class: 'ancla-poste' }, ...carasPoste); ancla.style.transform = `translate3d(0px, ${G}px, ${C}px)`;
     piezas.push(ancla);
     mundoP.replaceChildren(...piezas);
@@ -1018,18 +1025,22 @@
     const { D, P } = PL;
     return d === 'norte' ? { x: 0, z: D + P - 220, giro: 180 } : { x: (d === 'oeste' ? -1 : 1) * (P - 220), z: D, giro: d === 'oeste' ? 90 : -90 };
   };
+  // Las caras del poste, en el orden de «carasPoste»: la del sur mira a la entrada. Se ve la que mira hacia quien está
+  const CARAS = ['sur', 'norte', 'este', 'oeste'];
+  const caraHacia = (x, z) => Math.abs(z) >= Math.abs(x) ? (z > 0 ? 0 : 1) : (x > 0 ? 2 : 3);
   // Qué se ve desde un sitio: lo que no queda detrás de quien mira, y del poste, la cara que tiene delante
   const vistoDesde = (cam, sitios = sitiosP) => {
     const g = cam.giro * Math.PI / 180, fx = Math.sin(g), fz = -Math.cos(g), cx = cam.x, cz = -cam.z;
     const ve = (x, z) => (x - cx) * fx + (z - cz) * fz > -60;
-    return { piezas: sitios.map((p) => ve(p.x, p.z)), delante: cz > -PL.D, poste: ve(0, -PL.D), fuera: cz > PL.Za, arco: ve(0, PL.Za), entrada: (cx - PL.Bx) * PL.Nx + (cz - PL.Zs) * PL.Nz > 0 && ve(PL.Bx, PL.Zs), dorso: (cx - PL.Bx) * PL.Nx + (cz - PL.Zs) * PL.Nz <= 0 && ve(PL.Bx, PL.Zs) };
+    return { piezas: sitios.map((p) => ve(p.x, p.z)), cara: caraHacia(cx, cz + PL.D), poste: ve(0, -PL.D), fuera: cz > PL.Za, arco: ve(0, PL.Za), entrada: (cx - PL.Bx) * PL.Nx + (cz - PL.Zs) * PL.Nz > 0 && ve(PL.Bx, PL.Zs), dorso: (cx - PL.Bx) * PL.Nx + (cz - PL.Zs) * PL.Nz <= 0 && ve(PL.Bx, PL.Zs) };
   };
   let vistoAntes = null;
   const refsP = () => ({ sitios: sitiosP, postes: carasPoste, arcos: arcoPartes, tablon: posteEntrada, dorso: dorsoTablon });
   const aplicaVisto = (v, w = v, r = refsP()) => {
     r.sitios.forEach((p, i) => p.e.classList.toggle('oculto', !v.piezas[i] && !w.piezas[i]));
     const poste = v.poste || w.poste;
-    r.postes[0]?.classList.toggle('oculto', !poste || (!v.delante && !w.delante)); r.postes[1]?.classList.toggle('oculto', !poste || (v.delante && w.delante));
+    // La cara de ahora y, mientras se cruza al otro lado, la opuesta, que es paralela; dos caras contiguas se cortarían
+    r.postes.forEach((e, i) => e?.classList.toggle('oculto', !poste || (i !== w.cara && !(i === v.cara && (v.cara ^ 1) === w.cara))));
     // El arco: por fuera se ve su cara de la bienvenida; por dentro, la del nombre. El poste de la entrada, solo desde fuera y de frente
     const arco = v.arco || w.arco;
     r.arcos[0]?.classList.toggle('oculto', !arco || (v.fuera && w.fuera)); r.arcos[1]?.classList.toggle('oculto', !arco || (!v.fuera && !w.fuera));
@@ -1048,7 +1059,7 @@
       g.append(k);
       if (k.dataset.p !== undefined) { const p = sitiosP[k.dataset.p]; sitios.push({ e: k, x: p.x, z: p.z }); }
     }
-    const r = { sitios, postes: [g.querySelector('.poste:not(.espalda)'), g.querySelector('.poste.espalda')], arcos: [g.querySelector('.pl-arco.dentro'), g.querySelector('.pl-arco:not(.dentro)')],
+    const r = { sitios, postes: CARAS.map((c) => g.querySelector(`.poste[data-cara="${c}"]`)), arcos: [g.querySelector('.pl-arco.dentro'), g.querySelector('.pl-arco:not(.dentro)')],
       tablon: g.querySelector('.tablon'), dorso: g.querySelector('.tablon-dorso') };
     let antes = null, reloj = 0;
     const recorta = (cam, modo) => {

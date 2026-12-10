@@ -35,8 +35,9 @@ que hay.
   (delante, a la izquierda y a la derecha) con edificios de volumen en los colores de los temas y, detrás de donde se
   empieza, un arco con el nombre del campus. Se anda con la rueda, el dedo o las flechas, se gira arrastrando y se da
   la vuelta; no se sale de la plaza ni se atraviesa el poste. Al pulsar un cartel se va hasta el poste, se gira hacia
-  la calle de ese cartel y se camina hacia ella. El poste tiene carteles por las dos caras; por detrás, cada nivel
-  apunta al lado contrario, que es donde queda su calle vista desde allí.
+  la calle de ese cartel y se camina hacia ella. El poste tiene cuatro caras con los mismos carteles, una hacia cada
+  camino, y en cada una las flechas apuntan a donde queda cada calle vista desde allí (1.30.0; antes eran dos y de lado
+  no se leía: ver «El poste de cuatro caras»).
   Lo que queda a la espalda de quien mira (y la cara del poste que no le mira) no se dibuja, y el suelo va en
   baldosas para poder quitar las de detrás: el WebKit de las pruebas pinta en espejo, encima de lo demás, lo que
   queda detrás del ojo. Ese WebKit tampoco dibuja el suelo ni de la plaza ni de la calle, y en la calle pinta en
@@ -548,3 +549,28 @@ cada nivel. Así queda:
 
 Validación: en Chromium, Firefox y WebKit, en escritorio, móvil y tableta, de día y de noche, se llega a la plaza sin
 errores; la señal cabe en los cinco idiomas (medida la anchura de su texto).
+
+### El poste de cuatro caras (1.30.0)
+
+El poste de la plaza era un tablero plano con dos caras, hacia la entrada y hacia la avenida. Desde las calles de los
+niveles, que salen por los lados de la plaza, y al rodearlo, se veía de canto y no se leía. Juanjo: «Cuando se ve de
+perfil el cartel de la plaza no se ve. Como se podria arreglar?».
+
+**Decisión**: cuatro caras, una hacia cada camino (entrada, avenida y las dos calles de los niveles), cada una con
+todos los carteles. En cada cara la flecha dice hacia dónde queda la calle mirando el poste desde ese lado: de frente
+(↑), a la izquierda o a la derecha (los carteles en flecha de siempre) o detrás (el icono de dar la vuelta, el mismo
+del botón). A la izquierda van los que quedan a la izquierda o de frente; a la derecha, los de la derecha o detrás.
+Se ve solo la cara que mira hacia quien está (la del lado de la plaza en que se encuentra: entrada, avenida, este u
+oeste), también en la plaza que se ve al fondo desde una calle; al cruzar al lado opuesto, las dos un momento, como
+antes. Solo la de la entrada es para el teclado y los lectores de pantalla.
+
+**Alternativas descartadas**: que el cartel gire siempre hacia quien mira, como las figuras de la gente: las flechas
+apuntarían a calles equivocadas. Dos tableros cruzados: el que queda de canto cortaría por la mitad al que se lee, y
+Chrome ordena mal los planos que se cortan; por eso tampoco se ven a la vez dos caras contiguas, que se cortarían en
+el poste.
+
+Validación: en Chromium con la pantalla de su móvil (317 × 566, densidad 3,4), desde las cuatro bocas de la plaza y
+desde la calle de los niveles del este mirando a la plaza, se ve la cara que toca y las flechas apuntan bien; la
+memoria de las teselas queda en 31-37 MB (antes, 35-37). Dando la vuelta al poste a 700 píxeles, cada 15°, se ve una
+sola cara y cambia a los 45°. En Firefox y WebKit, de cada lado, la cara que toca y sin errores; el WebKit de las
+pruebas sigue sin dibujar la plaza al llegar de una calle de lado, como antes del cambio.

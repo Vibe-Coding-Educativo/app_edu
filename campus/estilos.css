@@ -260,10 +260,17 @@ main { position: fixed; inset: 0; }
 .tabla.der > span { padding-right: calc(var(--p) + .3em); padding-left: calc(9px + .6em); box-shadow: inset 9px 0 0 var(--color); }
 .tabla.todo { align-self: center; width: min(100%, 380px); border-radius: 8px; padding: 4px; font-size: calc(var(--fs) * 1.25); }
 .tabla.todo > span { border-radius: 5px; background: var(--cartel); box-shadow: inset 0 .45em 0 #2f9e62; padding-top: .8em; text-align: center; }
-.tabla.todo b { justify-content: center; } .tabla.todo .flecha { width: 1.1em; height: 1.1em; flex: none; } .tabla.todo .flecha svg { width: 100%; height: 100%; stroke-width: 3; }
+.tabla.todo b { justify-content: center; } .tabla .flecha { width: 1.1em; height: 1.1em; flex: none; } .tabla .flecha svg { width: 100%; height: 100%; stroke-width: 3; }
 .tabla:hover > span, .tabla:focus-visible > span { background: #ffe08a; }
 .tabla:focus-visible { outline: none; }
-.poste.espalda { transform: translateX(-50%) translateZ(-2px) rotateY(180deg); }
+/* Las cuatro caras, cada una de cara a su camino y separadas un píxel del centro, para que las opuestas no se pisen */
+.poste[data-cara="sur"] { transform: translateX(-50%) translateZ(1px); }
+.poste[data-cara="norte"] { transform: translateX(-50%) rotateY(180deg) translateZ(1px); }
+.poste[data-cara="este"] { transform: translateX(-50%) rotateY(90deg) translateZ(1px); }
+.poste[data-cara="oeste"] { transform: translateX(-50%) rotateY(-90deg) translateZ(1px); }
+/* De frente o detrás: un cartel recto, con la flecha delante del nombre */
+.tabla.recto, .tabla.atras { border-radius: 6px; }
+.tabla.recto > span, .tabla.atras > span { border-radius: 4px; padding-left: calc(9px + .6em); box-shadow: inset 9px 0 0 var(--color); }
 /* En una pantalla estrecha, un poco menos de hueco entre las dos columnas de carteles */
 @media (max-width: 640px) { .tablas { column-gap: 26px; } }
 
