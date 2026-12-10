@@ -35,10 +35,11 @@ window.genteDelCampus = (campus) => {
     cambia.textContent = T(activo ? 'gente_no' : 'gente_si');
   };
 
-  // ───── Las figuras: piezas lisas de un solo color, cada una en su plano, que no gastan memoria gráfica (ADR 0004) ─────
-  // Cada pieza lleva detrás otra oscura un poco mayor, que le hace el contorno, como en el resto de los dibujos del campus.
-  // La figura mira siempre a quien la ve. Cada persona sale distinta de las demás y siempre igual para todo el mundo:
-  // su semilla son las primeras cifras de su número
+  // ───── Las figuras (1.28.0): las personas de IES Bilateria, cada una dibujada una sola vez en un lienzo pequeño de
+  // tamaño fijo, con el contorno oscuro del resto de los dibujos del campus. Un dibujo a la medida de la pantalla
+  // reservaría cerca de 1 MB por figura en un móvil denso; el lienzo fijo, unos 0,2, y el navegador mueve una pieza por
+  // figura en lugar de unas 50 (ADR 0005). La figura mira siempre a quien la ve. Cada persona sale distinta de las demás
+  // y siempre igual para todo el mundo: su semilla son las primeras cifras de su número
   const ROPA = ['#e8695d', '#f2b632', '#58b89a', '#5aa3dc', '#a48be0', '#f08a4b', '#d1568a', '#7fb24a', '#fffdf4', '#3b8f8a'];
   const PIERNAS = ['#3b4a6b', '#5a4632', '#2f6f6f', '#6b5a7a', '#47557a', '#7a4a3a'];
   const PIEL = ['#f6d3b3', '#e8b98f', '#c98f62', '#a06a43', '#6f4a2f'];
@@ -48,68 +49,81 @@ window.genteDelCampus = (campus) => {
     let a = 2166136261; for (const ch of String(semilla)) a = Math.imul(a ^ ch.charCodeAt(0), 16777619);
     return (min = 0, max = 1) => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return min + (max - min) * (((t ^ (t >>> 14)) >>> 0) / 4294967296); };
   };
+  const TINTA = '#23304f'; // los ojos y las gafas
+  const oscuro = (hex, f = 0.82) => '#' + [1, 3, 5].map((n) => Math.round(parseInt(hex.slice(n, n + 2), 16) * f).toString(16).padStart(2, '0')).join('');
+  const rc = (x, y, w, h, color, rx = 0) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${color}"${rx ? ` rx="${rx}"` : ''}/>`;
+  const ci = (x, y, radio, color) => `<circle cx="${x}" cy="${y}" r="${radio}" fill="${color}"/>`;
+  const el = (x, y, rx, ry, color) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${color}"/>`;
+  const pa = (d, color) => `<path d="${d}" fill="${color}"/>`;
+  const li = (d, color, ancho = 2) => `<path d="${d}" fill="none" stroke="${color}" stroke-width="${ancho}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  // La persona de IES Bilateria (jjdeharo.github.io, dibujos/piezas.mjs), de frente y con falda si toca. El origen son
+  // los pies y mide unas 120 unidades
+  const persona = ({ piel, pelo, peinado, ropa, pantalon, falda, zapato, gafas, barba, bi, bd }) => {
+    const brazo = (b, lado) => li(`M${lado * 14} -82Q${b[0]} ${b[1]} ${b[2]} ${b[3]}`, oscuro(ropa), 9.5) + ci(b[2], b[3], 5.4, piel);
+    const pierna = falda ? piel : pantalon, grueso = falda ? 9 : 12.5;
+    const piernas = li('M-7 -46V-6', pierna, grueso) + li('M7 -46V-6', pierna, grueso) + rc(-17, -8, 16, 8, zapato, 4) + rc(1, -8, 16, 8, zapato, 4)
+      + (falda ? pa('M-15-50H15L20-24Q0-20-20-24z', pantalon) : '');
+    const detras = { melena: pa('M-17-106C-20-84-19-72-16-66H16C19-72 20-84 17-106z', pelo), coleta: pa('M-10-112C-26-112-28-92-22-78C-18-88-16-96-8-100z', pelo),
+      mono: ci(0, -124, 8, pelo), rizado: [[-13, -112], [13, -112], [-15, -100], [15, -100], [0, -119], [-9, -118], [9, -118]].map(([a, b]) => ci(a, b, 8, pelo)).join('') }[peinado] || '';
+    const delante = { corto: pa('M-14.5-101Q-16-118 0-118.5T14.5-101Q12-109 4-109.5Q-6-110-10-106Q-13-104-14.5-101z', pelo),
+      melena: pa('M-15-98Q-18-119 0-119T15-98Q12-108 4-110Q-8-108-15-98z', pelo), coleta: pa('M-14.5-101Q-16-119 0-119T14.5-101Q8-110-2-110Q-11-109-14.5-101z', pelo),
+      mono: pa('M-14.5-101Q-16-119 0-119T14.5-101Q8-111 0-111T-14.5-101z', pelo), rizado: pa('M-14-103Q-14-118 0-118T14-103Q8-110 0-109T-14-103z', pelo),
+      flequillo: pa('M-15-96Q-18-119 0-119T15-96L13-104H-13z', pelo) }[peinado] || '';
+    const cara = ci(-5, -101, 1.7, TINTA) + ci(5, -101, 1.7, TINTA) + li('M-4 -94.5q4 3.5 8 0', '#8c3b35', 1.8)
+      + (barba ? pa('M-14-100Q-14-84 0-84T14-100Q11-92 6-95Q0-98-6-95Q-11-92-14-100z', pelo) + li('M-3 -91q3 2 6 0', '#f3d9c8', 1.6) : '')
+      + (gafas ? `<g fill="none" stroke="${TINTA}" stroke-width="1.5"><circle cx="-5.5" cy="-101" r="4.3"/><circle cx="5.5" cy="-101" r="4.3"/><path d="M-1.2-101h2.4"/></g>` : '');
+    return detras + piernas + rc(-4.5, -92, 9, 9, oscuro(piel)) + pa('M-17-74Q-17-88-5-88H5Q17-88 17-74L15-42H-15z', ropa)
+      + el(0, -101, 14, 15, piel) + ci(-14, -100, 3, piel) + ci(14, -100, 3, piel) + cara + delante + brazo(bi, -1) + brazo(bd, 1);
+  };
+  // Lo que ocupa el dibujo, con margen para el contorno, y los píxeles del lienzo por unidad: 170 × 350 por figura
+  const VB = { x: -34, y: -136, w: 68, h: 140 }, KPX = 2.5, GROSOR = 1.5;
+  const PEINADOS = ['corto', 'corto', 'melena', 'melena', 'coleta', 'mono', 'rizado', 'flequillo', 'calvo'];
+  // Se dibuja en un taller común a todas y se pasa al lienzo de la figura sin copia: así cada una guarda una sola imagen.
+  // Sin OffscreenCanvas (navegadores antiguos), con un lienzo normal y una copia
+  let taller = null, silueta = null;
+  const lienzoAparte = (W, H) => (typeof OffscreenCanvas === 'function' ? new OffscreenCanvas(W, H) : Object.assign(document.createElement('canvas'), { width: W, height: H }));
+  const pintaFigura = (lienzo, img) => {
+    const W = lienzo.width, H = lienzo.height;
+    if (!taller) { taller = lienzoAparte(W, H); silueta = lienzoAparte(W, H); }
+    const gt = taller.getContext('2d'), gs = silueta.getContext('2d');
+    gt.clearRect(0, 0, W, H);
+    // El contorno: la silueta, en el color del trazo, desplazada un poco alrededor
+    gs.globalCompositeOperation = 'source-over'; gs.clearRect(0, 0, W, H); gs.drawImage(img, 0, 0, W, H);
+    gs.globalCompositeOperation = 'source-in'; gs.fillStyle = TRAZO; gs.fillRect(0, 0, W, H);
+    const b = KPX * GROSOR;
+    for (let k = 0; k < 12; k++) { const a = k * Math.PI / 6; gt.drawImage(silueta, Math.cos(a) * b, Math.sin(a) * b); }
+    gt.drawImage(img, 0, 0, W, H);
+    if (taller.transferToImageBitmap) lienzo.getContext('bitmaprenderer').transferFromImageBitmap(taller.transferToImageBitmap());
+    else lienzo.getContext('2d').drawImage(taller, 0, 0);
+  };
   // Parpadear, solo si quien mira no ha pedido movimiento reducido, no está en el modo de reserva y el equipo no va justo
   const PARPADEA = !matchMedia('(prefers-reduced-motion: reduce)').matches && !/[?&]seguro/.test(location.search)
     && !(navigator.deviceMemory && navigator.deviceMemory <= 2) && !(navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2);
   const figuras = new Map(); // de cada persona: su figura, dónde está y sus rasgos
   const hazFigura = (quien, ojos) => {
-    const r = azar(quien), h = ojos * r(0.98, 1.13), ancho = r(0.9, 1.16), talle = r(0.44, 0.5);
+    const r = azar(quien), h = ojos * r(0.98, 1.13);
     const elige = (lista) => lista[Math.floor(r(0, lista.length))];
-    const ropa = elige(ROPA), piernas = elige(PIERNAS), piel = elige(PIEL), pelo = elige(PELO);
-    const gorro = r() < 0.25, calva = !gorro && r() < 0.1, falda = r() < 0.3, melena = !gorro && !calva && r() < 0.4, manga = r() < 0.7;
+    const peinado = elige(PEINADOS), falda = r() < 0.25;
+    const rasgos = { piel: elige(PIEL), pelo: elige(PELO), peinado, ropa: elige(ROPA), pantalon: elige(PIERNAS), falda,
+      zapato: elige(['#2a2a35', '#5a3a1e', '#7a2f2f', '#e8e8ee']), gafas: r() < 0.22, barba: !falda && (peinado === 'corto' || peinado === 'calvo') && r() < 0.35,
+      bi: [-22 - r(0, 3), -66, -20 - r(0, 3), -46 + r(-2, 2)], bd: [22 + r(0, 3), -66, 20 + r(0, 3), -46 + r(-2, 2)] };
     const e = document.createElement('div'), cara = document.createElement('div');
     e.className = 'figura nueva'; e.setAttribute('aria-hidden', 'true'); cara.className = 'cara-figura'; e.append(cara);
-    const borde = Math.max(2, Math.round(h * 0.011));
-    const plano = (x0, y0, w, t, capa, color) => { const p = document.createElement('i'); p.style.cssText = `width:${w}px;height:${t}px;background:${color};transform:translate3d(${x0}px, ${y0}px, ${capa}px)`; cara.append(p); };
-    // Una pieza: «x», su centro; «y», su borde de abajo sobre el suelo; «w» y «t», ancho y alto; todo en partes de la altura.
-    // Para que la figura no sea de cajas sin gastar memoria gráfica, las esquinas se cortan con dos rectángulos lisos
-    // cruzados (uno más estrecho y otro más bajo), y con el contorno igual por detrás: «ca» y «cb» son lo que se corta
-    // arriba y abajo, en partes del lado menor (ADR 0005: con border-radius la calle pedía 5 MB más en el móvil)
-    const pieza = (x, y, w, t, color, ca = 0, cb = ca, contorno = true) => {
-      const W = Math.max(2, Math.round(w * h)), T = Math.max(2, Math.round(t * h)), x0 = Math.round(x * h - W / 2), y0 = -Math.round(y * h) - T;
-      const m = Math.min(W, T), a = Math.round(m * ca), b = Math.round(m * cb), c = Math.max(a, b);
-      const rects = c ? [[x0, y0 + a, W, T - a - b], [x0 + c, y0, W - 2 * c, T]] : [[x0, y0, W, T]];
-      if (contorno) for (const [rx, ry, rw, rt] of rects) plano(rx - borde, ry - borde, rw + 2 * borde, rt + 2 * borde, 0, TRAZO);
-      for (const [rx, ry, rw, rt] of rects) plano(rx, ry, rw, rt, 1, color);
-    };
-    const cab = 0.15, tronco = 0.26 * ancho, hombro = talle + 0.31, pierna = falda ? talle * 0.55 : talle, brazo = 0.052;
-    const ZAPATO = ['#2a2a35', '#5a3a1e', '#7a2f2f', '#e8e8ee'][Math.floor(r(0, 4))];
-    // Piernas y zapatos
-    for (const lado of [-1, 1]) {
-      pieza(lado * 0.06 * ancho, 0.03, 0.088, pierna - 0.02, falda ? piel : piernas);
-      pieza(lado * 0.068 * ancho, 0, 0.11, 0.045, ZAPATO, 0.35, 0);
+    const u = h / 120; // píxeles de la escena por unidad del dibujo
+    const marco = document.createElement('i'), lienzo = document.createElement('canvas');
+    lienzo.width = Math.round(VB.w * KPX); lienzo.height = Math.round(VB.h * KPX);
+    marco.style.cssText = `width:${Math.round(VB.w * u)}px;height:${Math.round(VB.h * u)}px;transform:translate3d(${Math.round(VB.x * u)}px, ${Math.round(VB.y * u)}px, 1px)`;
+    marco.append(lienzo); cara.append(marco);
+    const img = new Image();
+    img.onload = () => pintaFigura(lienzo, img);
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${VB.x} ${VB.y} ${VB.w} ${VB.h}" width="${lienzo.width}" height="${lienzo.height}">${persona(rasgos)}</svg>`);
+    // Los ojos parpadean de vez en cuando, cada figura a su ritmo: un párpado liso del color de la piel tapa cada ojo un
+    // instante, sin animación, que es lo que menos cuesta (no con movimiento reducido ni en equipos justos)
+    if (PARPADEA) for (const lado of [-1, 1]) {
+      const v = document.createElement('i'), t = Math.max(2, Math.round(4.4 * u));
+      v.className = 'parpado'; v.style.cssText = `width:${t}px;height:${t}px;background:${rasgos.piel};transform:translate3d(${Math.round((lado * 5 - 2.2) * u)}px, ${Math.round(-103.2 * u)}px, 3px)`;
+      cara.append(v);
     }
-    if (falda) pieza(0, pierna, tronco * 1.18, talle - pierna + 0.02, piernas, 0, 0.12);
-    // Brazos, colgando junto al cuerpo, con la mano al final
-    for (const lado of [-1, 1]) {
-      const x = lado * (tronco / 2 + brazo / 2 - 0.004);
-      pieza(x, hombro - 0.255, brazo * 0.95, 0.06, piel, 0.3);
-      pieza(x, hombro - (manga ? 0.215 : 0.105), brazo, manga ? 0.215 : 0.105, ropa, 0.3, 0.12);
-      if (!manga) pieza(x, hombro - 0.215, brazo * 0.9, 0.12, piel, 0, 0, false);
-    }
-    // El cuerpo: hombros redondos
-    pieza(0, talle - 0.01, tronco, 0.32, ropa, 0.22, 0.06);
-    pieza(0, hombro - 0.005, cab * 0.42, 0.04, piel, 0, 0, false); // el cuello
-    // La cabeza, ovalada, con el pelo o el gorro
-    const base = hombro + 0.02;
-    if (melena) pieza(0, base - 0.045, cab * 1.34, cab * 1.2, pelo, 0.3, 0.12);
-    pieza(0, base, cab, cab * 1.14, piel, 0.26);
-    if (gorro) { pieza(0, base + cab * 0.86, cab * 1.34, 0.032, ropa); pieza(0, base + cab * 0.86 + 0.026, cab * 0.98, cab * 0.42, ropa, 0.4, 0); }
-    else if (!calva) pieza(0, base + cab * 0.72, cab * 1.1, cab * 0.5, pelo, 0.4, 0);
-    // Los ojos, dos puntos oscuros por delante de la cara. Parpadean de vez en cuando, cada figura a su ritmo: un párpado del color de la piel tapa
-    // los ojos un instante, sin animación, que es lo que menos cuesta (medido; no con movimiento reducido ni en equipos justos)
-    const ojo = Math.max(2, Math.round(h * 0.02));
-    for (const lado of [-1, 1]) {
-      const o = document.createElement('i'), p = document.createElement('b');
-      o.className = 'ojo-figura'; o.style.cssText = `width:${ojo}px;height:${ojo}px;transform:translate3d(${Math.round(lado * cab * 0.22 * h - ojo / 2)}px, ${-Math.round((base + cab * 0.5) * h) - ojo}px, 2px)`;
-      p.style.background = TRAZO; o.append(p); cara.append(o);
-      if (PARPADEA) { const v = document.createElement('i'); v.className = 'parpado'; v.style.cssText = `width:${ojo + 2}px;height:${ojo + 2}px;background:${piel};transform:translate3d(${Math.round(lado * cab * 0.22 * h - ojo / 2) - 1}px, ${-Math.round((base + cab * 0.5) * h) - ojo - 1}px, 3px)`; cara.append(v); }
-    }
-
-    // La sonrisa: un arco hecho con cinco trazos lisos en escalera, más altos hacia las comisuras
-    const boca = Math.round(cab * 0.4 * h), grueso = Math.max(2, Math.round(h * 0.011)), yb = -Math.round((base + cab * 0.27) * h);
-    const tramos = [[-0.5, 0.18, 2], [-0.36, 0.2, 1], [-0.2, 0.4, 0], [0.16, 0.2, 1], [0.32, 0.18, 2]];
-    for (const [desde, largo, sube] of tramos) plano(Math.round(desde * boca), yb - grueso - Math.round(sube * grueso * 0.8), Math.max(2, Math.round(largo * boca)), grueso, 2, TRAZO);
     return { e, cara, ojos, h, r, parpadeo: performance.now() + r(1000, 6000) };
   };
   // Un solo reloj para todas: a quien le toca, cierra los ojos un instante; entre parpadeo y parpadeo no hay nada en marcha

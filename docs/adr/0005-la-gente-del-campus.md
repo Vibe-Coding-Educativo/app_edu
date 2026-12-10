@@ -26,15 +26,17 @@ programa en algún sitio que reciba dónde está cada uno y se lo diga a los dem
   cada aula. En la plaza se dice la posición; en una calle o un pasillo, delante de qué edificio o aula se está y a
   qué distancia, porque la calle de un nivel tiene las puertas en otro sitio que la de todo el campus; en un aula, qué
   pared se mira (la primera aplicación que cuelga en ella).
-- **Las figuras** (`campus/gente.js`): una por persona, hecha de piezas lisas de un solo color, cada una en su plano y
-  con otra oscura detrás que le hace el contorno, para no gastar memoria gráfica (ADR 0004). Miran siempre a quien las
-  ve. Cada una sale distinta (altura, anchura, ropa, piel, pelo o melena, gorro, falda, manga corta, zapatos) y siempre
-  igual para todo el mundo: su semilla son las seis primeras cifras del número de su persona. Entre un aviso y el
+- **Las figuras** (`campus/gente.js`): una por persona, desde la 1.28.0 con el dibujo de las personas de IES Bilateria
+  (`jjdeharo.github.io`, `dibujos/piezas.mjs`), pintado una sola vez en un lienzo pequeño de tamaño fijo y con el
+  contorno oscuro del resto del campus (ver «Las personas de IES Bilateria»). Miran siempre a quien las ve. Cada una
+  sale distinta (altura, ropa, piel, color de pelo, nueve peinados, gafas, barba, falda, zapatos, postura de los brazos)
+  y siempre igual para todo el mundo: su semilla son las seis primeras cifras del número de su persona. Entre un aviso y el
   siguiente se deslizan hasta su nuevo sitio. Se dibujan 12 como mucho (8 en una pantalla estrecha).
   **1.20.1.** Juanjo pidió figuras «menos cuadradas y un poquito más reales», si la memoria lo permitía: cabeza ovalada,
   hombros redondeados, cuello, brazos con mano y zapatos. Las esquinas no se redondean con `border-radius`, que obliga
   al navegador a pintar cada pieza como imagen, sino con dos rectángulos lisos cruzados por pieza (uno más estrecho y
-  otro más bajo), con el contorno igual por detrás: el borde sale escalonado, como en un dibujo de píxeles grandes.
+  otro más bajo), con el contorno igual por detrás: el borde sale escalonado, como en un dibujo de píxeles grandes. Así
+  fueron hasta la 1.27.0.
 - **Quien llega a un sitio o se va de él** (1.20.1, lo pidió Juanjo y dejó decidir la forma): aparece o desaparece
   dentro de una nubecilla, siete círculos blancos que se hinchan y se desvanecen en algo más de medio segundo, mientras
   la figura se enciende o se apaga. Dentro del mismo sitio no hay nube: se desliza. No hay nube para quien ya estaba
@@ -92,6 +94,29 @@ Cualquier cambio dentro de la escena en 3D obliga a recomponerla, por pequeño q
 parpadea si quien mira ha pedido movimiento reducido, en el modo de reserva (`?seguro`) ni en un equipo que dice tener
 2 GB de memoria o menos o dos núcleos o menos.
 
+### Las personas de IES Bilateria (1.28.0)
+
+Juanjo encontró las figuras «realmente feas» y pidió que parecieran más humanas, como las de IES Bilateria o
+Vilamussol, sin gastar más procesador ni memoria. Las piezas lisas solo pueden ser rectángulos, y redondearlas como
+imagen a la medida de la pantalla costaba cerca de 1 MB por figura. Se toma el dibujo de las personas de IES Bilateria
+(el mismo autor y la misma licencia) y se pinta una sola vez en un lienzo de 170 × 350 píxeles (2,5 por unidad del
+dibujo), que el navegador estira a lo que mida la figura en la escena:
+
+- El dibujo se pasa a imagen, se pinta con su contorno en un lienzo de trabajo común a todas y se traspasa al lienzo de
+  la figura sin copia (`transferToImageBitmap`): así cada figura guarda una sola imagen. El primer prototipo, que
+  pintaba directamente en el lienzo de cada figura y con un lienzo propio para el contorno, gastaba casi 1 MB por
+  figura, porque el navegador guarda dos copias de cada lienzo. Sin `OffscreenCanvas` (navegadores antiguos) se pinta
+  como en ese prototipo.
+- El contorno es la silueta en el color del trazo, desplazada en doce direcciones alrededor del dibujo.
+- Los párpados siguen siendo dos planos lisos del color de la piel delante de los ojos, con el mismo reloj.
+- La sonrisa y los ojos van en el dibujo; las piezas escalonadas, los cinco trazos de la sonrisa y los ojos sueltos
+  desaparecen.
+- De muy cerca, en un móvil denso, la figura se ve algo menos nítida que los carteles: el lienzo se estira. Se aceptó
+  a cambio de la memoria.
+- En un rincón del aula, la pared de al lado tapa un trozo de la figura, como ya pasaba con las de antes.
+
+No se miró Vilamussol, cuyo repositorio está en el NAS: el modelo son las personas de IES Bilateria.
+
 ## Alternativas descartadas
 
 - **Un servicio de terceros de tiempo real**: mete a otro en la página y le da las direcciones de quien visita.
@@ -100,8 +125,9 @@ parpadea si quien mira ha pedido movimiento reducido, en el modo de reserva (`?s
   la dirección IP de los demás.
 - **Empezar solo por la plaza y la calle**: fue la propuesta inicial de la IA; Juanjo prefirió hacerlo entero.
 - **Nombres o chat**: obligarían a moderar y a tratar datos de las personas.
-- **Dibujar las figuras como una imagen** (un SVG por persona, como los árboles): con la pantalla de un móvil denso,
-  cada una reservaría alrededor de 1 MB de memoria gráfica, y la calle ya va justa (ADR 0004).
+- **Dibujar las figuras como una imagen a la medida de la pantalla** (un SVG por persona, como los árboles): con la
+  pantalla de un móvil denso, cada una reservaría alrededor de 1 MB de memoria gráfica, y la calle ya va justa
+  (ADR 0004). Desde la 1.28.0 se dibujan como imagen, pero en un lienzo de tamaño fijo, que no crece con la pantalla.
 
 ## Evidencia y riesgos
 
@@ -117,6 +143,14 @@ parpadea si quien mira ha pedido movimiento reducido, en el modo de reserva (`?s
   plaza 9,4 MB (antes 6,5), calle 17,3 (11,9), pasillo 19,4 (16,2) y aula 28,6 (24,8 a 26,1), y por eso se descartó;
   con rectángulos cruzados, plaza 6,5, calle 11,9, pasillo 15,2 y aula 24,8, lo mismo que las figuras de cajas o algo
   menos. Tienen el doble de piezas (unas 45 por figura): no se ha medido lo que cuestan al mover la escena en un móvil.
+- **Figuras de la 1.28.0**, con la pantalla del móvil de Juanjo y las personas simuladas, contando además la memoria de
+  los lienzos (`canvas` y `gpu/shared_images`, que `cc/tile_memory` no incluye): cada figura, unos 0,2 MB (plaza, de
+  15,2 a 17,0 MB con 7; pasillo, de 7,1 a 8,2 con 5), más 0,45 MB fijos del lienzo de trabajo. Con el máximo de 8
+  figuras, unos 2 MB. **Fluidez**, andando adelante y atrás 5 s por la calle con 8 personas delante, en Chromium sin
+  tarjeta gráfica (tres veces): sin gente, de 28 a 29 fotogramas por segundo; con las figuras de piezas (unas 50 por
+  figura), 20; con las de la 1.28.0 (una pieza por figura más los párpados), de 26 a 28. El tiempo del hilo principal,
+  igual en los tres casos. Las de la 1.28.0 se probaron en Chromium, Firefox y WebKit, en ordenador, móvil y tableta,
+  en la plaza, la calle, un pasillo y un aula, sin errores.
 - **Las puertas** (1.20.3), probadas con dos navegadores (Chromium y Firefox): entrar en un edificio desde la calle y
   salir a ella, entrar en un aula desde el pasillo y salir a él, y saltar a la plaza desde el pasillo (con nube). Quien
   recarga la página es otra visita, con otro número: desaparece con nube y vuelve a aparecer con nube.

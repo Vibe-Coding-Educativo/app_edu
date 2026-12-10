@@ -469,14 +469,14 @@ main:has(#plaza:not([hidden])) #pista { top: calc(var(--cab, 90px) + 64px); bott
 #fallo a { color: inherit; font-weight: 600; }
 
 /* ───── La gente del campus (gente.js, ADR 0005) ───── */
-/* Las figuras de las demás personas: piezas lisas de un solo color, cada una en su plano, para no gastar memoria gráfica
-   (ADR 0004). Entre un aviso y el siguiente se mueven solas hasta su nuevo sitio */
+/* Las figuras de las demás personas (1.28.0): cada una, un lienzo pequeño de tamaño fijo con su dibujo, y los párpados,
+   planos lisos (gente.js, ADR 0005). Entre un aviso y el siguiente se mueven solas hasta su nuevo sitio */
 .figura { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; pointer-events: none; transition: transform 2.2s linear; }
 .figura.nueva, .figura.nueva .cara-figura { transition: none; }
 .cara-figura { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; transition: transform .35s ease-out; }
 .figura i { position: absolute; left: 0; top: 0; display: block; transform-origin: 0 0; }
+.figura canvas { display: block; width: 100%; height: 100%; }
 /* Los ojos parpadean de vez en cuando, cada figura a su ritmo (gente.js): un párpado del color de la piel los tapa un instante */
-.figura .ojo-figura b { position: absolute; inset: 0; display: block; }
 .figura .parpado { visibility: hidden; }
 .figura.parpadeo .parpado { visibility: visible; }
 /* Quien llega o se va: la nubecilla se hincha y se desvanece, y la figura aparece dentro de ella o se apaga (gente.js) */
