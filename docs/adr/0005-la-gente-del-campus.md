@@ -185,3 +185,10 @@ No se miró Vilamussol, cuyo repositorio está en el NAS: el modelo son las pers
   solo frena a otras webs. Lo acotan los topes; si pasa, se verá en el registro por horas.
 - **Despliegue**: `gente.php` se copia a `app/vce-campus/` del hosting y `htaccess-de-data.txt`, como `.htaccess`, a
   su carpeta `data/`. No hay claves. Si el hosting cambia, basta con cambiar `SERVIDOR` en `gente.js`.
+- **Incidencia del 09-12-2026.** El campus decía que no podía saber cuánta gente había porque `bilateria.org` y
+  `www.bilateria.org` rechazaban las conexiones seguras; también cayó el blog del mismo dominio. No parecía exceso de
+  peticiones: el blog no recibe ninguna del contador, y este iba a menos de dos por segundo en la hora punta. El
+  certificado figuraba como válido en el panel del hosting; se volvió a emitir desde su apartado «Dominios y SSL»
+  (gratis y repetible) y todo volvió a responder con el certificado nuevo. Lo más probable es que el servidor no
+  cargara el anterior; no se puede descartar que el proveedor lo arreglara a la vez. Si vuelve a salir ese aviso,
+  mirar primero el certificado del dominio.
