@@ -3301,48 +3301,6 @@
    "fecha_semaforo": "2026-12-11"
   },
   {
-   "fecha": "2025-07-02T09:43:10.638Z",
-   "autor": "María Teresa González",
-   "titulo": "MusiAsistente LOMLOE",
-   "url": "https://chatgpt.com/g/g-68234da064888191bc35e2fb51cffc06-musiasistente-lomloe-para-los-estudiantes",
-   "descripcion": "¿Qué es MusiAsistente LOMLOE?\nEs un asistente pensado para ayudarte en clase de música de 1º de ESO, según la ley educativa (LOMLOE) de Madrid.\nTe explica contenidos de forma clara, te propone ideas creativas y te ayuda a trabajar en grupo, reflexionar y mejorar.\nPuedes usarlo en clase o en casa, en cualquier momento.\n\n¿Qué puede hacer por ti?\n1. Proyectos que te gusten\nRap, fútbol, emociones, videojuegos… con pasos sencillos y un producto final para enseñar.\n\n2. Teoría sin líos\nTodo explicado con ejemplos reales y sin tecnicismos. Si no entiendes algo, te lo aclaro paso a paso.\n\n3. Trabajo en grupo o individual\nIdeas para colaborar mejor y rúbricas claras para saber cómo mejorar.\n\n4. Música y otras materias\nRelaciona la música con lengua, historia, tutoría, educación física o arte.\n\n5. Motivación y reflexión\nTe ayuda a entender por qué la música importa y cómo puede servirte en la vida.\n\n¿Cómo puedes usarlo?\nComo estudiante\n\nPara planear un proyecto\n\nPara resolver una duda\n\nPara mejorar tu trabajo\n\nPara prepararte para una exposición\n\nSolo tienes que escribir frases como:\n\n“Dame una idea para un trabajo con rap”\n\n“Explícame qué es el ritmo con un ejemplo”\n\n“¿Cómo me evaluarán?”\n\nComo profesor con pantalla digital\n\nPuedes proyectar el asistente en clase para que todo el grupo interactúe con él.\n\nSirve para lanzar retos, resolver dudas en directo, revisar rúbricas o reflexionar en grupo.\n\nTambién puedes usarlo para introducir una actividad o hacer lluvia de ideas al comenzar una unidad.\n\n¿Quieres probar ahora? Puedes pedirme una propuesta o una explicación sencilla",
-   "plataforma": "ChatGPT",
-   "tipo": [
-    "Asistente / Tutor con IA"
-   ],
-   "niveles": [
-    "Primaria",
-    "Secundaria",
-    "Bachillerato"
-   ],
-   "areas": [
-    "Artes y Humanidades"
-   ],
-   "idiomas": [
-    "Español",
-    "Català",
-    "Galego",
-    "Euskara",
-    "English",
-    "Português",
-    "Français",
-    "Deutsch",
-    "Italiano"
-   ],
-   "palabras_clave": [
-    "música",
-    "LOMLOE",
-    "ESO",
-    "proyectos",
-    "motivación",
-    "asistente"
-   ],
-   "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
-   "semaforo": "VERDE/AMARILLO",
-   "motivo_semaforo": "Alojada en ChatGPT (OpenAI). Valoración alineada con la ficha oficial de ChatGPT en la guía del INTEF.",
-   "fecha_semaforo": "2026-12-11"
-  },
-  {
    "fecha": "2025-07-02T10:12:27.757Z",
    "autor": "María Teresa González",
    "titulo": "Dictados Musicales",
