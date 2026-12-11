@@ -59,6 +59,10 @@ que hay.
 - **Cada sitio tiene su dirección** (`?nivel=primaria#matematicas/numeros/<clave>`), para compartir un edificio, un
   aula o una aplicación. Sin nada detrás, la dirección es la plaza; `?nivel=todos`, la calle de todo el campus. Un
   enlace de antes de la plaza con solo el edificio (`#matematicas`) lleva a ese edificio con todos los niveles.
+- **Dirección corta de cada aplicación** (1.32.0): `#<clave>`, solo con el número de la aplicación (las cifras de su
+  fecha de alta). Busca dónde cuelga, también en «Novedades», y deja la dirección completa. La pone el bot en el anuncio
+  de «¡Comparte tu App!» (ADR 0068 del bot): al darla de alta, la aplicación pasa de «Novedades» a su aula en unos
+  segundos, y la dirección completa cambiaría; esta vale siempre, también si un día se cambia de pared.
 - **Sin motor gráfico ni bibliotecas**: elementos normales de la página colocados con las transformaciones 3D de CSS.
   Así los rótulos son texto, se llega a todo con el teclado y no hay nada que descargar de terceros. La letra
   (Lexend, licencia OFL) va en `campus/fuentes/`.

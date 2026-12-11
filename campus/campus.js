@@ -1914,6 +1914,13 @@
   // La dirección lleva el edificio, el aula y la aplicación abierta, para volver atrás con el navegador y para compartir
   const segunDireccion = async () => {
     const [ide, ida, idr] = decodeURIComponent(location.hash.slice(1)).split('/');
+    // «#<número>»: la dirección corta de una aplicación, la que pone el bot al anunciarla. Lleva a su pared esté donde
+    // esté (recién dada de alta está en «Novedades» y al momento pasa a su aula) y deja la dirección completa.
+    if (ide && !ida && REC[ide] && !TODO.some((x) => x.id === ide)) {
+      const e = TODO.find((x) => x.aulas.some((a) => a.paredes.some((p) => p.apps.includes(ide))));
+      const a = e?.aulas.find((x) => x.paredes.some((p) => p.apps.includes(ide)));
+      if (e && a) { history.replaceState(null, '', location.pathname + `#${e.id}/${a.id}/${ide}`); return segunDireccion(); }
+    }
     const pedido = new URLSearchParams(location.search).get('nivel'), pedidaCalle = (new URLSearchParams(location.search).get('calle') || '').replace(/^niveles-/, '');
     // «?calle=niveles-oeste» o «-este»: la calle de los niveles de ese lado
     if (!ide && (pedidaCalle === 'oeste' || pedidaCalle === 'este')) { if (plaza || cruce !== pedidaCalle || edificio) await entraCruce(pedidaCalle, true); return; }
