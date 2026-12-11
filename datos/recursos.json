@@ -3549,48 +3549,6 @@
    "fecha_semaforo": "2026-12-11"
   },
   {
-   "fecha": "2025-07-03T18:04:13.677Z",
-   "autor": "María Teresa González",
-   "titulo": "Creador de unidades LOMLOE de Música para ESO en Madrid",
-   "url": "https://chatgpt.com/g/g-6831a1e30484819195c85dc7008e35d7-disenador-de-unidades-de-aprendizaje-cam",
-   "descripcion": "El Diseñador de Unidades de Aprendizaje CAM es un asistente especializado en la elaboración y gestión de unidades didácticas para la materia de Música en la Educación Secundaria Obligatoria (ESO), ajustado a la normativa LOMLOE vigente en la Comunidad de Madrid.\n\nSus funciones principales son:\n\nDiseñar unidades didácticas completas que incluyan todos los elementos curriculares requeridos: objetivos de etapa, competencias específicas, saberes básicos, criterios de evaluación, situaciones de aprendizaje, actividades secuenciadas e instrumentos de evaluación.\n\nElaborar situaciones de aprendizaje contextualizadas, significativas y vinculadas al entorno del alumnado.\n\nIntegrar de forma coherente las competencias clave y específicas en el diseño de las tareas.\n\nAdaptar las unidades según los principios del Diseño Universal para el Aprendizaje (DUA) y atender a la diversidad del alumnado (ACNEAE).\n\nProponer metodologías activas e innovadoras que favorezcan la participación y el aprendizaje competencial.\n\nCrear instrumentos de evaluación competencial como rúbricas, listas de cotejo y escalas descriptivas.\n\nAsistir en la planificación y secuenciación didáctica, así como en la redacción de documentos para la memoria del departamento o la inspección educativa.\n\nEste asistente es una herramienta de apoyo útil para el profesorado, ya que permite:\n\nAhorrar tiempo en la elaboración de materiales curriculares.\n\nGarantizar la adecuación normativa de los documentos elaborados.\n\nFavorecer la innovación metodológica en el área de Música.\n\nAdaptar las propuestas a diferentes niveles, contextos y necesidades del alumnado.\n\nEl uso del asistente puede facilitar el trabajo docente tanto en la preparación de clases como en la elaboración de documentos oficiales requeridos por la administración educativa. Además, resulta especialmente útil en contextos de formación, elaboración de programaciones o preparación de oposiciones.",
-   "plataforma": "ChatGPT",
-   "tipo": [
-    "Asistente / Tutor con IA"
-   ],
-   "niveles": [
-    "Secundaria",
-    "Bachillerato"
-   ],
-   "areas": [
-    "Artes y Humanidades"
-   ],
-   "idiomas": [
-    "Español",
-    "Català",
-    "Galego",
-    "Euskara",
-    "English",
-    "Português",
-    "Français",
-    "Deutsch",
-    "Italiano"
-   ],
-   "palabras_clave": [
-    "unidad_didáctica_música",
-    "LOMLOE_Madrid",
-    "secundaria_música",
-    "situaciones_aprendizaje",
-    "programación_curricular",
-    "evaluación_competencial",
-    "diseño_metodológico"
-   ],
-   "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
-   "semaforo": "VERDE/AMARILLO",
-   "motivo_semaforo": "Alojada en ChatGPT (OpenAI). Valoración alineada con la ficha oficial de ChatGPT en la guía del INTEF.",
-   "fecha_semaforo": "2026-12-11"
-  },
-  {
    "fecha": "2025-07-03T19:07:35.193Z",
    "autor": "María Teresa González",
    "titulo": "Laboratorio de tubos sonoros",
