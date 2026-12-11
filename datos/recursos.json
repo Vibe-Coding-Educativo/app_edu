@@ -4006,47 +4006,6 @@
    "fecha_semaforo": "2026-12-11"
   },
   {
-   "fecha": "2025-07-04T21:37:06.385Z",
-   "autor": "Pablo G. Guízar",
-   "titulo": "Asistente Generador de Componentes HTML para Canvas",
-   "url": "https://chatgpt.com/g/g-68536e51246c8191916bf979cddc911d-generador-de-componente-para-canvas",
-   "descripcion": "Asistente para crear componentes HTML con estilos en línea compatibles con Canvas LMS. Ideal para docentes que deseen personalizar cursos con botones, tarjetas y alertas, sin usar CSS externo ni JavaScript. El código se entrega listo para copiar y pegar.",
-   "plataforma": "ChatGPT",
-   "tipo": [
-    "Herramienta de creación"
-   ],
-   "niveles": [
-    "Formación Profesional"
-   ],
-   "areas": [
-    "Recursos para la docencia y la organización"
-   ],
-   "idiomas": [
-    "Español",
-    "Català",
-    "Galego",
-    "Euskara",
-    "English",
-    "Português",
-    "Français",
-    "Deutsch",
-    "Italiano"
-   ],
-   "palabras_clave": [
-    "HTML",
-    "CSS",
-    "Canvas LMS",
-    "Instructure",
-    "generador",
-    "componentes",
-    "herramienta educativa"
-   ],
-   "licencia": "Creative Commons BY (Reconocimiento)",
-   "semaforo": "VERDE/AMARILLO",
-   "motivo_semaforo": "Alojada en ChatGPT (OpenAI). Valoración alineada con la ficha oficial de ChatGPT en la guía del INTEF.",
-   "fecha_semaforo": "2026-12-11"
-  },
-  {
    "fecha": "2025-07-04T21:40:21.722Z",
    "autor": "Pablo G. Guízar",
    "titulo": "Visor Universal para Apps Web en Google Drive",
