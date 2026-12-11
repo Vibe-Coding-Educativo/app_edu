@@ -3785,39 +3785,6 @@
    "fecha_semaforo": "2026-12-11"
   },
   {
-   "fecha": "2025-07-04T08:42:54.112Z",
-   "autor": "María Teresa González",
-   "titulo": "danosLaNota II: Lenguaje Musical",
-   "url": "https://chatgpt.com/g/g-Gx7b49mrz-danoslanota-ii-lenguaje-musical",
-   "descripcion": "Este chat, \"danosLaNota II: Lenguaje Musical\", está diseñado como una herramienta interactiva y educativa para aprender teoría musical de forma clara, sencilla y basada en el currículo de la LOMLOE para alumnos de la ESO en la Comunidad de Madrid. A través de este espacio, los estudiantes pueden:\n\nAprender conceptos musicales básicos (como notas, escalas, ritmo, intervalos).\n\nRealizar ejercicios prácticos.\n\nResolver preguntas que estimulan el pensamiento crítico.\n\nParticipar en actividades cooperativas y por proyectos.\n\n¿Cómo describir su uso en clase con pantalla digital?\n\nConectado a una pantalla digital en el aula, este chat se convierte en un recurso dinámico y colaborativo. El profesor puede usarlo para:\n\nPlantear una actividad en grupo, como un reto musical o una pregunta tipo quiz.\n\nMostrar ejemplos visuales o ejercicios interactivos.\n\nGenerar actividades de creación musical, como pequeñas composiciones colaborativas.\n\nCorregir ejercicios entre todos, comentando las respuestas y razonando en grupo.\n\nMetodología propuesta\n\nSe basa en una combinación de enfoques:\n\nEnfoque constructivista\nLos alumnos descubren y construyen su conocimiento a través de la exploración y la práctica. El chat guía con preguntas y desafíos que les ayudan a razonar.\n\nAprendizaje cooperativo\nSe fomenta el trabajo en equipo: resolver ejercicios juntos, debatir respuestas, componer entre varios. Es ideal para dinámicas de grupo usando la pantalla como centro de atención compartida.\n\nMetodología competencial y basada en proyectos\nCada actividad busca desarrollar competencias clave: aprender a aprender, competencia cultural y artística, trabajo en equipo, comunicación. Se pueden proponer mini proyectos musicales como crear una melodía en grupo, analizar una canción o inventar un ritmo.\n\nEjemplo de dinámica concreta para el aula\n\nTítulo: \"Creando una melodía entre todos\"\n\nObjetivo: Comprender cómo se forma una escala y aplicar ese conocimiento para crear una pequeña melodía.\n\nDesarrollo:\n\nEn la pantalla digital, se muestra una escala musical (por ejemplo, la escala de do mayor).\n\nSe pregunta al grupo: ¿Qué notas contiene esta escala? ¿Por qué suenan bien entre sí?\n\nLuego se plantea el reto: \"Vamos a componer una melodía en grupo usando solo las notas de esta escala.\"\n\nCada alumno o pequeño grupo elige una nota y propone su duración (negra, blanca, etc.).\n\nEl chat valida las combinaciones, hace preguntas para guiar (¿qué pasa si repetimos esta nota? ¿y si cambiamos el ritmo?) y propone una versión final.\n\nEl resultado puede tocarse con instrumentos del aula o con una app musical.\n\nEsta dinámica fomenta la colaboración, el razonamiento musical y la aplicación práctica de conceptos teóricos de forma creativa.",
-   "plataforma": "ChatGPT",
-   "tipo": [
-    "Asistente / Tutor con IA"
-   ],
-   "niveles": [
-    "Secundaria"
-   ],
-   "areas": [
-    "Artes y Humanidades"
-   ],
-   "idiomas": [
-    "Español",
-    "Català",
-    "Galego",
-    "Euskara",
-    "English",
-    "Português",
-    "Français",
-    "Deutsch",
-    "Italiano"
-   ],
-   "palabras_clave": [],
-   "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
-   "semaforo": "VERDE/AMARILLO",
-   "motivo_semaforo": "Alojada en ChatGPT (OpenAI). Valoración alineada con la ficha oficial de ChatGPT en la guía del INTEF.",
-   "fecha_semaforo": "2026-12-11"
-  },
-  {
    "fecha": "2025-07-04T08:51:13.848Z",
    "autor": "Juanjo de Haro",
    "titulo": "Calculadora de MCD y mcm",
