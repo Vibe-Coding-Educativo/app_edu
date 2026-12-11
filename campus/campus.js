@@ -119,6 +119,23 @@
   };
   filtra();
   const apl = (n) => (n === 1 ? T('apl_1') : T('apl_n', { n }));
+  // ───── La Biblioteca digital de ChatGPT-IA-edu (ADR 0007): un edificio de la plaza con un aula por tema de su Sala de
+  // lectura, y en cada aula, la Sala misma con ese tema. Las aulas salen de la propia Sala (sus temas y sus fichas), así que
+  // se ponen al día solas. No entra en E ni en TODO: no es un tema del repositorio. En local, para probar, la Sala se sirve
+  // en el puerto 8766 de la misma máquina ─────
+  const SALA = location.hostname.endsWith('github.io') ? 'https://chatgpt-ia-edu.github.io/biblioteca/' : `${location.protocol}//${location.hostname}:8766/biblioteca/`;
+  const BIB = { id: 'biblioteca-digital', bib: true, nombre: Tn('Biblioteca digital de ChatGPT-IA-edu'), color: '#9a6a3e', aulas: [], n: 0 };
+  const doc = (n) => (n === 1 ? T('doc_1') : T('doc_n', { n }));
+  const cuentaDe = (e) => (e?.bib ? doc : apl);
+  const bibLista = Promise.all(['fuente/temas.json', 'datos/libros.json'].map((r) => fetch(SALA + r, { cache: 'no-cache' }).then((x) => { if (!x.ok) throw new Error(r); return x.json(); })))
+    .then(([t, libros]) => {
+      BIB.aulas = Object.entries(t.temas).map(([id, nombre]) => {
+        const suyos = libros.filter((l) => l.tema === id);
+        return { id, nombre: Tn(nombre), color: t.colores[id] || '#5a5a5a', n: suyos.length, libros: suyos.map((l) => ({ p: l.paginas || 40, t: l.corto || l.titulo })), paredes: [] };
+      }).filter((a) => a.n);
+      BIB.n = BIB.aulas.reduce((k, a) => k + a.n, 0);
+      return true;
+    }).catch(() => false);
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const tactil = matchMedia('(pointer: coarse)').matches;
   const espera = (ms) => new Promise((ok) => setTimeout(ok, quieto ? 0 : ms));
@@ -676,12 +693,12 @@
   // Su suelo empieza donde acaba el bordillo de la calle de los niveles
   const inicioBoca = (Cw) => Math.round(-LV + 0.078 * Cw) + 1;
   const corredor = () => (edificio ? pas : calle);
-  const muestraEscena = (cual) => { for (const s of [plazaSec, calle.seccion, pas.seccion, aula]) s.hidden = s !== cual; };
+  const muestraEscena = (cual) => { for (const s of [plazaSec, calle.seccion, pas.seccion, aula]) s.hidden = s !== cual; if (cual !== aula) quitaSala(); };
 
   // El título de arriba, el botón de volver y la dirección dicen dónde se está
   const ponTitulo = () => {
-    const [t, s, v] = dentro ? [dentro.nombre, `${edificio.nombre} · ${apl(dentro.n)}`, T('pasillo')]
-      : edificio ? [edificio.nombre, `${T('aulas_n', { n: edificio.aulas.length })} · ${apl(edificio.n)}`, T('calle')]
+    const [t, s, v] = dentro ? [dentro.nombre, `${edificio.nombre} · ${cuentaDe(edificio)(dentro.n)}`, T('pasillo')]
+      : edificio ? [edificio.nombre, `${T('aulas_n', { n: edificio.aulas.length })} · ${cuentaDe(edificio)(edificio.n)}`, T(edificio.bib ? 'plaza' : 'calle')]
         : plaza ? [T('campus'), `${T(fueraP() ? 'entrada' : 'plaza')} · ${apl(Object.keys(REC).length)}`, T(fueraP() ? 'lista' : 'entrada')]
           : cruce ? [T('calle_niveles'), `${T('calles_n', { n: nivelesDe(cruce).length })} · ${apl(cuentaNiveles(nivelesDe(cruce)))}`, T('plaza')]
             : [nivel ? T('calle_de', { n: Tn(nivel) }) : T('todo'), `${T('edif_n', { n: E.length })} · ${apl(TOTAL)}`, T(nivel ? 'niveles' : 'plaza')];
@@ -691,7 +708,7 @@
     document.title = t === T('campus') ? t : `${t} · ${T('campus')}`;
   };
   const ponDireccion = (recurso, sustituye) => {
-    const h = edificio ? '#' + edificio.id + (dentro ? '/' + dentro.id + (recurso ? '/' + recurso : '') : '') : '', q = plaza ? '' : cruce ? '?calle=niveles-' + cruce : '?nivel=' + (nivel ? clave(nivel) : 'todos');
+    const h = edificio ? '#' + edificio.id + (dentro ? '/' + dentro.id + (recurso ? '/' + recurso : '') : '') : '', q = plaza || edificio?.bib ? '' : cruce ? '?calle=niveles-' + cruce : '?nivel=' + (nivel ? clave(nivel) : 'todos');
     if (location.hash === h && location.search === q) return;
     history[sustituye ? 'replaceState' : 'pushState'](null, '', location.pathname + q + h);
   };
@@ -720,7 +737,7 @@
   // La placa de la puerta de un edificio o de un aula: la dirección de ese sitio, con el nivel por el que se va, y el título con
   // que se comparte (1.25.0)
   const placaDe = (n, e, a) => ({
-    ir: `?nivel=${n ? clave(n) : 'todos'}#${e.id}${a ? '/' + a.id : ''}`,
+    ir: `${e.bib ? '' : `?nivel=${n ? clave(n) : 'todos'}`}#${e.id}${a ? '/' + a.id : ''}`,
     placa: T(a ? 'placa_aula' : 'placa_edif'),
     titulo: [a?.nombre, e.nombre, T('campus')].filter(Boolean).join(' · '),
   });
@@ -776,6 +793,48 @@
   // Fuera de la plaza: en el camino de la entrada, pasado el seto
   const fueraP = () => -pcam.z > -PL.D + PL.P + 30;
   const plano = (clase, w, h, t, extra = {}) => { const e = crea('div', { class: 'plano ' + clase, ...extra }); e.style.cssText = `width:${w}px;height:${h}px;transform-origin:0 0;transform:${t}`; return e; };
+  // La Biblioteca digital (ADR 0007): un edificio de piedra con pórtico, distinto de los demás. Delante, tres escalones; sobre
+  // ellos, las columnas, el friso con su nombre y el frontón; detrás, el cuerpo del edificio, más alto, con su puerta. Va todo
+  // en un grupo, que se recorta entero si queda a la espalda. Tocarlo lleva hasta su puerta y dentro. Planos de un solo color
+  const montaBiblioteca = (G, C, P, bx, LBw, en, suelo) => {
+    const g = en(crea('div', { class: 'pl-bib' }), bx, C - P - 120);
+    const sh = Math.round(G * 0.05), sd = 26, zS0 = C - P - 24, zPod = zS0 - 2 * sd, zC = zPod - 20, zF = zC - 90, LD = 420;
+    const nc = LBw >= 560 ? 6 : 4, Wp = Math.round(LBw * 0.86), cw = Math.round(G * 0.12), colH = Math.round(G * 1.1), fr = Math.round(G * 0.3), ov = Math.round(cw * 0.35);
+    const yCol = G - 3 * sh - colH, yE = yCol - fr, pd = Math.round((Wp + 2 * ov) * 0.17), LH = Math.round(3 * sh + colH + fr + pd + G * 0.3);
+    const pon = (clase, w, h, t) => { const e = plano(clase, Math.round(w), Math.round(h), t); g.append(e); return e; };
+    // El cuerpo: la fachada, con la puerta, y los dos costados
+    const frente = pon('bib-muro frente', LBw, LH, `translate3d(${bx - LBw / 2}px, ${G - LH}px, ${zF}px)`);
+    pon('bib-muro', LD, LH, `translate3d(${bx + LBw / 2}px, ${G - LH}px, ${zF}px) rotateY(90deg)`);
+    pon('bib-muro', LD, LH, `translate3d(${bx - LBw / 2}px, ${G - LH}px, ${zF - LD}px) rotateY(270deg)`);
+    const puerta = crea('button', { type: 'button', class: 'bib-puerta', 'aria-label': T('bib_entra') });
+    puerta.style.cssText = `width:${Math.round(G * 0.46)}px;height:${Math.round(G * 0.78)}px;bottom:${3 * sh}px`;
+    frente.append(puerta);
+    // Los escalones (cada uno, su huella y su tabica) y el suelo del pórtico, que es la huella de arriba
+    const SW = Wp + 2 * ov + 50;
+    for (let k = 0; k < 3; k++) {
+      g.append(suelo('bib-huella', Math.round(bx - SW / 2), zF, SW, zS0 - k * sd - zF, G - (k + 1) * sh));
+      pon('bib-tabica', SW, sh, `translate3d(${bx - SW / 2}px, ${G - (k + 1) * sh}px, ${zS0 - k * sd}px)`);
+    }
+    // El techo del pórtico, que se ve desde abajo entre las columnas
+    pon('bib-techo', Wp + 2 * ov, zC - zF, `translate3d(${bx - Wp / 2 - ov}px, ${yCol}px, ${zF}px) rotateX(90deg)`);
+    // Las columnas, de dos planos cruzados para que tengan cuerpo vistas de lado, con su basa y su capitel
+    for (let i = 0; i < nc; i++) {
+      const x = bx - Wp / 2 + cw / 2 + i * (Wp - cw) / (nc - 1);
+      pon('bib-columna', cw, colH, `translate3d(${x - cw / 2}px, ${yCol}px, ${zC}px)`);
+      pon('bib-columna', cw, colH, `translate3d(${x}px, ${yCol}px, ${zC + cw / 2}px) rotateY(90deg)`);
+      pon('bib-capitel', cw * 1.5, cw * 0.32, `translate3d(${x - cw * 0.75}px, ${yCol}px, ${zC + cw / 2 + 1}px)`);
+      pon('bib-capitel', cw * 1.4, cw * 0.26, `translate3d(${x - cw * 0.7}px, ${G - 3 * sh - cw * 0.26}px, ${zC + cw / 2 + 1}px)`);
+    }
+    // El friso, con el nombre grabado, y el frontón
+    const friso = pon('bib-friso', Wp + 2 * ov, fr, `translate3d(${bx - Wp / 2 - ov}px, ${yE}px, ${zC + cw / 2 + 2}px)`);
+    friso.append(crea('div', { class: 'bib-nombre' }, crea('b', {}, T('bib_placa')), crea('span', {}, 'ChatGPT-IA-edu')));
+    friso.style.setProperty('--fr', fr + 'px');
+    const fronton = pon('bib-fronton', Wp + 4 * ov, pd, `translate3d(${bx - Wp / 2 - 2 * ov}px, ${yE - pd + 1}px, ${zC + cw / 2 + 2}px)`);
+    fronton.append(dibujo('bib-emblema', '<svg viewBox="0 0 48 30"><path d="M24 7c-5-4-13-5-20-3v22c7-2 15-1 20 3 5-4 13-5 20-3V4c-7-2-15-1-20 3Z"/><path d="M24 7v22"/></svg>'));
+    // Tocar cualquier parte lleva hasta su puerta y dentro
+    g.addEventListener('click', () => vaBiblioteca());
+    return g;
+  };
   const montaPlaza = () => {
     const V = plazaSec.clientWidth || innerWidth, Vh = plazaSec.clientHeight || innerHeight;
     const G = PL.G = Math.round(Vh * 0.44);
@@ -807,11 +866,17 @@
     const Sl = SALE_P - 24;
     baldosas('pl-camino', -Wc, C - P - SALE_P, 2 * Wc, Sl); for (const x0 of [-Ac, Wc]) baldosas('pl-bordillo', x0, C - P - SALE_P, Ac - Wc, Sl);
     for (const x0 of [-P - SALE_P, P + 24]) { baldosas('pl-camino', x0, C - Wc, Sl, 2 * Wc); for (const z0 of [C - Ac, C + Wc]) baldosas('pl-bordillo', x0, z0, Sl, Ac - Wc); }
+    // La Biblioteca digital, en la fila de delante, a la derecha de la avenida: su puerta («bx») queda ante un hueco del seto
+    // de 2·bh. Tan ancha como quepa entre el camino de la avenida y la esquina de la plaza, donde empiezan los edificios del
+    // lado derecho (a P + b); así el hueco queda siempre dentro del seto
+    const LBw = Math.round(Math.min(640, P - Ac - 20)), bh = PL.bh = 120, bibX = PL.bx = Math.round(Ac + 60 + LBw / 2);
     // El seto alrededor, con un hueco en cada salida
     const h = Math.round(G * 0.22);
     const seto = (x0, z0, largo, giro) => en(plano('pl-seto', largo, h, `translate3d(${x0}px, ${G - h}px, ${z0}px) rotateY(${giro}deg)`), giro ? x0 : x0 + largo / 2, giro ? z0 - largo / 2 : z0);
     for (const lado of [-1, 1]) {
-      piezas.push(seto(lado < 0 ? -P : Ac, C - P, P - Ac, 0), seto(lado < 0 ? -P : A, C + P, P - A, 0)); // delante y detrás
+      if (lado < 0) piezas.push(seto(-P, C - P, P - Ac, 0)); // delante, y a la derecha, con el hueco de la biblioteca
+      else piezas.push(seto(Ac, C - P, bibX - bh - Ac, 0), seto(bibX + bh, C - P, P - bibX - bh, 0));
+      piezas.push(seto(lado < 0 ? -P : A, C + P, P - A, 0)); // detrás
       piezas.push(seto(lado * P, C + P, P - Ac, 90), seto(lado * P, C - Ac, P - Ac, 90)); // los lados
     }
     // Los edificios: alrededor de la plaza, detrás del seto, y a lo largo de las tres calles. Cada uno con su ancho, su fondo,
@@ -843,19 +908,22 @@
     };
     // Una fila de edificios a lo largo de una línea: «eje» x o z, de «desde» a «hasta», con la fachada en la línea y el
     // fondo hacia «fuera» (+1 o -1)
-    const fila = (eje, desde, hasta, linea, fuera, bajos = 1.7, altos = 3.2, todas = false) => {
+    // «evita»: el tramo que ocupa la biblioteca; el que caiga en él se calcula igual pero no se pone, para que los demás
+    // edificios y los árboles salgan como antes de que la hubiera
+    const fila = (eje, desde, hasta, linea, fuera, bajos = 1.7, altos = 3.2, todas = false, evita = null) => {
       let t = desde + r(0, 60);
       while (t < hasta - 240) {
         const ancho = Math.min(r(300, 500), hasta - t), fondo = r(300, 470), alto = G * r(bajos, altos), sale = r(0, 50);
-        const c = t + ancho / 2, d = linea + fuera * (fondo / 2 + sale);
+        const c = t + ancho / 2, d = linea + fuera * (fondo / 2 + sale), n0 = piezas.length;
         if (eje === 'x') edificio(c, d, ancho, fondo, ancho, fondo, alto, fuera < 0 ? 0 : 180, todas);
         else edificio(d, c, fondo, ancho, ancho, fondo, alto, fuera < 0 ? 90 : 270, todas);
+        if (evita && c + ancho / 2 > evita[0] && c - ancho / 2 < evita[1]) piezas.length = n0;
         t += ancho + r(30, 130);
       }
     };
     // Los de alrededor de la plaza no llegan más allá de 610 del seto: las calles empiezan a SALE_P
     const b = 90;
-    fila('x', -P - 420, -Ac - 50, C - P - b, -1); fila('x', Ac + 50, P + 420, C - P - b, -1); // delante
+    fila('x', -P - 420, -Ac - 50, C - P - b, -1); fila('x', Ac + 50, P + 420, C - P - b, -1, 1.7, 3.2, false, [Ac + 20, bibX + LBw / 2 + 320]); // delante
     fila('x', -P - 420, -A - 50, C + P + b, 1, 1.7, 3.2, true); fila('x', A + 50, P + 420, C + P + b, 1, 1.7, 3.2, true); // detrás
     fila('z', C - P - 40, C - Ac - 50, -P - b, -1); fila('z', C + Ac + 50, C + P + 40, -P - b, -1); // izquierda
     fila('z', C - P - 40, C - Ac - 50, P + b, 1); fila('z', C + Ac + 50, C + P + 40, P + b, 1); // derecha
@@ -880,25 +948,36 @@
       while (t < 2 * P - 220) {
         const x = x0 + dx * t, z = z0 + dz * t;
         const enSalida = Math.abs(x) < (z < C ? Ac : A) + 90 || Math.abs(z - C) < Ac + 90;
-        if (!enSalida) borde.push([x, z, giro]);
+        if (!enSalida) borde.push([x, z, giro, z < C && Math.abs(x - bibX) < bh + 110]);
         t += r(230, 420);
       }
     }
     // Los dibujos (árboles, bancos, macetas) son lo que más memoria gráfica gasta: los justos, y no todos los huecos llevan uno
-    borde.forEach(([x, z, giro]) => { const q = r(); if (q < 0.3) arbol(x, z); else if (q < 0.58) piezas.push(dePie('banco', x, z, G * 0.32, giro)); else if (q < 0.72) piezas.push(dePie(r() < 0.5 ? 'planta' : 'planta2', x, z, G * r(0.4, 0.55))); });
+    // (ante el hueco de la biblioteca no se pone nada, pero se calcula igual, para que lo demás salga como antes)
+    borde.forEach(([x, z, giro, hueco]) => { const n0 = piezas.length, q = r(); if (q < 0.3) arbol(x, z); else if (q < 0.58) piezas.push(dePie('banco', x, z, G * 0.32, giro)); else if (q < 0.72) piezas.push(dePie(r() < 0.5 ? 'planta' : 'planta2', x, z, G * r(0.4, 0.55))); if (hueco) piezas.length = n0; });
+    piezas.push(montaBiblioteca(G, C, P, bibX, LBw, en, suelo));
     // Farolas alrededor del poste, a distancias y ángulos desiguales; 
-    for (const ang of [35, 128, 215, 305]) { const a = (ang + r(-20, 20)) * Math.PI / 180, d = r(430, 620); piezas.push(dePie('farola', Math.sin(a) * d, C + Math.cos(a) * d, G * r(1.2, 1.4), 0, true)); }
+    // ninguna entre quien llega a la plaza y la biblioteca: la que caería delante se gira alrededor del poste hasta dejarla a la vista
+    const tapaBib = (x, z) => { const [x0, z0, x1, z1] = [INICIO_P.x, -INICIO_P.z, bibX, C - P - 120], t = Math.max(0, Math.min(1, ((x - x0) * (x1 - x0) + (z - z0) * (z1 - z0)) / ((x1 - x0) ** 2 + (z1 - z0) ** 2)));
+      return Math.hypot(x - x0 - t * (x1 - x0), z - z0 - t * (z1 - z0)) < 260; };
+    for (const ang of [35, 128, 215, 305]) {
+      let a = (ang + r(-20, 20)) * Math.PI / 180; const d = r(430, 620), alto = G * r(1.2, 1.4);
+      for (let k = 0; k < 8 && tapaBib(Math.sin(a) * d, C + Math.cos(a) * d); k++) a += Math.PI / 6;
+      piezas.push(dePie('farola', Math.sin(a) * d, C + Math.cos(a) * d, alto, 0, true));
+    }
     // La entrada: un arco en el camino. Por fuera, el escudo del grupo y la bienvenida, que es lo primero que se ve al llegar;
     // por dentro, lo mismo visto de espaldas (el escudo, por las dos caras, y el nombre del campus), que se ve al darse la
     // vuelta en la plaza. Cada cara se dibuja solo desde su lado
-    const Za = PL.Za = C + P + 450, ha = Math.round(G * 1.6), wa = 2 * A + 120, es = Math.round(ha * 0.36);
-    const escudoDentro = crea('a', { class: 'escudo', href: 'https://vibe-coding-educativo.github.io/', target: '_blank', rel: 'noopener', title: T('escudo') }, crea('img', { src: 'escudo.webp', alt: T('escudo'), width: 240, height: 240 }));
-    const arcoDentro = crea('div', { class: 'plano pl-arco fuera dentro' }, crea('i'), crea('i'), crea('div', { class: 'bienvenida' }, crea('span', {}, T('campus_bien'))), escudoDentro);
+    const Za = PL.Za = C + P + 450, ha = Math.round(G * 1.6), wa = 2 * A + 120, es = Math.round(ha * 0.27); // los dos escudos, más pequeños que cuando era uno (1.33.0)
+    // Los escudos de los dos grupos, ligeramente solapados: el campus es de Vibe Coding Educativo y de ChatGPT-IA-edu, que
+    // tiene en él su Biblioteca digital (ADR 0007)
+    const escudos = () => [crea('a', { class: 'escudo', href: 'https://vibe-coding-educativo.github.io/', target: '_blank', rel: 'noopener', title: T('escudo') }, crea('img', { src: 'escudo.webp', alt: T('escudo'), width: 240, height: 240 })),
+      crea('a', { class: 'escudo cie', href: 'https://chatgpt-ia-edu.github.io/', target: '_blank', rel: 'noopener', title: T('escudo_cie') }, crea('img', { src: 'logo-chatgpt-ia-edu.webp', alt: T('escudo_cie'), width: 240, height: 240 }))];
+    const arcoDentro = crea('div', { class: 'plano pl-arco fuera dentro' }, crea('i'), crea('i'), crea('div', { class: 'bienvenida' }, crea('span', {}, T('campus_bien'))), ...escudos());
     arcoDentro.style.cssText = `width:${wa}px;height:${ha + es}px;--e:${es}px;--ha:${ha}px;transform-origin:0 0;transform:translate3d(${A + 60}px, ${G - ha - es}px, ${Za - 4}px) rotateY(180deg)`;
-    const escudo = crea('a', { class: 'escudo', href: 'https://vibe-coding-educativo.github.io/', target: '_blank', rel: 'noopener', title: T('escudo') }, crea('img', { src: 'escudo.webp', alt: T('escudo'), width: 240, height: 240 }));
     const bienvenida = crea('button', { type: 'button', class: 'bienvenida', title: T('entrar') }, crea('small', {}, T('bienvenida')), crea('span', {}, T('campus_bien')));
     bienvenida.addEventListener('click', () => entraPlaza());
-    const arcoFuera = crea('div', { class: 'plano pl-arco fuera' }, crea('i'), crea('i'), bienvenida, escudo);
+    const arcoFuera = crea('div', { class: 'plano pl-arco fuera' }, crea('i'), crea('i'), bienvenida, ...escudos());
     arcoFuera.style.cssText = `width:${wa}px;height:${ha + es}px;--e:${es}px;--ha:${ha}px;transform-origin:0 0;transform:translate3d(${-A - 60}px, ${G - ha - es}px, ${Za + 4}px)`;
     for (const i of arcoFuera.querySelectorAll('i')) i.addEventListener('click', () => entraPlaza());
     arcoPartes = [arcoDentro, arcoFuera];
@@ -981,11 +1060,20 @@
       const carteles = niveles.map(([n, c], k) => cartel(n, c, k % 2 ? 'este' : 'oeste')), cols = [[], []];
       for (const t of carteles) cols[t.r === 'izq' || t.r === 'recto' ? 0 : 1].push(t.b);
       cols.forEach((col, i) => col.forEach((b, f) => { b.style.gridColumn = i + 1; b.style.gridRow = f + 1; }));
-      const nav = crea('nav', { class: 'poste', 'data-cara': lado, 'aria-label': T('calles') }, crea('i', { class: 'palo' }), todo, crea('div', { class: 'tablas' }, ...cols.flat()), crea('i', { class: 'base' }));
+      // La Biblioteca digital (1.33.0): su flecha, girada hacia donde queda vista desde esta cara (quien la mira de frente
+      // mira hacia «MIRA»: el norte es 0)
+      const MIRA = { sur: 0, norte: 180, este: 270, oeste: 90 }, rumboBib = Math.atan2(bibX, P + 160) * 180 / Math.PI - MIRA[lado];
+      const flechaBib = dibujo('flecha', `<svg viewBox="0 0 24 24" style="transform:rotate(${Math.round(rumboBib)}deg)"><path d="${FLECHAS.recto}"/></svg>`);
+      const bib = crea('button', { type: 'button', class: 'tabla bib' }, crea('span', {}, crea('b', {}, flechaBib, BIB.nombre), crea('small', { class: 'bib-n' }, BIB.n ? `${T('aulas_n', { n: BIB.aulas.length })} · ${doc(BIB.n)}` : '')));
+      bib.style.setProperty('--color', BIB.color);
+      bib.addEventListener('click', () => vaBiblioteca());
+      const nav = crea('nav', { class: 'poste', 'data-cara': lado, 'aria-label': T('calles') }, crea('i', { class: 'palo' }), todo, crea('div', { class: 'tablas' }, ...cols.flat()), bib, crea('i', { class: 'base' }));
       if (lado !== 'sur') { nav.setAttribute('aria-hidden', 'true'); for (const b of nav.querySelectorAll('button')) b.tabIndex = -1; }
       return nav;
     };
     carasPoste = CARAS.map(cara);
+    // El recuento de la biblioteca llega de la Sala, quizá después de montar la plaza
+    bibLista.then((si) => { if (si) for (const e of carasPoste) { const n = e.querySelector('.bib-n'); if (n) n.textContent = `${T('aulas_n', { n: BIB.aulas.length })} · ${doc(BIB.n)}`; } });
     const ancla = crea('div', { class: 'ancla-poste' }, ...carasPoste); ancla.style.transform = `translate3d(0px, ${G}px, ${C}px)`;
     piezas.push(ancla);
     mundoP.replaceChildren(...piezas);
@@ -1000,15 +1088,19 @@
     const hueco = 260, camino = hueco - 30, fondo = -ENTRADA_P.z + 60; // 260: la mitad del ancho del camino («A» en montaPlaza)
     // Por los otros tres caminos se anda hasta su calle (1.22.0), y un poco más: al pasar de su principio se está en ella
     const hc = PL.Ac, cc = PL.Wc - 30, hasta = P + SALE_P + 100;
+    // Por el hueco del seto de la biblioteca se anda hasta sus escalones: al cruzarlo, se entra (compruebaUnion)
+    const bx = PL.bx ?? 1e9, bh = PL.bh ?? 0;
     if (wz > -D + P - m && Math.abs(cam.x) <= hueco) { cam.x = Math.max(-camino, Math.min(camino, cam.x)); wz = Math.min(fondo, wz); }
     else if (wz < -D - P + m && Math.abs(cam.x) <= hc) { cam.x = Math.max(-cc, Math.min(cc, cam.x)); wz = Math.max(-D - hasta, wz); }
+    else if (wz < -D - P + m && Math.abs(cam.x - bx) <= bh) { cam.x = Math.max(bx - bh + 40, Math.min(bx + bh - 40, cam.x)); wz = Math.max(-D - P - 40, wz); }
     else if (Math.abs(cam.x) > P - m && Math.abs(wz + D) <= hc) { wz = Math.max(-D - cc, Math.min(-D + cc, wz)); cam.x = Math.max(-hasta, Math.min(hasta, cam.x)); }
     else {
       // Quien choca con el seto cerca de un camino se desliza hacia él, como al rozar una esquina: en el móvil los caminos son estrechos
       const sx = Math.abs(cam.x) - (P - m), sz = -D - P + m - wz, cerca = hc + 320;
       cam.x = Math.max(-P + m, Math.min(P - m, cam.x)); wz = Math.max(-D - P + m, Math.min(-D + P - m, wz));
       if (sx > 0 && Math.abs(wz + D) < cerca) wz += Math.sign(-D - wz) * Math.min(Math.abs(wz + D), sx);
-      if (sz > 0 && Math.abs(cam.x) < cerca) cam.x -= Math.sign(cam.x) * Math.min(Math.abs(cam.x), sz);
+      // (por delante, hacia el camino de la avenida o hacia el hueco de la biblioteca, el que quede más cerca)
+      if (sz > 0) { const c = Math.abs(cam.x - bx) < Math.abs(cam.x) ? bx : 0, dc = Math.abs(cam.x - c); if (dc < (c ? bh + 260 : cerca)) cam.x -= Math.sign(cam.x - c) * Math.min(dc, sz); }
     }
     const dx = cam.x, dz = wz + D, d = Math.hypot(dx, dz), R = 240;
     if (d < R) { const k = d ? R / d : 1; cam.x = d ? dx * k : 0; wz = -D + (d ? dz * k : R); }
@@ -1174,6 +1266,7 @@
   const compruebaUnion = () => {
     if (ocupado || edificio || seguro || document.querySelector('dialog[open]')) return false;
     if (plaza) {
+      if (PL.bx !== undefined && -pcam.z < -PL.D - PL.P - 10 && Math.abs(pcam.x - PL.bx) < PL.bh) { entraBiblioteca(true); return true; }
       for (const d of ['norte', 'oeste', 'este']) {
         const J = unionPlaza(d), h = alHijo(J, pcam);
         if (h.z > J.umbral + 20 && Math.abs(h.x) < anchoCalle() / 2) { vaA(d === 'norte' ? { nivel: '' } : { cruce: d }, h); return true; }
@@ -1229,6 +1322,49 @@
     compruebaUnion();
     if (n && cruce) await calle.entra(nivelesDe(cruce).indexOf(n));
     diPista('campus', T(tactil ? 'pista_calle_t' : 'pista_calle_r'));
+  };
+  // ───── La Biblioteca digital (ADR 0007). Tocarla lleva andando hasta el hueco del seto, de cara a ella, y por él dentro
+  const vaBiblioteca = async () => {
+    if (ocupado || !plaza) return;
+    if (fueraP()) { await entraPlaza(); return; } // desde fuera, primero hasta la plaza
+    ocultaPista();
+    if (!quieto) {
+      ocupado = true;
+      const q = { x: PL.bx, z: PL.D + PL.P - 260, giro: 0 }, ms = Math.max(700, pasoDe(Math.hypot(q.x - pcam.x, q.z - pcam.z)));
+      mundoP.style.transitionDuration = ms + 'ms'; await llevaP(q, ms);
+      mundoP.style.transitionDuration = '900ms'; await llevaP({ x: PL.bx, z: PL.D + PL.P + 30 }, 900);
+      mundoP.style.transitionDuration = ''; ocupado = false;
+    }
+    await entraBiblioteca(true);
+  };
+  // Dentro: su pasillo, con una puerta por aula. Si la Sala no responde, se dice y se queda uno fuera, ante el seto
+  const entraBiblioteca = async (andando, deDireccion) => {
+    if (ficha.open) { porDireccion = true; ficha.close(); porDireccion = false; }
+    ocupado = true; ocultaPista();
+    if (!(await bibLista)) {
+      ocupado = false; avisa(T('bib_no_abre'));
+      if (plaza) { Object.assign(pcam, { x: PL.bx, z: PL.D + PL.P - 260, giro: 0 }); pintaP(); }
+      return false;
+    }
+    plaza = false; cruce = ''; nivel = ''; filtra();
+    calle.alPintar = null; calle.vacia();
+    await abreEdificio(BIB, andando);
+    if (!deDireccion) ponDireccion();
+    ocupado = false;
+    return true;
+  };
+  // Al salir, a la plaza, unos pasos por delante del hueco del seto y de espaldas a la biblioteca, como al salir de un aula al
+  // pasillo: al darse la vuelta se ve entera
+  const saleBiblioteca = async (andando = true) => {
+    ocupado = true; ocultaPista();
+    const animado = andando !== false && !quieto;
+    if (animado) { pas.seccion.classList.add('fuera'); await espera(380); }
+    plaza = true; cruce = ''; edificio = null; dentro = null; nivel = ''; filtra();
+    pas.vacia(); pas.seccion.classList.remove('fuera');
+    Object.assign(pcam, { x: PL.bx, z: PL.D + PL.P - 700, giro: 180 }); acotaP();
+    muestraEscena(plazaSec); antesFuera = fueraP(); pintaP('suelta'); ponTitulo(); guiaCorredor(); ponDireccion();
+    if (animado) { plazaSec.classList.add('llega'); await cuadro(); plazaSec.classList.remove('llega'); await espera(400); }
+    ocupado = false;
   };
   // Volver a la plaza, desde la calle o desde la dirección
   const vuelvePlaza = async (andando = true, deDireccion, desde) => {
@@ -1346,7 +1482,7 @@
   const abreEdificio = async (e, andando) => {
     edificio = e; dentro = null;
     muestraEscena(pas.seccion);
-    pas.monta(e.aulas.map((a) => ({ nombre: a.nombre, sub: apl(a.n), n: a.n, color: a.color })), e.nombre, `${T('aulas_n', { n: e.aulas.length })} · ${apl(e.n)}`, { placa: placaDe(nivel, e) });
+    pas.monta(e.aulas.map((a) => ({ nombre: a.nombre, sub: cuentaDe(e)(a.n), n: a.n, color: a.color })), e.nombre, `${T('aulas_n', { n: e.aulas.length })} · ${cuentaDe(e)(e.n)}`, { placa: placaDe(nivel, e) });
     pas.seccion.style.setProperty('--color', e.color);
     ponTitulo(); guiaCorredor();
     if (andando && !quieto) { pas.seccion.classList.add('fuera'); await cuadro(); pas.seccion.classList.remove('fuera'); await espera(350); }
@@ -1359,6 +1495,7 @@
   // Salir del edificio a la calle
   const salEdificio = async (andando = true) => {
     if (!edificio || dentro || ocupado) return;
+    if (edificio.bib) return saleBiblioteca(andando);
     ocupado = true; ocultaPista();
     const i = E.indexOf(edificio);
     if (andando !== false && !quieto) { pas.seccion.classList.add('fuera'); await espera(380); }
@@ -1398,6 +1535,8 @@
     const H = Math.round(Math.min(Vh * (movil ? 0.68 : 0.66), 640));
     medidaA = { W, H };
     paredesAula = [{ tipo: 'salida', nombre: T('puerta') }];
+    // En la biblioteca, enfrente de la puerta, la Sala de lectura con el tema del aula
+    if (edificio?.bib) paredesAula.push({ tipo: 'sala', nombre: T('sala'), n: a.n });
     for (const g of a.paredes) {
       const trozos = reparte(g.apps, W, H, movil);
       trozos.forEach((apps, k) => paredesAula.push({ tipo: 'cuadros', nombre: g.rotulo, parte: trozos.length > 1 ? T('parte', { k: k + 1, n: trozos.length }) : '', apps }));
@@ -1424,13 +1563,16 @@
         puerta.addEventListener('click', sal);
         const lista = crea('ul');
         for (const g of a.paredes) lista.append(crea('li', {}, crea('span', {}, g.rotulo), crea('span', {}, String(g.apps.length))));
+        if (edificio.bib) lista.append(crea('li', {}, crea('span', {}, T('sala')), crea('span', {}, String(a.n))));
         // En la pizarra, la placa con el código QR del aula (1.26.0): al tocarla, se copia su enlace y se mira la pizarra de
         // cerca, con el código en medio
         const pl = placaDe(nivel, edificio, a);
         const placa = crea('button', { type: 'button', class: 'placa-qr' }, qrSvg(new URL(pl.ir, location.href).href), crea('span', {}, pl.placa));
         placa.setAttribute('aria-label', `${pl.placa}: ${a.nombre}`);
         placa.addEventListener('click', () => { compartir(pl.ir, placa); aPlacaAula(placa, i); });
-        e.append(puerta, crea('div', { class: 'pizarra' }, placa, crea('b', {}, a.nombre), T('por_paredes', { a: apl(a.n) }), lista));
+        e.append(puerta, crea('div', { class: 'pizarra' }, placa, crea('b', {}, a.nombre), edificio.bib ? T('bib_pizarra', { a: doc(a.n) }) : T('por_paredes', { a: apl(a.n) }), lista));
+      } else if (p.tipo === 'sala') {
+        e.classList.add('con-sala'); e.append(paredSala(a, W, H, i));
       } else if (p.tipo === 'ventana') {
         e.classList.add('con-ventana'); e.append(crea('div', { class: 'ventana' }));
       } else {
@@ -1471,7 +1613,7 @@
     guia.setAttribute('aria-label', T('paredes')); guia.classList.remove('entera');
     guia.replaceChildren(...paredesAula.flatMap((p, k) => {
       if (p.tipo === 'ventana') return [];
-      const b = crea('button', { type: 'button' }, p.nombre, ...(p.parte ? [crea('small', {}, p.parte)] : []), ...(p.apps ? [crea('small', {}, String(p.apps.length))] : []));
+      const b = crea('button', { type: 'button' }, p.nombre, ...(p.parte ? [crea('small', {}, p.parte)] : []), ...(p.apps ? [crea('small', {}, String(p.apps.length))] : p.n ? [crea('small', {}, String(p.n))] : []));
       b.dataset.pared = k; b.addEventListener('click', () => hasta(k));
       return [b];
     }));
@@ -1554,6 +1696,70 @@
     acota(); ponCerca(); pintaA(cara * alfa);
   };
 
+  // ───── La Sala de lectura en la pared de un aula de la biblioteca (ADR 0007). De lejos, la estantería de la Sala con los
+  // libros del tema, dibujada aquí con sus datos (sus páginas dan el grueso de cada lomo); al tocarla, uno se acerca hasta
+  // que llena la pantalla y en su lugar aparece la Sala de verdad, ya cargada, con el tema fijo. Su botón «Volver al aula»
+  // la cierra (nos lo dice con postMessage) y uno se aleja de la pared. Mientras está abierta, la dirección lleva «/sala»
+  let marcoSala = null, salaAbierta = false, salaEmpujada = false;
+  const paredSala = (a, W, H, i) => {
+    const b = crea('button', { type: 'button', class: 'sala-pared', 'aria-label': `${T('sala_entra')}: ${a.nombre}` });
+    // Las baldas, llenas: según cuántos libros hay, una, dos o tres, y los lomos ensanchados hasta ocuparlas (como en la Sala,
+    // cada uno con su grueso según sus páginas)
+    const libros = a.libros.slice(0, 60), filas = libros.length <= 8 ? 1 : libros.length <= 22 ? 2 : 3, alto = H - 150, fila = Math.round(alto / filas);
+    const grueso = libros.map((l) => 14 + Math.min(18, l.p / 14)), total = grueso.reduce((k, w) => k + w + 3, 0);
+    const escala = Math.max(0.6, Math.min(3, (filas * (W - 128) * 0.9) / total));
+    const baldas = crea('div', { class: 'sp-baldas' });
+    baldas.style.setProperty('--fila', fila + 'px');
+    libros.forEach((l, k) => {
+      const lomo = crea('i', { class: 'sp-lomo' });
+      lomo.style.cssText = `--w:${Math.round(Math.max(10, grueso[k] * escala))}px;--h:${Math.round(fila * (0.62 + ((k * 37) % 23) / 100))}px`;
+      baldas.append(lomo);
+    });
+    b.style.setProperty('--c', a.color);
+    b.append(crea('div', { class: 'sp-cab' }, crea('b', {}, a.nombre), crea('span', {}, `${T('sala')} · ${doc(a.n)}`)), baldas, crea('span', { class: 'sp-entra' }, T('sala_entra')));
+    b.addEventListener('click', () => abreSala(i));
+    return b;
+  };
+  const precargaSala = (a) => {
+    quitaSala();
+    const tema = window.TEXTOS.tema() === 'noche' ? 'dark' : 'light';
+    marcoSala = crea('iframe', { class: 'marco-sala', title: `${T('sala')}: ${a.nombre}`, src: `${SALA}?aula=${encodeURIComponent(a.id)}&tema=${tema}`, tabIndex: -1 });
+    marcoSala.dataset.aula = a.id;
+    document.body.append(marcoSala);
+  };
+  const quitaSala = () => {
+    if (!marcoSala) return;
+    marcoSala.remove(); marcoSala = null; salaAbierta = false; salaEmpujada = false;
+    document.body.classList.remove('con-sala');
+  };
+  const abreSala = async (i, deDireccion) => {
+    if (salaAbierta || !dentro || !edificio?.bib) return;
+    if (!marcoSala || marcoSala.dataset.aula !== dentro.id) precargaSala(dentro);
+    salaAbierta = true; ocultaPista();
+    if (!deDireccion) { ponDireccion('sala'); salaEmpujada = true; }
+    // Hasta tener la pared delante, tan cerca que llena la pantalla
+    const k = i ?? paredesAula.findIndex((p) => p.tipo === 'sala');
+    if (((cara % N) + N) % N !== k) { hasta(k); await espera(700); }
+    const s = Math.max(aula.clientWidth / medidaA.W, aula.clientHeight / medidaA.H) * 1.08;
+    Object.assign(cerca, { s: Math.max(1, s), x: 0, y: 0 }); ponCerca(); pintaA(cara * alfa);
+    await espera(750);
+    if (!salaAbierta || !marcoSala) return;
+    marcoSala.tabIndex = 0; document.body.classList.add('con-sala');
+    marcoSala.focus();
+  };
+  const cierraSala = async (deDireccion) => {
+    if (!salaAbierta) return;
+    salaAbierta = false;
+    if (marcoSala) { marcoSala.tabIndex = -1; document.body.classList.remove('con-sala'); }
+    if (!deDireccion) { if (salaEmpujada) history.back(); else ponDireccion(undefined, true); }
+    salaEmpujada = false;
+    acerca(1);
+    paredesAula[((cara % N) + N) % N]?.elemento?.querySelector('.sala-pared')?.focus({ preventScroll: true });
+  };
+  addEventListener('message', (e) => {
+    if (!marcoSala || e.source !== marcoSala.contentWindow || e.data?.sala !== 'salir') return;
+    cierraSala();
+  });
   const muestraAula = async (a, andando) => {
     dentro = a;
     muestraEscena(aula); ponTitulo();
@@ -1567,7 +1773,7 @@
       fondo = 0; mira(1);
       await espera(900);
     } else { fondo = 0; mira(1, 'suelta'); }
-    diPista('aula', T(tactil ? 'pista_aula_t' : 'pista_aula_r'));
+    if (edificio?.bib) { precargaSala(a); diPista('bib', T(tactil ? 'pista_bib_t' : 'pista_bib_r')); } else diPista('aula', T(tactil ? 'pista_aula_t' : 'pista_aula_r'));
   };
 
   // Salir del aula: se mira a la puerta, se camina hacia ella y se aparece en el pasillo, de espaldas a esa puerta
@@ -1860,7 +2066,7 @@
   lienzo.addEventListener('click', (e) => {
     if (ocupado || dentro || seguro || document.querySelector('dialog[open]')) return;
     if (plaza && fueraP() && !e.target.closest?.('.placa') && (e.target.closest?.('.ancla-tablon') || enTablon(e))) { ocultaPista(); irAlTablon(); return; }
-    if (!e.target.closest?.('#plaza, #campus, #pasillo') || e.target.closest('button, a, input, .cartel, .tablon, nav')) return;
+    if (!e.target.closest?.('#plaza, #campus, #pasillo') || e.target.closest('button, a, input, .cartel, .tablon, nav, .pl-bib')) return;
     // Desde fuera, lo que se ve a través del arco (el poste y sus carteles, la plaza) queda detrás del plano del arco, y la
     // pulsación es para él: se entra hasta delante del poste, para leer sus carteles, como al pulsar el arco (1.25.7).
     // Antes se tomaba como pulsar el suelo de detrás y se iba hasta la calle de enfrente
@@ -1921,13 +2127,28 @@
       const a = e?.aulas.find((x) => x.paredes.some((p) => p.apps.includes(ide)));
       if (e && a) { history.replaceState(null, '', location.pathname + `#${e.id}/${a.id}/${ide}`); return segunDireccion(); }
     }
+    // «#biblioteca-digital», con su aula y, si se está leyendo, «/sala»: la Biblioteca digital, que se abre desde la plaza
+    if (ide !== BIB.id || idr !== 'sala') await cierraSala(true);
+    if (ide === BIB.id) {
+      if (!(await bibLista)) { if (!plaza) await vuelvePlaza(false, true); avisa(T('bib_no_abre')); return; }
+      const a = BIB.aulas.find((x) => x.id === ida) || null;
+      ocupado = false;
+      if (ficha.open) { porDireccion = true; ficha.close(); porDireccion = false; }
+      if (edificio !== BIB) { if (!(await entraBiblioteca(false, true))) return; }
+      if (a !== dentro) {
+        if (a) await muestraAula(a, false);
+        else { const i = BIB.aulas.indexOf(dentro); dentro = null; muestraEscena(pas.seccion); ponTitulo(); guiaCorredor(); await pas.reaparece(Math.max(0, i), false); }
+      }
+      if (a && idr === 'sala') abreSala(undefined, true);
+      return;
+    }
     const pedido = new URLSearchParams(location.search).get('nivel'), pedidaCalle = (new URLSearchParams(location.search).get('calle') || '').replace(/^niveles-/, '');
     // «?calle=niveles-oeste» o «-este»: la calle de los niveles de ese lado
     if (!ide && (pedidaCalle === 'oeste' || pedidaCalle === 'este')) { if (plaza || cruce !== pedidaCalle || edificio) await entraCruce(pedidaCalle, true); return; }
     // Sin nivel ni edificio en la dirección, se está en la plaza; con «?nivel=todos» o un edificio suelto, en la calle de todo el campus
     if (!ide && !pedido) { if (!plaza) await vuelvePlaza(false, true); return; }
     const n = NIVELES.find((x) => clave(x) === pedido) || '';
-    if (plaza || cruce || n !== nivel) await entraCalle(n, true);
+    if (plaza || cruce || edificio?.bib || n !== nivel) await entraCalle(n, true);
     const e = E.find((x) => x.id === ide) || null, a = e?.aulas.find((x) => x.id === ida) || null;
     ocupado = false;
     if (ficha.open) { porDireccion = true; ficha.close(); porDireccion = false; }
@@ -1966,6 +2187,9 @@
       if (vale(e.nombre)) lugares.push({ t: e.nombre, s: `${T('edificio')} · ${T('aulas_n', { n: e.aulas.length })} · ${apl(e.n)}`, h: '#' + e.id, color: e.color });
       for (const a of e.aulas) if (vale(a.nombre + ' ' + a.paredes.map((p) => p.rotulo).join(' '))) lugares.push({ t: a.nombre, s: `${T('aula_de', { e: e.nombre })} · ${apl(a.n)}`, h: `#${e.id}/${a.id}`, color: a.color });
     }
+    // La Biblioteca digital y sus aulas (sus documentos se buscan dentro de la Sala de cada aula)
+    if (vale(BIB.nombre)) lugares.push({ t: BIB.nombre, s: `${T('edificio')} · ${T('aulas_n', { n: BIB.aulas.length })} · ${doc(BIB.n)}`, h: '#' + BIB.id, color: BIB.color });
+    for (const a of BIB.aulas) if (vale(a.nombre)) lugares.push({ t: a.nombre, s: `${T('aula_de', { e: BIB.nombre })} · ${doc(a.n)}`, h: `#${BIB.id}/${a.id}`, color: a.color });
     // Lo que coincide con el nombre va antes que lo que solo coincide con la descripción
     const apps = [...donde.keys()].map((id) => {
       const r = REC[id], cabecera = llano(r.nombre + ' ' + r.titulo); let n = 0;
@@ -2076,7 +2300,9 @@
     // La entrada: el camino, el arco y, a su derecha sobre el césped, el tablón
     const yArco = (PL.Za + PL.D) * PS, yLlega = (-ENTRADA_P.z + PL.D) * PS;
     calles.push({ x: -PW / 2, y: PH, w: PW, h: yLlega + 40 - PH });
-    return { calles, edifs, rotulos, yArco, yLlega, cruces, filas };
+    // La Biblioteca digital, al norte de la plaza y a la derecha de la avenida, pasado el primer edificio de esa calle
+    const bib = { x: PW / 2 + 8 + PB + 16, y: -PH - 14 - PB, w: Math.round(PB * 1.3), h: PB };
+    return { calles, edifs, rotulos, yArco, yLlega, cruces, filas, bib };
   };
   // Un punto de la calle de un nivel («» la avenida) a «z» de su principio, en el plano: cada par de edificios de la calle
   // (dos pasos) es una fila de edificios del plano
@@ -2090,6 +2316,7 @@
   // Dónde está quien mira, en el plano
   const aquiEnPlano = (t) => {
     if (plaza) return { x: pcam.x * PS, y: (-pcam.z + PL.D) * PS };
+    if (edificio?.bib) return { x: t.bib.x + t.bib.w / 2, y: t.bib.y + t.bib.h / 2 };
     // En la calle de los niveles, a lo largo de ella: delante de la bocacalle «j» se está a la altura de su calle
     if (cruce) { const { X } = t.cruces[cruce], j = (Math.max(0, calle.camara.z) - calle.zDe(0)) / calle.PASO; return { x: X(0) + (X(1) - X(0)) * j, y: 0 }; }
     // En una calle, donde se está de verdad, a lo largo de ella
@@ -2101,7 +2328,7 @@
   };
   const pintaPlano = () => {
     const t = trazaPlano();
-    const xs = [...t.calles.flatMap((c) => [c.x, c.x + c.w]), ...t.edifs.flatMap((b) => [b.x, b.x + PB])], ys = [...t.calles.flatMap((c) => [c.y, c.y + c.h]), ...t.edifs.flatMap((b) => [b.y, b.y + PB]), ...t.rotulos.map((r) => r.y)];
+    const xs = [...t.calles.flatMap((c) => [c.x, c.x + c.w]), ...t.edifs.flatMap((b) => [b.x, b.x + PB]), t.bib.x + t.bib.w], ys = [...t.calles.flatMap((c) => [c.y, c.y + c.h]), ...t.edifs.flatMap((b) => [b.y, b.y + PB]), ...t.rotulos.map((r) => r.y)];
     const x0 = Math.min(...xs) - 80, x1 = Math.max(...xs) + 80, y0 = Math.min(...ys) - 60, y1 = Math.max(...ys) + 60;
     limitesPlano = { x0, y0, w: x1 - x0, h: y1 - y0 };
     const en = (el, x, y, w, h) => { el.style.cssText = `left:${Math.round(x - x0)}px;top:${Math.round(y - y0)}px;` + (w ? `width:${Math.round(w)}px;height:${Math.round(h)}px` : ''); return el; };
@@ -2128,6 +2355,10 @@
     entrada.firstChild.style.top = Math.round((ty + 8 + t.yLlega) / 2 - (t.yArco - 12) - 16) + 'px';
     const tablon = en(crea('i', { class: 'p-tablon' }), tx - tw / 2, ty - 4, tw, 8);
     piezas.push(entrada, en(crea('i', { class: 'p-arco' }), -PW / 2 - 14, t.yArco - 6, PW + 28, 12), tablon);
+    const bibB = en(crea('button', { type: 'button', class: 'p-edificio p-bib', title: BIB.nombre }, crea('span', {}, BIB.nombre)), t.bib.x, t.bib.y, t.bib.w, t.bib.h);
+    bibB.style.setProperty('--color', BIB.color);
+    bibB.addEventListener('click', () => irPlano('biblioteca'));
+    piezas.push(bibB);
     for (const b of t.edifs) {
       const el = en(crea('button', { type: 'button', class: 'p-edificio', title: Tn(b.e.nombre) }, crea('span', {}, Tn(b.e.nombre))), b.x, b.y, PB, PB);
       el.style.setProperty('--color', b.e.color || '#9ca3af');
@@ -2215,6 +2446,7 @@
       return;
     }
     const t = sitiosPlano.t;
+    if (que === 'biblioteca') { history.pushState(null, '', location.pathname + '#' + BIB.id); await segunDireccion(); return; }
     if (que === 'cruce') {
       history.pushState(null, '', location.pathname + '?calle=niveles-' + b.lado); await segunDireccion();
       // Al sitio tocado: a lo largo de la calle de los niveles, la bocacalle «j» está en X(j)

@@ -532,6 +532,9 @@ main:has(#plaza:not([hidden])) #pista { top: calc(var(--cab, 90px) + 64px); bott
   transform: translateZ(5px); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .pl-arco.fuera .escudo img { display: block; width: 100%; height: 100%; }
 .pl-arco.fuera .escudo:hover { border-color: #ffe08a; }
+/* Los dos escudos, uno al lado del otro y ligeramente solapados (el de ChatGPT-IA-edu, a la derecha y por encima) */
+.pl-arco.fuera .escudo { left: calc(50% - var(--e) * .9); }
+.pl-arco.fuera .escudo.cie { left: calc(50% - var(--e) * .1); transform: translateZ(6px); }
 /* El tablón de la entrada: el idioma y el día o la noche, en placas sobre una tabla de madera con dos patas cortas */
 .tablon { position: absolute; left: 0; bottom: var(--pata); transform: translateX(-50%); width: var(--tw); display: grid; grid-template-columns: 3.2fr 1fr; gap: .4em;
   padding: .45em; border: 3px solid #1d2b4a; border-radius: .5em; background: #8a5a36; font-size: var(--tf); line-height: 1.1;
@@ -625,3 +628,59 @@ button.p-rotulo { cursor: pointer; } button.p-rotulo:hover { background: #ffe08a
 /* Su nombre, en un letrero sobre un poste en la esquina, como el de una calle */
 .cartel.boca { overflow: visible; }
 .cartel.boca::after { content: ''; position: absolute; left: calc(50% - 5px); top: 100%; width: 10px; height: calc(var(--Ch) * .72); border: 2px solid #1d2b4a; border-top: 0; background: #6b7487; }
+
+/* ───── La Biblioteca digital de ChatGPT-IA-edu (1.33.0, ADR 0007): un edificio de piedra con pórtico en la plaza ───── */
+.pl-bib { position: absolute; left: 0; top: 0; transform-style: preserve-3d; cursor: pointer;
+  --piedra: #ece3cf; --piedra-clara: #f6f0e2; --piedra-osc: #d6c9ac; --sombra-p: #b9ab8d; --letra-p: #5a4630; --puerta: #6e4625; --puerta-b: #4a301b; }
+:root.noche .pl-bib { --piedra: #6f6a5c; --piedra-clara: #8a8472; --piedra-osc: #57523f; --sombra-p: #3e3a2e; --letra-p: #fff1c4; --puerta: #ffd24d; --puerta-b: #6e4a2c; }
+.pl-bib .plano { transform-style: preserve-3d; }
+.bib-muro, .bib-tabica, .bib-friso, .bib-fronton, .bib-capitel, .bib-huella { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.bib-muro { background: var(--piedra-osc); outline: 3px solid #1d2b4a; outline-offset: -3px; }
+.bib-muro.frente { background: var(--piedra); }
+.bib-muro::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 5%; background: var(--sombra-p); border-bottom: 3px solid #1d2b4a; }
+.bib-puerta { position: absolute; left: 50%; transform: translateX(-50%) translateZ(2px); padding: 0; border: 6px solid var(--puerta-b); border-bottom: 0; border-radius: 48% 48% 0 0 / 22% 22% 0 0; background: var(--puerta); cursor: pointer; }
+.bib-puerta::before { content: ''; position: absolute; left: calc(50% - 2px); top: 0; bottom: 0; width: 4px; background: var(--puerta-b); }
+.bib-puerta:hover, .bib-puerta:focus-visible { background: #ffe08a; outline: none; }
+.bib-huella { background: var(--piedra-clara); }
+.bib-tabica { background: var(--sombra-p); border-top: 2px solid #1d2b4a; }
+.bib-techo { background: var(--sombra-p); }
+.bib-columna { background: var(--piedra-clara); box-shadow: inset 0 0 0 2px #1d2b4a55; }
+.bib-columna::before { content: ''; position: absolute; top: 0; bottom: 0; left: 62%; width: 22%; background: var(--piedra-osc); }
+.bib-capitel { background: var(--piedra-osc); outline: 2px solid #1d2b4a; outline-offset: -2px; border-radius: 2px; }
+.bib-friso { display: grid; place-items: center; background: var(--piedra); border: 3px solid #1d2b4a; }
+.bib-nombre { display: flex; flex-direction: column; align-items: center; gap: 0; color: var(--letra-p); line-height: 1.05; text-align: center; }
+.bib-nombre b { font-size: calc(var(--fr) * .36); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.bib-nombre span { font-size: calc(var(--fr) * .22); font-weight: 600; letter-spacing: .08em; }
+.bib-fronton { background: #1d2b4a; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.bib-fronton::before { content: ''; position: absolute; left: 5%; right: 5%; top: 12%; bottom: 7%; background: var(--piedra-osc); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.bib-fronton::after { content: ''; position: absolute; left: 10%; right: 10%; top: 26%; bottom: 13%; background: var(--piedra); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.bib-emblema { position: absolute; left: 50%; bottom: 18%; width: 16%; aspect-ratio: 48 / 30; transform: translateX(-50%) translateZ(1px); z-index: 1; }
+.bib-emblema svg { display: block; width: 100%; height: 100%; fill: var(--piedra-clara); stroke: var(--letra-p); stroke-width: 2.4; stroke-linejoin: round; }
+.p-bib span { font-size: 10px; }
+
+/* La pared de la Sala de lectura en un aula de la biblioteca: la estantería con los libros del tema, dibujada con sus datos */
+.pared.con-sala { justify-content: stretch; align-items: stretch; padding: 0; }
+.sala-pared { --pared-s: #f4ecdf; --cab-s: #fffaf0; --tinta-s: #2a1d12; --madera-s: #9a6a3e; --madera-c: #b9844f; --madera-o: #6e4625; --fondo-s: #4a2f1b;
+  flex: 1; display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; height: 100%; padding: 0 0 18px; border: 0; background: var(--pared-s); color: var(--tinta-s); font: inherit; cursor: pointer; overflow: hidden; }
+:root.noche .sala-pared { --pared-s: #1d2a26; --cab-s: #16211d; --tinta-s: #f2eadc; --madera-s: #6e4a2c; --madera-c: #86603b; --madera-o: #4a301b; --fondo-s: #24170d; }
+.sp-cab { align-self: stretch; display: flex; flex-direction: column; padding: 12px 22px; background: var(--cab-s); border-bottom: 1px solid #0002; text-align: left; line-height: 1.15; }
+.sp-cab b { padding-left: 10px; border-left: 6px solid var(--c); font-size: clamp(1rem, calc(var(--W) / 34), 1.6rem); }
+.sp-cab span { padding-left: 16px; }
+.sp-cab span { font-size: clamp(.75rem, calc(var(--W) / 62), .95rem); opacity: .8; }
+.sp-baldas { flex: 1; width: calc(100% - 80px); display: flex; flex-wrap: wrap; align-content: flex-start; align-items: flex-end; gap: 0 3px; padding: 10px 14px 0; border: 10px solid var(--madera-s); border-bottom: 0; border-radius: 4px 4px 0 0;
+  background: repeating-linear-gradient(180deg, var(--fondo-s) 0 calc(var(--fila) - 12px), var(--madera-c) calc(var(--fila) - 12px) calc(var(--fila) - 6px), var(--madera-o) calc(var(--fila) - 6px) var(--fila)); }
+.sp-lomo { position: relative; width: var(--w); height: min(var(--h), calc(var(--fila) - 20px)); margin-bottom: 12px; border-radius: 2px 2px 0 0; background: var(--c); box-shadow: inset 0 0 0 1px #0004; }
+.sp-lomo::before { content: ''; position: absolute; left: 3px; right: 3px; top: 14%; height: 2px; background: #e9c46a; box-shadow: 0 4px 0 #e9c46a; }
+.sp-baldas { align-items: flex-end; }
+.sp-entra { padding: 8px 20px; border-radius: 999px; background: var(--madera-s); color: #fff8ec; font-weight: 700; font-size: clamp(.85rem, calc(var(--W) / 50), 1.1rem); box-shadow: 0 3px 0 var(--madera-o); }
+.sala-pared:hover .sp-entra, .sala-pared:focus-visible .sp-entra { background: #ffe08a; color: #1d2b4a; }
+.sala-pared:focus-visible { outline: 4px solid var(--foco); outline-offset: -4px; }
+/* La Sala de verdad, encima de todo cuando uno se ha acercado a la pared; mientras tanto, cargándose sin verse */
+.marco-sala { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; z-index: 900; background: #f4ecdf; visibility: hidden; opacity: 0; pointer-events: none; transition: opacity .35s, visibility 0s .35s; }
+:root.noche .marco-sala { background: #1d2a26; }
+body.con-sala .marco-sala { visibility: visible; opacity: 1; pointer-events: auto; transition: opacity .35s; }
+/* El cartel de la Biblioteca digital en el poste, debajo de los de las calles, con la flecha hacia donde queda */
+.tabla.bib { align-self: center; width: min(100%, 380px); margin-top: clamp(6px, 1.4vh, 12px); border-radius: 8px; padding: 4px; }
+.tabla.bib > span { border-radius: 5px; background: color-mix(in srgb, var(--color) 22%, #fffdf4); box-shadow: inset 0 .4em 0 var(--color); padding-top: .75em; text-align: center; }
+.tabla.bib b { justify-content: center; }
+.tabla.bib:hover > span, .tabla.bib:focus-visible > span { background: #ffe08a; }

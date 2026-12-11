@@ -578,3 +578,9 @@ desde la calle de los niveles del este mirando a la plaza, se ve la cara que toc
 memoria de las teselas queda en 31-37 MB (antes, 35-37). Dando la vuelta al poste a 700 píxeles, cada 15°, se ve una
 sola cara y cambia a los 45°. En Firefox y WebKit, de cada lado, la cara que toca y sin errores; el WebKit de las
 pruebas sigue sin dibujar la plaza al llegar de una calle de lado, como antes del cambio.
+
+### El campus de los dos grupos y su Biblioteca digital (1.33.0)
+
+Pasa a llamarse «Campus virtual de Vibe Coding Educativo y ChatGPT-IA-edu», con los dos escudos en el arco, y tiene
+en la plaza el edificio de la Biblioteca digital de ChatGPT-IA-edu, con su cartel en el poste: decisión, alternativas
+y validación en el ADR 0007.

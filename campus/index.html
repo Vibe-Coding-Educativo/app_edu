@@ -8,17 +8,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Campus de Vibe Coding Educativo</title>
-<meta name="description" content="El repositorio de aplicaciones educativas de Vibe Coding Educativo, para recorrerlo como un campus: un edificio por tema y un aula por apartado.">
+<title>Campus virtual de Vibe Coding Educativo y ChatGPT-IA-edu</title>
+<meta name="description" content="Las aplicaciones educativas de Vibe Coding Educativo y la Biblioteca digital de ChatGPT-IA-edu, para recorrerlas como un campus: un edificio por tema y un aula por apartado.">
 <!-- Lo que muestran las redes al compartir el enlace: la entrada del campus -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://vibe-coding-educativo.github.io/app_edu/campus/">
-<meta property="og:title" content="Campus de Vibe Coding Educativo">
-<meta property="og:description" content="El repositorio de aplicaciones educativas de Vibe Coding Educativo, para recorrerlo como un campus: un edificio por tema y un aula por apartado.">
+<meta property="og:title" content="Campus virtual de Vibe Coding Educativo y ChatGPT-IA-edu">
+<meta property="og:description" content="Las aplicaciones educativas de Vibe Coding Educativo y la Biblioteca digital de ChatGPT-IA-edu, para recorrerlas como un campus: un edificio por tema y un aula por apartado.">
 <meta property="og:image" content="https://vibe-coding-educativo.github.io/app_edu/campus/redes.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="La entrada del campus: un arco con el rótulo «Te damos la bienvenida al Campus de Vibe Coding Educativo», el logotipo de la comunidad y, al fondo, la plaza con su poste de carteles">
+<meta property="og:image:alt" content="La entrada del campus: un arco con el rótulo «Te damos la bienvenida al Campus virtual de Vibe Coding Educativo y ChatGPT-IA-edu», el logotipo de la comunidad y, al fondo, la plaza con su poste de carteles">
 <meta property="og:locale" content="es_ES">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icono.svg" type="image/svg+xml">
@@ -28,14 +28,14 @@
 <link rel="manifest" href="manifest.es.webmanifest">
 <meta name="theme-color" content="#cfe6f5">
 <script>/* El tema, antes de pintar nada, para que no parpadee: el que se eligió en esta visita, si el sistema no ha cambiado el suyo */ try { const o = matchMedia('(prefers-color-scheme: dark)').matches ? 'noche' : 'dia', g = JSON.parse(sessionStorage.getItem('campus-tema') || 'null'); if ((g && g.sistema === o ? g.tema : o) === 'noche') document.documentElement.classList.add('noche'); } catch { /* nada */ }</script>
-<link rel="stylesheet" href="estilos.css?v=1.32.0">
+<link rel="stylesheet" href="estilos.css?v=1.33.0">
 </head>
 <body>
 <main>
 <header>
   <button type="button" id="volver" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7M19 12H5"/></svg><span></span></button>
   <div class="titulo">
-    <h1 id="rotulo" data-t="campus">Campus de Vibe Coding Educativo</h1>
+    <h1 id="rotulo" data-t="campus">Campus virtual de Vibe Coding Educativo y ChatGPT-IA-edu</h1>
     <p id="sub" data-t="abriendo">Abriendo el campus…</p>
   </div>
   <button type="button" id="buscar" title="Buscar (tecla /)" data-t-title="buscar_titulo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><span data-t="buscar">Buscar</span></button>
@@ -88,7 +88,7 @@
 </dialog>
 
 <dialog id="creditos" aria-labelledby="creditos-titulo">
-  <h2 id="creditos-titulo" data-t="campus">Campus de Vibe Coding Educativo</h2>
+  <h2 id="creditos-titulo" data-t="campus">Campus virtual de Vibe Coding Educativo y ChatGPT-IA-edu</h2>
   <div class="elige" role="group" aria-labelledby="elige-idioma"><b id="elige-idioma" data-t="idioma">Idioma</b><span class="opciones" id="opciones-idioma"></span></div>
   <div class="elige" role="group" aria-labelledby="elige-tema"><b id="elige-tema" data-t="tema">Día o noche</b><span class="opciones" id="opciones-tema"></span></div>
   <p data-t-html="cred_1_html">Es el <a href="../">repositorio de aplicaciones educativas</a> de Vibe Coding Educativo, para recorrerlo andando: cada edificio es un tema, cada aula un apartado y cada cuadro una aplicación hecha por docentes. Desde la plaza de la entrada se va a la calle de todo el campus o a la de un nivel educativo, que solo tiene lo de ese nivel. Las aplicaciones son las mismas que en el repositorio en forma de lista.</p>
@@ -97,7 +97,7 @@
   <p data-t="cred_3">Las figuras de colores son las demás personas que están ahora en el campus: el botón de la gente dice cuántas hay y deja ir sin ver ni ser visto.</p>
   <p data-t="cred_instalar">Se puede instalar como una aplicación con la opción «Instalar» del navegador o, en el móvil, «Añadir a pantalla de inicio». Sin conexión también se abre, con lo último que se vio.</p>
   <p data-t="cred_4">Los títulos y las descripciones de las aplicaciones están en el idioma en que las escribieron sus autores.</p>
-  <p class="menudo" data-t-html="cred_menudo_html" data-v="1.32.0">Una iniciativa del grupo <a href="https://t.me/vceduca" target="_blank" rel="noopener">Vibe Coding Educativo</a>. Hecho con IA (Claude Code), con la dirección y la revisión de Juan José de Haro. Versión 1.32.0 · <a href="https://github.com/Vibe-Coding-Educativo/app_edu/" target="_blank" rel="noopener">Código</a> con licencia <a href="../LICENSE.txt" target="_blank">GNU AGPL v3</a> · Contenidos: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a> · Las capturas son de cada aplicación · Letra Lexend (<a href="fuentes/OFL.txt" target="_blank">OFL</a>).</p>
+  <p class="menudo" data-t-html="cred_menudo_html" data-v="1.33.0">Una iniciativa del grupo <a href="https://t.me/vceduca" target="_blank" rel="noopener">Vibe Coding Educativo</a>. Hecho con IA (Claude Code), con la dirección y la revisión de Juan José de Haro. Versión 1.33.0 · <a href="https://github.com/Vibe-Coding-Educativo/app_edu/" target="_blank" rel="noopener">Código</a> con licencia <a href="../LICENSE.txt" target="_blank">GNU AGPL v3</a> · Contenidos: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a> · Las capturas son de cada aplicación · Letra Lexend (<a href="fuentes/OFL.txt" target="_blank">OFL</a>).</p>
   <div class="botones"><a class="abrir" href="../" data-t="ver_lista">Verlo en forma de lista</a><button type="button" class="cerrar" data-t="cerrar">Cerrar</button></div>
 </dialog>
 
@@ -111,8 +111,8 @@
 </dialog>
 
 <script src="vendor/qrcode-generator/qrcode.js?v=2.0.4"></script>
-<script src="textos.js?v=1.32.0"></script>
-<script src="gente.js?v=1.32.0"></script>
-<script src="campus.js?v=1.32.0"></script>
+<script src="textos.js?v=1.33.0"></script>
+<script src="gente.js?v=1.33.0"></script>
+<script src="campus.js?v=1.33.0"></script>
 </body>
 </html>
