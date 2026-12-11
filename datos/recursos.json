@@ -3301,45 +3301,6 @@
    "fecha_semaforo": "2026-12-11"
   },
   {
-   "fecha": "2025-07-02T09:24:30.649Z",
-   "autor": "María Teresa González",
-   "titulo": "Danos la nota",
-   "url": "https://chatgpt.com/g/g-aO0m7seIF-danos-la-nota-3o-eso",
-   "descripcion": "Danos La Nota 3º ESO – Asistente IA para la enseñanza de Música en Secundaria\nDescripción breve:\nDanos La Nota 3º ESO es un asistente conversacional basado en inteligencia artificial, desarrollado para apoyar la enseñanza de música en 3º de ESO. Está alineado con el currículo oficial de la Comunidad de Madrid y la LOMLOE. Este recurso facilita tanto el trabajo del profesorado como el aprendizaje activo y autónomo del alumnado, dentro de metodologías activas como el aprendizaje por proyectos, el trabajo cooperativo o el aprendizaje por descubrimiento.\n\n¿Para qué sirve?\n\nResponde dudas sobre historia de la música, estilos, obras y compositores.\n\nAyuda a preparar actividades, juegos, presentaciones o proyectos interdisciplinarios.\n\nAcompaña al alumnado en tareas de investigación, análisis musical o preparación de exposiciones.\n\nPotencia el pensamiento crítico, la autonomía y el uso educativo de la tecnología.\n\nAplicaciones en el aula:\n\nInvestigación en grupo o individual sobre diferentes periodos musicales.\n\nAnálisis guiado de audiciones y obras musicales.\n\nPreparación de trabajos y presentaciones orales.\n\nCreación de retos, quizzes o dinámicas gamificadas.\n\nApoyo a la comprensión de conceptos musicales complejos de forma clara y adaptada.\n\nEjemplo práctico de uso en clase:\n\nUnidad didáctica: El Clasicismo musical\nActividad: Escucha y análisis guiado de la Sinfonía nº 40 de Mozart\nUso del chat en el aula:\nDurante la actividad, el alumnado puede preguntar directamente al chat:\n\n“¿Qué estructura tiene una sinfonía clásica como la de Mozart?”\n\n“¿Qué instrumentos aparecen normalmente en una orquesta del Clasicismo?”\n\n“¿Qué diferencias hay entre el estilo clásico y el barroco?”\n\nEstas preguntas se resuelven con explicaciones breves, claras y adaptadas, lo que permite que cada alumno avance a su ritmo, entienda mejor lo que escucha y desarrolle su capacidad de análisis musical. El docente puede también usar el chat para generar una ficha de análisis o una rúbrica de evaluación formativa.\n\nVentaja principal:\nDanos La Nota 3º ESO convierte el uso de la IA en un recurso pedagógico significativo, que acompaña el trabajo del profesorado y potencia las competencias del alumnado mediante un enfoque dinámico, accesible y contextualizado.",
-   "plataforma": "ChatGPT",
-   "tipo": [
-    "Asistente / Tutor con IA"
-   ],
-   "niveles": [
-    "Secundaria"
-   ],
-   "areas": [
-    "Artes y Humanidades"
-   ],
-   "idiomas": [
-    "Español",
-    "Català",
-    "Galego",
-    "Euskara",
-    "English",
-    "Português",
-    "Français",
-    "Deutsch",
-    "Italiano"
-   ],
-   "palabras_clave": [
-    "inteligencia artificial educativa",
-    "análisis musical",
-    "aprendizaje por proyectos",
-    "enseñanza activa",
-    "estilos musicales"
-   ],
-   "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
-   "semaforo": "VERDE/AMARILLO",
-   "motivo_semaforo": "Alojada en ChatGPT (OpenAI). Valoración alineada con la ficha oficial de ChatGPT en la guía del INTEF.",
-   "fecha_semaforo": "2026-12-11"
-  },
-  {
    "fecha": "2025-07-02T09:43:10.638Z",
    "autor": "María Teresa González",
    "titulo": "MusiAsistente LOMLOE",
