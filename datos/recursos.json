@@ -14106,6 +14106,43 @@
    "semaforo": "SIN EVALUAR",
    "motivo_semaforo": "La página no se abre (error 403).",
    "fecha_semaforo": "2026-12-12"
+  },
+  {
+   "fecha": "2026-12-12T17:12:25.599Z",
+   "autor": "Joaquín Mesa",
+   "titulo": "Google Forms a Moodle (hoja de cálculo y GIFT)",
+   "url": "https://github.com/jmesa65/google-forms-a-moodle-gift",
+   "descripcion": "Script de Google Apps Script que añade un menú al formulario de Google Forms para exportar un cuestionario a una hoja de cálculo o a un archivo de texto en formato GIFT. Resuelve el problema de rehacer a mano en Moodle las preguntas ya creadas en Google Forms. Se instala pegando el código en el editor de Apps Script del formulario y se importa el archivo en el Banco de preguntas de Moodle. Convierte opción múltiple, casillas y respuestas abiertas, y marca las preguntas que requieren revisión manual.",
+   "plataforma": "",
+   "tipo": [
+    "Herramienta de creación"
+   ],
+   "niveles": [
+    "Secundaria",
+    "Bachillerato",
+    "Formación Profesional",
+    "Universidad",
+    "Formación para Adultos / Autoaprendizaje",
+    "Formación del profesorado"
+   ],
+   "areas": [
+    "Recursos para la docencia y la organización"
+   ],
+   "idiomas": [
+    "Español"
+   ],
+   "palabras_clave": [
+    "Google Forms",
+    "Moodle",
+    "GIFT",
+    "Apps Script",
+    "banco de preguntas",
+    "exportar cuestionarios"
+   ],
+   "licencia": "AGPL v3",
+   "semaforo": "SIN EVALUAR",
+   "motivo_semaforo": "Es el código en GitHub, no una aplicación web, y no tiene una versión web publicada: el semáforo solo revisa aplicaciones que funcionan en el navegador.",
+   "fecha_semaforo": "2026-12-12"
   }
  ]
 }
