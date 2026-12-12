@@ -11094,7 +11094,7 @@
    "autor": "Luis Vilela Acuña",
    "titulo": "EduMind Robotics: VibeCoding en Robótica y STEAM",
    "url": "https://robotics.edumind.es",
-   "descripcion": "Plataforma educativa dedicada a la enseñanza de la robótica y el pensamiento computacional mediante proyectos prácticos y kits tecnológicos. Ofrece un entorno estructurado para el desarrollo de competencias STEAM, permitiendo a los estudiantes programar y construir soluciones tecnológicas reales.",
+   "descripcion": "Plataforma para aprender robótica y pensamiento computacional mediante proyectos prácticos con programación visual y código, y exportación de los programas a placas micro:bit para construir soluciones tecnológicas reales. Integra un asistente de IA local que orienta al alumnado en la programación y un modo de pantalla eink que reduce la carga de luz azul. Pensada para que el profesorado trabaje competencias STEAM y pensamiento lógico en el aula.",
    "plataforma": "",
    "tipo": [
     "Tutorial / Guía paso a paso",
@@ -11120,8 +11120,8 @@
     "STEAM",
     "programación",
     "pensamiento computacional",
-    "tecnología",
-    "ia local"
+    "micro:bit",
+    "IA local"
    ],
    "licencia": "AGPL v3",
    "semaforo": "VERDE",
