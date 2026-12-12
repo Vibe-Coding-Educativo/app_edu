@@ -4,6 +4,8 @@
 // este programa, en el hosting de bilateria.org. Cada navegador le dice cada pocos segundos en qué sitio del campus está
 // y recibe quién más hay en ese mismo sitio, cuánta gente hay en todo el campus y cuándo volver a avisar. Al abrir el
 // plano (1.21.0) pide además dónde está cada persona del campus, sin su número: el sitio, la puerta y el nivel de la calle.
+// Desde la 1.34.0 dice también a quién tiene en su pantalla (las seis primeras cifras de su número, las mismas que
+// recibe), y a cada uno se le dice si los demás le tienen en la suya: así su figura sale de frente o de espaldas.
 //
 // De cada visitante solo se tiene, mientras está, un número al azar que su navegador inventa en cada visita y su sitio
 // en el campus. A los 12 segundos de no dar señales se borra. No se guarda la dirección IP ni se usan cookies.
@@ -42,6 +44,12 @@ $entero = fn($v) => max(-100000, min(100000, (int)round((float)$v)));
 $x = $entero($_POST['x'] ?? 0);
 $z = $entero($_POST['z'] ?? 0);
 $adios = !empty($_POST['fin']);
+// A quién tiene en su pantalla: hasta TOPE_SITIO números cortos. Sin el dato (un campus de antes), null
+$ve = null;
+if (isset($_POST['v'])) {
+    $ve = array_values(array_unique(array_filter(explode(',', (string)$_POST['v']), fn($c) => (bool)preg_match('/^[a-f0-9]{6}$/', $c))));
+    $ve = array_slice($ve, 0, TOPE_SITIO);
+}
 
 $carpeta = __DIR__ . '/data';
 $fp = fopen($carpeta . '/estado.json', 'c+b');
@@ -57,10 +65,12 @@ $lleno = false;
 if ($adios) unset($gente[$id]);
 elseif (isset($gente[$id]) || count($gente) < TOPE_GENTE) {
     // De cada persona: cuándo avisó, su sitio, delante de qué está, su posición, si acaba de cambiar de sitio, de cuál viene
-    // y cuándo, y el nivel de su calle
+    // y cuándo, el nivel de su calle y a quién tiene en su pantalla (si lo dice)
     $antes = $gente[$id] ?? null;
     $viene = $antes && $antes[1] !== $sitio ? [$antes[1], $ahora] : ($antes && isset($antes[5]) ? [$antes[5], $antes[6]] : ['', 0]);
     $gente[$id] = [$ahora, $sitio, $ancla, $x, $z, $viene[0], $viene[1], $nivel];
+    if ($ve !== null && !$mapa) $gente[$id][8] = $ve;
+    elseif ($mapa && isset($antes[8])) $gente[$id][8] = $antes[8];
 }
 else $lleno = true;
 
@@ -71,12 +81,13 @@ $carga = 0.0; $juntas = 0;
 foreach ($porSitio as $n) { $carga += $n > 1 ? $n / RITMO_JUNTOS : $n / RITMO_SOLO; $juntas = max($juntas, $n); }
 $freno = max(1.0, $carga / CARGA_MAX);
 
-$otros = []; $idas = [];
+$otros = []; $idas = []; $corto = substr($id, 0, 6);
 if (!$adios && !$lleno) foreach ($gente as $k => $v) {
     if ($k === $id) continue;
     $reciente = ($v[5] ?? '') !== '' && $ahora - ($v[6] ?? 0) <= PASO;
     // Quien está aquí, con el sitio del que viene si acaba de llegar; quien acaba de irse de aquí, con el sitio al que ha ido
-    if ($v[1] === $sitio && count($otros) < TOPE_SITIO) $otros[] = [substr((string)$k, 0, 6), $v[2], $v[3], $v[4], $reciente ? $v[5] : ''];
+    // y si te tiene en su pantalla (1, 0, o null si su campus no lo dice)
+    if ($v[1] === $sitio && count($otros) < TOPE_SITIO) $otros[] = [substr((string)$k, 0, 6), $v[2], $v[3], $v[4], $reciente ? $v[5] : '', isset($v[8]) ? (in_array($corto, $v[8], true) ? 1 : 0) : null];
     elseif ($reciente && $v[5] === $sitio && count($idas) < TOPE_SITIO) $idas[] = [substr((string)$k, 0, 6), $v[1]];
 }
 // Para el plano: dónde está cada una de las demás personas, sin su número ni nada que la distinga

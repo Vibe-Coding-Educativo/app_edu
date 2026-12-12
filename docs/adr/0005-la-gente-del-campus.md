@@ -129,6 +129,39 @@ dibujo), que el navegador estira a lo que mida la figura en la escena:
 
 No se miró Vilamussol: el modelo son las personas de IES Bilateria.
 
+### De frente si te ve, de espaldas si no (1.34.0)
+
+Juanjo vio que las figuras salían siempre de frente y preguntó si podían tener también espalda, «así sabemos si nos
+ven o no». Girar la figura hacia donde mira su persona habría engañado: la figura no está donde está su persona, sino a
+unos pasos (en la plaza, hacia el poste; en una calle, más adelante) para no aparecer encima de nadie ni tapar los
+carteles, así que podría salir de frente sin que esa persona te viera.
+
+**Decisión**: una figura sale de frente si su persona tiene tu figura en su pantalla y de espaldas si no. Es
+exactamente lo que se quería saber, y su navegador ya sabe qué figuras tiene delante.
+
+- Con cada aviso, el navegador manda también a quién tiene en su pantalla (`v`): las figuras que se ven, aunque sea en
+  parte, en el sitio desde el que avisa, con las seis primeras cifras de su número, las mismas que recibe. No viaja
+  nada más ni nada personal.
+- `gente.php` lo guarda con el sitio de cada uno y, a cada persona, le dice de cada una de las demás si la tiene en su
+  pantalla: 1 o 0, como sexto dato de `o`. Quien tenga abierto un campus de antes no lo manda, y entonces el dato va
+  vacío y su figura sale de frente, como siempre; con el `gente.php` de antes, igual. Por eso daba igual qué se
+  publicaba primero.
+- La figura de espaldas es la misma persona sin cara, con el pelo por detrás (la coleta, al otro lado; el calvo, con
+  pelo en la nuca), una costura en la espalda y los brazos cambiados de lado. Se pinta en el mismo lienzo que la de
+  frente, así que no gasta más memoria. Al cambiar, la figura se estrecha hasta una raya, cambia de cara y se vuelve a
+  ensanchar (0,3 s; sin animación con movimiento reducido). De espaldas no parpadea.
+- El cambio llega con el aviso siguiente de cada uno: con alguien en el mismo sitio se avisa cada 2 segundos, así que
+  una figura tarda como mucho unos 4 segundos en darse la vuelta. No se avisa antes al girar para no subir las
+  peticiones al servidor.
+- En la explicación del rótulo se dice qué significa (frente o espaldas) y que se manda qué figuras se tienen en
+  pantalla, en los cinco idiomas.
+
+Validación: `gente.php` funcionando en local y dos visitantes a la vez, en Chromium, Firefox y WebKit: en la plaza, al
+principio se ven de frente; cuando uno se da la vuelta, el otro lo ve de espaldas, y al volver a mirarlo, otra vez de
+frente. Lo mismo en una calle (Chromium). En un móvil, en la plaza, los dos quedan fuera de la pantalla del otro y se
+ven de espaldas, como debe ser. Los siete peinados de espaldas, revisados en una hoja de dibujos. Publicado el servidor,
+comprobado con dos visitantes de prueba que contesta 0 y 1 como en local.
+
 ## Alternativas descartadas
 
 - **Un servicio de terceros de tiempo real**: mete a otro en la página y le da las direcciones de quien visita.

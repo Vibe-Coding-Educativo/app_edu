@@ -38,7 +38,8 @@ window.genteDelCampus = (campus) => {
   // ───── Las figuras (1.28.0): las personas de IES Bilateria, cada una dibujada una sola vez en un lienzo pequeño de
   // tamaño fijo, con el contorno oscuro del resto de los dibujos del campus. Un dibujo a la medida de la pantalla
   // reservaría cerca de 1 MB por figura en un móvil denso; el lienzo fijo, unos 0,2, y el navegador mueve una pieza por
-  // figura en lugar de unas 50 (ADR 0005). La figura mira siempre a quien la ve. Cada persona sale distinta de las demás
+  // figura en lugar de unas 50 (ADR 0005). La figura está siempre de cara a quien la ve, y desde la 1.34.0 se dibuja de
+  // frente si esa persona le tiene en su pantalla y de espaldas si no. Cada persona sale distinta de las demás
   // y siempre igual para todo el mundo: su semilla son las primeras cifras de su número
   const ROPA = ['#e8695d', '#f2b632', '#58b89a', '#5aa3dc', '#a48be0', '#f08a4b', '#d1568a', '#7fb24a', '#fffdf4', '#3b8f8a'];
   const PIERNAS = ['#3b4a6b', '#5a4632', '#2f6f6f', '#6b5a7a', '#47557a', '#7a4a3a'];
@@ -74,6 +75,24 @@ window.genteDelCampus = (campus) => {
       + (gafas ? `<g fill="none" stroke="${TINTA}" stroke-width="1.5"><circle cx="-5.5" cy="-101" r="4.3"/><circle cx="5.5" cy="-101" r="4.3"/><path d="M-1.2-101h2.4"/></g>` : '');
     return detras + piernas + rc(-4.5, -92, 9, 9, oscuro(piel)) + pa('M-17-74Q-17-88-5-88H5Q17-88 17-74L15-42H-15z', ropa)
       + el(0, -101, 14, 15, piel) + ci(-14, -100, 3, piel) + ci(14, -100, 3, piel) + cara + delante + brazo(bi, -1) + brazo(bd, 1);
+  };
+  // La misma persona de espaldas (1.34.0): sin cara, con el pelo por detrás y los brazos cambiados de lado. Sale así
+  // cuando no tiene a quien mira en su pantalla, para que se sepa si te ve o no
+  const espalda = ({ piel, pelo, peinado, ropa, pantalon, falda, zapato, bi, bd }) => {
+    const brazo = (b, lado) => li(`M${lado * 14} -82Q${b[0]} ${b[1]} ${b[2]} ${b[3]}`, oscuro(ropa), 9.5) + ci(b[2], b[3], 5.4, piel);
+    const espejo = (b) => [-b[0], b[1], -b[2], b[3]];
+    const pierna = falda ? piel : pantalon, grueso = falda ? 9 : 12.5;
+    const piernas = li('M-7 -46V-6', pierna, grueso) + li('M7 -46V-6', pierna, grueso) + rc(-17, -8, 16, 8, zapato, 4) + rc(1, -8, 16, 8, zapato, 4)
+      + (falda ? pa('M-15-50H15L20-24Q0-20-20-24z', pantalon) : '');
+    const casquete = pa('M-14.8-98Q-16-118.5 0-118.5T14.8-98Q14.5-90 8-88.5H-8Q-14.5-90-14.8-98z', pelo);
+    const pelos = { corto: casquete, flequillo: casquete,
+      melena: pa('M-16-100Q-19-119.5 0-119.5T16-100C18-86 19-74 16-66H-16C-19-74-18-86-16-100z', pelo),
+      coleta: casquete + pa('M10-112C26-112 28-92 22-78C18-88 16-96 8-100z', pelo),
+      mono: casquete + ci(0, -124, 8, pelo),
+      rizado: [[-13, -112], [13, -112], [-15, -100], [15, -100], [0, -119], [-9, -118], [9, -118], [-10, -100], [10, -100], [0, -106], [-6, -93], [6, -93], [0, -96]].map(([a, b]) => ci(a, b, 8, pelo)).join(''),
+      calvo: pa('M-14.3-103Q0-101.5 14.3-103Q14-88.5 0-86.5Q-14-88.5-14.3-103z', pelo) }[peinado] || casquete;
+    return piernas + rc(-4.5, -92, 9, 9, piel) + pa('M-17-74Q-17-88-5-88H5Q17-88 17-74L15-42H-15z', ropa) + li('M0 -86V-46', oscuro(ropa), 1.4)
+      + el(0, -101, 14, 15, piel) + ci(-14, -100, 3, piel) + ci(14, -100, 3, piel) + pelos + brazo(espejo(bd), -1) + brazo(espejo(bi), 1);
   };
   // Lo que ocupa el dibujo, con margen para el contorno, y los píxeles del lienzo por unidad: 170 × 350 por figura
   const VB = { x: -34, y: -136, w: 68, h: 140 }, KPX = 2.5, GROSOR = 1.5;
@@ -114,9 +133,6 @@ window.genteDelCampus = (campus) => {
     lienzo.width = Math.round(VB.w * KPX); lienzo.height = Math.round(VB.h * KPX);
     marco.style.cssText = `width:${Math.round(VB.w * u)}px;height:${Math.round(VB.h * u)}px;transform:translate3d(${Math.round(VB.x * u)}px, ${Math.round(VB.y * u)}px, 1px)`;
     marco.append(lienzo); cara.append(marco);
-    const img = new Image();
-    img.onload = () => pintaFigura(lienzo, img);
-    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${VB.x} ${VB.y} ${VB.w} ${VB.h}" width="${lienzo.width}" height="${lienzo.height}">${persona(rasgos)}</svg>`);
     // Los ojos parpadean de vez en cuando, cada figura a su ritmo: un párpado liso del color de la piel tapa cada ojo un
     // instante, sin animación, que es lo que menos cuesta (no con movimiento reducido ni en equipos justos)
     if (PARPADEA) for (const lado of [-1, 1]) {
@@ -124,7 +140,23 @@ window.genteDelCampus = (campus) => {
       v.className = 'parpado'; v.style.cssText = `width:${t}px;height:${t}px;background:${rasgos.piel};transform:translate3d(${Math.round((lado * 5 - 2.2) * u)}px, ${Math.round(-103.2 * u)}px, 3px)`;
       cara.append(v);
     }
-    return { e, cara, ojos, h, r, parpadeo: performance.now() + r(1000, 6000) };
+    return { e, cara, ojos, h, r, lienzo, rasgos, espaldas: null, vez: 0, parpadeo: performance.now() + r(1000, 6000) };
+  };
+  // De frente o de espaldas: se vuelve a pintar el mismo lienzo, así cada figura sigue guardando una sola imagen
+  // («vez»: si entretanto se ha vuelto a girar, este dibujo ya no vale y no se pinta)
+  const dibuja = (f, vez, luego) => {
+    const img = new Image(), { lienzo } = f;
+    img.onload = () => { if (vez !== f.vez) return; pintaFigura(lienzo, img); luego?.(); };
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${VB.x} ${VB.y} ${VB.w} ${VB.h}" width="${lienzo.width}" height="${lienzo.height}">${(f.espaldas ? espalda : persona)(f.rasgos)}</svg>`);
+  };
+  // Darse la vuelta: la figura se estrecha hasta ser una raya, cambia de cara y se vuelve a ensanchar
+  const vuelve = (f, espaldas) => {
+    if (f.espaldas === espaldas) return;
+    const vez = ++f.vez, primera = f.espaldas === null;
+    f.espaldas = espaldas; f.e.classList.toggle('de-espaldas', espaldas);
+    if (primera || QUIETO.matches || f.e.classList.contains('nueva') || f.e.classList.contains('oculto') || !f.e.isConnected) { f.lienzo.style.transform = ''; dibuja(f, vez); return; }
+    f.lienzo.style.transform = 'scaleX(0)';
+    setTimeout(() => { if (vez === f.vez) dibuja(f, vez, () => { f.lienzo.style.transform = ''; }); }, 160);
   };
   // Un solo reloj para todas: a quien le toca, cierra los ojos un instante; entre parpadeo y parpadeo no hay nada en marcha
   if (PARPADEA) setInterval(() => {
@@ -240,6 +272,8 @@ window.genteDelCampus = (campus) => {
       const mira = `rotateY(${Math.round(f.mira)}deg)`;
       if (f.cara.style.transform !== mira) f.cara.style.transform = mira;
       f.e.classList.toggle('oculto', !f.visto);
+      // o[5]: 1 si esa persona tiene tu figura en su pantalla, 0 si no; sin el dato (un campus de antes de la 1.34.0), de frente
+      vuelve(f, o[5] === 0);
       if (llega && puerta < 0 && f.visto && !QUIETO.matches) { const g = f; g.e.classList.add('llega'); nube(g); setTimeout(() => g.e.classList.remove('llega'), NUBE + 150); }
       if (f.e.classList.contains('nueva')) requestAnimationFrame(() => requestAnimationFrame(() => f.e.classList.remove('nueva')));
     }
@@ -253,6 +287,18 @@ window.genteDelCampus = (campus) => {
   };
 
   // ───── Avisar de dónde se está y recibir quién más hay ─────
+  // A quién se tiene en la pantalla (1.34.0): las figuras que se ven, aunque sea en parte, en el sitio que se ha avisado.
+  // Se manda con cada aviso, y así esas personas te ven de frente y las demás, de espaldas
+  const enPantalla = (s) => {
+    if (s.id !== sitioEnviado) return [];
+    const W = innerWidth, H = innerHeight, si = [];
+    for (const [quien, f] of figuras) {
+      if (!f.e.isConnected || !f.visto || f.e.classList.contains('se-va')) continue;
+      const b = f.lienzo.getBoundingClientRect();
+      if (b.width > 0 && b.right > 0 && b.left < W && b.bottom > 0 && b.top < H) si.push(quien);
+    }
+    return si;
+  };
   const cuerpo = (s, fin) => {
     let ancla = s.ancla || '', x = s.x || 0, z = s.z || 0;
     if (s.tipo === 'corredor') {
@@ -260,7 +306,7 @@ window.genteDelCampus = (campus) => {
       const i = Math.max(0, Math.min(s.anclas.length - 1, Math.round((s.z - s.zDe(0)) / s.paso)));
       ancla = s.anclas[i] || ''; x = 0; z = s.z - s.zDe(i);
     } else if (s.tipo === 'aula') { x = 0; z = 0; }
-    const c = new URLSearchParams({ id, e: s.id, a: String(ancla), x: String(Math.round(x)), z: String(Math.round(z)), n: s.nivel || '' });
+    const c = new URLSearchParams({ id, e: s.id, a: String(ancla), x: String(Math.round(x)), z: String(Math.round(z)), n: s.nivel || '', v: fin ? '' : enPantalla(s).join(',') });
     if (fin) c.set('fin', '1');
     return c;
   };

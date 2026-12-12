@@ -483,6 +483,9 @@ main:has(#plaza:not([hidden])) #pista { top: calc(var(--cab, 90px) + 64px); bott
 .cara-figura { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; transition: transform .35s ease-out; }
 .figura i { position: absolute; left: 0; top: 0; display: block; transform-origin: 0 0; }
 .figura canvas { display: block; width: 100%; height: 100%; }
+/* Darse la vuelta (1.34.0): de frente si esa persona te tiene en su pantalla, de espaldas si no. De espaldas no parpadea */
+.figura canvas { transition: transform .16s ease-in-out; }
+.figura.de-espaldas .parpado { display: none; }
 /* Los ojos parpadean de vez en cuando, cada figura a su ritmo (gente.js): un párpado del color de la piel los tapa un instante */
 .figura .parpado { visibility: hidden; }
 .figura.parpadeo .parpado { visibility: visible; }
