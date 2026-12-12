@@ -626,3 +626,32 @@ gráfica en Chromium (en uso / con reserva), antes y después: en escritorio (13
 plaza 44/78 → 66/108, avenida 13/20 → 13/18, calle de los niveles 14/21 → 22/25; en el móvil de la pantalla densa
 (317 × 566, 3,4 de densidad), llegada 12/13 → 11/13, plaza 13/27 → 23/28, avenida 5/8 → 5/7, niveles 4/6 → 4/6. Con
 los árboles cruzados la plaza de escritorio pedía 86/152; en el móvil no cambia nada, porque allí van macetas.
+
+### Salir andando hacia atrás y llegar a la última puerta (1.33.3)
+
+Juanjo vio que de un edificio solo se salía dándose la vuelta: «si el usuario camina hacia atras también debe poder
+salir, esto deberia aplicarse a todas las puertas». En el pasillo se salía solo de cara a la puerta y nunca con el
+dedo (el arrastre no contaba), y del aula, solo pulsando la puerta o con Escape.
+
+**Decisión**: por todas las puertas por las que se ha entrado se sale también andando hacia atrás.
+
+- En un pasillo (de un edificio o de la biblioteca), quien sigue andando hacia la entrada sale por ella, de cara o de
+  espaldas, con la rueda, las flechas o el dedo: hace falta empujar 30 píxeles pasada la entrada, como para entrar por
+  una puerta. Quien sale de espaldas no se da la vuelta y, fuera, aparece de cara a la puerta por la que ha salido (en
+  la plaza, de cara a la biblioteca).
+- En el aula, donde la rueda acerca y aleja, alejarse más allá de donde se ve el aula entera es andar hacia atrás: con
+  la rueda o el gesto de dos dedos del panel táctil (cuenta lo que se empuja con el aula entera y pasados 400 ms desde
+  el último cambio, para que la inercia al volver de cerca no saque a nadie), con la flecha de bajar o deslizando el
+  dedo hacia arriba, como en el pasillo. Se sale sin girarse hacia la puerta. El pellizco no saca: al alejar con dos
+  dedos desde cerca es fácil pasarse.
+- La calle no tiene puerta y la plaza ya se dejaba andando hacia atrás: no cambian.
+
+A la vez señaló que «no se puede llegar al final de las calles por lo que no se puede entrar caminando a las ultimas
+puertas, solo pulsando», y que en los edificios pasaba lo mismo. Se podía andar hasta Z0 antes de la última puerta
+(640 en la calle, 520 en el pasillo), y para entrar andando hay que estar a menos de 0,95 pasos de ella. Ahora se anda
+hasta delante de ella; el fondo sigue a 700 (calle) o 560 (pasillo) más allá.
+
+Validación: en Chromium y Firefox, en escritorio y móvil, se sale de un pasillo hacia atrás con la rueda y con el dedo
+(se aparece en la calle ante su puerta), de un aula con la rueda, la flecha y el dedo, y acercarse y alejarse seguido
+con la rueda no saca del aula; en escritorio se llega andando hasta la última puerta de la avenida y la del pasillo, y
+se entra por ellas girándose y avanzando. Sin errores en Chromium, Firefox y WebKit.

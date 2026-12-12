@@ -216,7 +216,9 @@
     c.deEspaldas = () => Math.cos(c.camara.giro * Math.PI / 180) < 0;
     const junto = (g, actual = c.camara.giro) => g + 360 * Math.round((actual - g) / 360);
     let tramos = [], adornos = [], animacion = 0, largo = 0;
-    c.tope = () => Math.max(0, zDe(c.items.length - 1) - Z0);
+    // Hasta dónde se puede andar: hasta delante de la última puerta, para poder girarse y entrar por ella andando (1.33.3;
+    // antes se paraba a Z0 de ella, más lejos de lo que deja entrar «puertaDelante», y solo se entraba pulsándola)
+    c.tope = () => Math.max(0, zDe(c.items.length - 1));
 
     // Una caja apoyada en el suelo contra una de las paredes: frente, tapa y los dos costados
     const caja = (lado, z, w, h, d, clase, M = c.medidas) => {
@@ -382,13 +384,15 @@
       ocultaPista();
       await c.lleva({ giro: c.deEspaldas() ? 0 : 180 }, 900);
     };
-    // Salir por la puerta de la entrada: se va hasta ella, se abre y se pasa
+    // Salir por la puerta de la entrada: se va hasta ella, se abre y se pasa. Quien sale andando hacia atrás (1.33.3) no se
+    // da la vuelta: sale de espaldas y, fuera, queda de cara a la puerta por la que ha salido
     c.sale = async () => {
       if (ocupado || !c.alSalir) return;
+      const atras = !c.deEspaldas();
       ocupado = true; ocultaPista();
-      if (!seguro && !quieto) { salida?.classList.add('abierta'); await c.lleva({ z: ZMIN, x: 0, giro: 180 }, 750); }
+      if (!seguro && !quieto) { salida?.classList.add('abierta'); await c.lleva({ z: ZMIN, x: 0, giro: atras ? 0 : 180 }, 750); }
       ocupado = false;
-      await c.alSalir();
+      await c.alSalir(atras);
       salida?.classList.remove('abierta');
     };
     // La puerta que se tiene delante: girado hacia un lado (como mucho unos 37° de más o de menos) y a su altura. Las
@@ -411,7 +415,7 @@
     };
     c.limites = () => [zMin, c.tope()];
     c.bocaEntera = bocaEntera;
-    let empuje = 0, empujeDe = -1;
+    let empuje = 0, empujeDe = -1, empujeSale = 0;
     c.anda = (z, modo = 'anda') => {
       if (ocupado) return;
       // De cara a una puerta, avanzar es entrar por ella: hace falta empujar un poco, para no entrar sin querer al girarse
@@ -422,10 +426,16 @@
         return;
       }
       empuje = 0;
-      // Quien sigue andando de cara a la puerta de la entrada, sale por ella. En la calle no hay puerta: andando hacia atrás se
-      // pasa a la escena de la que sale (salvo en el modo de reserva)
-      if (z < ZMIN - 30 && modo !== 'suelta' && c.alSalir && c.deEspaldas() && (!exterior || seguro)) { c.sale(); return; }
-      z = Math.max(seguro ? 0 : zMin, Math.min(c.tope(), z));
+      // Quien sigue andando hacia la puerta de la entrada, sale por ella: de cara a ella o andando hacia atrás, y también con
+      // el dedo (1.33.3; antes solo de cara a ella, y con el dedo no se salía). Hace falta empujar un poco pasada la entrada,
+      // como para entrar por una puerta. En la calle no hay puerta: andando hacia atrás se pasa a la escena de la que sale
+      // (salvo en el modo de reserva)
+      const desde = seguro ? 0 : zMin;
+      if (z < desde && c.alSalir && (!exterior || seguro)) {
+        empujeSale += desde - z;
+        if (empujeSale > 30) { empujeSale = 0; c.sale(); return; }
+      } else empujeSale = 0;
+      z = Math.max(desde, Math.min(c.tope(), z));
       // Fuera de una bocacalle se anda por el medio de la calle
       if (c.camara.boca < 0 && c.camara.x) c.camara.x = Math.abs(c.camara.x) < 8 ? 0 : c.camara.x * 0.5;
       if (seguro && modo !== 'suelta') c.lleva({ z }, 280); else { cancelAnimationFrame(animacion); c.camara.z = z; c.pinta(modo); }
@@ -668,11 +678,12 @@
       c.frentePlaca = { z: c.camara.z, x: c.camara.x, giro: c.camara.giro };
     };
     // Volver a aparecer delante de la puerta «i», de espaldas a ella, y girarse hacia el corredor
-    c.reaparece = async (i, andando) => {
+    // «atras»: se ha salido andando hacia atrás, y se aparece de cara a la puerta, no de espaldas (1.33.3)
+    c.reaparece = async (i, andando, atras) => {
       const lado = i % 2 ? 1 : -1, pie = Math.max(0, zDe(i) - Z0), animado = andando !== false && !quieto;
       c.puertas[i]?.classList.remove('abierta'); c.mide();
       if (animado) {
-        Object.assign(c.camara, seguro ? { z: pie, x: 0, giro: 0, boca: -1 } : { z: zDe(i), x: 0, giro: -90 * lado, boca: -1 }); c.pinta('suelta');
+        Object.assign(c.camara, seguro ? { z: pie, x: 0, giro: 0, boca: -1 } : { z: zDe(i), x: 0, giro: (atras ? 90 : -90) * lado, boca: -1 }); c.pinta('suelta');
         seccion.classList.add('fuera');
         await cuadro();
         seccion.classList.remove('fuera');
@@ -1370,14 +1381,14 @@
     return true;
   };
   // Al salir, a la plaza, unos pasos por delante del hueco del seto y de espaldas a la biblioteca, como al salir de un aula al
-  // pasillo: al darse la vuelta se ve entera
-  const saleBiblioteca = async (andando = true) => {
+  // pasillo: al darse la vuelta se ve entera. Quien sale andando hacia atrás queda de cara a ella (1.33.3)
+  const saleBiblioteca = async (andando = true, atras = false) => {
     ocupado = true; ocultaPista();
     const animado = andando !== false && !quieto;
     if (animado) { pas.seccion.classList.add('fuera'); await espera(380); }
     plaza = true; cruce = ''; edificio = null; dentro = null; nivel = ''; filtra();
     pas.vacia(); pas.seccion.classList.remove('fuera');
-    Object.assign(pcam, { x: PL.bx, z: PL.D + PL.P - 700, giro: 180 }); acotaP();
+    Object.assign(pcam, { x: PL.bx, z: PL.D + PL.P - 700, giro: atras ? 0 : 180 }); acotaP();
     muestraEscena(plazaSec); antesFuera = fueraP(); pintaP('suelta'); ponTitulo(); guiaCorredor(); ponDireccion();
     if (animado) { plazaSec.classList.add('llega'); await cuadro(); plazaSec.classList.remove('llega'); await espera(400); }
     ocupado = false;
@@ -1506,19 +1517,19 @@
   };
   calle.alEntrar = (i) => (cruce ? entraCalle(nivelesDe(cruce)[i]) : abreEdificio(E[i], true));
   pas.alEntrar = (i) => muestraAula(edificio.aulas[i], true);
-  pas.alSalir = () => salEdificio();
+  pas.alSalir = (atras) => salEdificio(true, atras);
   pas.alEmergencia = () => vuelvePlaza(true);
   // Salir del edificio a la calle
-  const salEdificio = async (andando = true) => {
+  const salEdificio = async (andando = true, atras = false) => {
     if (!edificio || dentro || ocupado) return;
-    if (edificio.bib) return saleBiblioteca(andando);
+    if (edificio.bib) return saleBiblioteca(andando, atras);
     ocupado = true; ocultaPista();
     const i = E.indexOf(edificio);
     if (andando !== false && !quieto) { pas.seccion.classList.add('fuera'); await espera(380); }
     edificio = null;
     muestraEscena(calle.seccion); pas.seccion.classList.remove('fuera');
     ponTitulo(); guiaCorredor(); ponDireccion();
-    await calle.reaparece(i, andando);
+    await calle.reaparece(i, andando, atras);
     ocupado = false;
   };
 
@@ -1793,20 +1804,21 @@
   };
 
   // Salir del aula: se mira a la puerta, se camina hacia ella y se aparece en el pasillo, de espaldas a esa puerta
-  const sal = async (andando = true) => {
+  // Quien sale andando hacia atrás (1.33.3) no se gira hacia la puerta: sale de espaldas y queda en el pasillo de cara a ella
+  const sal = async (andando = true, atras = false) => {
     if (!dentro || ocupado) return;
     ocupado = true; ocultaPista();
     const i = edificio.aulas.indexOf(dentro);
     if (andando !== false && !quieto) {
-      if (((cara % N) + N) % N !== 0) { hasta(0); await espera(750); }
-      if (!seguro) { fondo = -apotema * 0.75; pintaA(cara * alfa); await espera(350); }
+      if (!atras && ((cara % N) + N) % N !== 0) { hasta(0); await espera(750); }
+      if (!seguro && !atras) { fondo = -apotema * 0.75; pintaA(cara * alfa); await espera(350); }
       aula.classList.add('fuera');
       await espera(380);
     }
     dentro = null; fondo = 0;
     muestraEscena(pas.seccion); aula.classList.remove('fuera');
     ponTitulo(); guiaCorredor(); ponDireccion();
-    await pas.reaparece(i, andando);
+    await pas.reaparece(i, andando, atras);
     ocupado = false;
   };
 
@@ -1939,10 +1951,12 @@
       return;
     }
     if (!arrastre) return;
-    const { mov, d } = arrastre; arrastre = null;
+    const { mov, d } = arrastre, dx = e.clientX - arrastre.x, dy = e.clientY - arrastre.y; arrastre = null;
     if (!mov) return;
     tragar = true; setTimeout(() => { tragar = false; }, 80);
     if (cerca.s > 1.02) return;
+    // Con el aula entera, deslizar el dedo hacia arriba es andar hacia atrás, como en el pasillo: se sale (1.33.3)
+    if (-dy > Math.max(70, aula.clientHeight * 0.12) && -dy > Math.abs(dx) * 1.5) { pintaA(cara * alfa); sal(true, true); return; }
     else mira(cara + (Math.abs(d) > alfa * 0.16 ? Math.sign(d) * Math.max(1, Math.round(Math.abs(d) / alfa)) : 0));
   };
   // En el aula: girar, acercarse y, de cerca, mover la vista
@@ -1952,10 +1966,18 @@
   aula.addEventListener('pointercancel', acaba);
   const rueda = (e) => (e.deltaMode ? e.deltaY * 33 : e.deltaY);
   // En un corredor y en la plaza la rueda avanza; en el aula acerca y aleja (también el gesto de dos dedos del panel táctil, que llega como rueda con Control)
+  // Alejarse más allá de donde se ve el aula entera es andar hacia atrás, y se sale al pasillo (1.33.3). Cuenta solo lo que se
+  // empuja con el aula ya entera y pasado un momento desde que se dejó de alejar: la inercia de la rueda o del panel táctil
+  // al volver de cerca no saca a nadie
+  let alejaMas = 0, ultimoZoom = 0;
   aula.addEventListener('wheel', (e) => {
     e.preventDefault(); if (ocupado) return;
     ocultaPista();
-    const [ox, oy] = centroA(); acerca(cerca.s * Math.exp(-rueda(e) * (e.ctrlKey ? 0.01 : 0.0022)), e.clientX - ox, e.clientY - oy, 'anda');
+    const d = rueda(e), ahora = performance.now();
+    if (d > 0 && cerca.s <= 1.001 && ahora - ultimoZoom > 400) { alejaMas += d * (e.ctrlKey ? 4 : 1); if (alejaMas > 260) { alejaMas = 0; sal(true, true); } return; }
+    if (d > 0 && cerca.s <= 1.001) { ultimoZoom = ahora; return; }
+    alejaMas = 0; ultimoZoom = ahora;
+    const [ox, oy] = centroA(); acerca(cerca.s * Math.exp(-d * (e.ctrlKey ? 0.01 : 0.0022)), e.clientX - ox, e.clientY - oy, 'anda');
   }, { passive: false });
   for (const c of [calle, pas]) c.seccion.addEventListener('wheel', (e) => { e.preventDefault(); if (ocupado) return; ocultaPista(); c.avanza(rueda(e) * 0.9); }, { passive: false });
   plazaSec.addEventListener('wheel', (e) => { e.preventDefault(); if (ocupado) return; ocultaPista(); andaP(rueda(e) * 0.9); }, { passive: false });
@@ -2118,7 +2140,8 @@
       else if (de && e.key === 'Escape') acerca(1);
       else if (de && e.key === 'ArrowLeft') mueveVista(-1, 0); else if (de && e.key === 'ArrowRight') mueveVista(1, 0);
       else if (de && e.key === 'ArrowUp') mueveVista(0, -1); else if (de && e.key === 'ArrowDown') mueveVista(0, 1);
-      else if (e.key === 'ArrowLeft') mira(cara - 1); else if (e.key === 'ArrowRight') mira(cara + 1); else if (e.key === 'Escape') sal(); else return;
+      else if (e.key === 'ArrowLeft') mira(cara - 1); else if (e.key === 'ArrowRight') mira(cara + 1); else if (e.key === 'Escape') sal();
+      else if (e.key === 'ArrowDown') sal(true, true); else return; // la flecha de bajar, como en el pasillo, anda hacia atrás: se sale (1.33.3)
     } else if (e.key === 'ArrowUp') c.avanza(c.PASO); else if (e.key === 'ArrowDown') c.avanza(-c.PASO);
     else if (e.key === 'Escape' && edificio) salEdificio();
     else if (e.key === 'Escape') calle.alSalir();
