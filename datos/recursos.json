@@ -41,7 +41,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Alojada en servicios de Google (gemini.google.com). Requiere cuenta de Google; alineada con la ficha de Gemini del INTEF.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-28T08:13:58.292Z",
@@ -69,7 +69,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com); bibliotecas desde CDN (cdn.jsdelivr.net, cdn.tailwindcss.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-28T09:19:46.519Z",
@@ -99,7 +99,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga bibliotecas desde CDN (cdnjs.cloudflare.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-28T09:24:25.047Z",
@@ -128,7 +128,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga bibliotecas desde CDN (cdnjs.cloudflare.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-28T09:29:07.398Z",
@@ -159,7 +159,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-28T09:33:51.165Z",
@@ -190,7 +190,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-28T09:37:14.101Z",
@@ -226,7 +226,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-28T09:41:35.365Z",
@@ -261,7 +261,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga recursos estáticos de terceros (inaturalist-open-data.s3.amazonaws.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-28T09:45:09.530Z",
@@ -293,7 +293,7 @@
    "licencia": "AGPL v3 (código) · CC BY-SA 4.0 (contenidos)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-28T10:02:16.486Z",
@@ -337,7 +337,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Alojada en servicios de Google (gemini.google.com). Requiere cuenta de Google; alineada con la ficha de Gemini del INTEF.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-28T10:17:09.341Z",
@@ -383,7 +383,7 @@
    "licencia": "AGPL v3",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga bibliotecas desde CDN (cdn.jsdelivr.net, cdnjs.cloudflare.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-28T14:28:07.695Z",
@@ -419,7 +419,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-28T14:34:37.274Z",
@@ -468,7 +468,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Alojada en servicios de Google (gemini.google.com). Requiere cuenta de Google; alineada con la ficha de Gemini del INTEF.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-28T14:45:46.086Z",
@@ -513,7 +513,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Alojada en servicios de Google (gemini.google.com). Requiere cuenta de Google; alineada con la ficha de Gemini del INTEF.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-28T14:47:43.794Z",
@@ -560,7 +560,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Alojada en servicios de Google (gemini.google.com). Requiere cuenta de Google; alineada con la ficha de Gemini del INTEF.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-28T14:49:18.334Z",
@@ -595,7 +595,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-28T14:51:00.180Z",
@@ -629,7 +629,7 @@
    "licencia": "AGPL v3 (código) · CC BY-SA 4.0 (contenidos)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-28T14:52:19.078Z",
@@ -666,7 +666,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-28T14:54:48.534Z",
@@ -710,7 +710,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Alojada en servicios de Google (gemini.google.com). Requiere cuenta de Google; alineada con la ficha de Gemini del INTEF.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-28T15:11:59.549Z",
@@ -743,7 +743,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga bibliotecas desde CDN (cdnjs.cloudflare.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-28T15:13:45.139Z",
@@ -777,7 +777,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga bibliotecas desde CDN (cdnjs.cloudflare.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-28T15:14:36.204Z",
@@ -811,7 +811,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga bibliotecas desde CDN (cdnjs.cloudflare.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-28T15:16:42.479Z",
@@ -844,7 +844,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga bibliotecas desde CDN (cdnjs.cloudflare.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-28T15:19:21.611Z",
@@ -877,7 +877,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga bibliotecas desde CDN (cdnjs.cloudflare.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-28T15:21:12.418Z",
@@ -914,7 +914,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-28T15:22:22.333Z",
@@ -947,7 +947,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga bibliotecas desde CDN (cdnjs.cloudflare.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-28T15:23:15.575Z",
@@ -980,7 +980,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga bibliotecas desde CDN (cdnjs.cloudflare.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-28T15:24:08.814Z",
@@ -1012,7 +1012,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga bibliotecas desde CDN (cdnjs.cloudflare.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-28T15:24:54.626Z",
@@ -1045,7 +1045,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga bibliotecas desde CDN (cdnjs.cloudflare.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-28T15:25:42.938Z",
@@ -1078,7 +1078,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga bibliotecas desde CDN (cdnjs.cloudflare.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-28T15:26:52.352Z",
@@ -1111,7 +1111,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga bibliotecas desde CDN (cdnjs.cloudflare.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-28T15:27:29.316Z",
@@ -1144,7 +1144,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga bibliotecas desde CDN (cdnjs.cloudflare.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-28T15:39:53.720Z",
@@ -1176,7 +1176,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga bibliotecas desde CDN (cdnjs.cloudflare.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-28T15:41:06.932Z",
@@ -1209,7 +1209,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga bibliotecas desde CDN (cdnjs.cloudflare.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-28T15:41:47.184Z",
@@ -1241,7 +1241,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga bibliotecas desde CDN (cdnjs.cloudflare.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-28T15:42:40.731Z",
@@ -1273,7 +1273,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga bibliotecas desde CDN (cdnjs.cloudflare.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-28T15:43:53.083Z",
@@ -1305,7 +1305,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga bibliotecas desde CDN (cdnjs.cloudflare.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-28T17:13:15.045Z",
@@ -1338,7 +1338,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga recursos estáticos de terceros (ja.cat).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-28T17:16:33.926Z",
@@ -1368,7 +1368,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-28T17:18:10.364Z",
@@ -1401,7 +1401,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga recursos estáticos de terceros (ja.cat).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-28T17:22:05.241Z",
@@ -1436,7 +1436,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com); recursos estáticos de terceros (ja.cat).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-28T17:33:48.835Z",
@@ -1468,7 +1468,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com); bibliotecas desde CDN (cdn.tailwindcss.com, cdnjs.cloudflare.com); recursos estáticos de terceros (ja.cat).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-28T18:09:04.852Z",
@@ -1502,7 +1502,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Alojada o servida mediante Canva (calcul.my.canva.site); carga telemetría de Canva (Sentry/Cloudflare). Alineada con Canva en la guía del INTEF (AMARILLO).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-28T18:09:45.380Z",
@@ -1527,7 +1527,7 @@
    "licencia": "Creative Commons BY-NC-SA (Reconocimiento-NoComercial-CompartirIgual)",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Al usar alguna de sus funciones, conecta con Apps Script de Google (lo lleva en su código). Desde fuera no se puede saber si le manda datos personales: amarillo por precaución",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-28T18:19:57.127Z",
@@ -1553,7 +1553,7 @@
    "licencia": "Creative Commons BY-NC-SA (Reconocimiento-NoComercial-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-28T19:25:49.333Z",
@@ -1587,7 +1587,7 @@
    "licencia": "Creative Commons BY-NC-SA (Reconocimiento-NoComercial-CompartirIgual)",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Alojada en servicios de Google (gemini.google.com). Requiere cuenta de Google; alineada con la ficha de Gemini del INTEF.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-29T03:26:36.597Z",
@@ -1630,7 +1630,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Alojada en servicios de Google (gemini.google.com). Requiere cuenta de Google; alineada con la ficha de Gemini del INTEF.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-29T03:29:20.073Z",
@@ -1664,7 +1664,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga bibliotecas desde CDN (cdnjs.cloudflare.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-29T03:30:50.543Z",
@@ -1698,7 +1698,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga bibliotecas desde CDN (cdnjs.cloudflare.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-29T03:32:51.308Z",
@@ -1732,7 +1732,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga bibliotecas desde CDN (cdnjs.cloudflare.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-29T03:34:25.632Z",
@@ -1765,7 +1765,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga bibliotecas desde CDN (cdnjs.cloudflare.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-29T03:39:03.955Z",
@@ -1799,7 +1799,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga bibliotecas desde CDN (cdnjs.cloudflare.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-29T03:40:58.745Z",
@@ -1834,7 +1834,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga bibliotecas desde CDN (cdnjs.cloudflare.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-29T03:53:38.942Z",
@@ -1872,7 +1872,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-29T04:06:32.097Z",
@@ -1909,7 +1909,7 @@
    "licencia": "AGPL v3 (código) · CC BY-SA 4.0 (contenidos)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-29T04:15:02.733Z",
@@ -1943,7 +1943,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga recursos estáticos de terceros (bilateria.org, doc-0o-0k-sheets.googleusercontent.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-29T04:33:50.016Z",
@@ -1982,7 +1982,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-29T04:38:30.013Z",
@@ -2017,7 +2017,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-29T04:39:59.742Z",
@@ -2054,7 +2054,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga bibliotecas desde CDN (cdnjs.cloudflare.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-29T04:41:28.992Z",
@@ -2092,7 +2092,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-29T04:44:42.083Z",
@@ -2131,7 +2131,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-29T04:47:47.193Z",
@@ -2169,7 +2169,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-29T04:49:28.155Z",
@@ -2207,7 +2207,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga recursos estáticos de terceros (bilateria.org).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-29T04:51:17.462Z",
@@ -2242,7 +2242,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-29T04:54:22.064Z",
@@ -2281,7 +2281,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-29T04:56:38.838Z",
@@ -2314,7 +2314,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga bibliotecas desde CDN (cdnjs.cloudflare.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-29T04:58:43.289Z",
@@ -2352,7 +2352,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos. Incluye campos locales para nombres en el navegador: los datos no salen del dispositivo, pero conviene evitar datos reales del alumnado fuera de dispositivos del centro o usar códigos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-29T05:00:10.678Z",
@@ -2392,7 +2392,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-29T05:01:53.915Z",
@@ -2430,7 +2430,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga recursos estáticos de terceros (bilateria.org).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-29T05:03:10.824Z",
@@ -2467,7 +2467,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-29T05:04:27.962Z",
@@ -2505,7 +2505,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-29T05:05:39.426Z",
@@ -2545,7 +2545,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-29T05:06:43.383Z",
@@ -2585,7 +2585,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga bibliotecas desde CDN (cdnjs.cloudflare.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-29T10:50:32.211Z",
@@ -2613,7 +2613,7 @@
    "licencia": "Creative Commons BY-NC-SA (Reconocimiento-NoComercial-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-29T11:12:53.956Z",
@@ -2642,7 +2642,7 @@
    "licencia": "Creative Commons BY-NC-SA (Reconocimiento-NoComercial-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com); recursos estáticos de terceros (randomuser.me, via.placeholder.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-29T11:30:58.207Z",
@@ -2672,7 +2672,7 @@
    "licencia": "Creative Commons BY-NC-SA (Reconocimiento-NoComercial-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-29T12:41:09.730Z",
@@ -2717,7 +2717,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Alojada en servicios de Google (gemini.google.com). Requiere cuenta de Google; alineada con la ficha de Gemini del INTEF.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-29T14:39:26.029Z",
@@ -2751,7 +2751,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com); bibliotecas desde CDN (cdn.tailwindcss.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-29T14:48:35.109Z",
@@ -2785,7 +2785,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com); bibliotecas desde CDN (cdn.tailwindcss.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-29T14:52:16.202Z",
@@ -2818,7 +2818,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com); bibliotecas desde CDN (cdn.tailwindcss.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-29T14:56:11.478Z",
@@ -2853,7 +2853,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga bibliotecas desde CDN (cdn.tailwindcss.com, cdnjs.cloudflare.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-29T15:10:04.998Z",
@@ -2887,7 +2887,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com); bibliotecas desde CDN (cdn.tailwindcss.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-29T18:30:00.779Z",
@@ -2920,7 +2920,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com); bibliotecas desde CDN (cdn.tailwindcss.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-30T07:13:47.201Z",
@@ -2970,7 +2970,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Alojada en servicios de Google (gemini.google.com). Requiere cuenta de Google; alineada con la ficha de Gemini del INTEF.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-30T07:58:32.812Z",
@@ -3017,7 +3017,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Alojada en servicios de Google (gemini.google.com). Requiere cuenta de Google; alineada con la ficha de Gemini del INTEF.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-30T08:12:49.796Z",
@@ -3061,7 +3061,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com); bibliotecas desde CDN (cdn.jsdelivr.net); recursos estáticos de terceros (placehold.co).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-30T08:19:02.503Z",
@@ -3094,7 +3094,7 @@
    "licencia": "AGPL v3 (código) · CC BY-SA 4.0 (contenidos)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-30T20:18:22.070Z",
@@ -3129,7 +3129,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-30T20:40:07.353Z",
@@ -3170,7 +3170,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com); recursos estáticos de terceros (placehold.co).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-06-30T22:27:36.040Z",
@@ -3204,7 +3204,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com); bibliotecas desde CDN (cdn.tailwindcss.com, cdnjs.cloudflare.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-07-01T17:31:50.032Z",
@@ -3250,7 +3250,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Alojada en servicios de Google (gemini.google.com). Requiere cuenta de Google; alineada con la ficha de Gemini del INTEF.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-07-01T19:06:48.217Z",
@@ -3298,7 +3298,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Alojada en servicios de Google (gemini.google.com). Requiere cuenta de Google; alineada con la ficha de Gemini del INTEF.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-07-02T10:12:27.757Z",
@@ -3330,7 +3330,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Alojada en Claude (Anthropic). Alineada con la ficha de Claude en la guía del INTEF.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-07-02T10:19:46.781Z",
@@ -3367,7 +3367,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga bibliotecas desde CDN (cdn.jsdelivr.net).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-07-02T10:33:54.978Z",
@@ -3410,7 +3410,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Alojada en servicios de Google (gemini.google.com). Requiere cuenta de Google; alineada con la ficha de Gemini del INTEF.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-07-02T12:25:17.261Z",
@@ -3447,7 +3447,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com); bibliotecas desde CDN (cdn.tailwindcss.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-07-02T16:02:50.238Z",
@@ -3483,7 +3483,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com); bibliotecas desde CDN (cdn.jsdelivr.net, cdn.tailwindcss.com, unpkg.com); medios o mapas externos (a.tile.openstreetmap.org, b.tile.openstreetmap.org).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-07-03T17:04:08.851Z",
@@ -3517,7 +3517,7 @@
    "licencia": "Creative Commons BY-NC-SA (Reconocimiento-NoComercial-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-07-03T17:13:09.430Z",
@@ -3546,7 +3546,7 @@
    "licencia": "Creative Commons BY-NC-SA (Reconocimiento-NoComercial-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-07-03T19:07:35.193Z",
@@ -3588,7 +3588,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Alojada en servicios de Google (gemini.google.com). Requiere cuenta de Google; alineada con la ficha de Gemini del INTEF.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-07-03T19:44:15.394Z",
@@ -3630,7 +3630,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Alojada en servicios de Google (gemini.google.com). Requiere cuenta de Google; alineada con la ficha de Gemini del INTEF.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-07-03T22:30:23.961Z",
@@ -3679,7 +3679,7 @@
    "licencia": "Creative Commons BY (Reconocimiento)",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Alojada en servicios de Google (gemini.google.com). Requiere cuenta de Google; alineada con la ficha de Gemini del INTEF.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-07-03T23:51:21.424Z",
@@ -3715,7 +3715,7 @@
    "licencia": "Creative Commons BY (Reconocimiento)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-07-04T00:09:17.887Z",
@@ -3748,7 +3748,7 @@
    "licencia": "Creative Commons BY (Reconocimiento)",
    "semaforo": "SIN EVALUAR",
    "motivo_semaforo": "Es el código en GitHub, no una aplicación web, y no tiene una versión web publicada: el semáforo solo revisa aplicaciones que funcionan en el navegador.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-07-04T00:17:53.968Z",
@@ -3782,7 +3782,7 @@
    "licencia": "Creative Commons BY (Reconocimiento)",
    "semaforo": "SIN EVALUAR",
    "motivo_semaforo": "Es el código en GitHub, no una aplicación web, y no tiene una versión web publicada: el semáforo solo revisa aplicaciones que funcionan en el navegador.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-07-04T08:51:13.848Z",
@@ -3820,7 +3820,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com); bibliotecas desde CDN (cdn.tailwindcss.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-07-04T09:57:16.485Z",
@@ -3854,7 +3854,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com); bibliotecas desde CDN (cdn.jsdelivr.net, cdn.tailwindcss.com); recursos estáticos de terceros (doc-04-0k-sheets.googleusercontent.com, docs.google.com)",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-07-04T10:49:47.520Z",
@@ -3896,7 +3896,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Alojada en servicios de Google (gemini.google.com). Requiere cuenta de Google; alineada con la ficha de Gemini del INTEF.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-07-04T11:29:18.671Z",
@@ -3936,7 +3936,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Alojada en servicios de Google (gemini.google.com). Requiere cuenta de Google; alineada con la ficha de Gemini del INTEF.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-07-04T11:50:17.340Z",
@@ -3969,7 +3969,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-07-04T20:11:51.500Z",
@@ -4003,7 +4003,7 @@
    "licencia": "Creative Commons BY (Reconocimiento)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com); bibliotecas desde CDN (cdn.tailwindcss.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-07-04T21:40:21.722Z",
@@ -4038,7 +4038,7 @@
    "licencia": "Creative Commons BY (Reconocimiento)",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Revisada su versión web (https://pablogguizar.github.io/visor_universal/). Al usar alguna de sus funciones, conecta con Apps Script de Google (lo lleva en su código). Desde fuera no se puede saber si le manda datos personales: amarillo por precaución",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-07-04T21:53:04.867Z",
@@ -4071,7 +4071,7 @@
    "licencia": "Creative Commons BY (Reconocimiento)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga bibliotecas desde CDN (cdn.tailwindcss.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-07-04T22:34:43.866Z",
@@ -4107,7 +4107,7 @@
    "licencia": "Creative Commons BY (Reconocimiento)",
    "semaforo": "SIN EVALUAR",
    "motivo_semaforo": "Es el código en GitHub, no una aplicación web, y no tiene una versión web publicada: el semáforo solo revisa aplicaciones que funcionan en el navegador.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-07-06T05:20:58.643Z",
@@ -4139,7 +4139,7 @@
    "licencia": "AGPL v3 (código) · CC BY-SA 4.0 (contenidos)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com); bibliotecas desde CDN (cdn.jsdelivr.net, cdn.tailwindcss.com); recursos estáticos de terceros (doc-00-0k-sheets.googleusercontent.com, docs.google.com)",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-07-07T21:09:20.770Z",
@@ -4171,8 +4171,8 @@
    ],
    "licencia": "Creative Commons BY (Reconocimiento)",
    "semaforo": "VERDE",
-   "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com); bibliotecas desde CDN (cdn.tailwindcss.com).",
-   "fecha_semaforo": "2026-12-11"
+   "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com); bibliotecas desde CDN (cdn.tailwindcss.com).",
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-07-09T08:53:14.895Z",
@@ -4213,7 +4213,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com); bibliotecas desde CDN (cdn.tailwindcss.com, cdnjs.cloudflare.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-07-09T11:25:08.889Z",
@@ -4243,7 +4243,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com); bibliotecas desde CDN (cdn.tailwindcss.com, cdnjs.cloudflare.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-07-09T11:28:18.000Z",
@@ -4276,7 +4276,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com); bibliotecas desde CDN (cdn.tailwindcss.com, cdnjs.cloudflare.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-07-11T06:39:42.763Z",
@@ -4311,7 +4311,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com); bibliotecas desde CDN (cdn.tailwindcss.com); recursos estáticos de terceros (d3js.org).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-07-11T07:14:38.461Z",
@@ -4345,7 +4345,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com); bibliotecas desde CDN (cdn.tailwindcss.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-07-12T14:46:24.726Z",
@@ -4378,7 +4378,7 @@
    "licencia": "CC BY-NC-SA 4.0",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com); bibliotecas desde CDN (unpkg.com); medios o mapas externos (server.arcgisonline.com); recursos estáticos de terceros (ja.cat).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-07-12T17:33:57.964Z",
@@ -4409,7 +4409,7 @@
    "licencia": "Creative Commons BY-NC-SA (Reconocimiento-NoComercial-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga bibliotecas desde CDN (cdnjs.cloudflare.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-07-14T07:43:27.315Z",
@@ -4443,7 +4443,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com); bibliotecas desde CDN (cdn.jsdelivr.net, cdn.tailwindcss.com, cdnjs.cloudflare.com); recursos estáticos de terceros (github.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-07-14T22:38:19.347Z",
@@ -4478,7 +4478,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-07-15T00:57:27.767Z",
@@ -4515,7 +4515,7 @@
    "licencia": "Creative Commons BY (Reconocimiento)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-07-16T17:27:26.274Z",
@@ -4552,7 +4552,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com); bibliotecas desde CDN (cdn.tailwindcss.com, cdnjs.cloudflare.com, unpkg.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-07-17T00:00:36.294Z",
@@ -4585,7 +4585,7 @@
    "licencia": "Creative Commons BY (Reconocimiento)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com); bibliotecas desde CDN (cdn.tailwindcss.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-07-20T15:31:12.351Z",
@@ -4628,7 +4628,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Alojada en servicios de Google (gemini.google.com). Requiere cuenta de Google; alineada con la ficha de Gemini del INTEF.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-07-25T03:06:10.391Z",
@@ -4662,7 +4662,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Utiliza servidor de señalización PeerJS (0.peerjs.com) para conexión entre dispositivos",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-07-25T18:56:15.431Z",
@@ -4692,7 +4692,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Envía datos a un servidor externo (application.rocket.new)",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-07-26T06:11:48.722Z",
@@ -4728,7 +4728,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Revisada su versión web (https://pablogguizar.github.io/buzzer-webrtc/). Utiliza servidor de señalización PeerJS (0.peerjs.com) para conexión entre dispositivos",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-07-26T17:44:32.007Z",
@@ -4761,7 +4761,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga bibliotecas desde CDN (cdnjs.cloudflare.com). Incluye campos locales para nombres en el navegador: los datos no salen del dispositivo, pero conviene evitar datos reales del alumnado fuera de dispositivos del centro ",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-07-27T16:08:01.411Z",
@@ -4807,7 +4807,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com); bibliotecas desde CDN (cdn.tailwindcss.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-07-29T18:44:55.636Z",
@@ -4843,7 +4843,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Alojada en Google Sites. Infraestructura de Google; conviene comprobar los elementos incrustados.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-07-30T20:31:39.494Z",
@@ -4872,7 +4872,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos. Incluye campos locales para nombres en el navegador: los datos no salen del dispositivo, pero conviene evitar datos reales del alumnado fuera de dispositivos del centro o usar códigos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-07-31T04:07:31.878Z",
@@ -4906,7 +4906,7 @@
    "licencia": "Creative Commons BY (Reconocimiento)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga bibliotecas desde CDN (cdn.tailwindcss.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-07-31T04:11:07.996Z",
@@ -4940,7 +4940,7 @@
    "licencia": "Creative Commons BY (Reconocimiento)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-07-31T04:13:52.672Z",
@@ -4974,7 +4974,7 @@
    "licencia": "Creative Commons BY (Reconocimiento)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com); bibliotecas desde CDN (cdn.tailwindcss.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-08-01T18:14:08.706Z",
@@ -5015,7 +5015,7 @@
    "licencia": "Creative Commons BY (Reconocimiento)",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Alojada en servicios de Google (gemini.google.com). Requiere cuenta de Google; alineada con la ficha de Gemini del INTEF.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-08-02T06:18:34.755Z",
@@ -5060,7 +5060,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com); bibliotecas desde CDN (cdn.jsdelivr.net, cdn.tailwindcss.com, unpkg.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-08-04T10:36:52.999Z",
@@ -5103,7 +5103,7 @@
    "licencia": "Creative Commons BY-NC (Reconocimiento-NoComercial)",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Alojada en servicios de Google (gemini.google.com). Requiere cuenta de Google; alineada con la ficha de Gemini del INTEF.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-08-08T23:35:54.738Z",
@@ -5147,7 +5147,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-08-13T08:08:55.391Z",
@@ -5198,7 +5198,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Alojada en servicios de Google (gemini.google.com). Requiere cuenta de Google; alineada con la ficha de Gemini del INTEF.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-08-17T19:07:42.252Z",
@@ -5237,7 +5237,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga bibliotecas desde CDN (cdn.jsdelivr.net); medios o mapas externos (images.unsplash.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-08-25T02:35:01.970Z",
@@ -5280,7 +5280,7 @@
    "licencia": "Creative Commons BY (Reconocimiento)",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Alojada en servicios de Google (gemini.google.com). Requiere cuenta de Google; alineada con la ficha de Gemini del INTEF.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-08-25T07:35:36.566Z",
@@ -5313,7 +5313,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga bibliotecas desde CDN (cdn.jsdelivr.net).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-08-25T10:26:38.035Z",
@@ -5345,7 +5345,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-08-25T14:26:00.336Z",
@@ -5390,7 +5390,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Alojada en servicios de Google (gemini.google.com). Requiere cuenta de Google; alineada con la ficha de Gemini del INTEF.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-09-04T05:14:42.501Z",
@@ -5425,7 +5425,7 @@
    "licencia": "Creative Commons BY-SA (Reconocimiento-CompartirIgual)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-09-06T15:17:00.438Z",
@@ -5469,7 +5469,7 @@
    "licencia": "AGPL v3",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-09-12T04:32:22.605Z",
@@ -5504,7 +5504,7 @@
    "licencia": "CC BY-NC-SA 4.0",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga recursos estáticos de terceros (ja.cat).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-09-14T05:00:58.902Z",
@@ -5547,7 +5547,7 @@
    "licencia": "CC BY-SA 4.0",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Alojada en servicios de Google (gemini.google.com). Requiere cuenta de Google; alineada con la ficha de Gemini del INTEF.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-09-14T05:06:32.070Z",
@@ -5590,7 +5590,7 @@
    "licencia": "CC BY-SA",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Alojada en servicios de Google (gemini.google.com). Requiere cuenta de Google; alineada con la ficha de Gemini del INTEF.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-09-17T04:46:54.597Z",
@@ -5624,7 +5624,7 @@
    "licencia": "CC BY-NC-SA 4.0",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga recursos estáticos de terceros (ja.cat).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-09-18T04:54:57.503Z",
@@ -5668,7 +5668,7 @@
    "licencia": "AGPL v3",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Alojada en servicios de Google (gemini.google.com). Requiere cuenta de Google; alineada con la ficha de Gemini del INTEF.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-09-19T16:51:21.252Z",
@@ -5708,7 +5708,7 @@
    "licencia": "AGPL v3",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Alojada en servicios de Google (gemini.google.com). Requiere cuenta de Google; alineada con la ficha de Gemini del INTEF.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-09-19T17:41:20.712Z",
@@ -5753,7 +5753,7 @@
    "licencia": "AGPL v3",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Alojada en servicios de Google (gemini.google.com). Requiere cuenta de Google; alineada con la ficha de Gemini del INTEF.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-09-20T06:14:17.551Z",
@@ -5787,7 +5787,7 @@
    "licencia": "CC BY-SA 4.0",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-09-25T12:15:33.216Z",
@@ -5828,7 +5828,7 @@
    "licencia": "",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Alojada en Google Sites. Infraestructura de Google; conviene comprobar los elementos incrustados.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-09-26T17:53:51.868Z",
@@ -5862,7 +5862,7 @@
    "licencia": "CC BY-SA 4.0",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Utiliza Google Apps Script / servicios de Google",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-09-28T10:06:31.148Z",
@@ -5894,7 +5894,7 @@
    "licencia": "",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com); bibliotecas desde CDN (cdn.jsdelivr.net, cdn.tailwindcss.com); medios o mapas externos (www.youtube.com); recursos estáticos de terceros (doc-0o-4k-she",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-09-30T16:40:39.756Z",
@@ -5930,7 +5930,7 @@
    "licencia": "AGPL v3 (código) · CC BY-SA 4.0 (contenidos)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga bibliotecas desde CDN (cdn.jsdelivr.net, polyfill.io); recursos estáticos de terceros (licensebuttons.net).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-10-01T17:43:05.023Z",
@@ -5964,7 +5964,7 @@
    "licencia": "CC BY-SA 4.0",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga recursos estáticos de terceros (ja.cat).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-10-01T17:45:59.121Z",
@@ -5997,7 +5997,7 @@
    "licencia": "CC BY-NC-SA 4.0",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga bibliotecas desde CDN (cdn.tailwindcss.com, esm.sh, unpkg.com); recursos estáticos de terceros (ja.cat).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-10-01T17:47:53.232Z",
@@ -6030,8 +6030,8 @@
    ],
    "licencia": "CC BY-NC-SA 4.0",
    "semaforo": "VERDE",
-   "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com); bibliotecas desde CDN (cdn.tailwindcss.com, unpkg.com); recursos estáticos de terceros (ja.cat).",
-   "fecha_semaforo": "2026-12-11"
+   "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com); bibliotecas desde CDN (cdn.tailwindcss.com, unpkg.com); recursos estáticos de terceros (ja.cat).",
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-10-02T14:06:40.179Z",
@@ -6066,7 +6066,7 @@
    "licencia": "",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Alojada o servida mediante Canva (eaciweb.net); carga telemetría de Canva (Sentry/Cloudflare). Alineada con Canva en la guía del INTEF (AMARILLO).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-10-02T15:03:22.002Z",
@@ -6102,7 +6102,7 @@
    "licencia": "",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Alojada o servida mediante Canva (cosmosnavigator3d.my.canva.site); carga telemetría de Canva (Sentry/Cloudflare). Alineada con Canva en la guía del INTEF (AMARILLO).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-10-02T20:14:33.893Z",
@@ -6136,7 +6136,7 @@
    "licencia": "",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Alojada o servida mediante Canva (eaciweb.net); carga telemetría de Canva (Sentry/Cloudflare). Alineada con Canva en la guía del INTEF (AMARILLO).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-10-03T07:47:57.189Z",
@@ -6175,7 +6175,7 @@
    "licencia": "AGPL v3",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-10-03T13:37:00.371Z",
@@ -6212,7 +6212,7 @@
    "licencia": "CC BY-NC-SA 4.0",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga bibliotecas desde CDN (cdn.jsdelivr.net); recursos estáticos de terceros (mirrors.creativecommons.org).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-10-06T18:52:29.758Z",
@@ -6247,7 +6247,7 @@
    "licencia": "",
    "semaforo": "ROJO",
    "motivo_semaforo": "Carga analítica comercial de seguimiento de terceros: api2.amplitude.com, sr-client-cfg.amplitude.com.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-10-08T04:23:01.151Z",
@@ -6283,7 +6283,7 @@
    "licencia": "CC BY-NC-SA 4.0",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com); bibliotecas desde CDN (unpkg.com); medios o mapas externos (server.arcgisonline.com); recursos estáticos de terceros (ja.cat).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-10-08T15:03:57.083Z",
@@ -6322,7 +6322,7 @@
    "licencia": "AGPL v3 (código) · CC BY-SA 4.0 (contenidos)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga bibliotecas desde CDN (unpkg.com); medios o mapas externos (a.tile.openstreetmap.org, b.tile.openstreetmap.org).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-10-10T08:24:27.998Z",
@@ -6356,7 +6356,7 @@
    "licencia": "CC BY-NC-SA 4.0",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com); bibliotecas desde CDN (cdn.jsdelivr.net); medios o mapas externos (a.tile.openstreetmap.org, b.tile.openstreetmap.org); recursos estáticos de terceros ",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-10-10T10:12:24.761Z",
@@ -6395,7 +6395,7 @@
    "licencia": "AGPL v3",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga bibliotecas desde CDN (cdnjs.cloudflare.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-10-12T05:21:40.203Z",
@@ -6430,7 +6430,7 @@
    "licencia": "CC BY-NC-SA 4.0",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga recursos estáticos de terceros (ja.cat).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-10-12T07:56:05.866Z",
@@ -6473,7 +6473,7 @@
    "licencia": "AGPL v3 (código) · CC BY-SA 4.0 (contenidos)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-10-16T17:23:54.007Z",
@@ -6511,7 +6511,7 @@
    "licencia": "AGPL v3",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com); bibliotecas desde CDN (cdn.tailwindcss.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-10-16T18:24:23.184Z",
@@ -6555,7 +6555,7 @@
    "licencia": "AGPL v3",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Alojada en servicios de Google (gemini.google.com). Requiere cuenta de Google; alineada con la ficha de Gemini del INTEF.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-10-17T17:51:42.023Z",
@@ -6588,7 +6588,7 @@
    "licencia": "CC BY-NC-SA 4.0",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga bibliotecas desde CDN (cdn.jsdelivr.net); recursos estáticos de terceros (ja.cat).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-10-18T06:47:05.935Z",
@@ -6629,7 +6629,7 @@
    "licencia": "AGPL v3 (código) · CC BY-SA 4.0 (contenidos)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-10-20T14:16:08.192Z",
@@ -6665,7 +6665,7 @@
    "licencia": "",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Alojada o servida mediante Canva (eaciweb.net); carga telemetría de Canva (Sentry/Cloudflare). Alineada con Canva en la guía del INTEF (AMARILLO).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-10-23T14:46:47.302Z",
@@ -6698,7 +6698,7 @@
    "licencia": "CC BY-NC-SA 4.0",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga recursos estáticos de terceros (ja.cat).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-10-23T22:44:50.114Z",
@@ -6729,7 +6729,7 @@
    "licencia": "GPL v3",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-10-23T22:53:52.315Z",
@@ -6762,7 +6762,7 @@
    "licencia": "GPL v3",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-10-24T20:45:06.318Z",
@@ -6796,7 +6796,7 @@
    "licencia": "CC BY-NC-SA 4.0",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga recursos estáticos de terceros (ja.cat).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-10-26T07:18:14.555Z",
@@ -6838,7 +6838,7 @@
    "licencia": "AGPL v3 (código) · CC BY-SA 4.0 (contenidos)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga bibliotecas desde CDN (cdn.tailwindcss.com, unpkg.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-10-26T09:48:44.960Z",
@@ -6875,7 +6875,7 @@
    "licencia": "AGPL v3 (código) · CC BY-SA 4.0 (contenidos)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-10-26T11:14:09.740Z",
@@ -6920,7 +6920,7 @@
    "licencia": "",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Alojada en servicios de Google (gemini.google.com). Requiere cuenta de Google; alineada con la ficha de Gemini del INTEF.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-10-29T09:07:05.257Z",
@@ -6957,7 +6957,7 @@
    "licencia": "AGPL v3 (código) · CC BY-SA 4.0 (contenidos)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga bibliotecas desde CDN (cdnjs.cloudflare.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-10-29T10:48:59.132Z",
@@ -7003,7 +7003,7 @@
    "licencia": "AGPL v3",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Alojada en servicios de Google (gemini.google.com). Requiere cuenta de Google; alineada con la ficha de Gemini del INTEF.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-11-01T11:21:49.684Z",
@@ -7047,7 +7047,7 @@
    "licencia": "CC BY 4.0",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Alojada en servicios de Google (gemini.google.com). Requiere cuenta de Google; alineada con la ficha de Gemini del INTEF.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-11-02T18:07:23.287Z",
@@ -7085,7 +7085,7 @@
    "licencia": "",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Carga analítica web sin cookies de Cloudflare (cloudflareinsights.com)",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-11-02T18:12:02.918Z",
@@ -7128,7 +7128,7 @@
    "licencia": "",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Alojada en servicios de Google (gemini.google.com). Requiere cuenta de Google; alineada con la ficha de Gemini del INTEF.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-11-02T18:15:18.657Z",
@@ -7167,7 +7167,7 @@
    "licencia": "",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Alojada o servida mediante Canva (eaciweb.net); carga telemetría de Canva (Sentry/Cloudflare). Alineada con Canva en la guía del INTEF (AMARILLO).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-11-02T18:29:01.053Z",
@@ -7202,7 +7202,7 @@
    "licencia": "",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Alojada o servida mediante Canva (eaciweb.net); carga telemetría de Canva (Sentry/Cloudflare). Alineada con Canva en la guía del INTEF (AMARILLO).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-11-06T20:17:42.929Z",
@@ -7236,7 +7236,7 @@
    "licencia": "CC BY-NC-SA 4.0",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Al usar alguna de sus funciones, conecta con Apps Script de Google (lo lleva en su código). Desde fuera no se puede saber si le manda datos personales: amarillo por precaución",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-11-06T20:28:05.233Z",
@@ -7274,7 +7274,7 @@
    "licencia": "AGPL v3 (código) · CC BY-NC-SA 4.0 (contenidos)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com); bibliotecas desde CDN (cdnjs.cloudflare.com); recursos estáticos de terceros (ja.cat).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-11-08T20:22:48.735Z",
@@ -7309,7 +7309,7 @@
    "licencia": "CC BY-NC-SA 4.0",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com); bibliotecas desde CDN (cdn.tailwindcss.com, cdnjs.cloudflare.com, unpkg.com); medios o mapas externos (upload.wikimedia.org); recursos estáticos de ter",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-11-09T19:13:53.826Z",
@@ -7345,7 +7345,7 @@
    "licencia": "CC BY-NC-SA 4.0",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com); bibliotecas desde CDN (cdn.tailwindcss.com, cdnjs.cloudflare.com, unpkg.com); medios o mapas externos (upload.wikimedia.org); recursos estáticos de ter",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-11-25T10:57:07.949Z",
@@ -7379,9 +7379,9 @@
     "Fisiquímica"
    ],
    "licencia": "CC BY-SA",
-   "semaforo": "VERDE",
-   "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com); recursos estáticos de terceros (counterscale.fisiquimicamente.workers.dev, tabla-periodica-colabora-8dea0.web.app).",
-   "fecha_semaforo": "2026-12-11"
+   "semaforo": "AMARILLO",
+   "motivo_semaforo": "Conecta con Firebase / Firestore (Google) Envía datos a un servidor externo (content-firebaseappcheck.googleapis.com, www.google.com)",
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-11-27T10:55:28.053Z",
@@ -7423,7 +7423,7 @@
    "licencia": "AGPL v3",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Alojada en servicios de Google (accounts.google.com). Requiere cuenta de Google; alineada con la ficha de Gemini del INTEF.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-11-30T18:23:12.208Z",
@@ -7456,7 +7456,7 @@
    "licencia": "CC BY-SA 4.0",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-12-04T13:07:26.102Z",
@@ -7490,7 +7490,7 @@
    "licencia": "CC BY-NC-SA 4.0",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com); bibliotecas desde CDN (cdnjs.cloudflare.com); recursos estáticos de terceros (ja.cat).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-12-04T23:02:58.387Z",
@@ -7523,7 +7523,7 @@
    "licencia": "",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-12-05T12:24:58.124Z",
@@ -7556,7 +7556,7 @@
    "licencia": "",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-12-06T10:06:28.010Z",
@@ -7589,7 +7589,7 @@
    "licencia": "CC BY-NC-SA 4.0",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com); recursos estáticos de terceros (ja.cat).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-12-06T11:41:33.290Z",
@@ -7621,7 +7621,7 @@
    "licencia": "",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-12-08T17:22:33.683Z",
@@ -7669,7 +7669,7 @@
    "licencia": "AGPL v3",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Alojada en servicios de Google (gemini.google.com). Requiere cuenta de Google; alineada con la ficha de Gemini del INTEF.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-12-10T19:56:49.238Z",
@@ -7705,7 +7705,7 @@
    "licencia": "AGPL v3 (código) · CC BY-SA 4.0 (contenidos)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com); bibliotecas desde CDN (cdn.jsdelivr.net, cdn.tailwindcss.com, cdnjs.cloudflare.com); medios o mapas externos (cdn.pixabay.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-12-11T08:35:56.165Z",
@@ -7734,7 +7734,7 @@
    "licencia": "AGPL v3 (código) · CC BY 4.0 (contenidos)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-12-11T14:42:01.170Z",
@@ -7772,7 +7772,7 @@
    "licencia": "",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Alojada en Claude (Anthropic). Alineada con la ficha de Claude en la guía del INTEF.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-12-12T07:09:35.810Z",
@@ -7813,7 +7813,7 @@
    "licencia": "AGPL v3",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-12-14T21:32:08.636Z",
@@ -7860,7 +7860,7 @@
    "licencia": "",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Alojada en servicios de Google (accounts.google.com). Requiere cuenta de Google; alineada con la ficha de Gemini del INTEF.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-12-15T18:13:43.291Z",
@@ -7903,7 +7903,7 @@
    "licencia": "",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Alojada en servicios de Google (accounts.google.com). Requiere cuenta de Google; alineada con la ficha de Gemini del INTEF.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-12-16T19:07:27.807Z",
@@ -7938,7 +7938,7 @@
    "licencia": "",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Alojada o servida mediante Canva (eaciweb.net); carga telemetría de Canva (Sentry/Cloudflare). Alineada con Canva en la guía del INTEF (AMARILLO).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-12-19T05:57:09.632Z",
@@ -7978,7 +7978,7 @@
    "licencia": "AGPL v3 (código) · CC BY-SA 4.0 (contenidos)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-12-21T16:29:17.057Z",
@@ -8009,7 +8009,7 @@
    "licencia": "",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Alojada en Google Sites. Infraestructura de Google; conviene comprobar los elementos incrustados.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-12-21T16:31:28.454Z",
@@ -8040,7 +8040,7 @@
    "licencia": "",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Alojada en Google Sites. Infraestructura de Google; conviene comprobar los elementos incrustados.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-12-21T16:35:22.652Z",
@@ -8072,7 +8072,7 @@
    "licencia": "",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Alojada en Google Sites. Infraestructura de Google; conviene comprobar los elementos incrustados.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-12-21T16:37:08.785Z",
@@ -8103,7 +8103,7 @@
    "licencia": "",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Alojada en Google Sites. Infraestructura de Google; conviene comprobar los elementos incrustados.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-12-21T16:39:14.090Z",
@@ -8135,7 +8135,7 @@
    "licencia": "CC BY-NC-SA",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Alojada en Google Sites. Infraestructura de Google; conviene comprobar los elementos incrustados.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-12-24T15:29:56.085Z",
@@ -8168,7 +8168,7 @@
    "licencia": "CC BY-NC-SA 4.0",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com); recursos estáticos de terceros (ja.cat).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-12-27T14:26:06.791Z",
@@ -8209,7 +8209,7 @@
    "licencia": "AGPL v3",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2025-12-28T21:28:12.938Z",
@@ -8244,7 +8244,7 @@
    "licencia": "AGPL v3",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-01-09T14:02:15.376Z",
@@ -8284,7 +8284,7 @@
    "licencia": "AGPL v3",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-01-18T18:20:34.538Z",
@@ -8319,7 +8319,7 @@
    "licencia": "",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-01-25T10:50:52.693Z",
@@ -8353,7 +8353,7 @@
    "licencia": "AGPL v3 o EUPL 1.2",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Exige inicio de sesión en servidor propio",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-01-25T10:54:24.026Z",
@@ -8392,7 +8392,7 @@
    "licencia": "AGPL v3",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-01-25T10:59:47.817Z",
@@ -8430,7 +8430,7 @@
    "licencia": "CC BY-NC-SA 4.0",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga bibliotecas desde CDN (cdn.tailwindcss.com); recursos estáticos de terceros (www.transparenttextures.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-01-26T16:28:15.120Z",
@@ -8462,7 +8462,7 @@
    "licencia": "CC BY-NC 4.0",
    "semaforo": "VERDE",
    "motivo_semaforo": "Revisada su versión web (https://cuadernodocentev2.vercel.app/). Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com); bibliotecas desde CDN (cdn.tailwindcss.com, cdnjs.cloudflare.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-01-27T20:53:44.076Z",
@@ -8501,7 +8501,7 @@
    "licencia": "AGPL v3 (código) · CC BY-SA 4.0 (contenidos)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga bibliotecas desde CDN (cdnjs.cloudflare.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-01-28T07:03:03.373Z",
@@ -8545,7 +8545,7 @@
    "licencia": "AGPL v3",
    "semaforo": "VERDE",
    "motivo_semaforo": "Usa un Apps Script de Google revisado a mano que no recibe datos personales (solo descarga archivos públicos y guarda enlaces cortos). Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com); bibliotecas desd",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-01-28T17:01:15.692Z",
@@ -8578,7 +8578,7 @@
    "licencia": "MIT",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Conecta con Firebase / Firestore (Google)",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-01-31T17:26:47.373Z",
@@ -8613,7 +8613,7 @@
    "licencia": "MIT",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga bibliotecas desde CDN (cdn.tailwindcss.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-01-31T18:34:35.829Z",
@@ -8643,7 +8643,7 @@
    "licencia": "AGPL v3",
    "semaforo": "VERDE",
    "motivo_semaforo": "Usa un Apps Script de Google revisado a mano que no recibe datos personales (solo descarga archivos públicos y guarda enlaces cortos). Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com); bibliotecas desd",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-02-01T16:57:48.277Z",
@@ -8677,7 +8677,7 @@
    "licencia": "AGPL v3 (código) · CC BY-SA 4.0 (contenidos)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-02-01T17:00:31.179Z",
@@ -8711,7 +8711,7 @@
    "licencia": "AGPL v3 (código) · CC BY-SA 4.0 (contenidos)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-02-01T17:02:34.077Z",
@@ -8747,7 +8747,7 @@
    "licencia": "AGPL v3 (código) · CC BY-SA 4.0 (contenidos)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-02-02T18:35:38.363Z",
@@ -8788,7 +8788,7 @@
    "licencia": "",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Alojada en Google Sites. Infraestructura de Google; conviene comprobar los elementos incrustados.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-02-02T18:36:58.545Z",
@@ -8823,7 +8823,7 @@
    "licencia": "CC BY-NC-SA 4.0",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Alojada en Google Sites. Infraestructura de Google; conviene comprobar los elementos incrustados.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-02-02T18:38:21.695Z",
@@ -8858,7 +8858,7 @@
    "licencia": "CC BY-NC 4.0",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Alojada en Google Sites. Infraestructura de Google; conviene comprobar los elementos incrustados.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-02-02T18:52:50.325Z",
@@ -8896,7 +8896,7 @@
    "licencia": "CC BY-NC-SA 4.0",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Alojada en Google Sites. Infraestructura de Google; conviene comprobar los elementos incrustados.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-02-02T20:30:23.300Z",
@@ -8932,7 +8932,7 @@
    "licencia": "Creative Commons",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Alojada en Google Sites. Infraestructura de Google; conviene comprobar los elementos incrustados.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-02-03T15:13:55.442Z",
@@ -8970,7 +8970,7 @@
    "licencia": "",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga bibliotecas desde CDN (cdnjs.cloudflare.com, unpkg.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-02-05T16:55:19.894Z",
@@ -9003,7 +9003,7 @@
    "licencia": "GPL v3",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga bibliotecas desde CDN (cdn.tailwindcss.com); recursos estáticos de terceros (raw.githack.com, raw.githubusercontent.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-02-08T15:05:39.418Z",
@@ -9038,7 +9038,7 @@
    "licencia": "CC BY-NC-SA 4.0",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Al usar alguna de sus funciones, conecta con Apps Script de Google (lo lleva en su código). Desde fuera no se puede saber si le manda datos personales: amarillo por precaución",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-02-08T15:34:11.638Z",
@@ -9081,7 +9081,7 @@
    "licencia": "AGPL v3 (código) · CC BY-SA 4.0 (contenidos)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com); bibliotecas desde CDN (cdnjs.cloudflare.com); recursos estáticos de terceros (ja.cat).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-02-08T17:33:37.304Z",
@@ -9113,7 +9113,7 @@
    "licencia": "AGPL v3 (código) · CC BY-SA 4.0 (contenidos)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga bibliotecas desde CDN (cdn.jsdelivr.net, cdnjs.cloudflare.com); recursos estáticos de terceros (ja.cat).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-03-04T14:17:25.717Z",
@@ -9151,7 +9151,7 @@
    "licencia": "MIT",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com); bibliotecas desde CDN (cdnjs.cloudflare.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-03-07T17:20:39.136Z",
@@ -9189,7 +9189,7 @@
    "licencia": "MIT",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Al usar alguna de sus funciones, conecta con Firebase (lo lleva en su código). Desde fuera no se puede saber si le manda datos personales: amarillo por precaución",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-03-10T17:58:08.726Z",
@@ -9229,7 +9229,7 @@
    "licencia": "AGPL v3",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com); bibliotecas desde CDN (cdn.jsdelivr.net, cdnjs.cloudflare.com); recursos estáticos de terceros (storage.googleapis.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-03-13T20:33:33.937Z",
@@ -9272,7 +9272,7 @@
    "licencia": "GPL v3",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga bibliotecas desde CDN (cdn.jsdelivr.net).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-03-16T16:19:49.825Z",
@@ -9310,7 +9310,7 @@
    "licencia": "AGPL v3",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-03-16T16:23:09.528Z",
@@ -9348,7 +9348,7 @@
    "licencia": "AGPL v3 (código) · CC BY-SA 4.0 (contenidos)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga bibliotecas desde CDN (cdnjs.cloudflare.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-03-17T10:09:42.587Z",
@@ -9389,7 +9389,7 @@
    "licencia": "AGPL v3",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-03-18T23:13:13.935Z",
@@ -9425,7 +9425,7 @@
    "licencia": "",
    "semaforo": "SIN EVALUAR",
    "motivo_semaforo": "Es el código en GitHub, no una aplicación web, y no tiene una versión web publicada: el semáforo solo revisa aplicaciones que funcionan en el navegador.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-03-25T16:29:11.415Z",
@@ -9462,7 +9462,7 @@
    "licencia": "AGPL v3",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-03-29T16:06:18.723Z",
@@ -9493,7 +9493,7 @@
    "licencia": "AGPL v3 (código) · CC BY-SA 4.0 (contenidos)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com); bibliotecas desde CDN (cdn.tailwindcss.com, unpkg.com); recursos estáticos de terceros (ja.cat).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-03-30T03:29:33.151Z",
@@ -9529,7 +9529,7 @@
    "licencia": "",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Alojada en servicios de Google (gemini.google.com). Requiere cuenta de Google; alineada con la ficha de Gemini del INTEF.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-03-31T00:45:46.626Z",
@@ -9565,7 +9565,7 @@
    "licencia": "",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Alojada en servicios de Google (gemini.google.com). Requiere cuenta de Google; alineada con la ficha de Gemini del INTEF.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-04-01T19:05:36.895Z",
@@ -9600,7 +9600,7 @@
    "licencia": "",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga recursos estáticos de terceros (api.openalex.org).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-04-02T02:22:58.593Z",
@@ -9635,7 +9635,7 @@
    "licencia": "",
    "semaforo": "VERDE",
    "motivo_semaforo": "Revisada su versión web (https://pablogguizar.github.io/apps/). Aplicación estática en el navegador sin registro ni envío de datos personales; carga bibliotecas desde CDN (cdn.tailwindcss.com, cdnjs.cloudflare.com); recursos estáticos de terceros (ui-avatars.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-04-07T09:45:48.228Z",
@@ -9677,7 +9677,7 @@
    "licencia": "AGPL v3",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-04-09T10:14:21.690Z",
@@ -9715,7 +9715,7 @@
    "licencia": "",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-04-11T17:50:30.794Z",
@@ -9745,7 +9745,7 @@
    "licencia": "AGPL v3 (código) · CC BY-SA 4.0 (contenidos)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com); recursos estáticos de terceros (ja.cat).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-04-12T18:17:43.633Z",
@@ -9784,7 +9784,7 @@
    "licencia": "AGPL v3",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga bibliotecas desde CDN (cdn.jsdelivr.net).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-04-14T12:15:34.027Z",
@@ -9822,7 +9822,7 @@
    "licencia": "",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com); recursos estáticos de terceros (iapps.efesista.es).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-04-19T18:04:48.622Z",
@@ -9856,7 +9856,7 @@
    "licencia": "CC BY-SA 4.0",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga bibliotecas desde CDN (unpkg.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-04-24T06:29:47.504Z",
@@ -9894,7 +9894,7 @@
    "licencia": "MIT",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-04-24T13:34:40.917Z",
@@ -9936,7 +9936,7 @@
    "licencia": "CC BY-SA 4.0",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Utiliza Google Apps Script / servicios de Google Envía datos a un servidor externo (csp.withgoogle.com)",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-04-24T22:45:02.509Z",
@@ -9971,7 +9971,7 @@
    "licencia": "",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-04-27T10:46:33.766Z",
@@ -10015,7 +10015,7 @@
    "licencia": "AGPL v3 (código) · CC BY-SA 4.0 (contenidos)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com); bibliotecas desde CDN (cdn.tailwindcss.com, cdnjs.cloudflare.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-04-30T18:53:32.325Z",
@@ -10049,7 +10049,7 @@
    "licencia": "CC BY-NC-SA 4.0",
    "semaforo": "ROJO",
    "motivo_semaforo": "Carga analítica comercial de seguimiento de terceros: region1.google-analytics.com, www.googletagmanager.com.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-05-01T07:37:58.166Z",
@@ -10087,7 +10087,7 @@
    "licencia": "AGPL v3 (código) · CC BY-NC-SA 4.0 (contenidos)",
    "semaforo": "SIN EVALUAR",
    "motivo_semaforo": "Descarga un programa para instalar: el semáforo solo revisa aplicaciones web.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-05-02T20:36:05.020Z",
@@ -10124,7 +10124,7 @@
    "licencia": "MIT",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Conecta con servidor externo propio (geody.onrender.com)",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-05-04T02:11:21.649Z",
@@ -10157,7 +10157,7 @@
    "licencia": "",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-05-04T02:15:18.619Z",
@@ -10202,7 +10202,7 @@
    "licencia": "MIT",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga bibliotecas desde CDN (cdn.jsdelivr.net); recursos estáticos de terceros (storage.googleapis.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-05-04T08:55:37.099Z",
@@ -10238,7 +10238,7 @@
    "licencia": "AGPL v3 (código) · CC BY-SA 4.0 (contenidos)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-05-07T23:57:23.115Z",
@@ -10273,7 +10273,7 @@
    "licencia": "MIT",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Utiliza Google Apps Script / servicios de Google",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-05-17T01:07:32.373Z",
@@ -10307,7 +10307,7 @@
    "licencia": "",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Al usar alguna de sus funciones, conecta con Apps Script de Google (lo lleva en su código). Desde fuera no se puede saber si le manda datos personales: amarillo por precaución",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-05-18T22:43:47.337Z",
@@ -10344,7 +10344,7 @@
    "licencia": "GPL v2",
    "semaforo": "SIN EVALUAR",
    "motivo_semaforo": "Es el código en GitHub, no una aplicación web, y no tiene una versión web publicada: el semáforo solo revisa aplicaciones que funcionan en el navegador.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-05-18T22:47:48.892Z",
@@ -10381,7 +10381,7 @@
    "licencia": "GPL v2",
    "semaforo": "SIN EVALUAR",
    "motivo_semaforo": "Es el código en GitHub, no una aplicación web, y no tiene una versión web publicada: el semáforo solo revisa aplicaciones que funcionan en el navegador.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-05-18T23:02:14.098Z",
@@ -10419,7 +10419,7 @@
    "licencia": "GPL v2",
    "semaforo": "SIN EVALUAR",
    "motivo_semaforo": "Es el código en GitHub, no una aplicación web, y no tiene una versión web publicada: el semáforo solo revisa aplicaciones que funcionan en el navegador.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-05-20T20:35:12.067Z",
@@ -10453,7 +10453,7 @@
    "licencia": "",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Alojada en Google Sites. Infraestructura de Google; conviene comprobar los elementos incrustados.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-05-25T17:10:27.689Z",
@@ -10490,7 +10490,7 @@
    "licencia": "AGPL v3 (código) · CC BY-SA 4.0 (contenidos)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-05-30T17:47:04.984Z",
@@ -10526,7 +10526,7 @@
    "licencia": "CC BY-NC-SA 4.0",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga recursos estáticos de terceros (ja.cat).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-06-01T08:09:46.010Z",
@@ -10566,7 +10566,7 @@
    "licencia": "AGPL v3 (código) · CC BY-SA 4.0 (contenidos)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-06-01T22:46:35.245Z",
@@ -10600,7 +10600,7 @@
    "licencia": "",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Incluye vídeo de YouTube embebido que realiza peticiones a doubleclick.net Envía datos a un servidor externo (jnn-pa.googleapis.com, www.youtube.com)",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-06-09T00:05:54.323Z",
@@ -10634,7 +10634,7 @@
    "licencia": "MIT",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-06-11T09:50:48.813Z",
@@ -10665,7 +10665,7 @@
    "licencia": "CC BY-NC-SA 4.0",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com); recursos estáticos de terceros (ja.cat).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-06-12T12:06:42.559Z",
@@ -10706,7 +10706,7 @@
    "licencia": "AGPL v3 (código) · CC BY-SA 4.0 (contenidos)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Usa un Apps Script de Google revisado a mano que no recibe datos personales (solo descarga archivos públicos y guarda enlaces cortos). Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-06-13T19:04:52.170Z",
@@ -10739,7 +10739,7 @@
    "licencia": "CC BY-NC-SA 4.0",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga recursos estáticos de terceros (ja.cat).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-06-24T11:50:43.218Z",
@@ -10771,7 +10771,7 @@
    "licencia": "AGPL v3",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com); bibliotecas desde CDN (unpkg.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-06-24T11:51:55.147Z",
@@ -10808,7 +10808,7 @@
    "licencia": "AGPL v3 o EUPL 1.2",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Exige inicio de sesión en servidor propio",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-06-24T11:54:33.371Z",
@@ -10840,7 +10840,7 @@
    "licencia": "AGPL v3",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-06-26T15:52:25.890Z",
@@ -10882,7 +10882,7 @@
    "licencia": "AGPL v3 (código) · CC BY-SA 4.0 (contenidos)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-06-26T21:54:23.585Z",
@@ -10912,7 +10912,7 @@
    "licencia": "AGPL v3 (código) · CC BY-SA 4.0 (contenidos)",
    "semaforo": "SIN EVALUAR",
    "motivo_semaforo": "La página no existe (error 404).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-07-11T11:22:57.480Z",
@@ -10948,7 +10948,7 @@
    "licencia": "AGPL v3 (código) · CC BY-SA 4.0 (contenidos)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-07-18T08:49:13.878Z",
@@ -10987,7 +10987,7 @@
    "licencia": "MIT",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-07-21T21:09:26.520Z",
@@ -11052,7 +11052,7 @@
    "licencia": "CC BY-NC-SA 4.0",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Al usar alguna de sus funciones, conecta con Apps Script de Google (lo lleva en su código). Desde fuera no se puede saber si le manda datos personales: amarillo por precaución",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-08-29T11:50:11.952Z",
@@ -11087,7 +11087,7 @@
    "licencia": "AGPL v3",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-08-29T11:51:45.976Z",
@@ -11126,7 +11126,7 @@
    "licencia": "AGPL v3",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-08-29T11:52:59.615Z",
@@ -11162,7 +11162,7 @@
    "licencia": "",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-09-06T18:37:43.375Z",
@@ -11197,7 +11197,7 @@
    "licencia": "AGPL v3",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-09-16T09:14:19.931Z",
@@ -11241,7 +11241,7 @@
    "licencia": "AGPL v3 (código) · CC BY-SA 4.0 (contenidos)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos. Incluye campos locales para nombres en el navegador: los datos no salen del dispositivo, pero conviene evitar datos reales del alumnado fuera de dispositivos del centro o usar códigos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-09-16T14:35:40.829Z",
@@ -11280,7 +11280,7 @@
    "licencia": "",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Al usar alguna de sus funciones, conecta con Supabase (lo lleva en su código). Desde fuera no se puede saber si le manda datos personales: amarillo por precaución",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-09-20T18:28:24.866Z",
@@ -11323,7 +11323,7 @@
    "licencia": "AGPL v3 (código) · CC BY-SA 4.0 (contenidos)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-09-21T18:02:45.885Z",
@@ -11362,7 +11362,7 @@
    "licencia": "CC BY-NC-SA 4.0",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-10-11T17:55:39.091Z",
@@ -11396,7 +11396,7 @@
    "licencia": "CC BY-NC-SA 4.0",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga recursos estáticos de terceros (ja.cat).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-10-13T16:43:49.056Z",
@@ -11432,7 +11432,7 @@
    "licencia": "CC BY-NC-SA 4.0",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga recursos estáticos de terceros (ja.cat).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-10-18T12:56:20.386Z",
@@ -11476,7 +11476,7 @@
    "licencia": "GPL v3",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Envía datos de cada visita (página, idioma, pantalla, IP) a un contador de visitas o servicio de analítica (maquestria.tail72bc84.ts.net:8443)",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-10-18T18:48:47.411Z",
@@ -11508,7 +11508,7 @@
    "licencia": "AGPL v3 (código) · CC BY-SA 4.0 (contenidos)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-10-19T05:29:37.081Z",
@@ -11542,7 +11542,7 @@
    "licencia": "CC BY-NC-SA 4.0",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga recursos estáticos de terceros (ja.cat).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-10-23T06:25:21.573Z",
@@ -11581,7 +11581,7 @@
    "licencia": "CC BY-NC-SA 4.0",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga recursos estáticos de terceros (ja.cat).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-10-23T13:56:05.225Z",
@@ -11613,7 +11613,7 @@
    "licencia": "CC BY-NC-SA 4.0",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com); bibliotecas desde CDN (cdn.jsdelivr.net); recursos estáticos de terceros (ja.cat).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-10-23T23:08:28.681Z",
@@ -11650,7 +11650,7 @@
    "licencia": "Apache 2.0",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga bibliotecas desde CDN (cdn.jsdelivr.net).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-10-24T06:33:22.554Z",
@@ -11687,7 +11687,7 @@
    "licencia": "CC BY-NC-SA 4.0",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga recursos estáticos de terceros (ja.cat).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-10-27T09:27:38.735Z",
@@ -11728,7 +11728,7 @@
    "licencia": "AGPL-3.0",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-10-27T09:30:04.397Z",
@@ -11774,7 +11774,7 @@
    "licencia": "AGPL v3 (código) · CC BY-SA 4.0 (contenidos)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-10-27T09:39:36.853Z",
@@ -11813,7 +11813,7 @@
    "licencia": "AGPL-3.0 (código); CC-BY-SA-4.0 (contenidos)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-10-27T19:35:34.125Z",
@@ -11848,7 +11848,7 @@
    "licencia": "CC BY-NC-SA 4.0",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga recursos estáticos de terceros (ja.cat).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-10-27T19:36:57.856Z",
@@ -11883,7 +11883,7 @@
    "licencia": "CC BY-NC-SA 4.0",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga recursos estáticos de terceros (ja.cat).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-10-28T12:42:45.191Z",
@@ -11918,7 +11918,7 @@
    "licencia": "MIT",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Envía datos de cada visita (página, idioma, pantalla, IP) a un contador de visitas o servicio de analítica (maquestria.tail72bc84.ts.net:8443)",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-10-30T19:24:01.205Z",
@@ -11953,7 +11953,7 @@
    "licencia": "AGPL v3 (código) · CC BY-SA 4.0 (contenidos)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-10-30T19:25:49.637Z",
@@ -11988,7 +11988,7 @@
    "licencia": "AGPL v3 (código) · CC BY-SA 4.0 (contenidos)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-10-31T07:49:58.396Z",
@@ -12021,7 +12021,7 @@
    "licencia": "GPL v3",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga bibliotecas desde CDN (cdn.jsdelivr.net).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-10-31T19:33:31.492Z",
@@ -12058,7 +12058,7 @@
    "licencia": "GPL v3",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-10-31T20:11:13.069Z",
@@ -12091,7 +12091,7 @@
    "licencia": "MIT",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-10-31T20:14:11.983Z",
@@ -12128,7 +12128,7 @@
    "licencia": "AGPL v3",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-10-31T21:11:39.082Z",
@@ -12166,7 +12166,7 @@
    "licencia": "AGPL v3 (código) · CC BY-SA 4.0 (contenidos)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com); bibliotecas desde CDN (cdn.tailwindcss.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-11-01T06:42:37.858Z",
@@ -12201,7 +12201,7 @@
    "licencia": "CC BY-NC-SA 4.0",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com); recursos estáticos de terceros (accounts.google.com, ja.cat).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-11-03T13:10:23.006Z",
@@ -12234,7 +12234,7 @@
    "licencia": "CC BY-NC-SA 4.0",
    "semaforo": "VERDE",
    "motivo_semaforo": "Revisada su versión web (https://elprofedelabata.github.io/misiones-orbitales/). Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com); bibliotecas desde CDN (cdnjs.cloudflare.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-11-04T19:04:14.937Z",
@@ -12270,7 +12270,7 @@
    "licencia": "MIT",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Envía datos de cada visita (página, idioma, pantalla, IP) a un contador de visitas o servicio de analítica (maquestria.tail72bc84.ts.net:8443)",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-11-07T17:13:02.308Z",
@@ -12303,7 +12303,7 @@
    "licencia": "AGPL v3",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-11-07T17:14:10.105Z",
@@ -12335,7 +12335,7 @@
    "licencia": "AGPL v3",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-11-07T17:15:17.319Z",
@@ -12369,7 +12369,7 @@
    "licencia": "AGPL v3",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga bibliotecas desde CDN (cdn.sheetjs.com, cdnjs.cloudflare.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-11-07T17:15:54.169Z",
@@ -12404,7 +12404,7 @@
    "licencia": "AGPL v3 (código) · CC BY-SA 4.0 (contenidos)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-11-07T17:17:26.885Z",
@@ -12440,7 +12440,7 @@
    "licencia": "AGPL v3",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-11-07T17:18:08.075Z",
@@ -12475,7 +12475,7 @@
    "licencia": "AGPL v3 (código) · CC BY-SA 4.0 (contenidos)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-11-07T17:54:09.584Z",
@@ -12509,7 +12509,7 @@
    "licencia": "AGPL v3",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-11-07T17:55:23.489Z",
@@ -12547,7 +12547,7 @@
    "licencia": "AGPL v3 (código) · CC BY-SA 4.0 (contenidos)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-11-07T17:56:35.517Z",
@@ -12580,7 +12580,7 @@
    "licencia": "AGPL v3 (código) · CC BY-SA 4.0 (contenidos)",
    "semaforo": "SIN EVALUAR",
    "motivo_semaforo": "Es el código en GitHub, no una aplicación web, y no tiene una versión web publicada: el semáforo solo revisa aplicaciones que funcionan en el navegador.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-11-07T18:21:21.263Z",
@@ -12613,7 +12613,7 @@
    "licencia": "AGPL v3 (código) · CC BY-SA 4.0 (contenidos)",
    "semaforo": "SIN EVALUAR",
    "motivo_semaforo": "Es el código en GitHub, no una aplicación web, y no tiene una versión web publicada: el semáforo solo revisa aplicaciones que funcionan en el navegador.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-11-07T18:22:27.743Z",
@@ -12646,7 +12646,7 @@
    "licencia": "AGPL v3",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-11-07T18:24:51.182Z",
@@ -12682,7 +12682,7 @@
    "licencia": "AGPL v3 (código) · CC BY-SA 4.0 (contenidos)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-11-07T18:26:08.160Z",
@@ -12722,7 +12722,7 @@
    "licencia": "AGPL v3 (código) · CC BY-SA 4.0 (contenidos)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-11-07T18:27:21.482Z",
@@ -12756,7 +12756,7 @@
    "licencia": "AGPL v3",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-11-07T18:28:36.578Z",
@@ -12794,7 +12794,7 @@
    "licencia": "AGPL v3 (código) · CC BY-SA 4.0 (contenidos)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-11-07T18:32:42.066Z",
@@ -12833,7 +12833,7 @@
    "licencia": "AGPL v3 (código) · CC BY-SA 4.0 (contenidos)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga bibliotecas desde CDN (cdn.jsdelivr.net); recursos estáticos de terceros (cdn.ably.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-11-07T18:34:06.993Z",
@@ -12871,7 +12871,7 @@
    "licencia": "AGPL v3 (código) · CC BY-SA 4.0 (contenidos)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-11-07T18:35:22.908Z",
@@ -12912,7 +12912,7 @@
    "licencia": "AGPL v3 (código) · CC BY-SA 4.0 (contenidos)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com); bibliotecas desde CDN (cdn.jsdelivr.net).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-11-09T09:16:18.528Z",
@@ -12948,7 +12948,7 @@
    "licencia": "AGPL v3 (código) · CC BY-SA 4.0 (contenidos)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com); bibliotecas desde CDN (cdn.tailwindcss.com); recursos estáticos de terceros (ja.cat, mirrors.creativecommons.org).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-11-09T09:19:54.393Z",
@@ -12984,7 +12984,7 @@
    "licencia": "AGPL v3 (código) · CC BY-SA 4.0 (contenidos)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com); recursos estáticos de terceros (ja.cat, mirrors.creativecommons.org).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-11-10T19:02:35.537Z",
@@ -13017,7 +13017,7 @@
    "licencia": "CC BY-SA 4.0 (código) · CC BY-NC-ND 4.0 (contenidos)",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Alojada en Google Sites. Infraestructura de Google; conviene comprobar los elementos incrustados.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-11-11T20:28:18.263Z",
@@ -13057,7 +13057,7 @@
    "licencia": "AGPL v3",
    "semaforo": "VERDE",
    "motivo_semaforo": "Revisada su versión web (https://reloj.edumind.es). Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-11-12T19:28:53.892Z",
@@ -13093,7 +13093,7 @@
    "licencia": "CC BY-NC-SA 4.0",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com); recursos estáticos de terceros (ja.cat).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-11-12T21:24:01.912Z",
@@ -13131,7 +13131,7 @@
    "licencia": "MIT",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Envía datos de cada visita (página, idioma, pantalla, IP) a un contador de visitas o servicio de analítica (maquestria.tail72bc84.ts.net:8443)",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-11-13T20:28:59.998Z",
@@ -13169,7 +13169,7 @@
    "licencia": "CC BY-SA 4.0",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-11-14T14:56:52.276Z",
@@ -13204,7 +13204,7 @@
    "licencia": "AGPL v3 (código) · CC BY-NC-SA 4.0 (contenidos)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com); recursos estáticos de terceros (ja.cat).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-11-15T08:29:35.552Z",
@@ -13238,7 +13238,7 @@
    "licencia": "AGPL v3 (código) · CC BY-NC-SA 4.0 (contenidos)",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Al usar alguna de sus funciones, conecta con Firebase (lo lleva en su código). Desde fuera no se puede saber si le manda datos personales: amarillo por precaución",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-11-16T07:41:17.273Z",
@@ -13273,7 +13273,7 @@
    "licencia": "MIT (código) · CC BY 4.0 (contenidos)",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Envía datos de cada visita (página, idioma, pantalla, IP) a un contador de visitas o servicio de analítica (maquestria.tail72bc84.ts.net:8443)",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-11-17T07:48:45.188Z",
@@ -13311,7 +13311,7 @@
    "licencia": "GPL v3",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga bibliotecas desde CDN (cdn.jsdelivr.net, cdn.tailwindcss.com, cdnjs.cloudflare.com).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-11-17T13:54:32.225Z",
@@ -13347,7 +13347,7 @@
    "licencia": "AGPL v3 (código) · CC BY-NC-SA 4.0 (contenidos)",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Conecta con Firebase / Firestore (Google)",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-11-17T13:55:28.207Z",
@@ -13380,7 +13380,7 @@
    "licencia": "AGPL v3 (código) · CC BY-NC-SA 4.0 (contenidos)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga recursos estáticos de terceros (ja.cat).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-11-17T13:56:25.294Z",
@@ -13413,7 +13413,7 @@
    "licencia": "AGPL v3 (código) · CC BY-NC-SA 4.0 (contenidos)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga recursos estáticos de terceros (ja.cat).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-11-20T19:44:31.772Z",
@@ -13448,7 +13448,7 @@
    "licencia": "AGPL v3 (código) · CC BY-NC-SA 4.0 (contenidos)",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Conecta con Firebase / Firestore (Google)",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-11-21T19:32:03.368Z",
@@ -13481,7 +13481,7 @@
    "licencia": "AGPL v3 (código) · CC BY-SA 4.0 (contenidos)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-11-23T17:08:43.928Z",
@@ -13518,7 +13518,7 @@
    "licencia": "AGPL v3 (código) · CC BY-SA 4.0 (contenidos)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-11-26T04:31:31.475Z",
@@ -13552,7 +13552,7 @@
    "licencia": "AGPL v3 (código) · CC BY-NC-SA 4.0 (contenidos)",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Conecta con Firebase / Firestore (Google)",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-11-27T13:46:37.157Z",
@@ -13589,7 +13589,7 @@
    "licencia": "MIT",
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Envía datos de cada visita (página, idioma, pantalla, IP) a un contador de visitas o servicio de analítica (maquestria.tail72bc84.ts.net:8443)",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-11-28T19:42:15.654Z",
@@ -13628,7 +13628,7 @@
    "licencia": "AGPL v3",
    "semaforo": "VERDE",
    "motivo_semaforo": "Revisada su versión web (https://forxa.edumind.es). Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-11-29T10:59:01.352Z",
@@ -13665,7 +13665,7 @@
    "licencia": "AGPL v3 (código) · CC BY-NC-SA 4.0 (contenidos)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga recursos estáticos de terceros (ja.cat).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-11-29T13:40:06.876Z",
@@ -13699,7 +13699,7 @@
    "licencia": "AGPL v3 (código) · CC BY-SA 4.0 (contenidos)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com); recursos estáticos de terceros (mirrors.creativecommons.org).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-11-29T14:49:40.476Z",
@@ -13732,7 +13732,7 @@
    "licencia": "AGPL v3 (código) · CC BY-SA 4.0 (contenidos)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga recursos estáticos de terceros (mirrors.creativecommons.org).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-12-06T16:26:42.790Z",
@@ -13777,7 +13777,7 @@
    "licencia": "AGPL v3 (código) · CC BY-NC-SA 4.0 (contenidos)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga recursos estáticos de terceros (ja.cat).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-12-07T08:17:14.067Z",
@@ -13824,7 +13824,7 @@
    "licencia": "AGPL v3 (código) · CC BY-SA 4.0 (contenidos)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-12-07T08:20:43.545Z",
@@ -13863,7 +13863,7 @@
    "licencia": "AGPL v3 (código) · CC BY-SA 4.0 (contenidos)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-12-07T09:08:05.855Z",
@@ -13895,7 +13895,7 @@
    "licencia": "AGPL v3 (código) · CC BY-SA 4.0 (contenidos)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-12-08T04:56:26.728Z",
@@ -13937,7 +13937,7 @@
    "licencia": "AGPL v3 (código) · CC BY-SA 4.0 (contenidos)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-12-08T23:50:07.279Z",
@@ -13970,7 +13970,7 @@
    "licencia": "AGPL v3 (código) · CC BY-SA 4.0 (contenidos)",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-12-10T18:45:52.355Z",
@@ -14004,7 +14004,7 @@
    "licencia": "AGPL v3",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-12-10T18:48:07.725Z",
@@ -14039,7 +14039,7 @@
    "licencia": "AGPL v3",
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-12-10T18:54:36.254Z",
@@ -14072,7 +14072,7 @@
    "licencia": "CC BY-SA 4.0",
    "semaforo": "SIN EVALUAR",
    "motivo_semaforo": "La página no se abre (error 403).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   },
   {
    "fecha": "2026-12-10T19:15:32.589Z",
@@ -14105,7 +14105,7 @@
    "licencia": "CC BY-SA 4.0",
    "semaforo": "SIN EVALUAR",
    "motivo_semaforo": "La página no se abre (error 403).",
-   "fecha_semaforo": "2026-12-11"
+   "fecha_semaforo": "2026-12-12"
   }
  ]
 }
