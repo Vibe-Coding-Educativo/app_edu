@@ -39,7 +39,7 @@
    {"id": "plataformas", "nombre": "Moodle, Canvas y eXeLearning", "paredes": [
     {"rotulo": "eXeLearning", "apps": ["20260128070303373", "20260316161949825", "20260316162309528", "20260325162911415", "20261023230828681", "20261031201411983", "20261210185436254"]},
     {"rotulo": "Moodle y SCORM", "apps": ["20250704223443866", "20251211144201170", "20251012075605866", "20261210191532589"]},
-    {"rotulo": "Canvas", "apps": ["20250703235121424", "20250704000917887", "20250704213706385", "20260609000554323", "20250704001753968"]}
+    {"rotulo": "Canvas", "apps": ["20250703235121424", "20250704000917887", "20260609000554323", "20250704001753968"]}
    ]},
    {"id": "textos", "nombre": "Textos y archivos", "paredes": [
     {"rotulo": "Escribir", "apps": ["20250628101709341", "20250628152112418", "20251211083556165"]},
@@ -60,7 +60,7 @@
    ]},
    {"id": "tutores", "nombre": "Tutores y asistentes", "paredes": [
     {"rotulo": "Para estudiar", "apps": ["20250628143437274", "20250628144743794", "20250628144546086", "20250629032636597", "20250628100216486", "20250720153112351"]},
-    {"rotulo": "Para preparar clases", "apps": ["20250702092430649", "20250702094310638", "20250703175647618", "20250703180413677", "20250825023501970", "20261107171808075", "20250703223023961"]}
+    {"rotulo": "Para preparar clases", "apps": ["20250825023501970", "20261107171808075", "20250703223023961"]}
    ]}
   ]},
   {"id": "biblioteca", "nombre": "Biblioteca", "zona": "Para dar clase", "color": "#8c5733", "frase": "Guías, boletines, colecciones y buscadores de artículos.", "aulas": [
@@ -191,15 +191,15 @@
   ]},
   {"id": "artes", "nombre": "Música y arte", "zona": "Materias", "color": "#b0553f", "frase": "Lenguaje musical, instrumentos, escucha, pintura e imagen.", "aulas": [
    {"id": "lenguaje", "nombre": "Lenguaje musical", "paredes": [
-    {"rotulo": "Notas, escalas y acordes", "apps": ["20261110190235537", "20250701173150032", "20250701190648217", "20250702101227757", "20250704084254112", "20261031201113069"]},
+    {"rotulo": "Notas, escalas y acordes", "apps": ["20261110190235537", "20250701173150032", "20250701190648217", "20250702101227757", "20261031201113069"]},
     {"rotulo": "Juegos de música", "apps": ["20250702103354978", "20250704104947520", "20250704112918671", "20260504021121649"]}
    ]},
    {"id": "tocar", "nombre": "Tocar y componer", "paredes": [
     {"rotulo": "Tocar y componer", "apps": ["20260520203512067", "20250702101946781", "20261107182608160", "20261018125620386", "20260127205344076"]}
    ]},
    {"id": "escuchar", "nombre": "Escuchar y entender", "paredes": [
-    {"rotulo": "Escucha y vanguardias", "apps": ["20250703175647618", "20260201165748277", "20260201170234077", "20261107182721482"]},
-    {"rotulo": "Asistentes para la clase de música", "apps": ["20250702092430649", "20250702094310638", "20250703180413677"]}
+    {"rotulo": "Escucha y vanguardias", "apps": ["20260201165748277", "20260201170234077", "20261107182721482"]},
+    {"rotulo": "Asistentes para la clase de música", "apps": []}
    ]},
    {"id": "arte", "nombre": "Arte e imagen", "paredes": [
     {"rotulo": "Arte e imagen", "apps": ["20260208150539418", "20260419180448622", "20260201170031179", "20250813080855391", "20251227142606791", "20250629044128992"]}
@@ -289,7 +289,6 @@
   "20250630204007353": "Millonario: función lineal",
   "20250630222736040": "Puzle deslizante",
   "20250702160250238": "Planificador de rutas",
-  "20250703180413677": "Unidades LOMLOE de Música",
   "20250704085113848": "MCD y mcm",
   "20250704095716485": "Boletín de Vibe Coding Educativo",
   "20250704115017340": "Factores de conversión",
