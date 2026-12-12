@@ -326,9 +326,10 @@ lo cercano. El primero suponía rehacer todo el exterior y un riesgo serio de ir
 
 - **Uniones.** De la plaza salen la avenida y las dos calles de los niveles; de cada calle de los niveles, la de cada
   nivel. Cada unión dice dónde empieza la calle en la escena de la que sale, hacia dónde va y a qué escala se ve: la
-  plaza y las calles tienen los ojos a distinta altura (el 44 % del alto de la pantalla en la plaza, la mitad del alto
-  de la calle en ella), así que la calle se dibuja en la plaza aumentada en esa proporción, y la plaza en la calle,
-  reducida. La perspectiva (700 px) y la línea del horizonte son las mismas en las dos escenas. Con eso, quien cruza
+  plaza y las calles tienen los ojos a distinta altura (en la plaza, el 53 % de su medida, que es el 44 % del alto de
+  la pantalla, desde 1.33.2; en la calle, la mitad de su alto), así que la calle se dibuja en la plaza a la escala que
+  iguala los ojos, y la plaza en la calle, a la inversa. Como el suelo de la plaza no está a la altura de sus ojos sino
+  a su medida, la unión lleva también lo que hay que bajar la calle para que los dos suelos coincidan. La perspectiva (700 px) y la línea del horizonte son las mismas en las dos escenas. Con eso, quien cruza
   una unión queda en el mismo sitio y mirando a lo mismo en la escena nueva, que se monta en el acto, sin fundido.
 - **Cada escena dibuja las de al lado tal como son**, con el mismo código: la plaza, sus tres calles enteras (con
   árboles, farolas, bancos, carteles y suelo); cada calle, la plaza a su espalda (una copia de la de verdad, que se
@@ -589,3 +590,39 @@ y validación en el ADR 0007.
 
 La Sala de lectura ya está en los cinco idiomas (su ADR 11). Al abrirla en un aula, el campus le pasa el suyo con
 `&lang=<idioma>`, así que sale en el mismo idioma que el campus.
+
+### Los ojos, a la altura de una persona en toda la plaza (1.33.2)
+
+Juanjo vio que al llegar a la biblioteca «se entra como si la persona midiese 3m de altura», y pidió revisar la altura
+de la vista en todo el campus. Medido con la puerta como referencia: en los pasillos, las aulas y las calles los ojos
+están a dos tercios de la altura de una puerta (la del pasillo es el 74 % del alto y los ojos, la mitad), como los de
+una persona de 1,5 a 1,6 m ante una puerta de 2,2 m. En la plaza no: los ojos estaban a la medida con que se dibuja
+todo («G», el 44 % del alto de la pantalla), y la puerta de la biblioteca medía 0,78·G, por debajo de ellos. Tomando
+esos ojos como de 1,5 m, las columnas medían 1,7 m, los escalones 7 cm, los portales de los edificios 0,75 m, el arco
+de la entrada 2,4 m y las farolas y los árboles, de 1,6 a 2,5 m. Bien estaban solo los bancos, las macetas y las
+calles vistas desde la plaza, que ya iban a la escala de sus ojos.
+
+**Decisión**: en la plaza los ojos bajan al 53 % de G (`OJOS_P`), y todo lo demás sigue igual: la cámara baja G − E
+y las calles que salen de la plaza se dibujan a la escala de esos ojos, bajadas lo mismo para que su suelo coincida con
+el de la plaza (`dy` en la unión), así que se sigue cruzando de una a otra sin corte. Con eso, la puerta de la
+biblioteca mide 2,2 m, las columnas 3,1, los escalones 14 cm, el arco 4,5 m, las farolas de 3,4 a 3,9 y los árboles
+de 3 a 4,8; la plaza parece el doble de grande (de unos 9 m de lado a unos 18), y se cruza en el mismo tiempo. Además,
+los portales de los edificios de la plaza crecen a 0,78·G (2,2 m) y sus filas de ventanas son una por piso, por encima
+del portal. Con los ojos más bajos el arco se alza más sobre ellos, y de cerca su remate quedaba bajo la cabecera y
+el aviso, que tapaban la bienvenida: ahora quien llega se queda lo bastante lejos para que quepa también a lo alto.
+Se descartó agrandar solo la biblioteca: habría quedado el doble de alta que los edificios de al lado, en una plaza
+que seguiría siendo de casas de muñecas.
+
+En las calles, a petición suya («por algunas calles los arboles y las farolas aparecen muy pequeñas»): los árboles
+medían como mucho el 60 % del alto (menos que una puerta) y las farolas, el 70 %, y en una pantalla estrecha, la
+mitad. Ahora un árbol mide del 100 al 125 % (de 3 a 3,75 m) y una farola, el 117 % (3,5 m), en cualquier pantalla.
+Donde un árbol taparía más de dos quintos de la calle (la estrecha del móvil y de la tableta en vertical, que es un
+callejón) se pone una maceta a su tamaño. Cada árbol de la calle es un solo plano de cara a la calle, no dos
+cruzados: de lado, que es cuando se ve el segundo, casi no se mira, y la memoria gráfica lo pagaba.
+
+Validación: capturas en Chromium y Firefox, en escritorio, móvil y tableta, de la llegada, la plaza, el paso andando
+a la avenida (sin corte, como antes), el camino hasta la biblioteca, el tablón de la entrada y las calles. Memoria
+gráfica en Chromium (en uso / con reserva), antes y después: en escritorio (1366 × 800), llegada 32/33 → 27/28 MB,
+plaza 44/78 → 66/108, avenida 13/20 → 13/18, calle de los niveles 14/21 → 22/25; en el móvil de la pantalla densa
+(317 × 566, 3,4 de densidad), llegada 12/13 → 11/13, plaza 13/27 → 23/28, avenida 5/8 → 5/7, niveles 4/6 → 4/6. Con
+los árboles cruzados la plaza de escritorio pedía 86/152; en el móvil no cambia nada, porque allí van macetas.

@@ -230,12 +230,12 @@ main { position: fixed; inset: 0; }
 .pl-cara::before { content: ''; position: absolute; inset: 3px; background: var(--tono); transform: translateZ(1px); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .pl-cara::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: var(--cornisa, 7%); background: var(--color); transform: translateZ(2px); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 /* Las ventanas llenan la fachada entre la cornisa y la planta baja, en las columnas y pisos de cada edificio */
-.pl-cara .ventanas { position: absolute; left: 10%; right: 10%; top: calc(var(--cornisa, 7%) + 5%); bottom: calc(var(--G, 300px) * .7); display: grid; grid-template-columns: repeat(var(--cols, 3), 1fr); grid-template-rows: repeat(var(--filas, 3), 1fr); place-items: center; transform: translateZ(3px); transform-style: preserve-3d; }
+.pl-cara .ventanas { position: absolute; left: 10%; right: 10%; top: calc(var(--cornisa, 7%) + 5%); bottom: calc(var(--G, 300px) * .95); display: grid; grid-template-columns: repeat(var(--cols, 3), 1fr); grid-template-rows: repeat(var(--filas, 3), 1fr); place-items: center; transform: translateZ(3px); transform-style: preserve-3d; }
 .pl-cara .ventanas i { position: relative; height: 72%; max-width: 78%; aspect-ratio: 3 / 4; background: #fffdf4; transform: translateZ(1px); transform-style: preserve-3d; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .pl-cara .ventanas.cuadradas i { aspect-ratio: 1; height: 62%; }
 .pl-cara .ventanas i::before { content: ''; position: absolute; inset: 5px; background: color-mix(in srgb, var(--cristal-a), var(--cristal-b)); transform: translateZ(1px); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 /* La puerta de la planta baja, cada una en su sitio: marco y hoja, dos planos lisos */
-.pl-cara .portal { position: absolute; left: var(--px, 40%); bottom: 0; width: calc(var(--G, 300px) * .3); height: calc(var(--G, 300px) * .52); background: #fffdf4; transform: translateZ(3px); transform-style: preserve-3d; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.pl-cara .portal { position: absolute; left: min(var(--px, 40%), calc(94% - var(--G, 300px) * .4)); bottom: 0; width: calc(var(--G, 300px) * .4); height: calc(var(--G, 300px) * .78); background: #fffdf4; transform: translateZ(3px); transform-style: preserve-3d; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .pl-cara .portal::before { content: ''; position: absolute; inset: 7px 7px 0; background: color-mix(in srgb, var(--color) 75%, #1d2b4a); transform: translateZ(1px); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .pl-arco { backface-visibility: hidden; -webkit-backface-visibility: hidden; transform-style: preserve-3d; }
 .pl-arco i { position: absolute; top: 14%; bottom: 0; width: 9%; background: #1d2b4a; transform: translateZ(1px); }

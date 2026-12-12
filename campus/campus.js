@@ -278,12 +278,19 @@
       const { Cw, Ch } = M, alto = (f) => Math.round(Ch * f), out = [];
       items.forEach((_, i) => {
         const lado = i % 2 ? -1 : 1, z = zDeF(i);
-        const r = azar('acera' + i), k = Math.max(0.5, Math.min(1, Cw / 760)), ah = alto(0.6 * k * r(0.78, 1)), aw = ah * 0.6;
+        // A la escala de los ojos (1.33.2): un árbol, de 3 a 3,75 m (una vez y media o más la altura de una puerta), y una
+        // farola, de 3,5 m. Antes medían menos que una puerta, y en una pantalla estrecha, la mitad. Un árbol no tapa más
+        // de dos quintos de la calle: donde no cabe (la calle estrecha del móvil, un callejón), una maceta a su tamaño
+        const r = azar('acera' + i), k = Math.max(0.5, Math.min(1, Cw / 760)), ah = alto(r(1, 1.25)), aw = ah * 0.6, estrecha = aw > Cw * 0.5;
         const libre = (zz) => !items.some((it, j) => it.boca && (j % 2 ? 1 : -1) === lado && Math.abs(zz - zDeF(j)) < Cw / 2 + 70);
         const za = z + paso * r(-0.12, 0.12), zf = z + paso * r(0.3, 0.42), zb = z - paso * r(0.3, 0.42);
-        if (r() < 0.85 && libre(za)) out.push(dePie(lado * (Cw / 2 - aw * 0.3), za, aw, ah, r() < 0.4 ? 'abeto' : 'arbol', true, M));
+        if (r() < 0.85 && libre(za)) {
+          const pino = r() < 0.4, mh = alto(pino ? 0.33 : 0.31);
+          out.push(estrecha ? dePie(lado * (Cw / 2 - mh * 0.3), za, mh * 0.55, mh, pino ? 'planta2' : 'planta', false, M)
+            : dePie(lado * (Cw / 2 - aw * 0.3), za, aw, ah, pino ? 'abeto' : 'arbol', false, M));
+        }
         const q = r();
-        if (q < 0.45 && libre(zf)) out.push(dePie(lado * (Cw / 2 - 22 * k), zf, alto(0.16 * k), alto(0.7 * k), 'farola', false, M));
+        if (q < 0.45 && libre(zf)) out.push(dePie(lado * (Cw / 2 - 22 * k), zf, alto(0.27), alto(1.17), 'farola', false, M));
         else if (q >= 0.45 && q < 0.85 && libre(zb)) out.push(caja(lado, zb, 150 * k, alto(0.12), 44 * k, 'banco', M));
       });
       return out;
@@ -682,8 +689,8 @@
   // («phi») y a qué escala se ve («k»: la plaza y las calles tienen los ojos a distinta altura). Así cada escena puede
   // dibujar la de al lado tal como es, y al cruzar la unión se pasa de una a otra sin que se note: quien mira queda en el
   // mismo sitio y mirando a lo mismo. «umbral»: dónde se cruza, en la calle
-  const deHijo = (J) => `translate3d(${J.ox}px, 0px, ${J.oz}px) rotateY(${J.phi}deg) scale3d(${J.k}, ${J.k}, ${J.k})`;
-  const dePadre = (J) => `scale3d(${1 / J.k}, ${1 / J.k}, ${1 / J.k}) rotateY(${-J.phi}deg) translate3d(${-J.ox}px, 0px, ${-J.oz}px)`;
+  const deHijo = (J) => `translate3d(${J.ox}px, ${J.dy || 0}px, ${J.oz}px) rotateY(${J.phi}deg) scale3d(${J.k}, ${J.k}, ${J.k})`;
+  const dePadre = (J) => `scale3d(${1 / J.k}, ${1 / J.k}, ${1 / J.k}) rotateY(${-J.phi}deg) translate3d(${-J.ox}px, ${-(J.dy || 0)}px, ${-J.oz}px)`;
   const giraXZ = (x, z, g) => { const r = g * Math.PI / 180, co = Math.cos(r), si = Math.sin(r); return [x * co + z * si, -x * si + z * co]; };
   // Dónde está quien mira en la calle, sabiendo dónde está en la escena de la que sale, y al revés
   const alHijo = (J, cam) => { const [X, Z] = giraXZ(cam.x - J.ox, -cam.z - J.oz, -J.phi); return { x: X / J.k, z: -Z / J.k, giro: cam.giro + J.phi }; };
@@ -785,7 +792,12 @@
   // depende del ancho de la pantalla, para que el arco quepa: lo calcula montaPlaza
   let ENTRADA_P = { x: 0, z: -2200, giro: 0 };
   const pcam = { ...INICIO_P }; // dónde está quien mira: «z», lo que ha andado hacia el poste desde donde está el poste a 700
-  const PL = { D: 700, P: 1100, S: 420, G: 300 }; // distancia al poste, medio lado de la plaza, lado de un edificio y altura de los ojos
+  // «G»: la medida con que se dibuja la plaza (el suelo está a G por debajo del centro de la escena); «E», la altura de los
+  // ojos sobre ese suelo (1.33.2). Antes los ojos estaban a G, y la plaza se veía como desde casi tres metros: la puerta de la
+  // biblioteca quedaba por debajo de ellos. Con E = 0,53·G se ven como en los pasillos y las calles, a dos tercios de la
+  // altura de una puerta; la cámara baja G − E y todo lo demás sigue igual
+  const OJOS_P = 0.53;
+  const PL = { D: 700, P: 1100, S: 420, G: 300, E: 159 }; // distancia al poste, medio lado de la plaza, lado de un edificio, medida de la plaza y altura de los ojos
   const juntoP = (g, actual = pcam.giro) => g + 360 * Math.round((actual - g) / 360);
   const deEspaldasP = () => Math.cos(pcam.giro * Math.PI / 180) < 0;
   // Lo que queda a la espalda de quien mira no se dibuja: Safari lo pinta al revés encima de lo demás. «sitiosP» guarda dónde está cada pieza
@@ -837,11 +849,11 @@
   };
   const montaPlaza = () => {
     const V = plazaSec.clientWidth || innerWidth, Vh = plazaSec.clientHeight || innerHeight;
-    const G = PL.G = Math.round(Vh * 0.44);
+    const G = PL.G = Math.round(Vh * 0.44), E = PL.E = Math.round(G * OJOS_P);
     // Las calles que salen de la plaza se ven tal como son (1.23.0): a su escala, con los ojos a la misma altura. Sus caminos
     // son tan anchos como ellas, con su bordillo («Wc», la mitad del camino; «Ac», con el bordillo), y la plaza crece si
     // hace falta para que quede seto entre uno y otro
-    const M = calle.medidasDe(), k = PL.k = G / (M.Ch / 2), Wc = PL.Wc = Math.round(M.Cw * k / 2), Ac = PL.Ac = Math.round(M.Cw * 1.156 * k / 2);
+    const M = calle.medidasDe(), k = PL.k = E / (M.Ch / 2), Wc = PL.Wc = Math.round(M.Cw * k / 2), Ac = PL.Ac = Math.round(M.Cw * 1.156 * k / 2);
     PL.P = Math.max(1100, Ac + 420);
     const { D, P, S } = PL, C = -D; // C: el centro de la plaza, donde está el poste
     const cab = $('header').getBoundingClientRect().bottom;
@@ -887,7 +899,7 @@
     const edificio = (cx, cz, fx, fz, ancho, fondo, alto, mira, todas = false) => {
       // «mira»: hacia dónde da la fachada (0: +z, 90: +x, 180: -z, 270: -x)
       let color; do color = colores[Math.floor(r(0, colores.length))]; while (color === ultimo && colores.length > 1); ultimo = color;
-      const y = G - alto, cols = Math.max(2, Math.min(4, Math.round(ancho / 125))), filas = Math.max(2, Math.min(5, Math.floor((alto - G * 0.62) / (G * 0.4))));
+      const y = G - alto, cols = Math.max(2, Math.min(4, Math.round(ancho / 125))), filas = Math.max(1, Math.min(4, Math.floor((alto * 0.88 - G * 0.95) / (G * 0.6)))); // una fila por piso, sobre el portal (1.33.2)
       const tono = Math.round(r(24, 44)), cornisa = r(4, 10).toFixed(1) + '%', cuadradas = r() < 0.4;
       const caras = { 0: [cx - fx / 2, cz + fz / 2, fx], 90: [cx + fx / 2, cz + fz / 2, fz], 180: [cx + fx / 2, cz - fz / 2, fx], 270: [cx - fx / 2, cz - fz / 2, fz] };
       // Los de detrás de la plaza se ven también desde el camino de la entrada: esos llevan también la cara de atrás
@@ -994,7 +1006,10 @@
     const enLlegada = (d) => { const p = Math.min(d - 240, (A + 50) / (320 / d + 12 / 700)); return { da: d, dp: p, sitio: (Wv * p - 700 * (A + 50)) / (700 * cg + Wv / 4) }; };
     // El ancho del tablón a esa distancia: el de siempre (165) si cabe; si no, el menor con el que se lea, hasta 480
     const anchoEn = ({ dp: p, sitio: s }) => { for (let w = 150; w <= Math.min(480, s); w += 5) if (w / 9 * 700 / p >= LETRA) return Math.max(w, Math.min(165, s)); return 0; };
-    const base = Math.max(1000, Math.min(1800, 560 * 700 / (V * 0.94)));
+    // Desde donde se llega, el arco cabe también a lo alto: su remate, por debajo de la cabecera y del aviso que sale debajo
+    // de ella (1.33.2: con los ojos más bajos, el arco se alza más sobre ellos y de cerca quedaba tapado)
+    const cabe = 700 * (ha + es - E) / Math.max(120, Vh / 2 - cab - 60);
+    const base = Math.max(1000, cabe, Math.min(1800, 560 * 700 / (V * 0.94)));
     let ll = enLlegada(base), tw = anchoEn(ll);
     for (let d = base + 50; !tw && d <= 4000; d += 50) { ll = enLlegada(d); tw = anchoEn(ll); }
     let x0 = A + 50;
@@ -1109,8 +1124,9 @@
   // Dónde empieza cada calle que sale de la plaza: a SALE_P de su seto, pasados los edificios que la rodean
   const SALE_P = 650;
   const unionPlaza = (d) => {
-    const { D, P, k } = PL, C = -D;
-    return d === 'norte' ? { ox: 0, oz: C - P - SALE_P, phi: 0, k, umbral: 0 } : { ox: (d === 'oeste' ? -1 : 1) * (P + SALE_P), oz: C, phi: d === 'oeste' ? 90 : -90, k, umbral: 0 };
+    // «dy»: las calles tienen el suelo a la altura de sus ojos, E; el de la plaza está a G
+    const { D, P, k, G, E } = PL, C = -D, dy = G - E;
+    return d === 'norte' ? { ox: 0, oz: C - P - SALE_P, phi: 0, k, dy, umbral: 0 } : { ox: (d === 'oeste' ? -1 : 1) * (P + SALE_P), oz: C, phi: d === 'oeste' ? 90 : -90, k, dy, umbral: 0 };
   };
   // Dónde se aparece en la plaza al volver de una calle: en la boca de su camino, de cara al poste
   const bocaP = (d) => {
@@ -1171,7 +1187,7 @@
     if (modo === 'suelta' || quieto || !vistoAntes) aplicaVisto(ahora);
     else { aplicaVisto(vistoAntes, ahora); trasMoverP = setTimeout(() => aplicaVisto(ahora), modo === 'anda' ? 320 : 1000); }
     vistoAntes = ahora;
-    mundoP.style.transform = `translateZ(0px) rotateY(${pcam.giro}deg) translate3d(${-pcam.x}px, 0px, ${pcam.z}px)`;
+    mundoP.style.transform = `translateZ(0px) rotateY(${pcam.giro}deg) translate3d(${-pcam.x}px, ${PL.E - PL.G}px, ${pcam.z}px)`;
     if (plaza) { ponVuelta(); if (fueraP() !== estabaFuera) { estabaFuera = fueraP(); ponTitulo(); } }
   };
   let estabaFuera = null, antesFuera = null;
@@ -2072,7 +2088,7 @@
     // Antes se tomaba como pulsar el suelo de detrás y se iba hasta la calle de enfrente
     if (plaza && fueraP() && e.target.closest?.('.pl-arco')) { entraPlaza(); return; }
     ocultaPista();
-    if (plaza) { const p = delSuelo(e, PL.G, pcam); if (p) irEnPlaza(p); return; }
+    if (plaza) { const p = delSuelo(e, PL.E, pcam); if (p) irEnPlaza(p); return; }
     const c = corredor(), p = delSuelo(e, c.medidas.Ch / 2, c.camara);
     if (p) irEnCalle(p);
   });
@@ -2503,7 +2519,7 @@
   // de los ojos de cada escena y, de un corredor, delante de qué puertas se puede estar
   window.genteDelCampus?.({
     sitio: () => {
-      if (plaza) return { tipo: 'plaza', id: 'plaza', mundo: mundoP, x: pcam.x, z: -pcam.z, giro: pcam.giro, suelo: PL.G, ojos: PL.G, P: PL.P, D: PL.D };
+      if (plaza) return { tipo: 'plaza', id: 'plaza', mundo: mundoP, x: pcam.x, z: -pcam.z, giro: pcam.giro, suelo: PL.G, ojos: PL.E, P: PL.P, D: PL.D };
       // Cada calle es un sitio distinto, y también cada edificio y cada aula según la calle por la que se entró (1.29.0):
       // el edificio de una calle no es el de otra
       const nv = cruce ? '' : nivel ? clave(nivel) : 'todos';
