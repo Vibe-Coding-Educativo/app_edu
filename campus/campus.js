@@ -921,7 +921,11 @@
         // La fachada lleva ventanas y puerta; la cara de atrás, cuando la hay, solo ventanas
         if (frente || g === (mira + 180) % 360) {
           const v = crea('div', { class: 'ventanas' + (cuadradas ? ' cuadradas' : '') }, ...Array.from({ length: cols * filas }, () => crea('i')));
-          v.style.setProperty('--cols', cols); v.style.setProperty('--filas', filas);
+          // El alto de cada ventana, el que cabe en su casilla a lo alto y a lo ancho (1.33.4): con los pisos más altos de
+          // la 1.33.2, la ventana que tomaba el ancho de su alto era más ancha que su columna y se salía por el costado
+          const celW = w * 0.8 / cols, celH = (alto * (0.95 - parseFloat(cornisa) / 100) - G * 0.95) / filas;
+          const vh = cuadradas ? Math.min(celH * 0.62, celW * 0.78) : Math.min(celH * 0.72, celW * 0.78 * 4 / 3);
+          v.style.setProperty('--cols', cols); v.style.setProperty('--filas', filas); v.style.setProperty('--vh', Math.max(0, Math.floor(vh)) + 'px');
           cara.append(v);
           if (frente) { cara.append(crea('div', { class: 'portal' })); cara.style.setProperty('--px', Math.round(r(22, 62)) + '%'); }
         }

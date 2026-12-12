@@ -655,3 +655,18 @@ Validación: en Chromium y Firefox, en escritorio y móvil, se sale de un pasill
 (se aparece en la calle ante su puerta), de un aula con la rueda, la flecha y el dedo, y acercarse y alejarse seguido
 con la rueda no saca del aula; en escritorio se llega andando hasta la última puerta de la avenida y la del pasillo, y
 se entra por ellas girándose y avanzando. Sin errores en Chromium, Firefox y WebKit.
+
+### Las ventanas de la plaza, dentro de su fachada (1.33.4)
+
+Juanjo vio que «en la plaza del campus se ven ventanas en el aire en mas de un edificio». Con la 1.33.2 cada fila de
+ventanas pasó a ser un piso entero, más alto que antes, y cada ventana tomaba su alto de la fila (el 72 %) y su ancho de
+ese alto (3:4). En los edificios estrechos esa ventana era más ancha que su columna; la rejilla, de columnas que ceden
+a lo que llevan dentro, se ensanchaba y las ventanas de la derecha se salían por el costado del edificio y quedaban
+flotando delante de él o en el cielo. Al medirlo, todas las fachadas de la plaza tenían alguna fuera (16 de 16 en
+escritorio).
+
+**Decisión**: el alto de cada ventana se calcula al montar la plaza, el que cabe en su casilla a lo alto (72 %, o 62 %
+las cuadradas) y a lo ancho (78 %), y las columnas y filas de la rejilla ya no crecen con su contenido.
+
+Validación: en Chromium, Firefox y WebKit, en escritorio, móvil y tableta, ninguna ventana queda fuera de su fachada
+(antes, todas las fachadas tenían alguna), y capturas de la plaza en Chromium y Firefox, en escritorio y móvil.
