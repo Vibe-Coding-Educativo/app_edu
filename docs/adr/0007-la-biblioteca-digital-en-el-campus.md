@@ -41,11 +41,12 @@ filtro aplicado». Con ello el campus pasa a ser de los dos grupos.
    solas; el objeto `BIB` no entra en `E` ni en `TODO`. Sus direcciones no llevan
    nivel: `#biblioteca-digital`, `#biblioteca-digital/<tema>` y, con la Sala abierta,
    `#biblioteca-digital/<tema>/sala`. Los nombres de los temas tienen su fila en
-   `NOMBRES`, en los cinco idiomas (la Sala en sí está en castellano).
+   `NOMBRES`, en los cinco idiomas. La Sala también está en los cinco (ADR 11 de la
+   Sala) y abre en el idioma del campus, que le pasa `&lang=<idioma>` (1.33.1).
 5. **En cada aula**, frente a la puerta, una pared con la estantería de la Sala
    dibujada con sus datos: una, dos o tres baldas según los libros, cada lomo con el
    grueso que le dan sus páginas. Al entrar en el aula se carga la Sala de verdad en
-   un `iframe` oculto (`?aula=<tema>&tema=dark|light`, ADR 10 de la Sala). Al tocar la
+   un `iframe` oculto (`?aula=<tema>&tema=dark|light&lang=<idioma>`, ADR 10 y 11 de la Sala). Al tocar la
    pared, la vista se acerca hasta que la llena y aparece la Sala, a pantalla
    completa. Su botón «Volver al aula» avisa con `postMessage` y la vista se aleja.
    El `iframe` se quita al dejar el aula.

@@ -1723,7 +1723,7 @@
   const precargaSala = (a) => {
     quitaSala();
     const tema = window.TEXTOS.tema() === 'noche' ? 'dark' : 'light';
-    marcoSala = crea('iframe', { class: 'marco-sala', title: `${T('sala')}: ${a.nombre}`, src: `${SALA}?aula=${encodeURIComponent(a.id)}&tema=${tema}`, tabIndex: -1 });
+    marcoSala = crea('iframe', { class: 'marco-sala', title: `${T('sala')}: ${a.nombre}`, src: `${SALA}?aula=${encodeURIComponent(a.id)}&tema=${tema}&lang=${window.TEXTOS.idioma}`, tabIndex: -1 });
     marcoSala.dataset.aula = a.id;
     document.body.append(marcoSala);
   };

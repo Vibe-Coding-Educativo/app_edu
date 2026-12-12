@@ -584,3 +584,8 @@ pruebas sigue sin dibujar la plaza al llegar de una calle de lado, como antes de
 Pasa a llamarse «Campus virtual de Vibe Coding Educativo y ChatGPT-IA-edu», con los dos escudos en el arco, y tiene
 en la plaza el edificio de la Biblioteca digital de ChatGPT-IA-edu, con su cartel en el poste: decisión, alternativas
 y validación en el ADR 0007.
+
+### La Sala en el idioma del campus (1.33.1)
+
+La Sala de lectura ya está en los cinco idiomas (su ADR 11). Al abrirla en un aula, el campus le pasa el suyo con
+`&lang=<idioma>`, así que sale en el mismo idioma que el campus.
