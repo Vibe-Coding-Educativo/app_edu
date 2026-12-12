@@ -14143,6 +14143,43 @@
    "semaforo": "SIN EVALUAR",
    "motivo_semaforo": "Es el código en GitHub, no una aplicación web, y no tiene una versión web publicada: el semáforo solo revisa aplicaciones que funcionan en el navegador.",
    "fecha_semaforo": "2026-12-12"
+  },
+  {
+   "fecha": "2026-12-12T17:42:55.332Z",
+   "autor": "Joaquín Mesa",
+   "titulo": "Google Forms a Moodle (GIFT) por lotes",
+   "url": "https://github.com/jmesa65/google-forms-a-moodle-gift-lotes",
+   "descripcion": "Script de Google Apps Script que se pega en una hoja de cálculo de Google Sheets y permite listar los formularios de Drive, marcar varios y exportarlos de una vez a formato GIFT para Moodle o a una hoja de cálculo. Ahorra al profesorado la conversión manual de muchos cuestionarios al banco de preguntas de Moodle. Convierte preguntas de opción múltiple, desplegables y casillas, y señala con comentarios REVISAR lo que requiere intervención manual. Los archivos se guardan en una carpeta de Drive.",
+   "plataforma": "",
+   "tipo": [
+    "Herramienta de creación"
+   ],
+   "niveles": [
+    "Secundaria",
+    "Bachillerato",
+    "Formación Profesional",
+    "Universidad",
+    "Formación para Adultos / Autoaprendizaje",
+    "Formación del profesorado"
+   ],
+   "areas": [
+    "Recursos para la docencia y la organización"
+   ],
+   "idiomas": [
+    "Español"
+   ],
+   "palabras_clave": [
+    "Moodle",
+    "GIFT",
+    "Google Forms",
+    "Apps Script",
+    "cuestionarios",
+    "exportación"
+   ],
+   "licencia": "AGPL v3",
+   "semaforo": "SIN EVALUAR",
+   "motivo_semaforo": "Es el código en GitHub, no una aplicación web, y no tiene una versión web publicada: el semáforo solo revisa aplicaciones que funcionan en el navegador.",
+   "fecha_semaforo": "2026-12-12"
   }
  ]
 }
