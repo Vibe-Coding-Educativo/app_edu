@@ -127,7 +127,7 @@ dibujo), que el navegador estira a lo que mida la figura en la escena:
   a cambio de la memoria.
 - En un rincón del aula, la pared de al lado tapa un trozo de la figura, como ya pasaba con las de antes.
 
-No se miró Vilamussol, cuyo repositorio está en el NAS: el modelo son las personas de IES Bilateria.
+No se miró Vilamussol: el modelo son las personas de IES Bilateria.
 
 ## Alternativas descartadas
 
