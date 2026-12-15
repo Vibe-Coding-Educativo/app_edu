@@ -14217,6 +14217,42 @@
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
    "fecha_semaforo": "2026-12-15"
+  },
+  {
+   "fecha": "2026-12-15T19:38:20.952Z",
+   "autor": "Luis Vilela Acuña",
+   "titulo": "Quiz EDUmind",
+   "url": "https://quiz.edumind.es",
+   "descripcion": "Aplicación para que el alumnado de cada equipo redacte preguntas de opción múltiple por áreas. El docente las aprueba, las devuelve con un comentario o las rechaza, y cuando un área alcanza el mínimo de preguntas aprobadas, los equipos juegan rondas corregidas en el servidor. Formular una buena pregunta exige comprender el contenido más que contestarla, y la herramienta no recoge datos del alumnado ni usa analítica; se instala en el propio centro. La página se dibuja al abrirla, así que el flujo de trabajo descrito procede de la documentación del proyecto y no se ha podido verificar por completo en la interfaz.",
+   "plataforma": "",
+   "tipo": [
+    "Cuestionario / Test / Evaluación",
+    "Juego / Gamificación"
+   ],
+   "niveles": [
+    "Primaria",
+    "Secundaria",
+    "Bachillerato"
+   ],
+   "areas": [
+    "Recursos para la docencia y la organización"
+   ],
+   "idiomas": [
+    "Español",
+    "Galego",
+    "Euskara"
+   ],
+   "palabras_clave": [
+    "quiz",
+    "cuestionarios",
+    "evaluación",
+    "aula",
+    "software libre"
+   ],
+   "licencia": "AGPL v3",
+   "semaforo": "VERDE",
+   "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
+   "fecha_semaforo": "2026-12-15"
   }
  ]
 }
