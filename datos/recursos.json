@@ -14180,6 +14180,43 @@
    "semaforo": "SIN EVALUAR",
    "motivo_semaforo": "Es el código en GitHub, no una aplicación web, y no tiene una versión web publicada: el semáforo solo revisa aplicaciones que funcionan en el navegador.",
    "fecha_semaforo": "2026-12-15"
+  },
+  {
+   "fecha": "2026-12-15T19:26:42.359Z",
+   "autor": "Luis Vilela Acuña",
+   "titulo": "Cámara de evidencias LOPD",
+   "url": "https://cam.edumind.es",
+   "descripcion": "Herramienta para el profesorado que captura evidencias de aprendizaje del alumnado (fotos de trabajos) y las anonimiza en el propio dispositivo, cumpliendo la protección de datos. Permite aislar el trabajo, tapar zonas con pixelado o gris, enderezar la hoja y detectar caras con un detector local. Los archivos se guardan sin metadatos y con nombres generados a partir del curso, área y actividad, sin subir nada a internet.",
+   "plataforma": "",
+   "tipo": [
+    "Herramienta de creación"
+   ],
+   "niveles": [
+    "Infantil",
+    "Primaria",
+    "Secundaria",
+    "Bachillerato",
+    "Formación Profesional",
+    "Formación del profesorado"
+   ],
+   "areas": [
+    "Recursos para la docencia y la organización"
+   ],
+   "idiomas": [
+    "Español"
+   ],
+   "palabras_clave": [
+    "evidencias de aprendizaje",
+    "anonimización",
+    "protección de datos",
+    "LOPD",
+    "fotografía",
+    "detección de caras"
+   ],
+   "licencia": "AGPL v3",
+   "semaforo": "VERDE",
+   "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
+   "fecha_semaforo": "2026-12-15"
   }
  ]
 }
