@@ -4,7 +4,7 @@
    "fecha": "2025-06-28T06:04:23.700Z",
    "autor": "Juanjo de Haro",
    "titulo": "Generación de formularios de Google con IA",
-   "url": "https://bilateria.org/app/utils_clas/formularios",
+   "url": "https://jjdeharo.github.io/app/utils_clas/formularios/",
    "descripcion": "Aplicación educativa que permite generar o extraer preguntas a partir de un texto, tema o nivel educativo, y crear cuestionarios automáticos en Google Forms. El profesorado puede configurar el número y tipo de preguntas, activar el modo cuestionario con puntuaciones y revisar o editar los resultados. Admite texto de contexto, varios idiomas y exportación directa a Forms mediante código, facilitando la creación rápida de evaluaciones personalizadas.",
    "plataforma": "Gemini",
    "tipo": [
@@ -75,7 +75,7 @@
    "fecha": "2025-06-28T09:19:46.519Z",
    "autor": "Juanjo de Haro",
    "titulo": "Calculadora de intervalos de confianza de una media",
-   "url": "https://bilateria.org/app/estadistica/calculadora_ic_mitjana_app.html",
+   "url": "https://jjdeharo.github.io/app/estadistica/calculadora_ic_mitjana_app.html",
    "descripcion": "Explica y calcula los intervalos de confianza de una media",
    "plataforma": "Claude",
    "tipo": [
@@ -105,7 +105,7 @@
    "fecha": "2025-06-28T09:24:25.047Z",
    "autor": "Juanjo de Haro",
    "titulo": "Calculadora de intervalos de confianza de una proporción",
-   "url": "https://bilateria.org/app/estadistica/calculadora_ic_proporcio_app.html",
+   "url": "https://jjdeharo.github.io/app/estadistica/calculadora_ic_proporcio_app.html",
    "descripcion": "Aplicación interactiva para calcular intervalos de confianza de una proporción, con explicaciones visuales, fórmulas en LaTeX y ejemplos generados automáticamente. Permite elegir nivel de confianza y cambiar entre catalán y castellano. Pensada para facilitar la comprensión estadística en el aula.",
    "plataforma": "Claude",
    "tipo": [
@@ -134,7 +134,7 @@
    "fecha": "2025-06-28T09:29:07.398Z",
    "autor": "Juanjo de Haro",
    "titulo": "Simulador de órbitas planetarias",
-   "url": "https://bilateria.org/app/cn/simulador_orbitas_planetarias.html",
+   "url": "https://jjdeharo.github.io/app/cn/simulador_orbitas_planetarias.html",
    "descripcion": "Simulador visual del sistema solar que representa òrbitas el·líptiques i el moviment dels planetes en temps real. Permite ajustar la velocidad y seleccionar planetas individualmente. Multilingüe (CA/ES), interactivo y responsivo, ideal para trabajar astronomía de forma manipulativa en secundaria.",
    "plataforma": "Claude",
    "tipo": [
@@ -165,7 +165,7 @@
    "fecha": "2025-06-28T09:33:51.165Z",
    "autor": "Juanjo de Haro",
    "titulo": "Leyes de Mendel",
-   "url": "https://bilateria.org/app/bio/leyes-mendel-app.html",
+   "url": "https://jjdeharo.github.io/app/bio/leyes-mendel-app.html",
    "descripcion": "Esta aplicación es un recurso interactivo para aprender y practicar las leyes de Mendel de forma visual y autocorregible. Presenta una introducción a los conceptos básicos de la genética mendeliana y desarrolla cada una de las tres leyes mediante ejemplos con esquemas, alelos, fenotipos y cuadros de Punnett, además de incluir ejercicios de respuesta múltiple que se generan automáticamente y ofrecen corrección inmediata con explicación de la solución. Su diseño adaptable permite usarla cómodamente en ordenador, tableta o móvil, lo que la hace adecuada tanto para el estudio autónomo como para el trabajo en clase.",
    "plataforma": "Claude",
    "tipo": [
@@ -196,7 +196,7 @@
    "fecha": "2025-06-28T09:37:14.101Z",
    "autor": "Juanjo de Haro",
    "titulo": "Test de tipos metabólicos",
-   "url": "https://bilateria.org/app/bio/tipus_metabolics_app.html",
+   "url": "https://jjdeharo.github.io/app/bio/tipus_metabolics_app.html",
    "descripcion": "Test interactivo para practicar los tipos metabólicos según su fuente de energía, carbono y reductora. Ofrece dos modos: identificar características a partir del tipo o identificar el tipo a partir de sus características. Bilingüe (CA/ES), con retroalimentación visual inmediata. Diseñado para reforzar contenidos de biología en bachillerato.",
    "plataforma": "Claude",
    "tipo": [
@@ -232,7 +232,7 @@
    "fecha": "2025-06-28T09:41:35.365Z",
    "autor": "Juanjo de Haro",
    "titulo": "Clave dicotómica de los órdenes de insectos",
-   "url": "https://bilateria.org/docs/bilateria/clave-dicotomica-insectos.html",
+   "url": "https://jjdeharo.github.io/app/clave-dicotomica-insectos.html",
    "descripcion": "Clave dicotómica interactiva y bilingüe para identificar órdenes de insectos mediante observación guiada. Incluye imágenes, explicaciones y curiosidades. Ideal para aprender entomología de forma visual y lúdica.",
    "plataforma": "Claude",
    "tipo": [
@@ -299,7 +299,7 @@
    "fecha": "2025-06-28T10:02:16.486Z",
    "autor": "Juanjo de Haro",
    "titulo": "Asistente de diseño experimental - Tutor IA",
-   "url": "https://bilateria.org/app/bio/ia_de",
+   "url": "https://jjdeharo.github.io/app/bio/ia_de/",
    "descripcion": "Este programa crea una página web que funciona como un tutor de inteligencia artificial. Está diseñado para enseñar el método científico a estudiantes de bachillerato. El tutor utiliza un documento externo como base de conocimiento para explicar conceptos, dar ejemplos, proponer ejercicios y responder a las preguntas del usuario en español o catalán.",
    "plataforma": "Gemini",
    "tipo": [
@@ -389,7 +389,7 @@
    "fecha": "2025-06-28T14:28:07.695Z",
    "autor": "Juanjo de Haro",
    "titulo": "Pomodoro App para Estudiar",
-   "url": "https://bilateria.org/app/estudio/pomodoro-app.html",
+   "url": "https://jjdeharo.github.io/app/estudio/pomodoro-app.html",
    "descripcion": "Aplicación web simple que implementa la técnica Pomodoro para la gestión del tiempo de estudio. Ayuda a mejorar la concentración dividiendo las sesiones de trabajo en intervalos cortos con descansos programados, optimizando la productividad.",
    "plataforma": "Claude",
    "tipo": [
@@ -425,7 +425,7 @@
    "fecha": "2025-06-28T14:34:37.274Z",
    "autor": "Juanjo de Haro",
    "titulo": "Tutor IA",
-   "url": "https://bilateria.org/app/estudio/tutor_ia_estudio/",
+   "url": "https://jjdeharo.github.io/app/estudio/tutor_ia_estudio/",
    "descripcion": "Aplicación de tutoría basada en inteligencia artificial diseñada para mejorar la comprensión de diversas materias. Permite a los estudiantes cargar documentos de texto o pegar contenido directamente para recibir explicaciones y ayuda personalizada.",
    "plataforma": "Gemini",
    "tipo": [
@@ -474,7 +474,7 @@
    "fecha": "2025-06-28T14:45:46.086Z",
    "autor": "Juanjo de Haro",
    "titulo": "Asistente de Estudio Inteligente",
-   "url": "https://bilateria.org/aeim",
+   "url": "https://jjdeharo.github.io/app/estudio/asistente/",
    "descripcion": "Este asistente ayuda al alumnado a estudiar y repasar transformando apuntes y documentos en experiencias de aprendizaje interactivas. Permite obtener preguntas personalizadas, resúmenes, mapas conceptuales y flashcards. También incluye un chat con IA para resolver dudas y un informe de progreso del estudio.",
    "plataforma": "Gemini",
    "tipo": [
@@ -519,7 +519,7 @@
    "fecha": "2025-06-28T14:47:43.794Z",
    "autor": "Juanjo de Haro",
    "titulo": "Tutor Socrático IA",
-   "url": "https://bilateria.org/app/estudio/socrates",
+   "url": "https://jjdeharo.github.io/app/estudio/socrates/",
    "descripcion": "Aplicación de tutoría con inteligencia artificial que facilita la comprensión lectora. Emplea un método socrático, adaptando las preguntas al estudiante en función de sus respuestas previas sobre un texto. Finaliza la sesión con un breve informe de rendimiento.",
    "plataforma": "Gemini",
    "tipo": [
@@ -566,7 +566,7 @@
    "fecha": "2025-06-28T14:49:18.334Z",
    "autor": "Juanjo de Haro",
    "titulo": "Study Timer App",
-   "url": "https://bilateria.org/app/estudio/study-timer-app.html",
+   "url": "https://jjdeharo.github.io/app/estudio/study-timer-app.html",
    "descripcion": "Esta aplicación online utiliza la técnica Pomodoro para ayudarte a gestionar tu tiempo de estudio y mejorar la concentración. Configura intervalos personalizables de trabajo y descanso para optimizar tus sesiones de aprendizaje.",
    "plataforma": "Claude",
    "tipo": [
@@ -635,7 +635,7 @@
    "fecha": "2025-06-28T14:52:19.078Z",
    "autor": "Juanjo de Haro",
    "titulo": "Mecanografía App",
-   "url": "https://bilateria.org/app/mecanografia/mecanografia-app.html",
+   "url": "https://jjdeharo.github.io/app/mecanografia/mecanografia-app.html",
    "descripcion": "Mecanografía App es una herramienta interactiva diseñada para enseñar y mejorar las habilidades de mecanografía. Ofrece lecciones estructuradas, ejercicios prácticos y tests para aprender la disposición del teclado y desarrollar la escritura a ciegas. Es un recurso ideal para el autoaprendizaje y la práctica continua.",
    "plataforma": "Grok",
    "tipo": [
@@ -672,7 +672,7 @@
    "fecha": "2025-06-28T14:54:48.534Z",
    "autor": "Juanjo de Haro",
    "titulo": "Ruleta Interactiva de Preguntas con IA",
-   "url": "https://bilateria.org/apps/juegos/ruleta/",
+   "url": "https://jjdeharo.github.io/app/juegos/ruleta/",
    "descripcion": "Aplicación interactiva para crear juegos de preguntas y respuestas personalizables por tema y nivel. Utiliza IA para generar y validar preguntas, diseñada para jugar en equipos en el aula.",
    "plataforma": "Gemini",
    "tipo": [
@@ -716,7 +716,7 @@
    "fecha": "2025-06-28T15:11:59.549Z",
    "autor": "Juanjo de Haro",
    "titulo": "Práctica Interactiva de Derivada Compuesta (Regla de la Cadena)",
-   "url": "https://bilateria.org/app/mat/deriva_composta.html",
+   "url": "https://jjdeharo.github.io/app/mat/deriva_composta.html",
    "descripcion": "Aplicación web interactiva para practicar la regla de la cadena en el cálculo de derivadas de funciones compuestas. Presenta ejercicios variados y guía al usuario paso a paso en la aplicación de la fórmula, verificando los resultados intermedios y finales.",
    "plataforma": "Claude",
    "tipo": [
@@ -749,7 +749,7 @@
    "fecha": "2025-06-28T15:13:45.139Z",
    "autor": "Juanjo de Haro",
    "titulo": "Practica Derivadas Simples: Calculadora Interactiva",
-   "url": "https://bilateria.org/app/mat/deriva_simple.html",
+   "url": "https://jjdeharo.github.io/app/mat/deriva_simple.html",
    "descripcion": "Aplicación interactiva para practicar el cálculo de derivadas simples de funciones polinómicas. Permite introducir la función, calcular la derivada paso a paso y verificar el resultado, proporcionando retroalimentación inmediata.",
    "plataforma": "Claude",
    "tipo": [
@@ -783,7 +783,7 @@
    "fecha": "2025-06-28T15:14:36.204Z",
    "autor": "Juanjo de Haro",
    "titulo": "Derivadas de Funciones: Producto y Cociente",
-   "url": "https://bilateria.org/app/mat/deriva_mult_div.html",
+   "url": "https://jjdeharo.github.io/app/mat/deriva_mult_div.html",
    "descripcion": "Aplicación interactiva para practicar el cálculo de derivadas de funciones, centrándose en las reglas del producto y del cociente. Guía al usuario paso a paso, proporcionando feedback inmediato en cada etapa del proceso.",
    "plataforma": "Claude",
    "tipo": [
@@ -817,7 +817,7 @@
    "fecha": "2025-06-28T15:16:42.479Z",
    "autor": "Juanjo de Haro",
    "titulo": "Practicador de Derivadas",
-   "url": "https://bilateria.org/app/mat/derivades-app.html",
+   "url": "https://jjdeharo.github.io/app/mat/derivades-app.html",
    "descripcion": "Aplicación interactiva para practicar el cálculo de derivadas de funciones matemáticas. Ofrece ejercicios variados con retroalimentación instantánea para reforzar el aprendizaje y la habilidad en derivación.",
    "plataforma": "Claude",
    "tipo": [
@@ -850,7 +850,7 @@
    "fecha": "2025-06-28T15:19:21.611Z",
    "autor": "Juanjo de Haro",
    "titulo": "Calculadora y Visualizador de Tasa de Variación Media",
-   "url": "https://bilateria.org/app/mat/tvm-app.html",
+   "url": "https://jjdeharo.github.io/app/mat/tvm-app.html",
    "descripcion": "Esta aplicación interactiva calcula y visualiza la tasa de variación media (TVM) de una función definida por el usuario en un intervalo [a,b]. Muestra la fórmula, los cálculos paso a paso y una gráfica que representa la función y la recta secante cuya pendiente es la TVM.",
    "plataforma": "Claude",
    "tipo": [
@@ -920,7 +920,7 @@
    "fecha": "2025-06-28T15:22:22.333Z",
    "autor": "Juanjo de Haro",
    "titulo": "Simulador de la Convergencia de la Media",
-   "url": "https://bilateria.org/app/estadistica/convergencia-media.html",
+   "url": "https://jjdeharo.github.io/app/estadistica/convergencia-media.html",
    "descripcion": "Explora visualmente la Ley de los Grandes Números. Genera muestras aleatorias y observa cómo la media muestral converge hacia la media poblacional a medida que aumenta el tamaño de la muestra.",
    "plataforma": "Claude",
    "tipo": [
@@ -953,7 +953,7 @@
    "fecha": "2025-06-28T15:23:15.575Z",
    "autor": "Juanjo de Haro",
    "titulo": "Visualizador Interactivo de Asíntotas de Funciones",
-   "url": "https://bilateria.org/app/mat/funciones/asintotas/asintotas-app.html",
+   "url": "https://jjdeharo.github.io/app/mat/funciones/asintotas/asintotas-app.html",
    "descripcion": "Esta aplicación interactiva permite a los usuarios introducir la expresión de una función matemática y visualizar su gráfica junto con sus asíntotas (verticales, horizontales y oblicuas). Facilita la comprensión del concepto de asíntota y su relación con el comportamiento gráfico de la función.",
    "plataforma": "Claude",
    "tipo": [
@@ -986,7 +986,7 @@
    "fecha": "2025-06-28T15:24:08.814Z",
    "autor": "Juanjo de Haro",
    "titulo": "Ejercicios Interactivos de Dominio de Funciones Logarítmicas",
-   "url": "https://bilateria.org/app/mat/funciones/domini_funcions_logaritmiques.html",
+   "url": "https://jjdeharo.github.io/app/mat/funciones/domini_funcions_logaritmiques.html",
    "descripcion": "Esta aplicación ofrece ejercicios interactivos para practicar el cálculo del dominio de funciones logarítmicas. Los usuarios introducen sus respuestas y reciben retroalimentación inmediata, facilitando la comprensión y aplicación de las reglas matemáticas.",
    "plataforma": "Claude",
    "tipo": [
@@ -1018,7 +1018,7 @@
    "fecha": "2025-06-28T15:24:54.626Z",
    "autor": "Juanjo de Haro",
    "titulo": "Calculador de Dominio de Funciones Racionales",
-   "url": "https://bilateria.org/app/mat/funciones/domni_racionals_app.html",
+   "url": "https://jjdeharo.github.io/app/mat/funciones/domni_racionals_app.html",
    "descripcion": "Aplicación interactiva para calcular el dominio de funciones racionales. Permite introducir una función y obtener su dominio de manera rápida y eficiente.",
    "plataforma": "Claude",
    "tipo": [
@@ -1051,7 +1051,7 @@
    "fecha": "2025-06-28T15:25:42.938Z",
    "autor": "Juanjo de Haro",
    "titulo": "Práctica Interactiva: Monotonía de Funciones Exponenciales",
-   "url": "https://bilateria.org/app/mat/funciones/monotonia/practica_monotonia_exponencials_app.html",
+   "url": "https://jjdeharo.github.io/app/mat/funciones/monotonia/practica_monotonia_exponencials_app.html",
    "descripcion": "Esta aplicación ofrece ejercicios interactivos para practicar la determinación de la monotonía (creciente o decreciente) de funciones exponenciales. Los usuarios analizan ejemplos gráficos o algebraicos para identificar el comportamiento de la función, reforzando su comprensión del concepto.",
    "plataforma": "Claude",
    "tipo": [
@@ -1084,7 +1084,7 @@
    "fecha": "2025-06-28T15:26:52.352Z",
    "autor": "Juanjo de Haro",
    "titulo": "Práctica de Monotonía en Funciones Logarítmicas",
-   "url": "https://bilateria.org/app/mat/funciones/monotonia/practica_monotonia_logaritmiques.html",
+   "url": "https://jjdeharo.github.io/app/mat/funciones/monotonia/practica_monotonia_logaritmiques.html",
    "descripcion": "Aplicación interactiva para practicar la identificación de la monotonía (intervalos de crecimiento y decrecimiento) de funciones logarítmicas. Permite a los estudiantes analizar gráficos y comprobar su comprensión sobre este concepto fundamental del cálculo.",
    "plataforma": "Claude",
    "tipo": [
@@ -1117,7 +1117,7 @@
    "fecha": "2025-06-28T15:27:29.316Z",
    "autor": "Juanjo de Haro",
    "titulo": "Practica la Monotonía de Funciones Polinómicas",
-   "url": "https://bilateria.org/app/mat/funciones/monotonia/practica_monotonia_polinomis_app.html",
+   "url": "https://jjdeharo.github.io/app/mat/funciones/monotonia/practica_monotonia_polinomis_app.html",
    "descripcion": "Herramienta interactiva diseñada para que los estudiantes practiquen la determinación de los intervalos donde una función polinómica es creciente o decreciente. Proporciona ejercicios variados y feedback inmediato para reforzar el aprendizaje del concepto de monotonía.",
    "plataforma": "Claude",
    "tipo": [
@@ -1150,7 +1150,7 @@
    "fecha": "2025-06-28T15:39:53.720Z",
    "autor": "Juanjo de Haro",
    "titulo": "Práctica de Monotonía de Funciones Racionales",
-   "url": "https://bilateria.org/app/mat/funciones/monotonia/practica_monotonia_racionals_app.html",
+   "url": "https://jjdeharo.github.io/app/mat/funciones/monotonia/practica_monotonia_racionals_app.html",
    "descripcion": "Aplicación interactiva para practicar la determinación de los intervalos de monotonía (crecimiento y decrecimiento) de funciones racionales. Presenta ejercicios prácticos donde el usuario introduce los intervalos y recibe retroalimentación inmediata.",
    "plataforma": "Claude",
    "tipo": [
@@ -1182,7 +1182,7 @@
    "fecha": "2025-06-28T15:41:06.932Z",
    "autor": "Juanjo de Haro",
    "titulo": "Signo de Funciones Exponenciales - Simulador Interactivo",
-   "url": "https://bilateria.org/app/mat/funciones/signos/signes_funcions_exponencials_app.html",
+   "url": "https://jjdeharo.github.io/app/mat/funciones/signos/signes_funcions_exponencials_app.html",
    "descripcion": "Explora interactivamente el signo de las funciones exponenciales variando los parámetros base y exponente. Visualiza cómo cambian los valores de la función y su signo al modificar la expresión, facilitando la comprensión de su comportamiento.",
    "plataforma": "Claude",
    "tipo": [
@@ -1215,7 +1215,7 @@
    "fecha": "2025-06-28T15:41:47.184Z",
    "autor": "Juanjo de Haro",
    "titulo": "Visualizador Interactivo del Signo de Funciones Logarítmicas",
-   "url": "https://bilateria.org/app/mat/funciones/signos/signes_funcions_logaritmiques.html",
+   "url": "https://jjdeharo.github.io/app/mat/funciones/signos/signes_funcions_logaritmiques.html",
    "descripcion": "Esta aplicación interactiva permite explorar visualmente cómo el signo de una función logarítmica cambia según su base y argumento. Los usuarios pueden ajustar parámetros y observar el impacto directo en la gráfica y los intervalos donde la función es positiva o negativa.",
    "plataforma": "Claude",
    "tipo": [
@@ -1247,7 +1247,7 @@
    "fecha": "2025-06-28T15:42:40.731Z",
    "autor": "Juanjo de Haro",
    "titulo": "Explorador Interactivo de Signos de Polinomios",
-   "url": "https://bilateria.org/app/mat/funciones/signos/signes_polinomis_app.html",
+   "url": "https://jjdeharo.github.io/app/mat/funciones/signos/signes_polinomis_app.html",
    "descripcion": "Esta aplicación interactiva permite explorar cómo cambia el signo de un polinomio en diferentes intervalos. Visualiza las raíces del polinomio y observa cómo estas dividen la recta numérica, determinando los signos en cada sección.",
    "plataforma": "Claude",
    "tipo": [
@@ -1279,7 +1279,7 @@
    "fecha": "2025-06-28T15:43:53.083Z",
    "autor": "Juanjo de Haro",
    "titulo": "Análisis del Signo de Funciones Racionales",
-   "url": "https://bilateria.org/app/mat/funciones/signos/signes_funcions_racionals_app.html",
+   "url": "https://jjdeharo.github.io/app/mat/funciones/signos/signes_funcions_racionals_app.html",
    "descripcion": "Esta aplicación interactiva permite analizar el signo de funciones racionales. Los usuarios pueden introducir una función y visualizar gráficamente los intervalos donde es positiva, negativa o cero. Es una herramienta útil para comprender las desigualdades y el comportamiento de este tipo de funciones.",
    "plataforma": "Claude",
    "tipo": [
@@ -1593,7 +1593,7 @@
    "fecha": "2025-06-29T03:26:36.597Z",
    "autor": "Juanjo de Haro",
    "titulo": "Tutor IA: Teorema de Bayes",
-   "url": "https://bilateria.org/app/probabilidad/bayes",
+   "url": "https://jjdeharo.github.io/app/probabilidad/bayes/",
    "descripcion": "Este tutor interactivo con IA guía en el aprendizaje del Teorema de Bayes. Ofrece explicaciones, ejemplos y problemas con soluciones paso a paso, ideal para estudiantes y profesores que buscan un recurso dinámico.",
    "plataforma": "Gemini",
    "tipo": [
@@ -1636,7 +1636,7 @@
    "fecha": "2025-06-29T03:29:20.073Z",
    "autor": "Juanjo de Haro",
    "titulo": "Simulador Interactivo de Distribución Binomial",
-   "url": "https://bilateria.org/app/probabilidad/distribucio_binomial_app.html",
+   "url": "https://jjdeharo.github.io/app/probabilidad/distribucio_binomial_app.html",
    "descripcion": "Explora la distribución de probabilidad binomial de forma interactiva. Modifica los parámetros 'n' (número de ensayos) y 'p' (probabilidad de éxito) para visualizar la función de probabilidad y calcular probabilidades acumuladas.",
    "plataforma": "Claude",
    "tipo": [
@@ -1670,7 +1670,7 @@
    "fecha": "2025-06-29T03:30:50.543Z",
    "autor": "Juanjo de Haro",
    "titulo": "Simulador de Distribución Normal",
-   "url": "https://bilateria.org/app/probabilidad/distribucion-normal.html",
+   "url": "https://jjdeharo.github.io/app/probabilidad/distribucion-normal.html",
    "descripcion": "Esta aplicación interactiva permite explorar la distribución normal (campana de Gauss). Los usuarios pueden ajustar la media y la desviación estándar, calcular probabilidades para rangos específicos y visualizar el área bajo la curva correspondiente.",
    "plataforma": "Claude",
    "tipo": [
@@ -1704,7 +1704,7 @@
    "fecha": "2025-06-29T03:32:51.308Z",
    "autor": "Juanjo de Haro",
    "titulo": "Explorador Interactivo del Teorema de Bayes",
-   "url": "https://bilateria.org/app/probabilidad/bayes_app.html",
+   "url": "https://jjdeharo.github.io/app/probabilidad/bayes_app.html",
    "descripcion": "Esta aplicación interactiva permite explorar y visualizar el Teorema de Bayes. Los usuarios pueden modificar parámetros como prevalencia, sensibilidad y especificidad en diversos escenarios para comprender cómo se actualizan las probabilidades ante nueva evidencia, facilitando la comprensión de la inferencia bayesiana.",
    "plataforma": "Claude",
    "tipo": [
@@ -1738,7 +1738,7 @@
    "fecha": "2025-06-29T03:34:25.632Z",
    "autor": "Juanjo de Haro",
    "titulo": "Simulador de Probabilidad Total",
-   "url": "https://bilateria.org/app/probabilidad/probabilidad_total_app.html",
+   "url": "https://jjdeharo.github.io/app/probabilidad/probabilidad_total_app.html",
    "descripcion": "Explora el Teorema de la Probabilidad Total mediante un simulador interactivo. Visualiza diagramas de árbol y calcula probabilidades condicionales y totales cambiando los valores de entrada. Ideal para comprender el funcionamiento de este teorema fundamental.",
    "plataforma": "Claude",
    "tipo": [
@@ -1771,7 +1771,7 @@
    "fecha": "2025-06-29T03:39:03.955Z",
    "autor": "Juanjo de Haro",
    "titulo": "Resolución Interactiva de Sistemas de Ecuaciones Lineales",
-   "url": "https://bilateria.org/app/mat/sistemes-equacions-final.html",
+   "url": "https://jjdeharo.github.io/app/mat/sistemes-equacions-final.html",
    "descripcion": "Aplicación interactiva para aprender a resolver sistemas de dos ecuaciones lineales con dos incógnitas. Explora los métodos gráfico y de sustitución, visualizando cada paso y practicando la resolución.",
    "plataforma": "Claude",
    "tipo": [
@@ -1805,7 +1805,7 @@
    "fecha": "2025-06-29T03:40:58.745Z",
    "autor": "Juanjo de Haro",
    "titulo": "Resolución de Sistemas de Ecuaciones",
-   "url": "https://bilateria.org/app/mat/sistemes_app.html",
+   "url": "https://jjdeharo.github.io/app/mat/sistemes_app.html",
    "descripcion": "Aplicación interactiva para resolver sistemas de ecuaciones lineales de 2x2 y 3x3. Permite introducir coeficientes manualmente o generar sistemas aleatorios (determinados, indeterminados o incompatibles), mostrando el análisis basado en rangos y la solución.",
    "plataforma": "Claude",
    "tipo": [
@@ -1840,7 +1840,7 @@
    "fecha": "2025-06-29T03:53:38.942Z",
    "autor": "Juanjo de Haro",
    "titulo": "KeyTrainer - Práctica de mecanografía",
-   "url": "https://bilateria.org/app/mecanografia/keytrainer.html",
+   "url": "https://jjdeharo.github.io/app/mecanografia/keytrainer.html",
    "descripcion": "KeyTrainer es una aplicación web para practicar y mejorar las habilidades de mecanografía. Permite al usuario escribir texto generado aleatoriamente con diferentes niveles de complejidad o cargar su propio archivo de texto, y proporciona métricas en tiempo real como palabras por minuto, precisión, errores y tiempo transcurrido.",
    "plataforma": "Claude",
    "tipo": [
@@ -1915,7 +1915,7 @@
    "fecha": "2025-06-29T04:15:02.733Z",
    "autor": "Juanjo de Haro",
    "titulo": "Comparador interactivo de chatbots gratuitos",
-   "url": "https://bilateria.org/docs/bilateria/comparacion_chatbots.html",
+   "url": "https://jjdeharo.github.io/comparativa-chatbots/",
    "descripcion": "Herramienta interactiva que permite comparar y seleccionar chatbots gratuitos. Los usuarios asignan importancia a diversas características (generación de imágenes, carga de documentos, etc.) para obtener una clasificación personalizada según sus preferencias.",
    "plataforma": "Claude",
    "tipo": [
@@ -1988,7 +1988,7 @@
    "fecha": "2025-06-29T04:38:30.013Z",
    "autor": "Juanjo de Haro",
    "titulo": "Editor JSON Web Interactivo",
-   "url": "https://bilateria.org/app/utils_infor/json-editor.html",
+   "url": "https://jjdeharo.github.io/app/utils_infor/json-editor.html",
    "descripcion": "Aplicación web interactiva para visualizar, editar y validar archivos JSON de forma jerárquica. Permite modificar valores, añadir o eliminar propiedades/elementos, buscar contenido y guardar los datos en formato JSON o Markdown. Ideal para trabajar con estructuras de datos.",
    "plataforma": "Claude",
    "tipo": [
@@ -2060,7 +2060,7 @@
    "fecha": "2025-06-29T04:41:28.992Z",
    "autor": "Juanjo de Haro",
    "titulo": "Selector de Colores",
-   "url": "https://bilateria.org/app/utils_infor/color-selector.html",
+   "url": "https://jjdeharo.github.io/app/utils_infor/color-selector.html",
    "descripcion": "Herramienta interactiva que permite seleccionar un color mediante un selector gráfico o sliders RGB y visualizar sus valores equivalentes en formato Hexadecimal, RGB, RGBA y HSL. Incluye funcionalidad para copiar los valores al portapapeles y soporte para múltiples idiomas (ES, CA).",
    "plataforma": "Claude",
    "tipo": [
@@ -2098,7 +2098,7 @@
    "fecha": "2025-06-29T04:44:42.083Z",
    "autor": "Juanjo de Haro",
    "titulo": "Contador Regresivo TempoCero",
-   "url": "https://bilateria.org/app/utils_clas/contador-regresivo.html",
+   "url": "https://jjdeharo.github.io/app/utils_clas/contador-regresivo.html",
    "descripcion": "Herramienta web sencilla para gestionar el tiempo mediante una cuenta regresiva. Permite configurar el tiempo, usar presets, pausar, reanudar y añadir tiempo. Ideal para actividades con límite de tiempo en el aula o estudio personal.",
    "plataforma": "Claude",
    "tipo": [
@@ -2137,7 +2137,7 @@
    "fecha": "2025-06-29T04:47:47.193Z",
    "autor": "Juanjo de Haro",
    "titulo": "Generador aleatorio de grupos (GAG)",
-   "url": "https://bilateria.org/app/utils_clas/generador_aleatorio_grupos.html",
+   "url": "https://jjdeharo.github.io/app/utils_clas/generador_aleatorio_grupos.html",
    "descripcion": "Herramienta web para crear grupos aleatorios a partir de una lista de nombres. Permite definir el tamaño de los grupos y decidir qué hacer con los alumnos restantes, facilitando la organización de actividades en el aula de forma rápida y sencilla.",
    "plataforma": "ChatGPT",
    "tipo": [
@@ -2175,7 +2175,7 @@
    "fecha": "2025-06-29T04:49:28.155Z",
    "autor": "Juanjo de Haro",
    "titulo": "GeCo - Generador de Equipos Cooperativos",
-   "url": "https://bilateria.org/app/utils_clas/geco/",
+   "url": "https://jjdeharo.github.io/geco/",
    "descripcion": "Aplicación web para generar equipos de trabajo cooperativo para estudiantes. Permite introducir alumnos por tipologías, definir el número de miembros por equipo y elegir entre diferentes estrategias de agrupación (heterogénea, homogénea, temporal), gestionando automáticamente los alumnos sobrantes.",
    "plataforma": "ChatGPT",
    "tipo": [
@@ -2213,7 +2213,7 @@
    "fecha": "2025-06-29T04:51:17.462Z",
    "autor": "Juanjo de Haro",
    "titulo": "Lanzador de dados",
-   "url": "https://bilateria.org/app/utils_clas/dados-juego.html",
+   "url": "https://jjdeharo.github.io/app/utils_clas/dados-juego.html",
    "descripcion": "Esta aplicación web simula el lanzamiento de uno o dos dados de seis caras, mostrando el resultado numérico. Es una herramienta útil para generar números aleatorios o apoyar actividades de juego y probabilidad en el aula.",
    "plataforma": "ChatGPT",
    "tipo": [
@@ -2248,7 +2248,7 @@
    "fecha": "2025-06-29T04:54:22.064Z",
    "autor": "Juanjo de Haro",
    "titulo": "Generador de Parejas Aleatorias",
-   "url": "https://bilateria.org/app/utils_clas/Parejas%20Aleatorias",
+   "url": "https://jjdeharo.github.io/app/utils_clas/parejas-aleatorias.html",
    "descripcion": "Herramienta simple para crear parejas aleatorias entre dos listas de elementos introducidos por el usuario. Permite emparejar nombres, conceptos o cualquier conjunto de ítems y muestra los elementos que quedan sin pareja.",
    "plataforma": "ChatGPT",
    "tipo": [
@@ -2287,7 +2287,7 @@
    "fecha": "2025-06-29T04:56:38.838Z",
    "autor": "Juanjo de Haro",
    "titulo": "Simulación de Presión Osmótica",
-   "url": "https://bilateria.org/app/bio/osmosis-simulation.html",
+   "url": "https://jjdeharo.github.io/app/bio/osmosis-simulation.html",
    "descripcion": "Simulación interactiva que permite explorar el fenómeno de la presión osmótica. Permite ajustar la concentración de soluto y disolvente, el tamaño de los poros de la membrana y la temperatura para observar el movimiento de partículas, el flujo de disolvente y calcular la presión osmótica resultante.",
    "plataforma": "Claude",
    "tipo": [
@@ -2320,7 +2320,7 @@
    "fecha": "2025-06-29T04:58:43.289Z",
    "autor": "Juanjo de Haro",
    "titulo": "Rúbrica interactiva",
-   "url": "https://bilateria.org/app/utils_clas/rubrica-interactiva.html",
+   "url": "https://jjdeharo.github.io/app/utils_clas/rubrica-interactiva.html",
    "descripcion": "Aplicación web interactiva para crear, configurar, previsualizar y utilizar rúbricas de evaluación personalizadas. Permite definir criterios, niveles de desempeño con puntuaciones, añadir descripciones detalladas en una matriz, evaluar alumnos individualmente guardando su calificación y comentarios, y generar informes imprimibles de la rúbrica o las evaluaciones de los alumnos.",
    "plataforma": "Claude",
    "tipo": [
@@ -2358,7 +2358,7 @@
    "fecha": "2025-06-29T05:00:10.678Z",
    "autor": "Juanjo de Haro",
    "titulo": "Selector aleatorio de nombres",
-   "url": "https://bilateria.org/app/utils_clas/selector_aleatorio_nombres.html",
+   "url": "https://jjdeharo.github.io/app/utils_clas/selector_aleatorio_nombres.html",
    "descripcion": "Herramienta web interactiva que permite introducir una lista de nombres y seleccionar uno de ellos al azar mediante una animación visual y sonora. Es útil para realizar sorteos, seleccionar participantes o dinamizar actividades en grupo.",
    "plataforma": "Claude",
    "tipo": [
@@ -2398,7 +2398,7 @@
    "fecha": "2025-06-29T05:01:53.915Z",
    "autor": "Juanjo de Haro",
    "titulo": "Generador de códigos QR online",
-   "url": "https://bilateria.org/app/utils_clas/qr.html",
+   "url": "https://jjdeharo.github.io/generador-qr/",
    "descripcion": "Aplicación web simple para generar códigos QR a partir de diversos tipos de datos, como URLs, texto libre, información de contacto, correos electrónicos, números de teléfono, mensajes SMS, eventos, credenciales de Wi-Fi y ubicaciones geográficas. Permite descargar el código QR generado como una imagen.",
    "plataforma": "Claude",
    "tipo": [
@@ -2511,7 +2511,7 @@
    "fecha": "2025-06-29T05:05:39.426Z",
    "autor": "Juanjo de Haro",
    "titulo": "Contador de caracteres, palabras y bytes",
-   "url": "https://bilateria.org/app/utils_text/contador_palabras.html",
+   "url": "https://jjdeharo.github.io/app/utils_text/contador_palabras.html",
    "descripcion": "Herramienta en línea sencilla que permite contar caracteres, palabras, párrafos y bytes en un texto dado. También calcula el tiempo estimado de lectura y la longitud media de las palabras. Útil para estudiantes, escritores o cualquier persona que necesite analizar la longitud y estructura de un texto.",
    "plataforma": "Claude",
    "tipo": [
@@ -2551,7 +2551,7 @@
    "fecha": "2025-06-29T05:06:43.383Z",
    "autor": "Juanjo de Haro",
    "titulo": "Generador de Nubes de Palabras",
-   "url": "https://bilateria.org/app/utils_text/nube-palabras.html",
+   "url": "https://jjdeharo.github.io/app/utils_text/nube-palabras.html",
    "descripcion": "Herramienta web que permite generar nubes de palabras interactivas a partir de texto proporcionado por el usuario (pegado o cargado desde un archivo TXT). Ayuda a visualizar la frecuencia de los términos en un texto, excluyendo palabras comunes y personalizando la apariencia de la nube.",
    "plataforma": "Claude",
    "tipo": [
@@ -2926,7 +2926,7 @@
    "fecha": "2025-06-30T07:13:47.201Z",
    "autor": "Juanjo de Haro",
    "titulo": "Rueda de palabras IA",
-   "url": "https://bilateria.org/app/juegos/rueda",
+   "url": "https://jjdeharo.github.io/app/juegos/rueda/",
    "descripcion": "Juego educativo online estilo \"Rueda de palabras\" que genera preguntas y respuestas para un tema, nivel y dificultad especificados por el usuario, utilizando inteligencia artificial. Permite practicar vocabulario y conceptos de diversas áreas de conocimiento.",
    "plataforma": "Gemini",
    "tipo": [
@@ -2976,7 +2976,7 @@
    "fecha": "2025-06-30T07:58:32.812Z",
    "autor": "Juanjo de Haro",
    "titulo": "El gran reto (versión integral con IA)",
-   "url": "https://bilateria.org/app/juegos/reto/",
+   "url": "https://jjdeharo.github.io/app/juegos/reto/",
    "descripcion": "Aplicación educativa tipo juego de preguntas y respuestas (\"El gran reto\") que permite generar cuestionarios personalizados sobre cualquier tema o nivel educativo, o a partir de documentos cargados por el usuario (TXT, MD, DOCX, PDF), utilizando inteligencia artificial (Gemini).",
    "plataforma": "Gemini",
    "tipo": [
