@@ -299,7 +299,7 @@
    "fecha": "2025-06-28T10:02:16.486Z",
    "autor": "Juanjo de Haro",
    "titulo": "Asistente de diseño experimental - Tutor IA",
-   "url": "https://jjdeharo.github.io/app/bio/ia_de/",
+   "url": "https://gemini.google.com/share/aef20dff5464",
    "descripcion": "Este programa crea una página web que funciona como un tutor de inteligencia artificial. Está diseñado para enseñar el método científico a estudiantes de bachillerato. El tutor utiliza un documento externo como base de conocimiento para explicar conceptos, dar ejemplos, proponer ejercicios y responder a las preguntas del usuario en español o catalán.",
    "plataforma": "Gemini",
    "tipo": [
@@ -425,7 +425,7 @@
    "fecha": "2025-06-28T14:34:37.274Z",
    "autor": "Juanjo de Haro",
    "titulo": "Tutor IA",
-   "url": "https://jjdeharo.github.io/app/estudio/tutor_ia_estudio/",
+   "url": "https://gemini.google.com/share/1828179f8c3c",
    "descripcion": "Aplicación de tutoría basada en inteligencia artificial diseñada para mejorar la comprensión de diversas materias. Permite a los estudiantes cargar documentos de texto o pegar contenido directamente para recibir explicaciones y ayuda personalizada.",
    "plataforma": "Gemini",
    "tipo": [
@@ -474,7 +474,7 @@
    "fecha": "2025-06-28T14:45:46.086Z",
    "autor": "Juanjo de Haro",
    "titulo": "Asistente de Estudio Inteligente",
-   "url": "https://jjdeharo.github.io/app/estudio/asistente/",
+   "url": "https://gemini.google.com/share/b61767f00f15",
    "descripcion": "Este asistente ayuda al alumnado a estudiar y repasar transformando apuntes y documentos en experiencias de aprendizaje interactivas. Permite obtener preguntas personalizadas, resúmenes, mapas conceptuales y flashcards. También incluye un chat con IA para resolver dudas y un informe de progreso del estudio.",
    "plataforma": "Gemini",
    "tipo": [
@@ -519,7 +519,7 @@
    "fecha": "2025-06-28T14:47:43.794Z",
    "autor": "Juanjo de Haro",
    "titulo": "Tutor Socrático IA",
-   "url": "https://jjdeharo.github.io/app/estudio/socrates/",
+   "url": "https://gemini.google.com/share/5b43890edb62",
    "descripcion": "Aplicación de tutoría con inteligencia artificial que facilita la comprensión lectora. Emplea un método socrático, adaptando las preguntas al estudiante en función de sus respuestas previas sobre un texto. Finaliza la sesión con un breve informe de rendimiento.",
    "plataforma": "Gemini",
    "tipo": [
@@ -1593,7 +1593,7 @@
    "fecha": "2025-06-29T03:26:36.597Z",
    "autor": "Juanjo de Haro",
    "titulo": "Tutor IA: Teorema de Bayes",
-   "url": "https://jjdeharo.github.io/app/probabilidad/bayes/",
+   "url": "https://gemini.google.com/share/92e2f1578085",
    "descripcion": "Este tutor interactivo con IA guía en el aprendizaje del Teorema de Bayes. Ofrece explicaciones, ejemplos y problemas con soluciones paso a paso, ideal para estudiantes y profesores que buscan un recurso dinámico.",
    "plataforma": "Gemini",
    "tipo": [
