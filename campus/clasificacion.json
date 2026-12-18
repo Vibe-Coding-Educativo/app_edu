@@ -59,7 +59,7 @@
     {"rotulo": "Pensar sobre la IA", "apps": ["20250628171810364", "20250628173348835", "20251102181202918"]}
    ]},
    {"id": "tutores", "nombre": "Tutores y asistentes", "paredes": [
-    {"rotulo": "Para estudiar", "apps": ["20250628143437274", "20250628144743794", "20250628144546086", "20250629032636597", "20250628100216486", "20250720153112351"]},
+    {"rotulo": "Para estudiar", "apps": ["20250720153112351"]},
     {"rotulo": "Para preparar clases", "apps": ["20250825023501970", "20261107171808075", "20250703223023961"]}
    ]}
   ]},
@@ -104,7 +104,7 @@
     {"rotulo": "Derivadas", "apps": ["20250628151159549", "20250628151345139", "20250628151436204", "20250628151642479", "20250628151921611"]}
    ]},
    {"id": "probabilidad", "nombre": "Probabilidad y estadística", "paredes": [
-    {"rotulo": "Probabilidad", "apps": ["20250628152222333", "20250629032920073", "20250629033050543", "20251219055709632", "20250629033425632", "20250629033251308", "20250629032636597", "20260711112257480", "20250629045117462"]},
+    {"rotulo": "Probabilidad", "apps": ["20250628152222333", "20250629032920073", "20250629033050543", "20251219055709632", "20250629033425632", "20250629033251308", "20260711112257480", "20250629045117462"]},
     {"rotulo": "Combinatoria", "apps": ["20260626155225890", "20251204130726102"]},
     {"rotulo": "Estadística", "apps": ["20250628091946519", "20250628092425047", "20251023225352315", "20261107175523489"]}
    ]},
@@ -135,7 +135,7 @@
     {"rotulo": "Reacciones y materia", "apps": ["20250628180945380", "20251024204506318", "20250629113058207", "20261027193657856", "20261117135528207", "20261117135625294"]}
    ]},
    {"id": "metodo", "nombre": "Método y medida", "paredes": [
-    {"rotulo": "Método científico y medida", "apps": ["20250628100216486", "20250720153112351", "20251023224450114", "20250704115017340", "20251023225352315"]}
+    {"rotulo": "Método científico y medida", "apps": ["20250720153112351", "20251023224450114", "20250704115017340", "20251023225352315"]}
    ]}
   ]},
   {"id": "tecnologia", "nombre": "Tecnología y programación", "zona": "Materias", "color": "#2f8f9d", "frase": "Pensamiento computacional, webs y código, impresión 3D y teclado.", "aulas": [
@@ -207,7 +207,7 @@
   ]},
   {"id": "estudiar", "nombre": "Estudiar y crecer", "zona": "Materias", "color": "#5aa3a0", "frase": "Tiempo de estudio, tutores, memoria, calma y educación física.", "aulas": [
    {"id": "estudio", "nombre": "Estudiar mejor", "paredes": [
-    {"rotulo": "Tiempo y tutores", "apps": ["20250628142807695", "20250628144918334", "20250628143437274", "20250628144743794", "20250628144546086"]},
+    {"rotulo": "Tiempo y tutores", "apps": ["20250628142807695", "20250628144918334"]},
     {"rotulo": "Aprender a aprender", "apps": ["20260125105424026", "20260424133440917", "20261107183406993", "20260624115155147", "20250914050632070"]}
    ]},
    {"id": "mente", "nombre": "Mente y memoria", "paredes": [
@@ -227,10 +227,7 @@
   "20250628092907398": "Órbitas planetarias",
   "20250628093714101": "Tipos metabólicos",
   "20250628094135365": "Clave de órdenes de insectos",
-  "20250628100216486": "Tutor de diseño experimental",
   "20250628142807695": "Pomodoro",
-  "20250628144546086": "Asistente de estudio inteligente",
-  "20250628144743794": "Tutor socrático",
   "20250628144918334": "Study Timer",
   "20250628145100180": "Ajedrez",
   "20250628145219078": "KeyBlitz",
@@ -258,7 +255,6 @@
   "20250628172205241": "SlitherLink",
   "20250628173348835": "Juego de los marcos de la IA",
   "20250628181957127": "Biología espacial",
-  "20250629032636597": "Tutor del teorema de Bayes",
   "20250629032920073": "Distribución binomial",
   "20250629033050543": "Distribución normal",
   "20250629033251308": "Teorema de Bayes",
@@ -340,13 +336,8 @@
  },
  "sin_captura": {
   "20250628060423700": "revisada",
-  "20250628100216486": "revisada",
-  "20250628143437274": "revisada",
-  "20250628144546086": "revisada",
-  "20250628144743794": "revisada",
   "20250628145448534": "revisada",
   "20250628192549333": "cuenta",
-  "20250629032636597": "revisada",
   "20250629124109730": "cuenta",
   "20250630071347201": "revisada",
   "20250630075832812": "revisada",
