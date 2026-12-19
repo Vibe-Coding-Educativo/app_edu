@@ -1795,7 +1795,7 @@
    "fecha": "2025-06-29T04:39:59.742Z",
    "autor": "Juanjo de Haro",
    "titulo": "Generador de enlaces de Google Drive",
-   "url": "https://jjdeharo.github.io/labia/utils_inf/generador_enlaces_google.html",
+   "url": "https://jjdeharo.github.io/app/utils_infor/generador_enlaces_google.html",
    "descripcion": "Herramienta que permite generar enlaces directos de descarga o acceso a datos para documentos de Google Drive (Docs, Sheets, Slides, Drawings). Simplemente pega la URL del documento público y selecciona el formato deseado para obtener el enlace directo.",
    "plataforma": "Claude",
    "tipo": [
