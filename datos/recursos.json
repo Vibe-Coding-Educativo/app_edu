@@ -7156,48 +7156,6 @@
    "fecha_semaforo": "2026-12-21"
   },
   {
-   "fecha": "2025-11-27T10:55:28.053Z",
-   "autor": "Juanjo de Haro",
-   "titulo": "Evaluador automático de calidad de Situaciones de Aprendizaje (REA) que están publicadas como página web",
-   "url": "https://ja.cat/evarea",
-   "descripcion": "Herramienta de inteligencia artificial conversacional desarrollada que permite evaluar situaciones de aprendizaje que han sido publicadas en Internet en formato de página web, basada en los criterios del CEDEC. Proporciona una descripción detallada de la evaluación y un chat para hacer preguntas sobre el REA",
-   "plataforma": "",
-   "tipo": [
-    "Cuestionario / Test / Evaluación",
-    "Asistente / Tutor con IA"
-   ],
-   "niveles": [
-    "Universidad",
-    "Formación para Adultos / Autoaprendizaje",
-    "Formación del profesorado"
-   ],
-   "areas": [
-    "Recursos para la docencia y la organización"
-   ],
-   "idiomas": [
-    "Español",
-    "Català",
-    "Galego",
-    "Euskara",
-    "English",
-    "Português",
-    "Français",
-    "Deutsch",
-    "Italiano"
-   ],
-   "palabras_clave": [
-    "Inteligencia artificial",
-    "IA generativa",
-    "Asistente virtual",
-    "Situación de aprendizaje",
-    "Evaluación"
-   ],
-   "licencia": "AGPL v3",
-   "semaforo": "AMARILLO",
-   "motivo_semaforo": "Alojada en servicios de Google (accounts.google.com). Requiere cuenta de Google; alineada con la ficha de Gemini del INTEF.",
-   "fecha_semaforo": "2026-12-21"
-  },
-  {
    "fecha": "2025-11-30T18:23:12.208Z",
    "autor": "Rafael Cabrera",
    "titulo": "Laboratorio Virtual: El Péndulo Simple y el Método Científico",
