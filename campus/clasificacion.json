@@ -195,7 +195,7 @@
     {"rotulo": "Juegos de música", "apps": ["20250702103354978", "20250704104947520", "20250704112918671", "20260504021121649"]}
    ]},
    {"id": "tocar", "nombre": "Tocar y componer", "paredes": [
-    {"rotulo": "Tocar y componer", "apps": ["20260520203512067", "20250702101946781", "20261107182608160", "20261018125620386", "20260127205344076"]}
+    {"rotulo": "Tocar y componer", "apps": ["20260520203512067", "20250702101946781", "20261107182608160", "20261018125620386", "20260127205344076", "20261223173004649"]}
    ]},
    {"id": "escuchar", "nombre": "Escuchar y entender", "paredes": [
     {"rotulo": "Escucha y vanguardias", "apps": ["20260201165748277", "20260201170234077", "20261107182721482"]},
@@ -331,7 +331,8 @@
   "20261027092738735": "Rompecabezas (Jigsaw)",
   "20261129134006876": "Operacions combinades",
   "20261210185436254": "Estilo EducaAnd Adultos para eXeLearning 4.06",
-  "20261212174255332": "Google Forms a Moodle (GIFT) por lotes"
+  "20261212174255332": "Google Forms a Moodle (GIFT) por lotes",
+  "20261223173004649": "Ritmes de família · Caixa de ritmes"
  },
  "sin_captura": {
   "20250628060423700": "revisada",
@@ -373,6 +374,7 @@
   "20260626215423585": "revisada",
   "20260721210926520": "revisada",
   "20261210185436254": "pendiente",
-  "20261210191532589": "pendiente"
+  "20261210191532589": "pendiente",
+  "20261223173004649": "pendiente"
  }
 }
