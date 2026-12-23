@@ -14017,6 +14017,42 @@
    "semaforo": "AMARILLO",
    "motivo_semaforo": "Al usar alguna de sus funciones, conecta con Apps Script de Google (lo lleva en su código). Desde fuera no se puede saber si le manda datos personales: amarillo por precaución",
    "fecha_semaforo": "2026-12-23"
+  },
+  {
+   "fecha": "2026-12-23T17:30:04.649Z",
+   "autor": "Felip Sarroca i Gil",
+   "titulo": "Ritmes de família · Caixa de ritmes",
+   "url": "https://ja.cat/ritme",
+   "descripcion": "Aplicación de educación musical para trabajar el ritmo en tres pasos: escuchar patrones de swing, rock, funk, hip-hop y dembow (con capas de batería, bajo y acompañamiento que se pueden activar o apagar), reconstruirlos rellenando una cuadrícula de 16 pasos y compararlos con el modelo, y crear un ritmo propio con tempo, gronxat (swing) y acompañamiento. Todo el sonido se sintetiza en el navegador y se puede compartir el ritmo creado mediante un enlace.",
+   "plataforma": "",
+   "tipo": [
+    "Simulador / Laboratorio virtual",
+    "Juego / Gamificación",
+    "Herramienta de creación"
+   ],
+   "niveles": [
+    "Primaria",
+    "Secundaria",
+    "Bachillerato"
+   ],
+   "areas": [
+    "Artes y Humanidades"
+   ],
+   "idiomas": [
+    "Català"
+   ],
+   "palabras_clave": [
+    "ritmo",
+    "música",
+    "percusión",
+    "secuenciador",
+    "educación musical",
+    "creación"
+   ],
+   "licencia": "AGPL v3 (código) · CC BY-NC-SA 4.0 (contenidos)",
+   "semaforo": "VERDE",
+   "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga recursos estáticos de terceros (ja.cat).",
+   "fecha_semaforo": "2026-12-23"
   }
  ]
 }
