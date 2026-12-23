@@ -13983,6 +13983,40 @@
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
    "fecha_semaforo": "2026-12-23"
+  },
+  {
+   "fecha": "2026-12-23T09:17:41.980Z",
+   "autor": "Felip Sarroca i Gil",
+   "titulo": "LlibretApp",
+   "url": "https://ja.cat/llibretapp",
+   "descripcion": "Aplicación para el profesorado que permite registrar en segundos, desde el móvil, la observación de aula: material, puntualidad, trabajo o actitud del alumnado, y valorar exposiciones orales con criterios de grupo e individuales. Guarda los datos en el dispositivo y los sincroniza con Google Sheets. Desde el ordenador ayuda a revisar el seguimiento y a preparar borradores de comentarios para los boletines de notas. Incluye un modo demo con alumnado inventado.",
+   "plataforma": "",
+   "tipo": [
+    "Herramienta de creación"
+   ],
+   "niveles": [
+    "Secundaria",
+    "Bachillerato",
+    "Formación Profesional"
+   ],
+   "areas": [
+    "Recursos para la docencia y la organización"
+   ],
+   "idiomas": [
+    "Català"
+   ],
+   "palabras_clave": [
+    "observación de aula",
+    "seguimiento del alumnado",
+    "evaluación",
+    "exposiciones orales",
+    "boletines",
+    "registro docente"
+   ],
+   "licencia": "AGPL v3 (código) · CC BY-NC-SA 4.0 (contenidos)",
+   "semaforo": "AMARILLO",
+   "motivo_semaforo": "Al usar alguna de sus funciones, conecta con Apps Script de Google (lo lleva en su código). Desde fuera no se puede saber si le manda datos personales: amarillo por precaución",
+   "fecha_semaforo": "2026-12-23"
   }
  ]
 }
