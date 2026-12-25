@@ -158,7 +158,7 @@
   {"id": "lengua", "nombre": "Lengua e idiomas", "zona": "Materias", "color": "#d1568a", "frase": "Ortografía, juegos de palabras, lectura, escritura y lenguas.", "aulas": [
    {"id": "ortografia", "nombre": "Ortografía y gramática", "paredes": [
     {"rotulo": "Ortografía", "apps": ["20250714223819347", "20260530174704984", "20260613190452170", "20261028124245191"]},
-    {"rotulo": "Gramática y uso", "apps": ["20250729184455636", "20261107183522908", "20250825023501970"]}
+    {"rotulo": "Gramática y uso", "apps": ["20250729184455636", "20261107183522908", "20250825023501970", "20261225181053489"]}
    ]},
    {"id": "palabras", "nombre": "Juegos de palabras", "paredes": [
     {"rotulo": "Juegos de palabras", "apps": ["20250704215304867", "20251215181343291", "20250919165121252", "20251001174559121", "20251001174305023", "20251221162917057", "20260507235723115", "20261109091618528"]}
@@ -374,6 +374,7 @@
   "20260626215423585": "revisada",
   "20260721210926520": "revisada",
   "20261210185436254": "pendiente",
-  "20261210191532589": "pendiente"
+  "20261210191532589": "pendiente",
+  "20261225181053489": "pendiente"
  }
 }
