@@ -14053,6 +14053,39 @@
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga recursos estáticos de terceros (ja.cat).",
    "fecha_semaforo": "2026-12-25"
+  },
+  {
+   "fecha": "2026-12-25T18:10:53.489Z",
+   "autor": "Joaquín Mesa",
+   "titulo": "Taller de la oración compuesta",
+   "url": "https://github.com/jmesa65/taller-oracion-compuesta",
+   "descripcion": "Aplicación web de un solo archivo HTML para que el alumnado de Bachillerato analice oraciones compuestas paso a paso: localizar predicados, marcar y clasificar nexos, delimitar subordinadas y determinar la conexión. Ofrece un banco de 83 oraciones anotadas donde corrige y valida, o permite escribir una propia, en la que solo guía. Incluye pistas graduadas, listas de comprobación, progreso guardado en el navegador e informe descargable.",
+   "plataforma": "",
+   "tipo": [
+    "Tutorial / Guía paso a paso",
+    "Cuestionario / Test / Evaluación"
+   ],
+   "niveles": [
+    "Bachillerato"
+   ],
+   "areas": [
+    "Lenguaje y Comunicación"
+   ],
+   "idiomas": [
+    "Español"
+   ],
+   "palabras_clave": [
+    "oración compuesta",
+    "sintaxis",
+    "nexos",
+    "subordinación",
+    "coordinación",
+    "análisis sintáctico"
+   ],
+   "licencia": "AGPL v3",
+   "semaforo": "VERDE",
+   "motivo_semaforo": "Revisada su versión web (https://jmesa65.github.io/taller-oracion-compuesta/). Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
+   "fecha_semaforo": "2026-12-25"
   }
  ]
 }
