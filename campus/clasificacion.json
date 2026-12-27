@@ -66,7 +66,7 @@
   {"id": "biblioteca", "nombre": "Biblioteca", "zona": "Para dar clase", "color": "#8c5733", "frase": "Guías, boletines, colecciones y buscadores de artículos.", "aulas": [
    {"id": "guias", "nombre": "Guías y boletines", "paredes": [
     {"rotulo": "Guías", "apps": ["20261027093936853", "20261123170843928", "20260626215423585", "20260601224635245"]},
-    {"rotulo": "Boletines y colecciones", "apps": ["20250704095716485", "20250706052058643", "20250928100631148", "20261208045626728"]}
+    {"rotulo": "Boletines y colecciones", "apps": ["20250704095716485", "20250706052058643", "20250928100631148", "20261208045626728", "20261227201733438"]}
    ]},
    {"id": "investigar", "nombre": "Investigar", "paredes": [
     {"rotulo": "Buscar artículos", "apps": ["20260330032933151", "20260331004546626", "20260401190536895"]}
@@ -374,6 +374,7 @@
   "20260626215423585": "revisada",
   "20260721210926520": "revisada",
   "20261210185436254": "pendiente",
-  "20261210191532589": "pendiente"
+  "20261210191532589": "pendiente",
+  "20261227201733438": "pendiente"
  }
 }
