@@ -14203,6 +14203,41 @@
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
    "fecha_semaforo": "2026-12-28"
+  },
+  {
+   "fecha": "2026-12-28T18:29:51.104Z",
+   "autor": "Luis Vilela Acuña",
+   "titulo": "Juegos de viaje",
+   "url": "https://games.edumind.es",
+   "descripcion": "Colección de minijuegos educativos para niños de 3 a 12 años pensada para el viaje, que funciona sin conexión una vez guardada en la tablet. Cada niño tiene su perfil, y la edad ajusta la dificultad y el modo de lectura (mayúsculas para los más pequeños). Incluye estrellas, rachas y medallas para motivar, voz opcional que lee las instrucciones y sin cuentas ni analítica: el progreso se guarda solo en el dispositivo.",
+   "plataforma": "",
+   "tipo": [
+    "Juego / Gamificación"
+   ],
+   "niveles": [
+    "Infantil",
+    "Primaria"
+   ],
+   "areas": [
+    "Pensamiento Lógico-Matemático",
+    "Lenguaje y Comunicación",
+    "Desarrollo Personal y Social"
+   ],
+   "idiomas": [
+    "Español"
+   ],
+   "palabras_clave": [
+    "juegos educativos",
+    "sin conexión",
+    "viaje",
+    "perfiles infantiles",
+    "gamificación",
+    "PWA"
+   ],
+   "licencia": "AGPL v3",
+   "semaforo": "VERDE",
+   "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
+   "fecha_semaforo": "2026-12-28"
   }
  ]
 }
