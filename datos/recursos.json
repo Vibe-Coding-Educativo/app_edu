@@ -14238,6 +14238,41 @@
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
    "fecha_semaforo": "2026-12-28"
+  },
+  {
+   "fecha": "2026-12-28T18:46:29.400Z",
+   "autor": "Luis Vilela Acuña",
+   "titulo": "Claude Lab — Domina la IA como docente",
+   "url": "https://edumind.es/contenido/htmls/edumind-claude-lab.html",
+   "descripcion": "Curso interactivo para docentes que quieren trabajar con Claude de Anthropic sin ser programadores. Ofrece una ruta básica (mentalidad, modelos, anatomía del prompt, separar rol y contexto, técnicas avanzadas, costes) y otra avanzada (agentes, API, MCP, skills). Se avanza por módulos con ejercicios de escritura de prompts, evaluación, puntos XP y una certificación final; el progreso se guarda en el navegador.",
+   "plataforma": "",
+   "tipo": [
+    "Tutorial / Guía paso a paso",
+    "Juego / Gamificación"
+   ],
+   "niveles": [
+    "Formación del profesorado",
+    "Formación para Adultos / Autoaprendizaje"
+   ],
+   "areas": [
+    "Recursos para la docencia y la organización",
+    "Ciencia y Tecnología"
+   ],
+   "idiomas": [
+    "Español"
+   ],
+   "palabras_clave": [
+    "Claude",
+    "prompting",
+    "inteligencia artificial",
+    "vibe coding",
+    "formación docente",
+    "agentes"
+   ],
+   "licencia": "AGPL v3",
+   "semaforo": "VERDE",
+   "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com).",
+   "fecha_semaforo": "2026-12-28"
   }
  ]
 }
