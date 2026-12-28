@@ -14166,6 +14166,43 @@
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
    "fecha_semaforo": "2026-12-28"
+  },
+  {
+   "fecha": "2026-12-28T18:23:01.070Z",
+   "autor": "Luis Vilela Acuña",
+   "titulo": "Ditados · Dictados",
+   "url": "https://dictados.edumind.es",
+   "descripcion": "Catálogo de dictados en gallego y castellano para primaria (1.º a 6.º) y ESO. Cada dictado ofrece varios textos con las palabras clave marcadas, una presentación proyectable con voz sintética, versiones imprimibles y la relación con los criterios de evaluación del currículo. Sirve para preparar, proyectar y corregir dictados en el aula, trabajando ortografía, puntuación y gramática. También incluye un «dictado rápido» en el que se pega un texto y se genera la presentación al momento.",
+   "plataforma": "",
+   "tipo": [
+    "Colección / Repositorio / Biblioteca",
+    "Presentación / Infografía interactiva",
+    "Herramienta de creación"
+   ],
+   "niveles": [
+    "Primaria",
+    "Secundaria"
+   ],
+   "areas": [
+    "Lenguaje y Comunicación",
+    "Recursos para la docencia y la organización"
+   ],
+   "idiomas": [
+    "Español",
+    "Galego"
+   ],
+   "palabras_clave": [
+    "dictados",
+    "ortografía",
+    "gallego",
+    "castellano",
+    "presentación proyectable",
+    "primaria"
+   ],
+   "licencia": "AGPL v3 (código) · CC BY-SA 4.0 (contenidos)",
+   "semaforo": "VERDE",
+   "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
+   "fecha_semaforo": "2026-12-28"
   }
  ]
 }
