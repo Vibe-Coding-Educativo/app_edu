@@ -51,7 +51,7 @@
   ]},
   {"id": "ia", "nombre": "Inteligencia artificial", "zona": "Para dar clase", "color": "#4f56b8", "frase": "Prompts, comparadores, guías para elegir y tutores que usan IA.", "aulas": [
    {"id": "prompts", "nombre": "Prompts", "paredes": [
-    {"rotulo": "Escribir y comparar prompts", "apps": ["20250629043350016", "20250825142600336", "20251018064705935", "20251102181518657", "20250801181408706"]},
+    {"rotulo": "Escribir y comparar prompts", "apps": ["20250629043350016", "20250825142600336", "20251018064705935", "20251102181518657", "20250801181408706", "20261228184629400"]},
     {"rotulo": "Prompts para una herramienta", "apps": ["20251006185229758", "20251016172354007", "20250704201151500", "20250707210920770"]}
    ]},
    {"id": "entender", "nombre": "Elegir y entender la IA", "paredes": [
@@ -375,6 +375,7 @@
   "20260626215423585": "revisada",
   "20260721210926520": "revisada",
   "20261210185436254": "pendiente",
-  "20261210191532589": "pendiente"
+  "20261210191532589": "pendiente",
+  "20261228184629400": "pendiente"
  }
 }
