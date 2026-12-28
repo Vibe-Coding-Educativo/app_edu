@@ -157,7 +157,7 @@
   ]},
   {"id": "lengua", "nombre": "Lengua e idiomas", "zona": "Materias", "color": "#d1568a", "frase": "Ortografía, juegos de palabras, lectura, escritura y lenguas.", "aulas": [
    {"id": "ortografia", "nombre": "Ortografía y gramática", "paredes": [
-    {"rotulo": "Ortografía", "apps": ["20250714223819347", "20260530174704984", "20260613190452170", "20261028124245191"]},
+    {"rotulo": "Ortografía", "apps": ["20250714223819347", "20260530174704984", "20260613190452170", "20261028124245191", "20261228182301070"]},
     {"rotulo": "Gramática y uso", "apps": ["20250729184455636", "20261107183522908", "20250825023501970", "20261225181053489"]}
    ]},
    {"id": "palabras", "nombre": "Juegos de palabras", "paredes": [
@@ -332,7 +332,8 @@
   "20261129134006876": "Operacions combinades",
   "20261210185436254": "Estilo EducaAnd Adultos para eXeLearning 4.06",
   "20261212174255332": "Google Forms a Moodle (GIFT) por lotes",
-  "20261223173004649": "Ritmes de família · Caixa de ritmes"
+  "20261223173004649": "Ritmes de família · Caixa de ritmes",
+  "20261228182301070": "Ditados · Dictados"
  },
  "sin_captura": {
   "20250628060423700": "revisada",
@@ -374,6 +375,7 @@
   "20260626215423585": "revisada",
   "20260721210926520": "revisada",
   "20261210185436254": "pendiente",
-  "20261210191532589": "pendiente"
+  "20261210191532589": "pendiente",
+  "20261228182301070": "pendiente"
  }
 }
