@@ -14306,6 +14306,40 @@
    "semaforo": "VERDE",
    "motivo_semaforo": "Revisada su versión web (https://jmesa65.github.io/taller-analisis-morfologico/). Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
    "fecha_semaforo": "2026-12-29"
+  },
+  {
+   "fecha": "2026-12-29T19:58:31.672Z",
+   "autor": "FiQuiPedia",
+   "titulo": "CamPo",
+   "url": "https://campo.fiquipedia.es/",
+   "descripcion": "Simulador interactivo de campos y potenciales (gravitatorio, eléctrico y magnético) creados por masas, cargas o corrientes. Permite añadir fuentes, situar un punto P y ver el vector campo, sus componentes, módulo y ángulo, junto con las ecuaciones utilizadas. En campo magnético trabaja en tres dimensiones y muestra el campo en varias vistas (planos xy, xz e yz). Sirve para comprender la superposición de campos y potenciales en Física; permite cargar configuraciones predeterminadas, incluidos ejemplos de PAU de Madrid, y exportar el resultado como SVG.",
+   "plataforma": "",
+   "tipo": [
+    "Simulador / Laboratorio virtual",
+    "Visualización de datos / Mapa interactivo"
+   ],
+   "niveles": [
+    "Bachillerato",
+    "Universidad"
+   ],
+   "areas": [
+    "Ciencia y Tecnología"
+   ],
+   "idiomas": [
+    "Español"
+   ],
+   "palabras_clave": [
+    "campo gravitatorio",
+    "campo eléctrico",
+    "campo magnético",
+    "potencial",
+    "física",
+    "simulador"
+   ],
+   "licencia": "AGPL v3",
+   "semaforo": "VERDE",
+   "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
+   "fecha_semaforo": "2026-12-29"
   }
  ]
 }
