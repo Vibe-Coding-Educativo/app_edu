@@ -14273,6 +14273,39 @@
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com).",
    "fecha_semaforo": "2026-12-29"
+  },
+  {
+   "fecha": "2026-12-29T18:31:38.176Z",
+   "autor": "Joaquín Mesa",
+   "titulo": "Taller de análisis morfológico",
+   "url": "https://github.com/jmesa65/taller-analisis-morfologico",
+   "descripcion": "Aplicación web de un solo archivo para que el alumnado analice palabras del español en tres pasos: bases, formantes (prefijos, sufijos, interfijos, vocal temática, morfemas flexivos) y proceso de formación. Ofrece pistas graduadas, ayuda teórica, avisos y listas de cotejo. Incluye un banco de 75 palabras con análisis anotado que corrige y valida, y admite palabras propias, donde solo guía. Permite descargar el análisis en .txt y preparar una consulta para un tutor de IA externo. El progreso se guarda en el navegador.",
+   "plataforma": "",
+   "tipo": [
+    "Tutorial / Guía paso a paso",
+    "Herramienta de creación"
+   ],
+   "niveles": [
+    "Bachillerato"
+   ],
+   "areas": [
+    "Lenguaje y Comunicación"
+   ],
+   "idiomas": [
+    "Español"
+   ],
+   "palabras_clave": [
+    "morfología",
+    "análisis morfológico",
+    "derivación",
+    "composición",
+    "parasíntesis",
+    "español"
+   ],
+   "licencia": "AGPL v3",
+   "semaforo": "VERDE",
+   "motivo_semaforo": "Revisada su versión web (https://jmesa65.github.io/taller-analisis-morfologico/). Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
+   "fecha_semaforo": "2026-12-29"
   }
  ]
 }
