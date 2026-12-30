@@ -14475,6 +14475,40 @@
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
    "fecha_semaforo": "2026-12-30"
+  },
+  {
+   "fecha": "2026-12-30T11:46:30.899Z",
+   "autor": "Luis Vilela Acuña",
+   "titulo": "EDUmind · Unidade 6: A Economía · 6º EP",
+   "url": "https://edumind.es/contenido/htmls/economia_sexto.html",
+   "descripcion": "Unidad interactiva en gallego para que el alumnado de 6º de Primaria estudie y repase la economía: fases de la actividad económica, sectores, dinero, impuestos, empresas, publicidad y consumo responsable, con ejemplos de Galicia. Se elige un módulo entre contenidos, tarjetas de memorización, mapa conceptual, autoevaluación con respuesta inmediata, método Feynman, plan de estudio, temporizador Pomodoro, repaso espaciado y actividades para clasificar oficios, hacer un presupuesto familiar y analizar anuncios.",
+   "plataforma": "",
+   "tipo": [
+    "Tutorial / Guía paso a paso",
+    "Cuestionario / Test / Evaluación",
+    "Presentación / Infografía interactiva"
+   ],
+   "niveles": [
+    "Primaria"
+   ],
+   "areas": [
+    "Ciencias Sociales y Cívicas"
+   ],
+   "idiomas": [
+    "Galego"
+   ],
+   "palabras_clave": [
+    "economía",
+    "sectores económicos",
+    "consumo responsable",
+    "publicidad",
+    "presupuesto familiar",
+    "técnicas de estudio"
+   ],
+   "licencia": "AGPL v3",
+   "semaforo": "VERDE",
+   "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com).",
+   "fecha_semaforo": "2026-12-30"
   }
  ]
 }
