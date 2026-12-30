@@ -72,7 +72,6 @@ flex:none;width:calc(var(--w)*var(--k)*var(--a,1));display:block;text-decoration
 .pie{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.82rem;color:var(--suave)}
 .sem{display:inline-flex;align-items:center;gap:6px}.sem::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--s);border:1px solid #0005}
 .fav{position:relative;z-index:1;width:40px;height:40px;margin:-6px -6px -6px 0;border:0;display:grid;place-items:center;border-radius:50%;background:#f4c542;color:#3a2614;box-shadow:0 1px 3px #0005;cursor:pointer;transition:background .2s,transform .2s}.fav svg{stroke-width:2.6}.fav:hover{background:#ffdb6e;transform:scale(1.1)}.fav[aria-pressed=true]{background:#2f6650;color:#fff}
-.donde{position:relative;z-index:1;align-self:start;font-size:.8rem;padding:3px 8px;margin-bottom:6px;border-radius:6px;background:color-mix(in srgb,var(--c) 28%,var(--mez));text-decoration:none}.donde:hover{text-decoration:underline}
 .nada{padding:30px 28px}
 dialog{width:min(860px,calc(100vw - 24px));max-height:calc(100dvh - 32px);padding:0;border:3px solid var(--c);border-radius:14px;background:var(--papel);color:var(--tinta);overflow:hidden}dialog[open]{display:flex;flex-direction:column;animation:sube .22s}dialog::backdrop{background:#0b1226a8}
 .fc{display:flex;justify-content:space-between;gap:12px;padding:16px 20px 8px}.fc h2{margin:0;font-size:1.35rem;line-height:1.2}.fc button{flex:none;width:42px;height:42px;border:0;border-radius:50%;background:color-mix(in srgb,var(--c) 25%,var(--mez));cursor:pointer;font-size:1.3rem}
@@ -157,3 +156,8 @@ footer{padding:8px 28px 10px;display:flex;flex-wrap:wrap;gap:6px 18px;align-item
 .total{order:3;grid-column:span 2;position:relative;left:auto;top:auto;transform:none;justify-self:center;align-self:end;width:250px;margin-top:14px}.muro{padding:8px 8px 22px;border-width:6px}.muro b{font-size:3.2rem}.muro span{font-size:1.02rem}.total svg{bottom:-8px}.paso{grid-column:span 2}}
 @media(max-width:640px){.tablon{order:3;grid-column:1/-1;margin-top:4px}.total,.paso{grid-column:1/-1}}
 @media(min-width:1101px) and (max-width:1700px){.hoja-n .cap{aspect-ratio:16/7}.hoja-n b{-webkit-line-clamp:3;height:3.45em}}
+/* El rótulo del edificio en cada ficha, donde se mezclan: el color y el dibujo dicen de dónde es sin leer */
+.mez{border-color:var(--c)}.banda{position:relative;z-index:1;display:flex;align-items:center;gap:6px;min-height:44px;padding:4px 5px;background:var(--c);color:var(--sobre);font-weight:600;font-size:.88rem;line-height:1.15}
+.banda a{display:flex;align-items:center;gap:9px;flex:1;min-width:0;text-decoration:none}.banda a:hover span{text-decoration:underline}.banda span{min-width:0;overflow-wrap:break-word}.banda svg{flex:none;width:62px;height:36px;border:1.5px solid #fff9;border-radius:4px;transition:border-color .2s}.banda a:hover svg{border-color:#fff}
+.banda .otro{flex:none}.banda .otro svg{width:41px;height:24px}.aula{font-size:.82rem;color:var(--suave)}
+@media(max-width:640px){.app.mez{display:grid;grid-template-columns:33% 1fr;grid-template-rows:auto 1fr}.mez .banda{grid-area:1/1/2/3}.mez .cap{grid-area:2/1;width:auto}.mez .txt{grid-area:2/2}}

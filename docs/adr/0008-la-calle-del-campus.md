@@ -54,6 +54,10 @@ práctico, es llamativo pero con poca usabilidad».
    césped dice cuántos recursos hay en total, sin filtros. El tablón ocupa el sitio del panel de guías, que se quitó: la
    guía «Vibe coding en marcha» es ahora un recurso más, en la Biblioteca y en Tecnología y programación. Se descartó que
    las novedades las llevaran las personas que pasean: habría que perseguirlas.
+13. **El rótulo del edificio en la ficha** (1.41.0). En novedades, en las búsquedas y en «Todos los recursos» se mezclan
+   recursos de varios edificios, y una etiqueta de texto por ficha costaba de leer. Cada una lleva una franja con el
+   color, el dibujo y el nombre de su edificio, y el apartado, aparte. El color solo no basta: hay edificios de tonos
+   parecidos. Si el recurso está en otro edificio más, a la derecha va el dibujo del segundo, que lleva a él.
 
 ## Consecuencias
 

@@ -56,7 +56,7 @@ class Persona{
 let actores=[],escenas=new Map,campus=null,ancho=0,reloj=0,ultimo=0,marcha=false;
 const azar=(a,b)=>a+Math.random()*(b-a);
 function monta(){actores=[];campus=document.querySelector('.campus');for(const [s] of escenas)if(!s.isConnected)escenas.delete(s);
- const dib=document.querySelector('.franja .dib svg');if(dib&&!quieto.matches){const id=location.hash.slice(1).split('/')[0];empieza(dib,ESCENA[id]?id:'todo',true)}
+ const dib=document.querySelector('.franja .dib svg');if(dib&&!quieto.matches){const id=dib.parentNode.dataset.e;empieza(dib,ESCENA[id]?id:'todo',true)}
  if(campus){campus.querySelectorAll('.gentio,:scope>.camino').forEach(e=>e.remove());const c=document.createElement('div');c.className='gentio';c.setAttribute('aria-hidden','true');campus.append(c);
   const R=campus.getBoundingClientRect(),r=e=>{const q=(typeof e==='string'?campus.querySelector(e):e).getBoundingClientRect();return{x:q.left-R.left,y:q.top-R.top,w:q.width,h:q.height,cx:q.left-R.left+q.width/2,b:q.bottom-R.top}};ancho=R.width;
   if(innerWidth>1100)calle(c,r);else filas(c,r);
