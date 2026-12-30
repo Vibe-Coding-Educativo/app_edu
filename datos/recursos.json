@@ -13630,9 +13630,9 @@
   {
    "fecha": "2026-12-08T04:56:26.728Z",
    "autor": "Juanjo de Haro",
-   "titulo": "IES Bilateria · aplicaciones gratuitas",
+   "titulo": "Escuela Bilateria",
    "url": "https://jjdeharo.github.io/",
-   "descripcion": "Índice con buscador de las 169 aplicaciones gratuitas de Juan José de Haro, la mayoría educativas, ordenadas por temas. Cada tema se presenta como un aula de un instituto dibujado en corte. El profesorado puede buscar por palabra o recorrer los temas (matemáticas, ciencias, creación, organizar y evaluar…) y abrir la aplicación que necesite. No guarda datos ni se comunica con otros servidores.",
+   "descripcion": "La web de Juan José de Haro, con más de 200 recursos libres: aplicaciones, guías, vídeos y asistentes de IA, la mayoría educativos. Se recorre como una escuela dibujada, con un aula por tema (matemáticas, ciencias, crear materiales, organizar y evaluar…), y tiene buscador. Cuenta las visitas sin cookies ni datos de quien la usa.",
    "plataforma": "",
    "tipo": [
     "Colección / Repositorio / Biblioteca"
@@ -13654,10 +13654,14 @@
     "Lenguaje y Comunicación"
    ],
    "idiomas": [
-    "Español"
+    "Español",
+    "Català",
+    "Galego",
+    "Euskara",
+    "English"
    ],
    "palabras_clave": [
-    "índice de aplicaciones",
+    "Escuela Bilateria",
     "catálogo",
     "recursos educativos",
     "buscador",
