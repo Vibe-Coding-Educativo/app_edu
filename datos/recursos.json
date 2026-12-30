@@ -14582,6 +14582,42 @@
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com); bibliotecas desde CDN (cdnjs.cloudflare.com).",
    "fecha_semaforo": "2026-12-30"
+  },
+  {
+   "fecha": "2026-12-30T14:47:12.654Z",
+   "autor": "Luis Vilela Acuña",
+   "titulo": "EDUmind MiApp",
+   "url": "https://miapp.edumind.es",
+   "descripcion": "Asistente con IA que ayuda al profesorado a preparar su trabajo: genera borradores de programaciones, situaciones de aprendizaje, sesiones, rúbricas, fichas y documentos de centro, con la posibilidad de apoyarse en matrices curriculares oficiales, y ofrece ayuda para oposiciones. También permite gestionar clases, con el alumnado identificado solo mediante códigos, y organizar un planificador semanal. Se usa en la web con una cuenta gratuita, rellenando formularios o conversando con el asistente, y el resultado debe revisarlo el docente.",
+   "plataforma": "",
+   "tipo": [
+    "Asistente / Tutor con IA",
+    "Herramienta de creación"
+   ],
+   "niveles": [
+    "Infantil",
+    "Primaria",
+    "Secundaria",
+    "Formación del profesorado"
+   ],
+   "areas": [
+    "Recursos para la docencia y la organización"
+   ],
+   "idiomas": [
+    "Español"
+   ],
+   "palabras_clave": [
+    "asistente docente",
+    "programación didáctica",
+    "situaciones de aprendizaje",
+    "rúbricas",
+    "gestión de aula",
+    "currículo"
+   ],
+   "licencia": "AGPL v3",
+   "semaforo": "VERDE",
+   "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
+   "fecha_semaforo": "2026-12-30"
   }
  ]
 }
