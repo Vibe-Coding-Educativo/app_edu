@@ -60,7 +60,7 @@
    ]},
    {"id": "tutores", "nombre": "Tutores y asistentes", "paredes": [
     {"rotulo": "Para estudiar", "apps": ["20250720153112351"]},
-    {"rotulo": "Para preparar clases", "apps": ["20250825023501970", "20261107171808075", "20250703223023961"]}
+    {"rotulo": "Para preparar clases", "apps": ["20250825023501970", "20261107171808075", "20250703223023961", "20261230144712654"]}
    ]}
   ]},
   {"id": "biblioteca", "nombre": "Biblioteca", "zona": "Para dar clase", "color": "#8c5733", "frase": "Guías, boletines, colecciones y buscadores de artículos.", "aulas": [
@@ -378,6 +378,7 @@
   "20260626215423585": "revisada",
   "20260721210926520": "revisada",
   "20261210185436254": "pendiente",
-  "20261210191532589": "pendiente"
+  "20261210191532589": "pendiente",
+  "20261230144712654": "pendiente"
  }
 }
