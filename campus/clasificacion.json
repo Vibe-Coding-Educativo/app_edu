@@ -182,7 +182,7 @@
     {"rotulo": "Épocas", "apps": ["20261013164349056", "20261114145652276", "20250904051442501", "20250628171315045", "20261207081714067"]}
    ]},
    {"id": "economia", "nombre": "Economía y trabajo", "paredes": [
-    {"rotulo": "Dinero y consumo", "apps": ["20260916143540829", "20250817190742252", "20261117135432225", "20250628171633926"]},
+    {"rotulo": "Dinero y consumo", "apps": ["20260916143540829", "20250817190742252", "20261117135432225", "20250628171633926", "20261230114630899"]},
     {"rotulo": "Trabajo", "apps": ["20260118182034538", "20260128170115692", "20260131172647373", "20251102182901053"]}
    ]},
    {"id": "valores", "nombre": "Sociedad y valores", "paredes": [
@@ -335,7 +335,8 @@
   "20261223173004649": "Ritmes de família · Caixa de ritmes",
   "20261228182301070": "Ditados · Dictados",
   "20261230081720378": "Megamapa Europa con nomes (91 follas)",
-  "20261230114424478": "Organización político-territorial"
+  "20261230114424478": "Organización político-territorial",
+  "20261230114630899": "EDUmind · Unidade 6: A Economía"
  },
  "sin_captura": {
   "20250628060423700": "revisada",
@@ -377,6 +378,7 @@
   "20260626215423585": "revisada",
   "20260721210926520": "revisada",
   "20261210185436254": "pendiente",
-  "20261210191532589": "pendiente"
+  "20261210191532589": "pendiente",
+  "20261230114630899": "pendiente"
  }
 }
