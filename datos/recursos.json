@@ -14441,6 +14441,40 @@
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com).",
    "fecha_semaforo": "2026-12-30"
+  },
+  {
+   "fecha": "2026-12-30T11:44:24.478Z",
+   "autor": "Luis Vilela Acuña",
+   "titulo": "Unidade 4 · Organización político-territorial + Laboratorio de Poderes",
+   "url": "https://edumind.es/contenido/htmls/laboratorio_poderes_estado.html#cuestionarios",
+   "descripcion": "Ayuda a estudiar en 6.º de Primaria la Unión Europea y sus instituciones, la división de poderes y la organización territorial de España y Galicia, con textos en gallego en tres niveles de lectura (básico, estándar y ampliación). Incluye glosario, tarjetas de repaso, un cuestionario con corrección inmediata y un laboratorio que simula pactos de investidura, la tramitación de leyes y el control judicial. El progreso se guarda en el navegador y se puede exportar, y el registro de la simulación sirve para comentarla en grupo.",
+   "plataforma": "",
+   "tipo": [
+    "Simulador / Laboratorio virtual",
+    "Cuestionario / Test / Evaluación",
+    "Juego / Gamificación"
+   ],
+   "niveles": [
+    "Primaria"
+   ],
+   "areas": [
+    "Ciencias Sociales y Cívicas"
+   ],
+   "idiomas": [
+    "Galego"
+   ],
+   "palabras_clave": [
+    "división de poderes",
+    "Unión Europea",
+    "organización territorial",
+    "Constitución",
+    "Galicia",
+    "simulación parlamentaria"
+   ],
+   "licencia": "AGPL v3",
+   "semaforo": "VERDE",
+   "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
+   "fecha_semaforo": "2026-12-30"
   }
  ]
 }
