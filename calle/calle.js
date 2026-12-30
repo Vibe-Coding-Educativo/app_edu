@@ -37,20 +37,21 @@ const luz=(o)=>`--p:${o.p};--t:${o.t};${o.w?`--a:${o.w};`:''}`;
 const edif=(t,n,cl='')=>{const o=EDI[t.id]||EDI.organizar;return `<a class="ed ${cl}${n?'':' cero'}" href="#${t.id}" style="${est(t.c)};${luz(o)}" title="${h(t.f)}">${o.a}<div class="cuerpo"><div class="escena" style="border-radius:${o.f}">${o.e?`<svg viewBox="0 ${-o.e} 320 ${180+o.e}" aria-hidden="true">${o.x}${ESC[t.id]||ESC.todo}</svg>`:dib(t.id)}</div></div><div class="rot"><span>${h(t.n)}</span><b>${n}</b></div></a>`};
 const GUIAS=[['Vibe coding en marcha','guia_1','https://vibe-coding-educativo.github.io/vibe-en-marcha/','g1'],['Inteligencia artificial en educación','guia_2','https://iaeducacion.github.io/','g2']];
 const guias=()=>`<div class="guias"><div class="tejadillo"><span>${T('guias')}</span></div><div class="carteles">${GUIAS.map(g=>`<a class="${g[3]}" href="${g[2]}" title="${h(T(g[1]))}" target="_blank" rel="noopener"><strong lang="es">${g[0]}</strong></a>`).join('')}</div><div class="patas"></div></div>`;
-// La escalinata: peldaños y un murete a cada lado
-const ESCALERA=(()=>{const m=y=>40-y*.13,r=(y,h,c)=>`<path d="M${m(y)} ${y}H${150-m(y)}L${150-m(y+h)} ${y+h}H${m(y+h)}z" fill="var(--${c})"/>`;let s='';
- for(let y=0;y<112;){const h=8;s+=r(y,h,'esc2')+r(y,3.4,'esc1');y+=h}
- const mu=(a,b)=>`<path d="M${a} -3H${a+b*5}L${a+b*5-b*14.6} 112H${a-b*14.6}z" fill="var(--esc3)"/><path d="M${a-b*1} -4h${b*7}v4h${b*-7}z" fill="var(--esc1)"/>`;
- return `<svg viewBox="0 -4 150 116">${s}${mu(35,1)}${mu(115,-1)}</svg>`})();
+// La escalinata: peldaños y un murete a cada lado, de la calle de arriba a la de abajo; pasa por detrás de los edificios
+const ESCALERA=(()=>{const H=240,m=y=>40-y*.09,r=(y,h,c)=>`<path d="M${m(y)} ${y}H${150-m(y)}L${150-m(y+h)} ${y+h}H${m(y+h)}z" fill="var(--${c})"/>`;let s='';
+ for(let y=0;y<H;y+=5)s+=r(y,5,'esc2')+r(y,2.2,'esc1');
+ const mu=(a,b)=>`<path d="M${a} -3H${a+b*5}L${a+b*5-b*H*.09} ${H}H${a-b*H*.09}z" fill="var(--esc3)"/><path d="M${a-b*1} -4h${b*7}v4h${b*-7}z" fill="var(--esc1)"/>`;
+ return `<svg class="escalera" viewBox="0 -4 150 ${H}" preserveAspectRatio="xMidYMin slice" aria-hidden="true">${s}${mu(35,1)}${mu(115,-1)}</svg>`})();
+// El poste de los idiomas: una tabla en flecha por idioma, clavadas a los dos lados
+const lenguas=()=>`<nav class="lenguas" aria-label="${T('idioma')}">${TEXTOS.IDIOMAS.map(l=>`<button data-l="${l}" lang="${l}"${l===TEXTOS.idioma?' aria-current="true"':''}>${TEXTOS.NOMBRE_IDIOMA[l]}</button>`).join('')}</nav>`;
+const hueco=()=>`<div class="hueco" aria-hidden="true">${COSAS.farola}</div>`;
 const pon=(q,st)=>`<div class="cosa" style="${st}">${COSAS[q]}</div>`;
 function portada(){const n=t=>apps.filter(a=>(t===TODO||t.ks.has(a.k))&&pasa(a)).length,arr=temas.filter(t=>t.z!=='Materias'),aba=temas.filter(t=>t.z==='Materias'),a1=arr.slice(0,-1),a2=arr.slice(-1),b1=aba.slice(0,3),b2=aba.slice(3),Z1=T('calle_1'),Z2=T('calle_2'),e=(t,c)=>edif(t,n(t),c);
  return `<div class="campus"><div class="cielo" aria-hidden="true"><div class="estrellas"></div>${[[6,16,190,-20],[30,5,130,-95],[55,20,160,-60],[78,8,210,-130]].map(([l,t,w,d])=>`<div class="nube" style="top:${t}%;width:${w}px;animation-delay:${d}s;left:${l}%">${COSAS.nube}</div>`).join('')}${COSAS.colinas}</div>
- <section class="calle c1"><h2 class="letrero">${Z1}</h2>${pon('arbol2','left:.6%;bottom:12px;--h:.95')}${pon('arbol1','right:.4%;bottom:12px;--h:.85')}<div class="fila">${a1.map(t=>e(t)).join('')}${guias()}${a2.map(t=>e(t)).join('')}</div><div class="acera"></div>${pon('gente1','left:calc(50% - var(--w)*4.02);bottom:5px;--h:.27;transform:translateX(-50%)')}</section>
- <section class="calle c2"><div class="ladera"></div><div class="escalera" aria-hidden="true">${ESCALERA}</div>
-<div class="indica" aria-hidden="true"><span class="su"><b>${Z1.replace(T('calle_1_corte'),m=>'<br>'+m.trim()+' ')}</b></span><span class="ba">${Z2}</span><i></i></div>${pon('gente2','left:calc(50% - var(--w)*.12);top:calc(var(--w)*.2);--h:.265;transform:translateX(-50%) scaleX(-1)')}
- ${pon('arbol1','left:4%;top:16px;--h:.62')}${pon('arbol2','left:24%;top:2px;--h:.55')}${pon('arbol1','right:24%;top:8px;--h:.6')}${pon('arbol2','right:3%;top:12px;--h:.66')}
- <h2 class="letrero">${Z2}</h2><div class="fila">${b1.map(t=>e(t)).join('')}${edif(TODO,n(TODO),'quio')}${b2.map(t=>e(t)).join('')}</div><div class="acera"></div>
- ${pon('farola','left:calc(50% + var(--w)*-3.075);bottom:31px;--h:.42;transform:translateX(-50%)')}${pon('farola','left:calc(50% + var(--w)*3.095);bottom:31px;--h:.42;transform:translateX(-50%)')}${pon('gente3','left:calc(50% - var(--w)*4.37);bottom:31px;--h:.27;transform:translateX(-50%)')}<div class="calzada"></div></section></div>`}
+ <section class="calle c1"><h2 class="letrero">${Z1}</h2>${pon('arbol2','left:.6%;bottom:calc(var(--w)*.17);--h:.95')}${pon('arbol1','right:.4%;bottom:calc(var(--w)*.17);--h:.85')}<div class="fila">${a1.map(t=>e(t)).join('')}${guias()}${a2.map(t=>e(t)).join('')}</div>${COSAS.camino}</section>
+ <section class="calle c2"><div class="ladera"></div>
+ ${pon('arbol1','left:4%;top:3%;--h:.62')}${pon('arbol2','left:23%;top:1%;--h:.55')}${pon('arbol1','right:21%;top:1%;--h:.55')}${pon('arbol2','right:3%;top:3%;--h:.66')}
+ <h2 class="letrero">${Z2}</h2><div class="fila">${b1.map((t,i)=>(i===1?hueco():'')+e(t)).join('')}${edif(TODO,n(TODO),'quio')}<div class="paso">${ESCALERA}<div class="indica" aria-hidden="true"><span class="su"><b>${Z1.replace(T('calle_1_corte'),m=>'<br>'+m.trim()+' ')}</b></span><span class="ba">${Z2}</span><i></i></div>${lenguas()}</div>${b2.map((t,i)=>(i===b2.length-1?hueco():'')+e(t)).join('')}</div>${COSAS.camino}</section></div>`}
 const VOL=()=>`<a class="volver" href="#"><svg viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></svg>${T('volver')}</a>`;
 function sala(t,barra,cuerpo,frase){return `<div class="tema" style="${est(t.c)}"><div class="franja"><div><h1>${h(t.n)}</h1><p>${h(frase??t.f)}</p></div><div class="dib">${dib(t.id)}</div></div><nav class="barra">${VOL()}${barra}${t.sinC?'':`<span class="fin">${temas.includes(t)?`<a class="tri" href="${CAMPUS}#${t.id}" title="${T('edificio_3d')}" aria-label="${T('edificio_3d')}">3D</a>`:''}<button class="bc" data-comp="vista" title="${T('compartir_pag')}" aria-label="${T('compartir_pag')}">${IC.comp}</button></span>`}</nav>${cuerpo}</div>`}
 const lista=l=>l.length?`<section class="ap"><div class="rej">${l.map(a=>tarj(a,1)).join('')}</div></section>`:`<p class="nada">${T('nada')}</p>`;
@@ -82,7 +83,7 @@ function pinta(){document.body.classList.toggle('portada',!location.hash.slice(1
  else if(t){const us=t.a.map(u=>[u,u.k.map(x=>A.get(x)).filter(a=>a&&pasa(a))]).filter(x=>x[1].length);
   s=sala(t,us.map(([u])=>`<a href="#${t.id}/${u.id}">${h(u.n)}</a>`).join(''),us.map(([u,l])=>`<section class="ap" id="ap-${u.id}"><h2>${h(u.n)}<small>${l.length}</small></h2><div class="rej">${l.map(a=>tarj(a)).join('')}</div></section>`).join('')||lista([]))}
  else s=portada();
- const clave=q?'q'+q:id,misma=vista===clave;if(s!==pinta.s){$('#vista').innerHTML=s;pinta.s=s}vista=clave;
+ const clave=q?'q'+q:id,misma=vista===clave;if(s!==pinta.s){$('#vista').innerHTML=s;pinta.s=s;Movimiento.monta()}vista=clave;
  const b=$('.barra');if(b)document.documentElement.style.setProperty('--tope',b.offsetHeight+4+'px');
  if(!misma)scrollTo(0,0);if(!q&&ap&&!k)document.getElementById('ap-'+ap)?.scrollIntoView({behavior:misma&&!matchMedia('(prefers-reduced-motion:reduce)').matches?'smooth':'auto'});
  marca();if(!q&&k&&A.has(k))ficha(A.get(k));else if($('#ficha').open)$('#ficha').close()}
@@ -124,9 +125,9 @@ let esp;$('#q').oninput=()=>{clearTimeout(esp);esp=setTimeout(pinta,120)};
 // El tema y el idioma son los del campus en 3D (../campus/textos.js): lo que se elige en un sitio vale en el otro
 function ponTema(){const v=TEXTOS.tema()==='noche',t=T(v?'de_dia':'de_noche');document.documentElement.dataset.tema=v?'oscuro':'claro';$('#tema').innerHTML=(v?COSAS.luna:COSAS.sol)+`<span>${t}</span>`;$('#tema').title=t;$('#tema').setAttribute('aria-label',t);document.querySelector('meta[name=theme-color]').content=v?'#0d1530':'#8fd0ee'}
 TEXTOS.alCambiarTema(ponTema);$('#tema').onclick=()=>TEXTOS.eligeTema(TEXTOS.tema()==='noche'?'dia':'noche');
-function ponTextos(){for(const e of document.querySelectorAll('[data-c]'))e.textContent=T(e.dataset.c);document.title=T('lema')+' · '+T('titulo');$('#q').placeholder=T('buscar');$('#q').setAttribute('aria-label',T('buscar_que'));$('.bot').title=T('mi_lista_que');$('.bot').setAttribute('aria-label',T('mi_lista'));$('#bf').setAttribute('aria-label',T('filtros'));$('#lengua').title=T('idioma');$('#lengua').setAttribute('aria-label',T('idioma'));ponTema()}
-$('#lengua').innerHTML=TEXTOS.IDIOMAS.map(l=>`<option value="${l}" lang="${l}">${TEXTOS.NOMBRE_IDIOMA[l]}</option>`).join('');$('#lengua').value=TEXTOS.idioma;
-$('#lengua').onchange=e=>{TEXTOS.cambiaIdioma(e.target.value);ponTextos();indexa();mide();if(apps.length){filtros();pinta()}};
+function ponTextos(){for(const e of document.querySelectorAll('[data-c]'))e.textContent=T(e.dataset.c);document.title=T('lema')+' · '+T('titulo');$('#q').placeholder=T('buscar');$('#q').setAttribute('aria-label',T('buscar_que'));$('.bot').title=T('mi_lista_que');$('.bot').setAttribute('aria-label',T('mi_lista'));$('#bf').setAttribute('aria-label',T('filtros'));$('.pie-l').innerHTML=TEXTOS.IDIOMAS.map(l=>`<button data-l="${l}" lang="${l}"${l===TEXTOS.idioma?' aria-current="true"':''}>${TEXTOS.NOMBRE_IDIOMA[l]}</button>`).join('');$('.pie-l').setAttribute('aria-label',T('idioma'));ponTema()}
+// El idioma se elige en el poste de la portada; dentro de un edificio y en el móvil, también al pie
+document.addEventListener('click',e=>{const l=e.target.closest('[data-l]')?.dataset.l;if(!l||!TEXTOS.cambiaIdioma(l))return;const poste=e.target.closest('.lenguas');ponTextos();indexa();mide();if(apps.length){filtros();pinta()}$(`${poste?'.lenguas':'.pie-l'} [data-l=${l}]`)?.focus({preventScroll:true})});
 document.addEventListener('input',e=>{if(e.target.id==='tl'){mia.t=e.target.value;guarda()}});
 const mide=()=>document.documentElement.style.setProperty('--hc',$('.cab').offsetHeight+'px');addEventListener('resize',mide);mide();
 ponTextos();$('#vista').innerHTML=`<p class="nada">${T('cargando')}</p>`;

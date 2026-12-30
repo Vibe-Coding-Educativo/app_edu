@@ -30,11 +30,22 @@ práctico, es llamativo pero con poca usabilidad».
    `calle/dibujos.js`. Lo que se decidió al verlos: el interior a la vista, sin puertas ni ventanas ni objetos al pie;
    alturas y anchos distintos; el panel de guías, a la escala de las personas; el nombre de cada calle, en un indicador
    junto a la escalinata. En el móvil y la tableta, cada grupo empieza con su cartel.
+7. **Un sitio, no una página con dibujos.** Lo que se maneja o se ve en la portada es un objeto creíble de ese lugar y a
+   su escala. Entre los edificios hay caminos de tierra, a la medida de las personas: hubo una calzada, y se quitó porque
+   no cabía un coche. El idioma se elige en un poste con cinco tablas, junto a la escalinata (son botones); dentro de un
+   edificio y en el móvil está también al pie. Los enlaces a la lista y al 3D son tablillas clavadas en el prado.
+8. **Movimiento realista, y con medida.** Lo hace `calle/movimiento.js`. Fuera, la gente pasea por los caminos, sube y
+   baja la escalinata, se para, conversa, y a veces pasa una bici. Las piernas se calculan a partir del pie, que mientras
+   apoya no se desliza por el suelo, y los pies van por la parte baja del camino para no tapar los nombres. Dentro solo se
+   mueve el edificio señalado con el ratón o el teclado (en una pantalla táctil, el que queda en medio), porque los
+   catorce a la vez distraen. Ese edificio, además, enciende sus luces.
+9. **Se puede parar.** Con «reducir el movimiento» en el sistema, la gente sale quieta. En un equipo lento (más del 40 %
+   de los cuadros por debajo de 40 por segundo) se paran solas las nubes, los árboles y las estrellas.
 
 ## Consecuencias
 
 - Un edificio nuevo en `clasificacion.json` aparece con un dibujo de reserva hasta que tenga el suyo en `dibujar.mjs`
-  (`S`, el interior; `F`, el tejado; `MED`, las medidas). Los de la zona «Materias» van en la calle de abajo.
+  (`S`, el interior; `F`, el tejado; `MED`, las medidas) y su movimiento en `movimiento.js` (`ESCENA`). Los de la zona «Materias» van en la calle de abajo.
 - `campus/textos.js` lo usan las dos páginas: al cambiarlo hay que mirar las dos.
 - La calle no se instala ni se abre sin conexión, como sí hace el 3D (ADR 0006).
 
@@ -43,3 +54,7 @@ práctico, es llamativo pero con poca usabilidad».
 Probada el 30-12-2026 con Playwright en Chromium, Firefox y WebKit, en escritorio y móvil: recuento de cada edificio,
 apuntar, ordenar, enlace y QR de la lista, vaciar y deshacer, búsqueda, filtros, tema, los cinco idiomas, dirección
 corta y paso al mismo edificio en 3D. Sin desborde horizontal a 1920, 1366, 810 y 317 píxeles de ancho.
+
+La versión 1.36.0 se probó el mismo día en los tres navegadores: lo anterior, fotogramas de la marcha y de los catorce
+interiores, el poste de idiomas, que ninguna cabeza tape un nombre y que nada se mueva con el movimiento reducido. En
+Firefox sin tarjeta gráfica iba a 20-37 cuadros por segundo; con el modo para equipos lentos, a 59-61.
