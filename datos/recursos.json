@@ -14544,6 +14544,40 @@
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com).",
    "fecha_semaforo": "2026-12-30"
+  },
+  {
+   "fecha": "2026-12-30T12:04:48.434Z",
+   "autor": "Luis Vilela Acuña",
+   "titulo": "España, un Mapa de Vidas",
+   "url": "https://edumind.es/es/recursos/tarefa-competencial-sociais-sexto",
+   "descripcion": "Tarea competencial en gallego de Ciencias Sociales para 6.º de Primaria, que relaciona el territorio de España con sus climas, su diversidad cultural y sus problemas ecosociales. El alumnado explora un mapa interactivo de comunidades autónomas, practica las capitales con un cuestionario, consulta fichas por fases y escribe una reflexión sobre la sostenibilidad. Incluye una rúbrica de autoevaluación y varias opciones para entregar el producto final.",
+   "plataforma": "",
+   "tipo": [
+    "Visualización de datos / Mapa interactivo",
+    "Tutorial / Guía paso a paso",
+    "Cuestionario / Test / Evaluación"
+   ],
+   "niveles": [
+    "Primaria"
+   ],
+   "areas": [
+    "Ciencias Sociales y Cívicas"
+   ],
+   "idiomas": [
+    "Galego"
+   ],
+   "palabras_clave": [
+    "comunidades autónomas",
+    "climas de España",
+    "diversidad cultural",
+    "sostenibilidad",
+    "mapa interactivo",
+    "tarea competencial"
+   ],
+   "licencia": "AGPL v3",
+   "semaforo": "VERDE",
+   "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com); bibliotecas desde CDN (cdnjs.cloudflare.com).",
+   "fecha_semaforo": "2026-12-30"
   }
  ]
 }
