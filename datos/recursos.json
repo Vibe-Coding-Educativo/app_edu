@@ -14375,6 +14375,39 @@
    "semaforo": "SIN EVALUAR",
    "motivo_semaforo": "Es el código en GitHub, no una aplicación web, y no tiene una versión web publicada: el semáforo solo revisa aplicaciones que funcionan en el navegador.",
    "fecha_semaforo": "2026-12-30"
+  },
+  {
+   "fecha": "2026-12-30T08:17:20.378Z",
+   "autor": "Luis Vilela Acuña",
+   "titulo": "Megamapa Europa con nomes (91 follas)",
+   "url": "https://edumind.es/es/recursos/megamapa-europa-con-nomes-91-follas-imprimible",
+   "descripcion": "Mapa mural de Europa con los nombres de países y lugares, en formato mega y listo para imprimir en 91 hojas. Se abre como PDF desde la web, se imprime y se monta en el aula o en el pasillo para trabajar la geografía política de Europa. Sirve para localizar países y consultarlos con la referencia visual delante.",
+   "plataforma": "",
+   "tipo": [
+    "Otro"
+   ],
+   "niveles": [
+    "Primaria",
+    "Secundaria"
+   ],
+   "areas": [
+    "Ciencias Sociales y Cívicas"
+   ],
+   "idiomas": [
+    "Galego"
+   ],
+   "palabras_clave": [
+    "mapa de Europa",
+    "geografía",
+    "mural",
+    "imprimible",
+    "países",
+    "PDF"
+   ],
+   "licencia": "AGPL v3",
+   "semaforo": "VERDE",
+   "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
+   "fecha_semaforo": "2026-12-30"
   }
  ]
 }
