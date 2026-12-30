@@ -38,7 +38,7 @@ body.portada .cab{background:none}
 .lenguas::before{content:"";position:absolute;top:calc(var(--w)*-.05);bottom:0;left:50%;width:calc(var(--w)*.045);margin-left:calc(var(--w)*-.0225);background:linear-gradient(90deg,#7d5636,#5f4029);border-radius:2px 2px 0 0}
 .lenguas::after{content:"";position:absolute;bottom:calc(var(--w)*-.015);left:50%;translate:-50%;width:calc(var(--w)*.17);height:calc(var(--w)*.045);background:#4b8f49;border-radius:50% 50% 40% 40%;filter:brightness(calc(1 - var(--luz)*.35))}
 .lenguas button{position:relative;z-index:1;min-height:max(24px,calc(var(--w)*.125));border:0;cursor:pointer;font-weight:600;font-size:max(11px,calc(var(--w)*.068));color:#fff;background:linear-gradient(#0000 46%,#0002 46% 49%,#0000 49% 74%,#0002 74% 76%,#0000 76%),#8d5a34;transition:filter .2s}
-.lenguas button:nth-child(odd){clip-path:polygon(9% 0,100% 5%,100% 100%,9% 94%,0 47%);padding:0 5px 1px 10px;margin-right:-3px}.lenguas button:nth-child(even){clip-path:polygon(0 6%,91% 0,100% 47%,91% 94%,0 100%);padding:0 10px 1px 5px;margin-left:-3px}
+.lenguas button:nth-child(odd){clip-path:polygon(0 0,100% 5%,100% 100%,.6% 94%);padding:0 7px 1px;margin-right:-3px}.lenguas button:nth-child(even){clip-path:polygon(0 6%,100% 0,99.4% 94%,0 100%);padding:0 7px 1px;margin-left:-3px}
 .lenguas button:hover{filter:brightness(1.18)}.lenguas button[aria-current]{background-color:#f4cf6a;color:#3a2614}.lenguas button:focus-visible{outline-offset:-3px}
 .gentio{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}.gentio svg{position:absolute;left:0;top:0;will-change:transform;overflow:visible}
 /* El indicador, en el césped junto a la escalinata: dos tablas clavadas en un poste, a la altura de las personas */

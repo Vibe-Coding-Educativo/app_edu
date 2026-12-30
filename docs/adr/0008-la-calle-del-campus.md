@@ -32,7 +32,7 @@ práctico, es llamativo pero con poca usabilidad».
    junto a la escalinata. En el móvil y la tableta, cada grupo empieza con su cartel.
 7. **Un sitio, no una página con dibujos.** Lo que se maneja o se ve en la portada es un objeto creíble de ese lugar y a
    su escala. Entre los edificios hay caminos de tierra, a la medida de las personas: hubo una calzada, y se quitó porque
-   no cabía un coche. El idioma se elige en un poste con cinco tablas, junto a la escalinata (son botones); dentro de un
+   no cabía un coche. El idioma se elige en un poste con cinco tablas sin punta (no señalan ningún sitio), junto a la escalinata (son botones); dentro de un
    edificio y en el móvil está también al pie. Los enlaces a la lista y al 3D son tablillas clavadas en el prado.
 8. **Movimiento realista, y con medida.** Lo hace `calle/movimiento.js`. Fuera, la gente pasea por los caminos, sube y
    baja la escalinata, se para, conversa, y a veces pasa una bici. Las piernas se calculan a partir del pie, que mientras

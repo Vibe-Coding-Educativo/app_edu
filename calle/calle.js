@@ -42,7 +42,7 @@ const ESCALERA=(()=>{const H=240,m=y=>40-y*.09,r=(y,h,c)=>`<path d="M${m(y)} ${y
  for(let y=0;y<H;y+=5)s+=r(y,5,'esc2')+r(y,2.2,'esc1');
  const mu=(a,b)=>`<path d="M${a} -3H${a+b*5}L${a+b*5-b*H*.09} ${H}H${a-b*H*.09}z" fill="var(--esc3)"/><path d="M${a-b*1} -4h${b*7}v4h${b*-7}z" fill="var(--esc1)"/>`;
  return `<svg class="escalera" viewBox="0 -4 150 ${H}" preserveAspectRatio="xMidYMin slice" aria-hidden="true">${s}${mu(35,1)}${mu(115,-1)}</svg>`})();
-// El poste de los idiomas: una tabla en flecha por idioma, clavadas a los dos lados
+// El poste de los idiomas: una tabla por idioma, sin punta porque no señalan ningún sitio, clavadas a los dos lados
 const lenguas=()=>`<nav class="lenguas" aria-label="${T('idioma')}">${TEXTOS.IDIOMAS.map(l=>`<button data-l="${l}" lang="${l}"${l===TEXTOS.idioma?' aria-current="true"':''}>${TEXTOS.NOMBRE_IDIOMA[l]}</button>`).join('')}</nav>`;
 const hueco=()=>`<div class="hueco" aria-hidden="true">${COSAS.farola}</div>`;
 const pon=(q,st)=>`<div class="cosa" style="${st}">${COSAS[q]}</div>`;
