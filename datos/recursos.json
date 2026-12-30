@@ -14408,6 +14408,39 @@
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
    "fecha_semaforo": "2026-12-30"
+  },
+  {
+   "fecha": "2026-12-30T09:13:24.173Z",
+   "autor": "Luis Vilela Acuña",
+   "titulo": "Mundo Interior & Mundo Emocional",
+   "url": "https://edumind.es/contenido/htmls/Mundo_Interior_Emocional_alumnado.html",
+   "descripcion": "Ayuda al alumnado a reconocer cómo se siente y a recuperar la calma y la atención, a solas o con la clase. Ofrece doce prácticas guiadas de respiración, movimiento, visualización y conciencia emocional, como el semáforo de las emociones, la coherencia cardíaca, un reto de coordinación de dedos o una flor de palabras relacionadas. Se elige una práctica de unos 1 a 8 minutos y se siguen sus pasos en pantalla, con animaciones de respiración y pequeñas interacciones.",
+   "plataforma": "",
+   "tipo": [
+    "Tutorial / Guía paso a paso"
+   ],
+   "niveles": [
+    "Primaria",
+    "Secundaria"
+   ],
+   "areas": [
+    "Desarrollo Personal y Social"
+   ],
+   "idiomas": [
+    "Español"
+   ],
+   "palabras_clave": [
+    "educación emocional",
+    "respiración",
+    "relajación",
+    "atención plena",
+    "autorregulación",
+    "yoga en el aula"
+   ],
+   "licencia": "AGPL v3",
+   "semaforo": "VERDE",
+   "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com).",
+   "fecha_semaforo": "2026-12-30"
   }
  ]
 }
