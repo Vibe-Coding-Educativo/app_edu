@@ -51,14 +51,20 @@ const ESCALERA=(()=>{const H=240,m=y=>40-y*.09,r=(y,h,c)=>`<path d="M${m(y)} ${y
  return `<svg class="escalera" viewBox="0 -4 150 ${H}" preserveAspectRatio="xMidYMin slice" aria-hidden="true">${s}${mu(35,1)}${mu(115,-1)}</svg>`})();
 // El poste de los idiomas: una tabla por idioma, sin punta porque no señalan ningún sitio, clavadas a los dos lados
 const lenguas=()=>`<nav class="lenguas" aria-label="${T('idioma')}">${TEXTOS.IDIOMAS.map(l=>`<button data-l="${l}" lang="${l}"${l===TEXTOS.idioma?' aria-current="true"':''}>${TEXTOS.NOMBRE_IDIOMA[l]}</button>`).join('')}</nav>`;
+// Lo que antes decía el pie, en objetos del prado: el atril lleva a la lista; el catalejo, al 3D; y el panel cuenta quién lo
+// hace, qué pasa con los datos, la versión y las licencias. En la portada están en la escena; en lo demás y en el móvil, al pie
+const VER=new URL(document.currentScript.src).searchParams.get('v')||'';
+const INFO={autor:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 3.500-7 8-7s8 2 8 7"/>',priv:'<path d="M12 3 4.500 6v5.500c0 4.500 3 8 7.500 9.500 4.500-1.500 7.500-5 7.500-9.500V6z"/><path d="m8.500 12 2.500 2.500 4.500-5"/>',ver:'<circle cx="12" cy="12" r="8.500"/><path d="M12 7v5.500l3.500 2"/>',lic:'<path d="M6 3h9l4 4v14H6z"/><path d="M9.500 11h6M9.500 15h6"/>'};
+const objetos=()=>`<a class="obj atril" href="../" title="${T('en_lista')}" aria-label="${T('en_lista')}">${COSAS.atril}</a><a class="obj mirador" href="../campus/" title="${T('en_3d')}" aria-label="${T('en_3d')}">${COSAS.mirador}<b aria-hidden="true">3D</b></a><div class="obj panel" role="group" aria-label="${T('inf')}"><i aria-hidden="true">i</i>${Object.keys(INFO).map(k=>`<button data-info="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${INFO[k]}</svg><span>${T('inf_'+k)}${k==='ver'?' '+VER:''}</span></button>`).join('')}</div>`;
+function informa(k){const d=$('#comp');d.innerHTML=`<div class="fc"><h2>${T('inf')}</h2><button data-cc title="${T('cerrar')}" aria-label="${T('cerrar')}">✕</button></div><div class="inf">${Object.keys(INFO).map(i=>`<section${i===k?' class="es"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${INFO[i]}</svg><div><h3>${T('inf_'+i)}${i==='ver'?' '+VER:''}</h3>${T('inf_'+i+'_t')}</div></section>`).join('')}</div>`;d.showModal();d.querySelector('.es').scrollIntoView({block:'start'})}
 const hueco=()=>`<div class="hueco" aria-hidden="true">${COSAS.farola}</div>`;
 const pon=(q,st)=>`<div class="cosa" style="${st}">${COSAS[q]}</div>`;
 function portada(){const n=t=>apps.filter(a=>(t===TODO||t.ks.has(a.k))&&pasa(a)).length,arr=temas.filter(t=>t.z!=='Materias'),aba=temas.filter(t=>t.z==='Materias'),a1=arr.slice(0,-1),a2=arr.slice(-1),b1=aba.slice(0,3),b2=aba.slice(3),Z1=T('calle_1'),Z2=T('calle_2'),e=(t,c)=>edif(t,n(t),c);
  return `<div class="campus"><div class="cielo" aria-hidden="true"><div class="estrellas"></div>${[[6,16,190,-20],[30,5,130,-95],[55,20,160,-60],[78,8,210,-130]].map(([l,t,w,d])=>`<div class="nube" style="top:${t}%;width:${w}px;animation-delay:${d}s;left:${l}%">${COSAS.nube}</div>`).join('')}${COSAS.colinas}<i class="poste" style="left:var(--p1)"></i><i class="poste" style="left:var(--p2)"></i></div>
  <section class="calle c1"><h2 class="letrero">${Z1}</h2>${pon('arbol2','left:.6%;bottom:calc(var(--w)*.17);--h:.95')}${pon('arbol1','right:.4%;bottom:calc(var(--w)*.17);--h:.85')}<div class="fila">${a1.map(t=>e(t)).join('')}${tablon()}${a2.map(t=>e(t)).join('')}</div>${COSAS.camino}</section>
  <section class="calle c2"><div class="ladera"></div>
- ${pon('arbol1','left:4%;top:3%;--h:.62')}${pon('arbol1','right:21%;top:1%;--h:.55')}${pon('arbol2','right:3%;top:3%;--h:.66')}
- ${total()}<h2 class="letrero">${Z2}</h2><div class="fila">${b1.map((t,i)=>(i===1?hueco():'')+e(t)).join('')}${edif(TODO,n(TODO),'quio')}<div class="paso">${ESCALERA}<div class="indica" aria-hidden="true"><span class="su"><b>${Z1.replace(T('calle_1_corte'),m=>'<br>'+m.trim()+' ')}</b></span><span class="ba">${Z2}</span><i></i></div>${lenguas()}</div>${b2.map((t,i)=>(i===b2.length-1?hueco():'')+e(t)).join('')}</div>${COSAS.camino}</section></div>`}
+ ${pon('arbol1','left:.8%;top:3%;--h:.62')}${pon('arbol2','right:.6%;top:3%;--h:.66')}
+ ${total()}<h2 class="letrero">${Z2}</h2><div class="fila">${b1.map((t,i)=>(i===1?hueco():'')+e(t)).join('')}${edif(TODO,n(TODO),'quio')}<div class="paso">${ESCALERA}<div class="indica" aria-hidden="true"><span class="su"><b>${Z1.replace(T('calle_1_corte'),m=>'<br>'+m.trim()+' ')}</b></span><span class="ba">${Z2}</span><i></i></div>${objetos()}${lenguas()}</div>${b2.map((t,i)=>(i===b2.length-1?hueco():'')+e(t)).join('')}</div>${COSAS.camino}</section></div>`}
 const VOL=()=>`<a class="volver" href="#" title="${T('volver')}" aria-label="${T('volver')}">${COSAS.mini}<svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></a>`;
 function sala(t,barra,cuerpo,frase){return `<div class="tema" style="${est(t.c)}"><div class="franja"><div><h1>${h(t.n)}</h1><p>${h(frase??t.f)}</p></div><div class="dib" data-e="${t.id}">${dib(t.id)}</div></div><nav class="barra">${VOL()}${barra}${t.sinC?'':`<span class="fin">${temas.includes(t)?`<a class="tri" href="${CAMPUS}#${t.id}" title="${T('edificio_3d')}" aria-label="${T('edificio_3d')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500 20.500 7v10L12 21.500 3.500 17V7zM3.500 7 12 11.500 20.500 7M12 11.500v10"/></svg></a>`:''}<button class="bc" data-comp="vista" title="${T('compartir_pag')}" aria-label="${T('compartir_pag')}">${IC.comp}</button></span>`}</nav>${cuerpo}</div>`}
 const lista=l=>l.length?`<section class="ap"><div class="rej">${l.map(a=>tarj(a,1)).join('')}</div></section>`:`<p class="nada">${T('nada')}</p>`;
@@ -87,13 +93,13 @@ function enlaces(){const p=consulta(),[id]=ruta(),t=temas.find(x=>x.id===id),q=p
  const nv=!q&&id==='novedades',ks=q?busca(q).map(a=>a.k):l?l.k:nv?novedades().map(a=>a.k):[...p].length?[...apps].sort((a,b)=>b.k.localeCompare(a.k)).filter(a=>pasa(a)).map(a=>a.k):null;
  if(l){p.set('de',location.hash.slice(1));p.set('t',l.t||T(ajena?'compartida':'mi_lista'))}if(nv){p.set('de','novedades');p.set('t',T('novedades'))}if(ks&&ks.length)p.set('solo',ks.map(c36).join('.'));
  const ap=t&&!q&&scrollY>40&&$('.barra a.aqui')?.hash.split('/')[1],hs=t&&!q?'#'+t.id+(ap?'/'+ap:''):'',s=p.toString();
- $('#alista').href='../'+(s?'?'+s:'')+hs;p.set('nivel','todos');const d=CAMPUS+'?'+p+hs;$('#a3d').href=d;const tri=$('.tri');if(tri)tri.href=d}
+ for(const e of document.querySelectorAll('.atril'))e.href='../'+(s?'?'+s:'')+hs;p.set('nivel','todos');const d=CAMPUS+'?'+p+hs;for(const e of document.querySelectorAll('.mirador')){e.href=d;const n=T(t&&!q?'edificio_3d':'en_3d');e.title=n;e.setAttribute('aria-label',n)}const tri=$('.tri');if(tri)tri.href=d}
 const ruta=()=>{try{return decodeURIComponent(location.hash.slice(1)).split('/')}catch{return ['']}};
 function pinta(){document.body.classList.toggle('portada',!location.hash.slice(1)&&!$('#q').value.trim());const q=$('#q').value.trim(),r=A.get(ruta()[0]);
  // «#<número>»: la dirección corta de un recurso, la misma que en el campus en 3D; lleva a su sitio esté donde esté
  if(r&&!q)history.replaceState(null,'',`#${r.te.id}/${r.ap.id}/${r.k}`);
  const aq=conQ(consulta(),location.hash);if(aq!==location.pathname+location.search+location.hash)history.replaceState(null,'',aq);
- const [id,ap,k]=ruta(),t=temas.find(x=>x.id===id);let s;$('#a3d').textContent=T(t&&!q?'edificio_3d':'en_3d');
+ const [id,ap,k]=ruta(),t=temas.find(x=>x.id===id);let s;
  const nuevos=[...apps].sort((a,b)=>b.k.localeCompare(a.k));
  if(q){const l=busca(q);s=sala({...TODO,n:`«${q}»`},'',lista(l),cuantos(l.length))}
  else if(id==='todo'){const l=nuevos.filter(a=>pasa(a));s=sala(TODO,'',lista(l),cuantos(l.length)+'. '+T('todos_que'))}
@@ -120,6 +126,7 @@ document.addEventListener('click',e=>{const x=e.target,f=x.closest('[data-fav]')
  const y=q=>x.closest(q);let b;
  if(b=y('[data-mv]')){const [i,d]=b.dataset.mv.split(',').map(Number),v=mia.k;[v[i],v[i+d]]=[v[i+d],v[i]];guarda();pinta();const li=document.querySelectorAll('.lis li')[i+d];li?.animate?.([{transform:`translateY(${-d*70}px)`},{transform:'none'}],matchMedia('(prefers-reduced-motion:reduce)').matches?0:220);return}
  if(b=y('[data-comp]')){const v=b.dataset.comp;if(v==='lista'){const l=ajena||mia;comparte(l.t||T('lista_recursos'),enlaceLista(l))}else if(v==='vista')comparte($('.franja h1').textContent,location.href);else{const a=A.get(v);comparte(a.n,raiz()+'#'+a.k)}return}
+ if(b=y('[data-info]'))return informa(b.dataset.info);
  if(y('[data-cc]')||x===$('#comp'))return $('#comp').close();
  if(b=y('[data-envia]'))return void navigator.share({title:b.dataset.t,url:b.dataset.envia}).catch(()=>{});
  if(y('[data-imp]'))return print();
@@ -146,9 +153,9 @@ let esp;$('#q').oninput=()=>{clearTimeout(esp);esp=setTimeout(pinta,120)};
 // El tema y el idioma son los del campus en 3D (../campus/textos.js): lo que se elige en un sitio vale en el otro
 function ponTema(){const v=TEXTOS.tema()==='noche',t=T(v?'de_dia':'de_noche');document.documentElement.dataset.tema=v?'oscuro':'claro';$('#tema').innerHTML=(v?COSAS.luna:COSAS.sol)+'';$('#tema').title=t;$('#tema').setAttribute('aria-label',t);document.querySelector('meta[name=theme-color]').content=v?'#0d1530':'#8fd0ee'}
 TEXTOS.alCambiarTema(ponTema);$('#tema').onclick=()=>TEXTOS.eligeTema(TEXTOS.tema()==='noche'?'dia':'noche');
-function ponTextos(){for(const e of document.querySelectorAll('[data-c]'))e.textContent=T(e.dataset.c);document.title=T('lema')+' · '+T('titulo');$('#q').placeholder=T('buscar');$('#q').setAttribute('aria-label',T('buscar_que'));$('.bot').title=T('mi_lista_que');$('.bot').setAttribute('aria-label',T('mi_lista'));$('#bf').title=T('filtros');$('#bf').setAttribute('aria-label',T('filtros'));$('.pie-l').innerHTML=TEXTOS.IDIOMAS.map(l=>`<button data-l="${l}" lang="${l}"${l===TEXTOS.idioma?' aria-current="true"':''}>${TEXTOS.NOMBRE_IDIOMA[l]}</button>`).join('');$('.pie-l').setAttribute('aria-label',T('idioma'));ponTema()}
+function ponTextos(){for(const e of document.querySelectorAll('[data-c]'))e.textContent=T(e.dataset.c);document.title=T('lema')+' · '+T('titulo');$('#q').placeholder=T('buscar');$('#q').setAttribute('aria-label',T('buscar_que'));$('.bot').title=T('mi_lista_que');$('.bot').setAttribute('aria-label',T('mi_lista'));$('#bf').title=T('filtros');$('#bf').setAttribute('aria-label',T('filtros'));$('#prado').innerHTML=objetos()+lenguas();ponTema()}
 // El idioma se elige en el poste de la portada; dentro de un edificio y en el móvil, también al pie
-document.addEventListener('click',e=>{const l=e.target.closest('[data-l]')?.dataset.l;if(!l||!TEXTOS.cambiaIdioma(l))return;const poste=e.target.closest('.lenguas');ponTextos();indexa();mide();if(apps.length){filtros();pinta()}$(`${poste?'.lenguas':'.pie-l'} [data-l=${l}]`)?.focus({preventScroll:true})});
+document.addEventListener('click',e=>{const l=e.target.closest('[data-l]')?.dataset.l;if(!l||!TEXTOS.cambiaIdioma(l))return;const pie=e.target.closest('#prado');ponTextos();indexa();mide();if(apps.length){filtros();pinta()}$(`${pie?'#prado':'#vista'} [data-l=${l}]`)?.focus({preventScroll:true})});
 document.addEventListener('input',e=>{if(e.target.id==='tl'){mia.t=e.target.value;guarda()}});
 const mide=()=>{document.documentElement.style.setProperty('--hc',$('.cab').offsetHeight+'px');Cuerda.tiende()};addEventListener('resize',mide);mide();
 ponTextos();$('#vista').innerHTML=`<p class="nada">${T('cargando')}</p>`;

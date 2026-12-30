@@ -33,7 +33,7 @@ práctico, es llamativo pero con poca usabilidad».
 7. **Un sitio, no una página con dibujos.** Lo que se maneja o se ve en la portada es un objeto creíble de ese lugar y a
    su escala. Entre los edificios hay caminos de tierra, a la medida de las personas: hubo una calzada, y se quitó porque
    no cabía un coche. El idioma se elige en un poste con cinco tablas sin punta (no señalan ningún sitio), junto a la escalinata (son botones); dentro de un
-   edificio y en el móvil está también al pie. Los enlaces a la lista y al 3D son tablillas clavadas en el prado.
+   edificio y en el móvil está también al pie. Los enlaces a la lista y al 3D son también objetos del prado (punto 14).
 8. **Movimiento realista, y con medida.** Lo hace `calle/movimiento.js`. Fuera, la gente pasea por los caminos, sube y
    baja la escalinata, se para, conversa, y a veces pasa una bici. Las piernas se calculan a partir del pie, que mientras
    apoya no se desliza por el suelo, y los pies van por la parte baja del camino para no tapar los nombres. Dentro solo se
@@ -58,6 +58,15 @@ práctico, es llamativo pero con poca usabilidad».
    recursos de varios edificios, y una etiqueta de texto por ficha costaba de leer. Cada una lleva una franja con el
    color, el dibujo y el nombre de su edificio, y el apartado, aparte. El color solo no basta: hay edificios de tonos
    parecidos. Si el recurso está en otro edificio más, a la derecha va el dibujo del segundo, que lleva a él.
+14. **Sin pie: lo que decía está en el prado** (1.42.0). Un atril con una relación lleva a la lista; un catalejo de
+   mirador, al 3D; y un panel dice la autoría, la privacidad, la versión y las licencias, y abre los detalles. En la
+   portada están en la ladera; dentro de un edificio y en el móvil, en una franja de prado al final. Lo que dice de
+   privacidad distingue las tres vistas, porque no tratan los mismos datos: si una cambia, se cambia ese texto
+   (`inf_priv_t`, en `calle/textos.js`). La versión sale del `?v=` de `calle.js`.
+15. **La pancarta lleva también el título** (1.42.0). Es una sola tela, con el escudo y el título impresos y el buscador
+   en un parche cosido. En pantallas estrechas no cabe y son dos, cada una en su cuerda.
+16. **Al girarse, las personas no se ponen de canto** (1.42.0). Estrechar el dibujo hasta voltearlo dejaba ver que es
+   plano. Ahora pasan por la postura intermedia: de perfil, de frente y de perfil hacia el otro lado, sin avanzar.
 
 ## Consecuencias
 
