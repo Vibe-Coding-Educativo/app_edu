@@ -27,7 +27,7 @@ const F={v:new Set,p:new Set,s:new Set,i:new Set},SEM={VERDE:'#2f9e55',AMARILLO:
 const nomF=(f,v)=>f==='s'?T(v):f==='i'?v:N(v);
 const val=(a,f)=>[a[f]].flat(),pasa=(a,sin)=>Object.keys(F).every(f=>f===sin||!F[f].size||val(a,f).some(x=>F[f].has(x)));
 let mia={t:'',k:[]};const recupera=()=>{try{const g=JSON.parse(localStorage.calleLista||'null');if(g&&Array.isArray(g.k))mia={t:String(g.t||''),k:g.k.filter(k=>A.has(k))}}catch{}};
-const guarda=()=>{try{localStorage.calleLista=JSON.stringify(mia)}catch{}$('#nl').hidden=!mia.k.length;$('#nl').textContent=mia.k.length},en=k=>mia.k.includes(k);
+const guarda=()=>{try{localStorage.calleLista=JSON.stringify(mia)}catch{}$('#nl').hidden=!mia.k.length;$('#nl').textContent=mia.k.length;Cuerda.mochila(mia.k.length)},en=k=>mia.k.includes(k);
 const sem=(a,pre='')=>a.s.map(s=>`<span class="sem" style="--s:${SEM[s]||SEM.PENDIENTE}" title="${T('privacidad')}: ${h(T('q_'+(SEM[s]&&s!=='PENDIENTE'?s:'SIN EVALUAR')))}">${pre}${h(pre?T(s).toLowerCase():T(s))}</span>`).join(' '),semT=a=>sem(a,T('privacidad')+': ');
 const cap=a=>`<div class="cap">${a.x?`<img loading="lazy" alt="" src="${CAMPUS}capturas/${a.k}.webp" data-t="${a.te.id}">`:dib(a.te.id)}</div>`;
 const IC={mas:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',si:'<svg viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg>',comp:'<svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.600 13.500 6.800 4M15.400 6.500l-6.800 4"/></svg>'};
@@ -47,7 +47,7 @@ const lenguas=()=>`<nav class="lenguas" aria-label="${T('idioma')}">${TEXTOS.IDI
 const hueco=()=>`<div class="hueco" aria-hidden="true">${COSAS.farola}</div>`;
 const pon=(q,st)=>`<div class="cosa" style="${st}">${COSAS[q]}</div>`;
 function portada(){const n=t=>apps.filter(a=>(t===TODO||t.ks.has(a.k))&&pasa(a)).length,arr=temas.filter(t=>t.z!=='Materias'),aba=temas.filter(t=>t.z==='Materias'),a1=arr.slice(0,-1),a2=arr.slice(-1),b1=aba.slice(0,3),b2=aba.slice(3),Z1=T('calle_1'),Z2=T('calle_2'),e=(t,c)=>edif(t,n(t),c);
- return `<div class="campus"><div class="cielo" aria-hidden="true"><div class="estrellas"></div>${[[6,16,190,-20],[30,5,130,-95],[55,20,160,-60],[78,8,210,-130]].map(([l,t,w,d])=>`<div class="nube" style="top:${t}%;width:${w}px;animation-delay:${d}s;left:${l}%">${COSAS.nube}</div>`).join('')}${COSAS.colinas}</div>
+ return `<div class="campus"><div class="cielo" aria-hidden="true"><div class="estrellas"></div>${[[6,16,190,-20],[30,5,130,-95],[55,20,160,-60],[78,8,210,-130]].map(([l,t,w,d])=>`<div class="nube" style="top:${t}%;width:${w}px;animation-delay:${d}s;left:${l}%">${COSAS.nube}</div>`).join('')}${COSAS.colinas}<i class="poste" style="left:var(--p1)"></i><i class="poste" style="left:var(--p2)"></i></div>
  <section class="calle c1"><h2 class="letrero">${Z1}</h2>${pon('arbol2','left:.6%;bottom:calc(var(--w)*.17);--h:.95')}${pon('arbol1','right:.4%;bottom:calc(var(--w)*.17);--h:.85')}<div class="fila">${a1.map(t=>e(t)).join('')}${guias()}${a2.map(t=>e(t)).join('')}</div>${COSAS.camino}</section>
  <section class="calle c2"><div class="ladera"></div>
  ${pon('arbol1','left:4%;top:3%;--h:.62')}${pon('arbol2','left:23%;top:1%;--h:.55')}${pon('arbol1','right:21%;top:1%;--h:.55')}${pon('arbol2','right:3%;top:3%;--h:.66')}
@@ -106,7 +106,7 @@ function ficha(a){const d=$('#ficha'),u=/^https?:/.test(a.u)?a.u:'';d.style=est(
 const cierra=()=>{const p=location.hash.split('/');$('#ficha').close();if(p.length>2&&p[0]!=='#lista'&&!$('#q').value){history.replaceState(null,'',p.slice(0,2).join('/'))}};
 $('#ficha').addEventListener('cancel',e=>{e.preventDefault();cierra()});
 document.addEventListener('click',e=>{const x=e.target,f=x.closest('[data-fav]'),z=x.closest('[data-ficha]');
- if(f){const k=f.dataset.fav,ya=en(k);mia.k=ya?mia.k.filter(y=>y!==k):[...mia.k,k];guarda();avisa(T(ya?'quitado':'puesto'));
+ if(f){const k=f.dataset.fav,ya=en(k);if(!ya)Cuerda.alaMochila(f);mia.k=ya?mia.k.filter(y=>y!==k):[...mia.k,k];guarda();avisa(T(ya?'quitado':'puesto'));
   document.querySelectorAll(`.fav[data-fav="${k}"]`).forEach(b=>{b.setAttribute('aria-pressed',!ya);b.title=T(ya?'poner':'quitar');b.setAttribute('aria-label',b.title+': '+A.get(k).n);b.innerHTML=ya?IC.mas:IC.si});
   if(f.matches('.apu'))f.textContent=T(ya?'poner':'quitar');pinta.s='';if(location.hash==='#lista')pinta();return}
  const y=q=>x.closest(q);let b;
@@ -127,7 +127,7 @@ const abre=v=>{$('#filtros').hidden=!v;$('#bf').setAttribute('aria-expanded',v)}
 function filtros(){const ab=new Set([...document.querySelectorAll('#filtros details[open]')].map(d=>d.dataset.f));
  $('#filtros').innerHTML=Object.keys(F).map(f=>{const m=new Map;for(const a of apps)for(const v of val(a,f)){m.has(v)||m.set(v,0);if(pasa(a,f))m.set(v,m.get(v)+1)}
  return `<details data-f="${f}"${ab.has(f)?' open':''}><summary>${T('f_'+f)}${F[f].size?` (${F[f].size})`:''}</summary>${[...m].sort((a,b)=>b[1]-a[1]).map(([v,n])=>`<label><input type="checkbox" data-f="${f}" value="${h(v)}"${F[f].has(v)?' checked':''}>${h(nomF(f,v))}<i>${n}</i></label>`).join('')}${F[f].size?`<button data-limpia="${f}">${T('desmarcar')}</button>`:''}</details>`}).join('');
- const n=Object.values(F).reduce((s,x)=>s+x.size,0);$('#nf').hidden=!n;$('#nf').textContent=n}
+ const n=Object.values(F).reduce((s,x)=>s+x.size,0);$('#nf').hidden=!n;$('#nf').textContent=n;Cuerda.etiquetas(F)}
 $('#filtros').addEventListener('change',e=>{const {f}=e.target.dataset,v=e.target.value;e.target.checked?F[f].add(v):F[f].delete(v);filtros();$(`#filtros input[data-f="${f}"][value="${CSS.escape(v)}"]`)?.focus();pinta()});
 $('#filtros').addEventListener('click',e=>{const f=e.target.dataset.limpia;if(f){e.stopPropagation();F[f].clear();filtros();pinta()}});
 $('#bf').onclick=()=>abre($('#filtros').hidden);
@@ -140,7 +140,7 @@ function ponTextos(){for(const e of document.querySelectorAll('[data-c]'))e.text
 // El idioma se elige en el poste de la portada; dentro de un edificio y en el móvil, también al pie
 document.addEventListener('click',e=>{const l=e.target.closest('[data-l]')?.dataset.l;if(!l||!TEXTOS.cambiaIdioma(l))return;const poste=e.target.closest('.lenguas');ponTextos();indexa();mide();if(apps.length){filtros();pinta()}$(`${poste?'.lenguas':'.pie-l'} [data-l=${l}]`)?.focus({preventScroll:true})});
 document.addEventListener('input',e=>{if(e.target.id==='tl'){mia.t=e.target.value;guarda()}});
-const mide=()=>document.documentElement.style.setProperty('--hc',$('.cab').offsetHeight+'px');addEventListener('resize',mide);mide();
+const mide=()=>{document.documentElement.style.setProperty('--hc',$('.cab').offsetHeight+'px');Cuerda.tiende()};addEventListener('resize',mide);mide();
 ponTextos();$('#vista').innerHTML=`<p class="nada">${T('cargando')}</p>`;
 const pide=async u=>{const r=await fetch(u,{cache:'no-cache'});if(!r.ok)throw Error(u+': '+r.status);return r.json()};
 Promise.all([pide('../datos/recursos.json'),pide(CAMPUS+'clasificacion.json')]).then(([d,c])=>{junta(d,c);if(!apps.length||!temas.length)throw Error('sin recursos');indexa();recupera();leeURL();filtros();guarda();addEventListener('hashchange',pinta);addEventListener('popstate',()=>{leeURL();filtros();pinta()});pinta()}).catch(e=>{console.error(e);$('#vista').innerHTML=`<p class="nada">${T('fallo')} <a href="../">${T('en_lista')}</a></p>`});

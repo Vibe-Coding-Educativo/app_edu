@@ -1,0 +1,43 @@
+/* La cuerda entre dos postes, con la pancarta, las etiquetas y la mochila */
+.cab{grid-template-columns:1fr minmax(420px,600px) auto;padding:6px 28px 6px}
+.cuerda{position:relative;display:flex;align-items:flex-start;gap:16px;height:66px;padding:0 26px}
+.soga{position:absolute!important;inset:0;width:100%!important;height:100%!important;overflow:visible;pointer-events:none;z-index:1}
+.soga .s1{stroke:#8a6a3f;stroke-width:3.4}.soga .s2{stroke:#d9bd86;stroke-width:1.5;stroke-dasharray:3 3}
+/* Los postes: en la portada bajan hasta el prado; dentro de un edificio, hasta el pie de la cabecera */
+.poste,.cuerda::before,.cuerda::after{position:absolute;width:10px;margin-left:-5px;border-radius:3px 3px 0 0;background:linear-gradient(90deg,#8f6440,#a97a50 35%,#69462a)}
+.poste{top:var(--py);bottom:9%}.poste::after{content:"";position:absolute;left:-9px;bottom:-4px;width:28px;height:8px;border-radius:50%;background:var(--hierba2)}
+.cuerda::before,.cuerda::after{content:"";top:0;bottom:-6px}.cuerda::before{left:7px}.cuerda::after{right:2px}
+.portada .cuerda::before,.portada .cuerda::after{display:none}
+body:not(.portada) .cab{border-bottom:5px solid var(--hierba)}
+[data-tema=oscuro] :is(.poste,.busca,.manojo,.mochila){filter:brightness(.88)}
+/* La pancarta */
+.cuerda .busca{position:relative;flex:1;min-width:0;height:47px;margin-top:12px;padding:0 24px 0 25px;gap:9px;border:0;background:none;border-radius:4px;color:#3a2a1c;transform-origin:50% 0;animation:vaiven 6s ease-in-out infinite alternate;cursor:text}
+.cuerda .busca:focus-within{animation-play-state:paused;outline:0}.cuerda .busca:focus-within .t0{stroke:#f2a413;stroke-width:3}
+.cuerda .tela{position:absolute;inset:0;width:100%;height:100%;stroke:none;filter:drop-shadow(0 3px 2px #0003)}.tela path{vector-effect:non-scaling-stroke}
+.t0{fill:#fff6df;stroke:#b99b68;stroke-width:1}.t1{fill:#c9503c}.t2{fill:#7a5a2c;opacity:.09}
+.ojal{position:absolute;top:0;width:8px;height:8px;border-radius:50%;background:#6b4a2a;border:2px solid #d8b46a;z-index:2}.ojal:nth-of-type(1){left:7px}.ojal:nth-of-type(2){right:7px}
+.cuerda .lupa{position:relative;stroke-width:2.6;color:#7a3a2a}.cuerda .busca input{position:relative;font-weight:600;color:#3a2a1c;color-scheme:light}.cuerda .busca input::placeholder{color:#75604a;opacity:1;font-weight:500}
+@keyframes vaiven{from{transform:perspective(500px) rotateX(-5deg) skewX(-.5deg)}to{transform:perspective(500px) rotateX(6deg) skewX(.5deg)}}
+/* Las etiquetas y la mochila */
+.cuerda #bf,.cuerda .bot{position:relative;flex:none;display:block;width:58px;height:60px;margin-top:8px;padding:0;border:0;background:none!important;cursor:pointer;border-radius:8px}
+.cuerda .manojo,.cuerda .mochila{width:100%;height:100%;stroke:none;overflow:visible;transform-origin:50% 0;animation:cuelga 5s ease-in-out infinite alternate;filter:drop-shadow(0 2px 1px #0003)}.cuerda .mochila{animation-duration:7s}
+@keyframes cuelga{from{transform:rotate(-2.2deg)}to{transform:rotate(2.2deg)}}
+.cuerda :is(#bf,.bot):hover svg{animation-duration:.9s;filter:drop-shadow(0 0 5px #ffe27a) brightness(1.08)}
+.gancho{stroke:#5f4a33;stroke-width:2.4}.aro{fill:none;stroke:#8d8f98;stroke-width:2}.hilo{stroke:#7b6549;stroke-width:1.2}.carton{fill:#e2bf8b;stroke:#94703f;stroke-width:1.2}.agu{fill:#fff8ea;stroke:#94703f}.raya{stroke:#94703f;stroke-width:1.6;opacity:.75}
+.et{transition:.3s}.puesta .raya{stroke:#fff;opacity:1}.puesta .carton{stroke:#0004}.e-v.puesta .carton{fill:#d9682c}.e-p.puesta .carton{fill:#2f78b7}.e-s.puesta .carton{fill:#2f8a50}.e-i.puesta .carton{fill:#7a54b5}
+.asa{fill:none;stroke:#8f3426;stroke-width:3.4}.tira{fill:none;stroke:#8f3426;stroke-width:3.6}.cuerpo{fill:#d8573f}.solapa{fill:#bb4430}.bolsillo{fill:#e87a5c}.cierre{fill:none;stroke:#ffd98a;stroke-width:2}
+.h1{fill:#fff;stroke:#b9c3d6}.h2{fill:#bfe0f5;stroke:#7ea9c6}.lapiz{fill:#f4b52f;stroke:#a87412}.dentro>*{transform:translateY(17px);transition:transform .5s}
+.bolsa{transform-origin:30px 57px;transition:transform .5s;transform:scale(.84,.8)}.asa{transition:transform .5s;transform:translateY(7px)}.bot[data-n="0"] .gancho{d:path("M30 0V12")}
+.bot[data-n="1"] .bolsa{transform:scale(.92,.9)}.bot[data-n="1"] .asa{transform:translateY(3px)}.bot[data-n="1"] .h1{transform:translateY(2px)}
+.bot:is([data-n="2"],[data-n="3"]) .bolsa,.bot:is([data-n="2"],[data-n="3"]) .asa{transform:none}.bot:is([data-n="2"],[data-n="3"]) :is(.h1,.h2){transform:none}.bot[data-n="3"] .bolsa{transform:scale(1.1,1)}.bot[data-n="3"] .lapiz{transform:none}
+.cuerda .num{position:absolute;right:-5px;bottom:-1px;min-width:22px;height:22px;margin:0;padding:0 5px;display:grid;place-items:center;font-size:.78rem;font-weight:700;border:2px solid #fff;border-radius:99px;background:#1d2b4a;box-shadow:0 1px 3px #0006}
+.hoja{position:fixed;z-index:50;width:22px;height:28px;border-radius:2px;border:1px solid #9fb0ca;background:linear-gradient(#0000 5px,#8fa3c4 5px 7px,#0000 7px 11px,#8fa3c4 11px 13px,#0000 13px 17px,#8fa3c4 17px 19px,#0000 19px),#fff;box-shadow:0 3px 8px #0004;pointer-events:none}
+/* Los filtros se despliegan en cuatro etiquetas de cartón */
+#filtros{border:0;background:none;box-shadow:none;padding:4px 6px 10px;display:grid;gap:9px;color:#3a2a1c;color-scheme:light}
+#filtros details{--e:#d9682c;position:relative;padding:2px 14px 4px 42px;border-radius:4px 9px 9px 4px;background:linear-gradient(90deg,var(--e) 7px,#0000 0),#ecd0a2;clip-path:polygon(14px 0,100% 0,100% 100%,14px 100%,0 calc(100% - 14px),0 14px);color:#3a2a1c}
+#filtros details[data-f=p]{--e:#2f78b7}#filtros details[data-f=s]{--e:#2f8a50}#filtros details[data-f=i]{--e:#7a54b5}
+#filtros details::before{content:"";position:absolute;left:17px;top:15px;width:14px;height:14px;border-radius:50%;background:#fff8ea;border:3px solid #a87c45}#filtros label i{color:#5f4a33}
+@media(max-width:1100px){.cab{grid-template-columns:1fr auto;padding:8px 14px 6px;gap:4px 10px}.mandos{grid-row:1;grid-column:2}.cuerda{grid-row:2;grid-column:1/-1}.marca span{display:inline}#filtros{right:8px}}
+@media(max-width:640px){.cuerda{gap:9px;padding:0 17px;margin:0 -6px}.cuerda .busca{padding:0 13px 0 18px;gap:6px}.cuerda .busca input{font-size:.92rem}.cuerda #bf,.cuerda .bot{width:48px;height:52px}.marca span{display:none}}
+.cuerda .busca input{text-overflow:ellipsis}.cuerda .busca input::placeholder{text-overflow:ellipsis}
+.sobrio .cuerda :is(.busca,.manojo,.mochila){animation:none}
