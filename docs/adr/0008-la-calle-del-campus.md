@@ -28,7 +28,7 @@ práctico, es llamativo pero con poca usabilidad».
    favoritos de la vista de lista.
 6. **Los dibujos son propios**, no los de la Escuela Bilateria. Son SVG hechos con programa: `calle/dibujar.mjs` escribe
    `calle/dibujos.js`. Lo que se decidió al verlos: el interior a la vista, sin puertas ni ventanas ni objetos al pie;
-   alturas y anchos distintos; el panel de la guía «Vibe coding en marcha», a la escala de las personas; el nombre de cada calle, en un indicador
+   alturas y anchos distintos; los carteles, a la escala de las personas; el nombre de cada calle, en un indicador
    junto a la escalinata. En el móvil y la tableta, cada grupo empieza con su cartel.
 7. **Un sitio, no una página con dibujos.** Lo que se maneja o se ve en la portada es un objeto creíble de ese lugar y a
    su escala. Entre los edificios hay caminos de tierra, a la medida de las personas: hubo una calzada, y se quitó porque
@@ -48,6 +48,12 @@ práctico, es llamativo pero con poca usabilidad».
    pancarta, donde se busca; cuatro etiquetas, una por tipo de filtro, que se quedan de color si hay uno puesto; y la
    mochila de «Mi lista», que se llena al apuntar recursos. Son el campo y los botones de antes, en el mismo sitio en
    toda la página. Se descartaron un quiosco al que preguntar, que no estaría dentro de los edificios, y un globo.
+12. **El tablón de novedades y el cartel del total** (1.40.0). El tablón enseña tres recursos recientes, uno por autor (un
+   solo autor puede dar de alta muchos el mismo día), y lleva a `#novedades`: lo de los últimos 30 días o, si son menos de
+   nueve, los nueve últimos. En la lista y en el 3D se ven los mismos (`de=novedades` y `solo`, ADR 0009). El cartel del
+   césped dice cuántos recursos hay en total, sin filtros. El tablón ocupa el sitio del panel de guías, que se quitó: la
+   guía «Vibe coding en marcha» es ahora un recurso más, en la Biblioteca y en Tecnología y programación. Se descartó que
+   las novedades las llevaran las personas que pasean: habría que perseguirlas.
 
 ## Consecuencias
 

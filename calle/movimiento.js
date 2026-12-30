@@ -63,7 +63,7 @@ function monta(){actores=[];campus=document.querySelector('.campus');for(const [
   for(const a of actores){for(let s=a.antes??0;s>0;s-=.1)a.avanza(.1);a.dibuja(ancho,0)}}
  if(!quieto.matches)arranca()}
 function pon(capa,i,k,ruta,antes,bici){const a=new Persona(capa,GENTE[i],k,ruta,bici);a.antes=antes;actores.push(a);return a}
-function calle(c,r){const A=r('.c1 .camino'),B=r('.c2 .camino'),w=A.h/.25,k=.27*w/102,W=ancho,m=.35*w,a=A.y+.232*w,a2=A.y+.212*w,b=B.y+.246*w,b2=B.y+.224*w,gx=r('.paso').cx,G=r('.guias'),ed=[...campus.querySelectorAll('.c2 .ed')].map(r),pausa=(n,v,d,g)=>({t:n,v,d,g});
+function calle(c,r){const A=r('.c1 .camino'),B=r('.c2 .camino'),w=A.h/.25,k=.27*w/102,W=ancho,m=.35*w,a=A.y+.232*w,a2=A.y+.212*w,b=B.y+.246*w,b2=B.y+.224*w,gx=r('.paso').cx,G=r('.tablon'),ed=[...campus.querySelectorAll('.c2 .ed')].map(r),pausa=(n,v,d,g)=>({t:n,v,d,g});
  // Sube del camino de abajo al de arriba por la escalinata, y al rato vuelve a bajar
  pon(c,0,k,function*(){yield{pon:[W+m,b2]};for(;;){yield{x:gx,y:b2};yield{x:gx,y:a};yield{x:-m,y:a};yield pausa(azar(5,12));yield{x:gx,y:a};yield{x:gx,y:b2};yield{x:W+m,y:b2};yield pausa(azar(5,12))}},38);
  pon(c,6,k,function*(){yield{pon:[W+m,a2]};for(;;){yield{x:gx,y:a2};yield{x:gx,y:b};yield{x:-m,y:b};yield pausa(azar(8,16));yield{pon:[W+m,a2]}}},30);

@@ -14618,6 +14618,43 @@
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
    "fecha_semaforo": "2026-12-30"
+  },
+  {
+   "fecha": "2026-12-30T18:56:29.417Z",
+   "autor": "Juanjo de Haro",
+   "titulo": "Vibe coding en marcha",
+   "url": "https://vibe-coding-educativo.github.io/vibe-en-marcha/",
+   "descripcion": "Guía para que docentes sin conocimientos de programación creen recursos educativos hablando con la IA. Presenta cinco formas de crear, del chat a los agentes, con ideas para empezar, técnicas paso a paso, buenas prácticas, cómo evaluar y publicar lo que se crea, qué hacer si algo falla y un glosario. Se actualiza de forma automática con agentes de IA y se lee en cinco idiomas.",
+   "plataforma": "",
+   "tipo": [
+    "Tutorial / Guía paso a paso"
+   ],
+   "niveles": [
+    "Formación del profesorado"
+   ],
+   "areas": [
+    "Recursos para la docencia y la organización",
+    "Ciencia y Tecnología"
+   ],
+   "idiomas": [
+    "Español",
+    "Català",
+    "Galego",
+    "Euskara",
+    "English"
+   ],
+   "palabras_clave": [
+    "vibe coding",
+    "crear recursos con IA",
+    "guía para docentes",
+    "agentes de IA",
+    "prompts",
+    "publicar en GitHub"
+   ],
+   "licencia": "AGPL v3 (código) · CC BY-SA 4.0 (contenidos)",
+   "semaforo": "VERDE",
+   "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
+   "fecha_semaforo": "2026-12-30"
   }
  ]
 }
