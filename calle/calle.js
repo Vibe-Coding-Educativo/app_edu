@@ -1,0 +1,134 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// La calle del campus (ADR 0008): los recursos del repositorio en un edificio por tema, con buscador, filtros y una lista
+// para llevárselos a clase. Los datos son los mismos que leen la lista y el campus en 3D, y los escribe el bot.
+const {esc:ESC,edi:EDI,cosas:COSAS}=DIBUJOS,{N}=TEXTOS,$=s=>document.querySelector(s),CAMPUS='../campus/';
+const h=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),lim=s=>String(s).normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
+const limpio=s=>String(s??'').replace(/\s+/g,' ').trim(),varios=v=>(Array.isArray(v)?v:String(v??'').split(',')).map(limpio).filter(Boolean);
+// Los nombres cortos de niveles y tipos, los mismos que usa el campus en 3D, que son los que están traducidos
+const NIVEL={'Formación para Adultos / Autoaprendizaje':'Personas adultas','Formación del profesorado':'Profesorado','Formación Profesional':'FP'};
+const TIPO={'Herramienta de creación':'Herramienta','Juego / Gamificación':'Juego','Simulador / Laboratorio virtual':'Simulador','Cuestionario / Test / Evaluación':'Cuestionario','Visualización de datos / Mapa interactivo':'Visualización','Tutorial / Guía paso a paso':'Guía','Asistente / Tutor con IA':'Asistente con IA','Colección / Repositorio / Biblioteca':'Colección','Presentación / Infografía interactiva':'Presentación'};
+const corto=t=>{for(const s of [': ',' - ',' – ',' — ',' · ',' | ',' (','. ']){const k=t.indexOf(s);if(k>=4){t=t.slice(0,k);break}}return t.length<=46?t:t.slice(0,44).replace(/\s+\S*$/,'')+'…'};
+const TODO={id:'todo',get n(){return T('todos')},get f(){return T('todos_que')},c:'#33415f'};
+let apps=[],temas=[],A=new Map;
+// Junta los recursos con su sitio. Lo que el bot aún no ha colocado sale igualmente en «Todos los recursos» y al buscar
+function junta(datos,clas){const nombres=clas.nombres||{},sin=clas.sin_captura||{};
+ apps=(datos.recursos||[]).map(r=>{const k=String(r.fecha||'').replace(/\D/g,''),t=limpio(r.titulo);return {k,n:nombres[k]||corto(t),t,a:limpio(r.autor),u:limpio(r.url),d:limpio(r.descripcion),v:varios(r.niveles).map(v=>NIVEL[v]||v),p:varios(r.tipo).map(v=>TIPO[v]||v),i:varios(r.idiomas),l:limpio(r.licencia),s:(limpio(r.semaforo)||'PENDIENTE').split('/').map(limpio),m:limpio(r.motivo_semaforo),q:[r.palabras_clave,r.areas,r.tipo,r.niveles].flat().join(' '),x:!(k in sin)}}).filter(a=>a.k&&/^https?:\/\//i.test(a.u));
+ A=new Map(apps.map(a=>[a.k,a]));
+ temas=(clas.edificios||[]).map(e=>({id:e.id,z:e.zona,c:e.color,n0:e.nombre,f0:e.frase||'',get n(){return N(this.n0)},get f(){return N(this.f0)},a:(e.aulas||[]).map(u=>({id:u.id,n0:u.nombre,get n(){return N(this.n0)},k:[...new Set((u.paredes||[]).flatMap(p=>p.apps||[]))].filter(k=>A.has(k))}))}));
+ for(const t of temas){t.ks=new Set(t.a.flatMap(u=>u.k));for(const u of t.a)for(const k of u.k){const a=A.get(k);if(!a.te){a.te=t;a.ap=u}}}
+ for(const a of apps)if(!a.te){a.te=TODO;a.ap={id:'',get n(){return T('novedades')}};a.x=false}}
+const indexa=()=>{for(const a of apps){a.b1=lim(a.n+' '+a.t);a.b=lim([a.n,a.t,a.a,a.d,a.q,a.i,a.v.map(N),a.p.map(N),a.te.n,a.te.n0,a.ap.n,a.ap.n0].flat().join(' '))}};
+const lum=c=>{const v=[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);return .2126*v[0]+.7152*v[1]+.0722*v[2]};
+const mix=(c,o,f)=>'#'+[1,3,5].map(i=>Math.round(parseInt(c.slice(i,i+2),16)*(1-f)+parseInt(o.slice(i,i+2),16)*f).toString(16).padStart(2,'0')).join('');
+const rotulo=c=>{if((lum(c)+.05)/.066>=5.5)return c;while(1.05/(lum(c)+.05)<4.6)c=mix(c,'#1d2b4a',.08);return c};
+const est=o=>{const c=rotulo(o);return `--c:${c};--c2:${mix(c,'#1d2b4a',.45)};--pared:${mix(c,'#fffaf0',.62)};--sobre:${1.05/(lum(c)+.05)>=4.5?'#fff':'#16223f'}`};
+const dib=id=>`<svg viewBox="0 0 320 180" aria-hidden="true">${ESC[id]||ESC.todo}</svg>`;
+const F={v:new Set,p:new Set,s:new Set,i:new Set},SEM={VERDE:'#2f9e55',AMARILLO:'#f0b429',ROJO:'#d8483e','SIN EVALUAR':'#8d99ad',PENDIENTE:'#8d99ad'};
+const nomF=(f,v)=>f==='s'?T(v):f==='i'?v:N(v);
+const val=(a,f)=>[a[f]].flat(),pasa=(a,sin)=>Object.keys(F).every(f=>f===sin||!F[f].size||val(a,f).some(x=>F[f].has(x)));
+let mia={t:'',k:[]};const recupera=()=>{try{const g=JSON.parse(localStorage.calleLista||'null');if(g&&Array.isArray(g.k))mia={t:String(g.t||''),k:g.k.filter(k=>A.has(k))}}catch{}};
+const guarda=()=>{try{localStorage.calleLista=JSON.stringify(mia)}catch{}$('#nl').hidden=!mia.k.length;$('#nl').textContent=mia.k.length},en=k=>mia.k.includes(k);
+const sem=(a,pre='')=>a.s.map(s=>`<span class="sem" style="--s:${SEM[s]||SEM.PENDIENTE}" title="${T('privacidad')}: ${h(T('q_'+(SEM[s]&&s!=='PENDIENTE'?s:'SIN EVALUAR')))}">${pre}${h(pre?T(s).toLowerCase():T(s))}</span>`).join(' '),semT=a=>sem(a,T('privacidad')+': ');
+const cap=a=>`<div class="cap">${a.x?`<img loading="lazy" alt="" src="${CAMPUS}capturas/${a.k}.webp" data-t="${a.te.id}">`:dib(a.te.id)}</div>`;
+const IC={mas:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',si:'<svg viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg>',comp:'<svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.600 13.500 6.800 4M15.400 6.500l-6.800 4"/></svg>'};
+const fav=a=>`<button class="fav" data-fav="${a.k}" aria-pressed="${en(a.k)}" title="${T(en(a.k)?'quitar':'poner')}" aria-label="${T(en(a.k)?'quitar':'poner')}: ${h(a.n)}">${en(a.k)?IC.si:IC.mas}</button>`;
+const tarj=(a,donde)=>`<article class="app" style="${est(a.te.c)}">${cap(a)}<div class="txt">${donde?`<a class="donde" href="#${a.te.id}/${a.ap.id}">${h(a.te===TODO?a.ap.n:a.te.n+' › '+a.ap.n)}</a>`:''}<h3><a href="#${a.te.id}/${a.ap.id}/${a.k}" data-ficha="${a.k}">${h(a.n)}</a></h3><span class="autor">${h(a.a)}</span><p class="desc">${h(a.d)}</p><div class="pie">${semT(a)}${fav(a)}</div></div></article>`;
+const luz=(o)=>`--p:${o.p};--t:${o.t};${o.w?`--a:${o.w};`:''}`;
+const edif=(t,n,cl='')=>{const o=EDI[t.id]||EDI.organizar;return `<a class="ed ${cl}${n?'':' cero'}" href="#${t.id}" style="${est(t.c)};${luz(o)}" title="${h(t.f)}">${o.a}<div class="cuerpo"><div class="escena" style="border-radius:${o.f}">${o.e?`<svg viewBox="0 ${-o.e} 320 ${180+o.e}" aria-hidden="true">${o.x}${ESC[t.id]||ESC.todo}</svg>`:dib(t.id)}</div></div><div class="rot"><span>${h(t.n)}</span><b>${n}</b></div></a>`};
+const GUIAS=[['Vibe coding en marcha','guia_1','https://vibe-coding-educativo.github.io/vibe-en-marcha/','g1'],['Inteligencia artificial en educación','guia_2','https://iaeducacion.github.io/','g2']];
+const guias=()=>`<div class="guias"><div class="tejadillo"><span>${T('guias')}</span></div><div class="carteles">${GUIAS.map(g=>`<a class="${g[3]}" href="${g[2]}" title="${h(T(g[1]))}" target="_blank" rel="noopener"><strong lang="es">${g[0]}</strong></a>`).join('')}</div><div class="patas"></div></div>`;
+// La escalinata: peldaños y un murete a cada lado
+const ESCALERA=(()=>{const m=y=>40-y*.13,r=(y,h,c)=>`<path d="M${m(y)} ${y}H${150-m(y)}L${150-m(y+h)} ${y+h}H${m(y+h)}z" fill="var(--${c})"/>`;let s='';
+ for(let y=0;y<112;){const h=8;s+=r(y,h,'esc2')+r(y,3.4,'esc1');y+=h}
+ const mu=(a,b)=>`<path d="M${a} -3H${a+b*5}L${a+b*5-b*14.6} 112H${a-b*14.6}z" fill="var(--esc3)"/><path d="M${a-b*1} -4h${b*7}v4h${b*-7}z" fill="var(--esc1)"/>`;
+ return `<svg viewBox="0 -4 150 116">${s}${mu(35,1)}${mu(115,-1)}</svg>`})();
+const pon=(q,st)=>`<div class="cosa" style="${st}">${COSAS[q]}</div>`;
+function portada(){const n=t=>apps.filter(a=>(t===TODO||t.ks.has(a.k))&&pasa(a)).length,arr=temas.filter(t=>t.z!=='Materias'),aba=temas.filter(t=>t.z==='Materias'),a1=arr.slice(0,-1),a2=arr.slice(-1),b1=aba.slice(0,3),b2=aba.slice(3),Z1=T('calle_1'),Z2=T('calle_2'),e=(t,c)=>edif(t,n(t),c);
+ return `<div class="campus"><div class="cielo" aria-hidden="true"><div class="estrellas"></div>${[[6,16,190,-20],[30,5,130,-95],[55,20,160,-60],[78,8,210,-130]].map(([l,t,w,d])=>`<div class="nube" style="top:${t}%;width:${w}px;animation-delay:${d}s;left:${l}%">${COSAS.nube}</div>`).join('')}${COSAS.colinas}</div>
+ <section class="calle c1"><h2 class="letrero">${Z1}</h2>${pon('arbol2','left:.6%;bottom:12px;--h:.95')}${pon('arbol1','right:.4%;bottom:12px;--h:.85')}<div class="fila">${a1.map(t=>e(t)).join('')}${guias()}${a2.map(t=>e(t)).join('')}</div><div class="acera"></div>${pon('gente1','left:calc(50% - var(--w)*4.02);bottom:5px;--h:.27;transform:translateX(-50%)')}</section>
+ <section class="calle c2"><div class="ladera"></div><div class="escalera" aria-hidden="true">${ESCALERA}</div>
+<div class="indica" aria-hidden="true"><span class="su"><b>${Z1.replace(T('calle_1_corte'),m=>'<br>'+m.trim()+' ')}</b></span><span class="ba">${Z2}</span><i></i></div>${pon('gente2','left:calc(50% - var(--w)*.12);top:calc(var(--w)*.2);--h:.265;transform:translateX(-50%) scaleX(-1)')}
+ ${pon('arbol1','left:4%;top:16px;--h:.62')}${pon('arbol2','left:24%;top:2px;--h:.55')}${pon('arbol1','right:24%;top:8px;--h:.6')}${pon('arbol2','right:3%;top:12px;--h:.66')}
+ <h2 class="letrero">${Z2}</h2><div class="fila">${b1.map(t=>e(t)).join('')}${edif(TODO,n(TODO),'quio')}${b2.map(t=>e(t)).join('')}</div><div class="acera"></div>
+ ${pon('farola','left:calc(50% + var(--w)*-3.075);bottom:31px;--h:.42;transform:translateX(-50%)')}${pon('farola','left:calc(50% + var(--w)*3.095);bottom:31px;--h:.42;transform:translateX(-50%)')}${pon('gente3','left:calc(50% - var(--w)*4.37);bottom:31px;--h:.27;transform:translateX(-50%)')}<div class="calzada"></div></section></div>`}
+const VOL=()=>`<a class="volver" href="#"><svg viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></svg>${T('volver')}</a>`;
+function sala(t,barra,cuerpo,frase){return `<div class="tema" style="${est(t.c)}"><div class="franja"><div><h1>${h(t.n)}</h1><p>${h(frase??t.f)}</p></div><div class="dib">${dib(t.id)}</div></div><nav class="barra">${VOL()}${barra}${t.sinC?'':`<span class="fin">${temas.includes(t)?`<a class="tri" href="${CAMPUS}#${t.id}" title="${T('edificio_3d')}" aria-label="${T('edificio_3d')}">3D</a>`:''}<button class="bc" data-comp="vista" title="${T('compartir_pag')}" aria-label="${T('compartir_pag')}">${IC.comp}</button></span>`}</nav>${cuerpo}</div>`}
+const lista=l=>l.length?`<section class="ap"><div class="rej">${l.map(a=>tarj(a,1)).join('')}</div></section>`:`<p class="nada">${T('nada')}</p>`;
+const c36=k=>BigInt(k).toString(36),d36=s=>{let n=0n;for(const c of s.toLowerCase()){const v=parseInt(c,36);if(Number.isNaN(v))return'';n=n*36n+BigInt(v)}return String(n)};
+const raiz=()=>location.href.split('#')[0],enlaceLista=l=>raiz()+'#lista/'+encodeURIComponent(l.t||'').replace(/%20/g,'_')+'/'+l.k.map(c36).join('.');
+let ajena=null;
+function verLista(){const [,t,ks]=location.hash.slice(1).split('/');ajena=null;
+ if(ks){let tt='';try{tt=decodeURIComponent((t||'').replace(/_/g,' '))}catch{}ajena={t:tt.slice(0,90),k:[...new Set(ks.split('.').map(d36))].filter(k=>A.has(k))}}
+ const l=ajena||mia,n=l.k.length,it=l.k.map((k,i)=>{const a=A.get(k);return `<li style="${est(a.te.c)}">${cap(a)}<div class="txt"><h3><a href="#" data-ficha="${k}">${h(a.n)}</a></h3><span class="autor">${h(a.a)}</span><p class="desc">${h(a.d)}</p><span class="url">${h(a.u)}</span></div><div class="qrp" aria-hidden="true">${qr(a.u,2)}</div>${ajena?'':`<div class="ord"><button data-mv="${i},-1"${i?'':' disabled'} title="${T('subir')}" aria-label="${T('subir')}: ${h(a.n)}"><svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></button><button data-mv="${i},1"${i<n-1?'':' disabled'} title="${T('bajar')}" aria-label="${T('bajar')}: ${h(a.n)}"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button><button data-fav="${k}" title="${T('quitar')}" aria-label="${T('quitar')}: ${h(a.n)}"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>`}</li>`}).join('');
+ const cab=ajena?`<h2 class="tl">${h(l.t||T('compartida'))}</h2>`:n?`<input id="tl" maxlength="90" value="${h(l.t)}" placeholder="${T('nombre_ph')}" aria-label="${T('nombre_que')}">`:'';
+ const bot=n?`<button class="p" data-comp="lista">${IC.comp}${T('compartir')}</button><button data-imp><svg viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg>${T('imprimir')}</button>${ajena?`<button data-coge>${T('coger')}</button>`:`<button data-vacia>${T('vaciar')}</button>`}`:'';
+ return sala({id:'todo',n:T(ajena?'compartida':'mi_lista'),c:'#2f5d8a',sinC:1},'',`<section class="ap lis"><div class="lc">${cab}<div class="lb">${bot}</div></div>${n?`<ol>${it}</ol>`:`<p class="nada">${T('lista_vacia')}</p>`}</section>`,ajena?T(n===1?'compartida_1':'compartida_n',{n}):T('lista_que'))}
+function qr(t,m=4){try{const q=qrcode(0,'M');q.addData(t);q.make();return q.createSvgTag({cellSize:4,margin:4*m,scalable:true})}catch{return ''}}
+let aT;function avisa(t){const a=$('#aviso');a.textContent=t;a.classList.add('ve');clearTimeout(aT);aT=setTimeout(()=>a.classList.remove('ve'),3200)}
+function comparte(tit,url){const d=$('#comp'),q=url.length<1200?qr(url):'';d.innerHTML=`<div class="fc"><h2>${h(tit)}</h2><button data-cc aria-label="${T('cerrar')}">✕</button></div><div class="cm">${q||`<p>${T('sin_qr')}</p>`}<input readonly value="${h(url)}" aria-label="${T('enlace')}"></div><div class="fb"><button class="p" data-copia="${h(url)}">${T('copiar')}</button>${navigator.share?`<button data-envia="${h(url)}" data-t="${h(tit)}">${T('enviar')}</button>`:''}</div>`;d.showModal()}
+const cuantos=n=>n===1?T('rec_1'):T('rec_n',{n});
+function busca(q){const fr=[...q.matchAll(/"([^"]+)"/g)].map(m=>lim(m[1])),ps=[...fr,...lim(q.replace(/"[^"]*"?/g,' ')).split(/\s+/).filter(Boolean)];
+ return apps.filter(a=>pasa(a)&&ps.every(p=>a.b.includes(p))).map(a=>[ps.filter(p=>a.b1.includes(p)).length,a]).sort((x,y)=>y[0]-x[0]).map(x=>x[1])}
+let vista='';
+const ruta=()=>{try{return decodeURIComponent(location.hash.slice(1)).split('/')}catch{return ['']}};
+function pinta(){document.body.classList.toggle('portada',!location.hash.slice(1)&&!$('#q').value.trim());const q=$('#q').value.trim(),r=A.get(ruta()[0]);
+ // «#<número>»: la dirección corta de un recurso, la misma que en el campus en 3D; lleva a su sitio esté donde esté
+ if(r&&!q)history.replaceState(null,'',`#${r.te.id}/${r.ap.id}/${r.k}`);
+ const [id,ap,k]=ruta(),t=temas.find(x=>x.id===id);let s;$('#a3d').href=CAMPUS+(t&&!q?'#'+t.id:'');$('#a3d').textContent=T(t&&!q?'edificio_3d':'en_3d');
+ const nuevos=[...apps].sort((a,b)=>b.k.localeCompare(a.k));
+ if(q){const l=busca(q);s=sala({...TODO,n:`«${q}»`},'',lista(l),cuantos(l.length))}
+ else if(id==='todo'){const l=nuevos.filter(a=>pasa(a));s=sala(TODO,'',lista(l),cuantos(l.length)+'. '+T('todos_que'))}
+ else if(id==='lista')s=verLista()
+ else if(t){const us=t.a.map(u=>[u,u.k.map(x=>A.get(x)).filter(a=>a&&pasa(a))]).filter(x=>x[1].length);
+  s=sala(t,us.map(([u])=>`<a href="#${t.id}/${u.id}">${h(u.n)}</a>`).join(''),us.map(([u,l])=>`<section class="ap" id="ap-${u.id}"><h2>${h(u.n)}<small>${l.length}</small></h2><div class="rej">${l.map(a=>tarj(a)).join('')}</div></section>`).join('')||lista([]))}
+ else s=portada();
+ const clave=q?'q'+q:id,misma=vista===clave;if(s!==pinta.s){$('#vista').innerHTML=s;pinta.s=s}vista=clave;
+ const b=$('.barra');if(b)document.documentElement.style.setProperty('--tope',b.offsetHeight+4+'px');
+ if(!misma)scrollTo(0,0);if(!q&&ap&&!k)document.getElementById('ap-'+ap)?.scrollIntoView({behavior:misma&&!matchMedia('(prefers-reduced-motion:reduce)').matches?'smooth':'auto'});
+ marca();if(!q&&k&&A.has(k))ficha(A.get(k));else if($('#ficha').open)$('#ficha').close()}
+function marca(){const s=[...document.querySelectorAll('.ap[id]')];if(!s.length)return;const y=$('.barra').offsetHeight+60,act=s.filter(x=>x.getBoundingClientRect().top<y).pop()||s[0];document.querySelectorAll('.barra a:not(.volver)').forEach(a=>a.classList.toggle('aqui',a.hash&&a.hash.endsWith('/'+act.id.slice(3))));const b=$('.barra'),q=b.querySelector('.aqui');if(q&&q!==marca.u){marca.u=q;b.scrollTo({left:q.previousElementSibling?.matches('.volver')?0:q.offsetLeft-60,behavior:'smooth'})}}
+addEventListener('scroll',marca,{passive:true});
+function ficha(a){const d=$('#ficha'),u=/^https?:/.test(a.u)?a.u:'';d.style=est(a.te.c);
+ d.innerHTML=`<div class="fc"><div><h2>${h(a.t)}</h2><span class="autor">${h(a.a)}</span></div><button data-cerrar aria-label="${T('cerrar')}">✕</button></div><div class="fm"><div>${cap(a)}<dl><dt>${T('niveles')}</dt><dd>${h(a.v.map(N).join(', '))}</dd><dt>${T('idiomas')}</dt><dd>${h(a.i.join(', '))}</dd>${a.l?`<dt>${T('licencia')}</dt><dd>${h(a.l)}</dd>`:''}</dl></div><div><p>${h(a.d)}</p><p><strong>${T('privacidad')}:</strong> ${sem(a)}. ${a.s.map(s=>T('q_'+(s==='PENDIENTE'||!SEM[s]?'SIN EVALUAR':s))).join(' ')}</p>${a.m?`<details><summary>${T('por_que')}</summary><p>${h(a.m)}</p></details>`:''}</div></div><div class="fb">${u?`<a href="${h(u)}" target="_blank" rel="noopener">${T('abrir')}</a>`:''}<button data-comp="${a.k}">${T('compartir')}</button><button data-fav="${a.k}" class="apu">${T(en(a.k)?'quitar':'poner')}</button></div>`;
+ if(!d.open)d.showModal()}
+const cierra=()=>{const p=location.hash.split('/');$('#ficha').close();if(p.length>2&&p[0]!=='#lista'&&!$('#q').value){history.replaceState(null,'',p.slice(0,2).join('/'))}};
+$('#ficha').addEventListener('cancel',e=>{e.preventDefault();cierra()});
+document.addEventListener('click',e=>{const x=e.target,f=x.closest('[data-fav]'),z=x.closest('[data-ficha]');
+ if(f){const k=f.dataset.fav,ya=en(k);mia.k=ya?mia.k.filter(y=>y!==k):[...mia.k,k];guarda();avisa(T(ya?'quitado':'puesto'));
+  document.querySelectorAll(`.fav[data-fav="${k}"]`).forEach(b=>{b.setAttribute('aria-pressed',!ya);b.title=T(ya?'poner':'quitar');b.setAttribute('aria-label',b.title+': '+A.get(k).n);b.innerHTML=ya?IC.mas:IC.si});
+  if(f.matches('.apu'))f.textContent=T(ya?'poner':'quitar');pinta.s='';if(location.hash==='#lista')pinta();return}
+ const y=q=>x.closest(q);let b;
+ if(b=y('[data-mv]')){const [i,d]=b.dataset.mv.split(',').map(Number),v=mia.k;[v[i],v[i+d]]=[v[i+d],v[i]];guarda();pinta();const li=document.querySelectorAll('.lis li')[i+d];li?.animate?.([{transform:`translateY(${-d*70}px)`},{transform:'none'}],matchMedia('(prefers-reduced-motion:reduce)').matches?0:220);return}
+ if(b=y('[data-comp]')){const v=b.dataset.comp;if(v==='lista'){const l=ajena||mia;comparte(l.t||T('lista_recursos'),enlaceLista(l))}else if(v==='vista')comparte($('.franja h1').textContent,location.href);else{const a=A.get(v);comparte(a.n,raiz()+'#'+a.k)}return}
+ if(y('[data-cc]')||x===$('#comp'))return $('#comp').close();
+ if(b=y('[data-envia]'))return void navigator.share({title:b.dataset.t,url:b.dataset.envia}).catch(()=>{});
+ if(y('[data-imp]'))return print();
+ if(y('[data-vacia]')){const antes=mia;mia={t:'',k:[]};guarda();pinta();avisa(T('vaciada'));const q=document.createElement('button');q.textContent=T('deshacer');q.onclick=()=>{mia=antes;guarda();pinta();avisa(T('recuperada'))};$('#aviso').append(q);return}
+ if(y('[data-coge]')){const nu=ajena.k.filter(k=>!en(k));mia={t:mia.t||ajena.t,k:[...mia.k,...nu]};guarda();location.hash='#lista';avisa(T(nu.length===1?'cogido_1':'cogido_n',{n:nu.length}));return}
+ if(z){e.preventDefault();if(!$('#q').value&&location.hash!=='#todo'&&!location.hash.startsWith('#lista'))history.replaceState(null,'',z.getAttribute('href'));ficha(A.get(z.dataset.ficha));return}
+ if(x===$('#ficha')||x.closest('[data-cerrar]'))return cierra();
+ if(b=y('[data-copia]')){const u=b.dataset.copia,i=$('#comp input');const ok=()=>b.textContent=T('copiado');navigator.clipboard?.writeText?navigator.clipboard.writeText(u).then(ok,()=>{i.select();document.execCommand('copy')&&ok()}):(i.select(),document.execCommand('copy')&&ok());return}
+ if(x.closest('a[href^="#"]')){$('#q').value='';if(x.closest('a').hash===location.hash||x.closest('a').getAttribute('href')==='#')setTimeout(pinta)}
+ if(!x.closest('#filtros,#bf'))abre(false)});
+document.addEventListener('error',e=>{const i=e.target;if(i.matches?.('.cap img'))i.outerHTML=dib(i.dataset.t)},true);
+const abre=v=>{$('#filtros').hidden=!v;$('#bf').setAttribute('aria-expanded',v)};
+function filtros(){const ab=new Set([...document.querySelectorAll('#filtros details[open]')].map(d=>d.dataset.f));
+ $('#filtros').innerHTML=Object.keys(F).map(f=>{const m=new Map;for(const a of apps)for(const v of val(a,f)){m.has(v)||m.set(v,0);if(pasa(a,f))m.set(v,m.get(v)+1)}
+ return `<details data-f="${f}"${ab.has(f)?' open':''}><summary>${T('f_'+f)}${F[f].size?` (${F[f].size})`:''}</summary>${[...m].sort((a,b)=>b[1]-a[1]).map(([v,n])=>`<label><input type="checkbox" data-f="${f}" value="${h(v)}"${F[f].has(v)?' checked':''}>${h(nomF(f,v))}<i>${n}</i></label>`).join('')}${F[f].size?`<button data-limpia="${f}">${T('desmarcar')}</button>`:''}</details>`}).join('');
+ const n=Object.values(F).reduce((s,x)=>s+x.size,0);$('#nf').hidden=!n;$('#nf').textContent=n}
+$('#filtros').addEventListener('change',e=>{const {f}=e.target.dataset,v=e.target.value;e.target.checked?F[f].add(v):F[f].delete(v);filtros();$(`#filtros input[data-f="${f}"][value="${CSS.escape(v)}"]`)?.focus();pinta()});
+$('#filtros').addEventListener('click',e=>{const f=e.target.dataset.limpia;if(f){e.stopPropagation();F[f].clear();filtros();pinta()}});
+$('#bf').onclick=()=>abre($('#filtros').hidden);
+addEventListener('keydown',e=>{if(e.key==='Escape')abre(false)});
+let esp;$('#q').oninput=()=>{clearTimeout(esp);esp=setTimeout(pinta,120)};
+// El tema y el idioma son los del campus en 3D (../campus/textos.js): lo que se elige en un sitio vale en el otro
+function ponTema(){const v=TEXTOS.tema()==='noche',t=T(v?'de_dia':'de_noche');document.documentElement.dataset.tema=v?'oscuro':'claro';$('#tema').innerHTML=(v?COSAS.luna:COSAS.sol)+`<span>${t}</span>`;$('#tema').title=t;$('#tema').setAttribute('aria-label',t);document.querySelector('meta[name=theme-color]').content=v?'#0d1530':'#8fd0ee'}
+TEXTOS.alCambiarTema(ponTema);$('#tema').onclick=()=>TEXTOS.eligeTema(TEXTOS.tema()==='noche'?'dia':'noche');
+function ponTextos(){for(const e of document.querySelectorAll('[data-c]'))e.textContent=T(e.dataset.c);document.title=T('lema')+' · '+T('titulo');$('#q').placeholder=T('buscar');$('#q').setAttribute('aria-label',T('buscar_que'));$('.bot').title=T('mi_lista_que');$('.bot').setAttribute('aria-label',T('mi_lista'));$('#bf').setAttribute('aria-label',T('filtros'));$('#lengua').title=T('idioma');$('#lengua').setAttribute('aria-label',T('idioma'));ponTema()}
+$('#lengua').innerHTML=TEXTOS.IDIOMAS.map(l=>`<option value="${l}" lang="${l}">${TEXTOS.NOMBRE_IDIOMA[l]}</option>`).join('');$('#lengua').value=TEXTOS.idioma;
+$('#lengua').onchange=e=>{TEXTOS.cambiaIdioma(e.target.value);ponTextos();indexa();mide();if(apps.length){filtros();pinta()}};
+document.addEventListener('input',e=>{if(e.target.id==='tl'){mia.t=e.target.value;guarda()}});
+const mide=()=>document.documentElement.style.setProperty('--hc',$('.cab').offsetHeight+'px');addEventListener('resize',mide);mide();
+ponTextos();$('#vista').innerHTML=`<p class="nada">${T('cargando')}</p>`;
+const pide=async u=>{const r=await fetch(u,{cache:'no-cache'});if(!r.ok)throw Error(u+': '+r.status);return r.json()};
+Promise.all([pide('../datos/recursos.json'),pide(CAMPUS+'clasificacion.json')]).then(([d,c])=>{junta(d,c);if(!apps.length||!temas.length)throw Error('sin recursos');indexa();recupera();filtros();guarda();addEventListener('hashchange',pinta);pinta()}).catch(e=>{console.error(e);$('#vista').innerHTML=`<p class="nada">${T('fallo')} <a href="../">${T('en_lista')}</a></p>`});

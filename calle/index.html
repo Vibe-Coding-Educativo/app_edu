@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later
+  La calle del campus (ADR 0008): el repositorio de recursos como dos calles de edificios vistas de frente, uno por tema.
+  Lee los recursos de ../datos/recursos.json y su sitio de ../campus/clasificacion.json. -->
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El campus · Repositorio de recursos educativos digitales</title>
+<meta name="description" content="Los recursos educativos de la comunidad Vibe Coding Educativo, en un campus con un edificio por tema. Apunta los que quieras y llévatelos a clase con un enlace, un código QR o una hoja impresa.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vibe-coding-educativo.github.io/app_edu/calle/">
+<meta property="og:title" content="El campus de Vibe Coding Educativo">
+<meta property="og:description" content="Los recursos educativos de la comunidad Vibe Coding Educativo, en un campus con un edificio por tema.">
+<meta property="og:image" content="https://vibe-coding-educativo.github.io/app_edu/calle/redes.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dos calles de edificios vistos de frente, uno por tema, con lo que pasa dentro a la vista: Matemáticas, Ciencias, Biblioteca, Música y arte…">
+<meta property="og:locale" content="es_ES"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#8fd0ee">
+<link rel="canonical" href="https://vibe-coding-educativo.github.io/app_edu/calle/">
+<link rel="icon" href="../campus/icono.svg" type="image/svg+xml"><link rel="icon" href="../campus/icono-32.png" sizes="32x32"><link rel="apple-touch-icon" href="../campus/icono-180.png">
+<link rel="stylesheet" href="estilos.css?v=1.35.0"></head><body class="portada">
+<header class="cab">
+  <a class="marca" href="#"><strong data-c="titulo">Repositorio de recursos educativos digitales</strong><span data-c="lema">El campus de la comunidad Vibe Coding Educativo</span></a>
+  <div class="fbus"><label class="busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" autocomplete="off"></label>
+  <select id="lengua"></select></div>
+  <div class="mandos">
+    <button id="bf" aria-expanded="false" aria-controls="filtros"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span data-c="filtros">Filtros</span><b class="num" id="nf" hidden></b></button>
+    <a class="bot" href="#lista"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.500h6V4M9 10h6M9 14h6"/></svg><span data-c="mi_lista">Mi lista</span><b class="num" id="nl" hidden></b></a>
+    <button id="tema"></button>
+  </div>
+  <div id="filtros" hidden></div>
+</header>
+<main id="vista"></main>
+<footer><a href="../" data-c="en_lista">Ver en forma de lista</a> · <a id="a3d" href="../campus/" data-c="en_3d">Pasear por el campus en 3D</a> · <a href="https://t.me/vceduca" target="_blank" rel="noopener">Vibe Coding Educativo</a> · 1.35.0</footer>
+<noscript><p><a href="../">Repositorio en forma de lista</a></p></noscript>
+<dialog id="ficha"></dialog><dialog id="comp"></dialog><div id="aviso" role="status"></div>
+<script src="../campus/vendor/qrcode-generator/qrcode.js?v=2.0.4"></script><script src="../campus/textos.js?v=1.35.0"></script><script src="textos.js?v=1.35.0"></script><script src="dibujos.js?v=1.35.0"></script><script src="calle.js?v=1.35.0"></script></body></html>
