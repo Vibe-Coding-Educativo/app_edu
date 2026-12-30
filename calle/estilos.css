@@ -146,3 +146,9 @@ footer{padding:8px 28px 10px;display:flex;flex-wrap:wrap;gap:6px 18px;align-item
 :root{--astro:#ffc62e}[data-tema=oscuro]{--astro:#f3ebc8}
 /* Un solo cartel en el panel de la guía */
 .carteles{grid-template-columns:1fr}.carteles a{text-align:center}.guias{width:calc(var(--w)*.86)}@media(max-width:1100px){.guias{width:210px}}
+/* Compartir y apuntar, en la ficha de fuera y en la abierta */
+.dos{display:flex;gap:8px;margin:-6px -6px -6px 0}.dos .fav{margin:0}.fav.com{background:#3a78b5;color:#fff}.fav.com:hover{background:#4a8bcb}.fav.com svg{stroke-width:2}
+.fb{align-items:center}.fb a,.fb button{display:grid;place-items:center;flex:none;min-width:72px;height:48px;padding:0 18px}.fb .fav{width:48px;min-width:48px;margin:0;padding:0;border:0;border-radius:50%}
+.fb svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:640px){.app .cap{width:33%}.app .txt{padding:10px 11px 11px}.pie{gap:4px}.dos{gap:6px;margin-right:-3px}}
+.sem::before{flex:none}

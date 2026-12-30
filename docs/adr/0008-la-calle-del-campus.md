@@ -42,7 +42,8 @@ práctico, es llamativo pero con poca usabilidad».
 9. **Se puede parar.** Con «reducir el movimiento» en el sistema, la gente sale quieta. En un equipo lento (más del 40 %
    de los cuadros por debajo de 40 por segundo) se paran solas las nubes, los árboles y las estrellas.
 10. **Iconos antes que texto en los botones** (1.36.1), con su nombre al señalarlos y para el lector de pantalla. El de
-   volver es una miniatura de la calle con una flecha.
+   volver es una miniatura de la calle con una flecha. Desde la 1.39.0, también los de la ficha y los de compartir, y cada
+   recurso se puede compartir desde fuera, sin abrirlo.
 11. **La cuerda** (1.38.0, `calle/cuerda.js` y `cuerda.css`). Arriba, entre dos postes clavados en el prado, cuelgan una
    pancarta, donde se busca; cuatro etiquetas, una por tipo de filtro, que se quedan de color si hay uno puesto; y la
    mochila de «Mi lista», que se llena al apuntar recursos. Son el campo y los botones de antes, en el mismo sitio en
