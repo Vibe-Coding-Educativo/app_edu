@@ -14340,6 +14340,41 @@
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
    "fecha_semaforo": "2026-12-30"
+  },
+  {
+   "fecha": "2026-12-30T07:57:12.650Z",
+   "autor": "Luis Vilela Acuña",
+   "titulo": "E-ink EDUmind",
+   "url": "https://github.com/edumind-es/eink-edumind.git",
+   "descripcion": "Sistema de hojas de estilo CSS para que las aplicaciones y materiales educativos se lean cómodamente en pantallas e-ink y en papel. Ofrece alto contraste, tipografías hiperlegibles (Atkinson Hyperlegible y Literata), modos de lectura, noche y oscuro, y componentes como tarjetas, botones, tablas y formularios. Se enlaza el CSS en la página, se añade la clase correspondiente al elemento html y se consulta la guía de uso; incluye demos autocontenidas para comparar los modos.",
+   "plataforma": "",
+   "tipo": [
+    "Herramienta de creación",
+    "Colección / Repositorio / Biblioteca"
+   ],
+   "niveles": [
+    "Formación del profesorado",
+    "Formación para Adultos / Autoaprendizaje"
+   ],
+   "areas": [
+    "Recursos para la docencia y la organización"
+   ],
+   "idiomas": [
+    "Español",
+    "Galego"
+   ],
+   "palabras_clave": [
+    "CSS",
+    "e-ink",
+    "accesibilidad",
+    "lectura",
+    "tipografía legible",
+    "impresión"
+   ],
+   "licencia": "AGPL v3",
+   "semaforo": "SIN EVALUAR",
+   "motivo_semaforo": "Es el código en GitHub, no una aplicación web, y no tiene una versión web publicada: el semáforo solo revisa aplicaciones que funcionan en el navegador.",
+   "fecha_semaforo": "2026-12-30"
   }
  ]
 }
