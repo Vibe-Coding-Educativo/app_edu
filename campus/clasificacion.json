@@ -175,7 +175,7 @@
   ]},
   {"id": "sociales", "nombre": "Geografía, historia y sociedad", "zona": "Materias", "color": "#c98a2b", "frase": "Mapas, viajes, épocas, economía y valores.", "aulas": [
    {"id": "geografia", "nombre": "Mapas y geografía", "paredes": [
-    {"rotulo": "Mapas y geografía", "apps": ["20260502203605020", "20261113202859998", "20261018184847411", "20250702122517261", "20250702160250238", "20261112212401912", "20260205165519894"]}
+    {"rotulo": "Mapas y geografía", "apps": ["20260502203605020", "20261113202859998", "20261018184847411", "20250702122517261", "20250702160250238", "20261112212401912", "20260205165519894", "20261230081720378"]}
    ]},
    {"id": "historia", "nombre": "Historia", "paredes": [
     {"rotulo": "Viajes y exploraciones", "apps": ["20250712144624726", "20251008042301151", "20251010082427998", "20261112192853892", "20251008150357083"]},
@@ -333,7 +333,8 @@
   "20261210185436254": "Estilo EducaAnd Adultos para eXeLearning 4.06",
   "20261212174255332": "Google Forms a Moodle (GIFT) por lotes",
   "20261223173004649": "Ritmes de família · Caixa de ritmes",
-  "20261228182301070": "Ditados · Dictados"
+  "20261228182301070": "Ditados · Dictados",
+  "20261230081720378": "Megamapa Europa con nomes (91 follas)"
  },
  "sin_captura": {
   "20250628060423700": "revisada",
@@ -375,6 +376,7 @@
   "20260626215423585": "revisada",
   "20260721210926520": "revisada",
   "20261210185436254": "pendiente",
-  "20261210191532589": "pendiente"
+  "20261210191532589": "pendiente",
+  "20261230081720378": "pendiente"
  }
 }
