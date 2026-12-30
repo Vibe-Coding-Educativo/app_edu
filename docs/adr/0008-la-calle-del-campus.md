@@ -28,7 +28,7 @@ práctico, es llamativo pero con poca usabilidad».
    favoritos de la vista de lista.
 6. **Los dibujos son propios**, no los de la Escuela Bilateria. Son SVG hechos con programa: `calle/dibujar.mjs` escribe
    `calle/dibujos.js`. Lo que se decidió al verlos: el interior a la vista, sin puertas ni ventanas ni objetos al pie;
-   alturas y anchos distintos; el panel de guías, a la escala de las personas; el nombre de cada calle, en un indicador
+   alturas y anchos distintos; el panel de la guía «Vibe coding en marcha», a la escala de las personas; el nombre de cada calle, en un indicador
    junto a la escalinata. En el móvil y la tableta, cada grupo empieza con su cartel.
 7. **Un sitio, no una página con dibujos.** Lo que se maneja o se ve en la portada es un objeto creíble de ese lugar y a
    su escala. Entre los edificios hay caminos de tierra, a la medida de las personas: hubo una calzada, y se quitó porque

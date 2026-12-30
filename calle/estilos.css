@@ -57,7 +57,7 @@ flex:none;width:calc(var(--w)*var(--k)*var(--a,1));display:block;text-decoration
 .quio{--k:.84}.quio .cuerpo{padding:0 3%}.quio .escena{border-width:0 4px}.quio .rot{margin:0 -2px;border-radius:3px}
 .guias{width:calc(var(--w)*1.42);flex:none}.tejadillo{height:calc(var(--w)*.17);margin:0 -4px;background:color-mix(in srgb,#7a5136,#141c40 calc(var(--luz)*30%));clip-path:polygon(4% 0,96% 0,100% 100%,0 100%);color:#fff;display:grid;place-items:center;font-weight:600;font-size:calc(var(--w)*.095)}
 .carteles{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px;background:#a97b54;border:solid #7a5136;border-width:0 5px}
-.carteles a{display:flex;flex-direction:column;gap:3px;min-height:calc(var(--w)*.7);padding:calc(var(--w)*.05);text-decoration:none;color:#12302b;border-radius:2px;transition:transform .2s;line-height:1.14}.carteles a:hover{transform:scale(1.04)}.g1{background:#ffdb6e}.g2{background:#e3ece7}
+.carteles a{display:flex;flex-direction:column;gap:3px;min-height:calc(var(--w)*.7);padding:calc(var(--w)*.05);text-decoration:none;color:#12302b;border-radius:2px;transition:transform .2s;line-height:1.14}.carteles a:hover{transform:scale(1.04)}.g1{background:#ffdb6e}
 .carteles img{width:calc(var(--w)*.17);height:calc(var(--w)*.17);object-fit:contain;margin-bottom:auto;background:#fff;border-radius:4px;padding:2px}.carteles strong{font-size:clamp(.72rem,calc(var(--w)*.083),1.05rem);overflow-wrap:anywhere;hyphens:manual}.carteles span{font-size:clamp(.66rem,calc(var(--w)*.062),.85rem)}
 .patas{height:calc(var(--w)*.17);background:linear-gradient(90deg,#0000 7%,#7a5136 7% 11%,#0000 11% 89%,#7a5136 89% 93%,#0000 93%)}
 .haz,.de-noche{opacity:var(--luz)}.haz{opacity:calc(var(--luz)*.2)}
@@ -144,3 +144,5 @@ footer{padding:8px 28px 10px;display:flex;flex-wrap:wrap;gap:6px 18px;align-item
 .barra .fl{position:absolute;left:5px;top:50%;width:26px;height:26px;margin-top:-13px;padding:4px;border-radius:50%;background:#fffaf0;color:#1d2b4a;stroke-width:2.6}
 .barra .volver{flex:none}.lb button svg{width:23px;height:23px}.barra .tri{padding:5px 10px}
 :root{--astro:#ffc62e}[data-tema=oscuro]{--astro:#f3ebc8}
+/* Un solo cartel en el panel de la guía */
+.carteles{grid-template-columns:1fr}.carteles a{text-align:center}.guias{width:calc(var(--w)*.86)}@media(max-width:1100px){.guias{width:210px}}
