@@ -24,7 +24,7 @@
       completa: 'Ver a pantalla completa', sal_completa: 'Salir de la pantalla completa',
       sec_plaza: 'Entrada y plaza del campus', sec_calle: 'Calle del campus', sec_pasillo: 'Pasillo del edificio',
       gira_izq: 'Girar a la izquierda', gira_der: 'Girar a la derecha', acercarse: 'Acercarse', alejarse: 'Alejarse',
-      plano: 'Plano', plano_titulo: 'Plano del campus', ver_todo: 'Ver todo', aqui: 'Estás aquí', lista: 'Lista', plano_leyenda: 'Toca un sitio para ir. Arrastra para moverte y pellizca o usa la rueda para acercarte.', alguien: 'Alguien', 
+      plano: 'Plano', plano_titulo: 'Plano del campus', a_calle: 'Volver a la calle de los edificios', ver_todo: 'Ver todo', aqui: 'Estás aquí', lista: 'Lista', plano_leyenda: 'Toca un sitio para ir. Arrastra para moverte y pellizca o usa la rueda para acercarte.', alguien: 'Alguien', 
       vuelta: 'Dar la vuelta',
       mira_poste: 'Mirar al poste', mira_fondo: 'Mirar al fondo', mira_atras: 'Mirar atrás', mira_salida: 'Mirar a la salida', mira_plaza: 'Mirar a la plaza', mira_campus: 'Mirar al campus', mira_arco: 'Mirar al arco',
       buscador: 'Buscar en el campus', buscador_ph: 'Una aplicación, un tema o quien la hizo', buscador_que: 'Qué buscas', cerrar: 'Cerrar',
@@ -86,7 +86,7 @@
       completa: 'Veure a pantalla completa', sal_completa: 'Sortir de la pantalla completa',
       sec_plaza: 'Entrada i plaça del campus', sec_calle: 'Carrer del campus', sec_pasillo: "Passadís de l'edifici",
       gira_izq: "Girar a l'esquerra", gira_der: 'Girar a la dreta', acercarse: 'Apropar-se', alejarse: 'Allunyar-se',
-      plano: 'Plànol', plano_titulo: 'Plànol del campus', ver_todo: 'Veure-ho tot', aqui: 'Ets aquí', lista: 'Llista', plano_leyenda: 'Toca un lloc per anar-hi. Arrossega per moure’t i pessiga o fes servir la roda per apropar-te.', alguien: 'Algú', 
+      plano: 'Plànol', plano_titulo: 'Plànol del campus', a_calle: 'Torna al carrer dels edificis', ver_todo: 'Veure-ho tot', aqui: 'Ets aquí', lista: 'Llista', plano_leyenda: 'Toca un lloc per anar-hi. Arrossega per moure’t i pessiga o fes servir la roda per apropar-te.', alguien: 'Algú', 
       vuelta: 'Fer mitja volta',
       mira_poste: 'Mirar el pal', mira_fondo: 'Mirar al fons', mira_atras: 'Mirar enrere', mira_salida: 'Mirar la sortida', mira_plaza: 'Mirar la plaça', mira_campus: 'Mirar el campus', mira_arco: "Mirar l'arc",
       buscador: 'Cercar al campus', buscador_ph: "Una aplicació, un tema o qui l'ha feta", buscador_que: 'Què cerques', cerrar: 'Tancar',
@@ -147,7 +147,7 @@
       completa: 'Ver a pantalla completa', sal_completa: 'Saír da pantalla completa',
       sec_plaza: 'Entrada e praza do campus', sec_calle: 'Rúa do campus', sec_pasillo: 'Corredor do edificio',
       gira_izq: 'Xirar á esquerda', gira_der: 'Xirar á dereita', acercarse: 'Achegarse', alejarse: 'Afastarse',
-      plano: 'Plano', plano_titulo: 'Plano do campus', ver_todo: 'Ver todo', aqui: 'Estás aquí', lista: 'Lista', plano_leyenda: 'Toca un sitio para ir. Arrastra para moverte e belisca ou usa a roda para achegarte.', alguien: 'Alguén', 
+      plano: 'Plano', plano_titulo: 'Plano do campus', a_calle: 'Volver á rúa dos edificios', ver_todo: 'Ver todo', aqui: 'Estás aquí', lista: 'Lista', plano_leyenda: 'Toca un sitio para ir. Arrastra para moverte e belisca ou usa a roda para achegarte.', alguien: 'Alguén', 
       vuelta: 'Dar a volta',
       mira_poste: 'Mirar o poste', mira_fondo: 'Mirar ao fondo', mira_atras: 'Mirar atrás', mira_salida: 'Mirar á saída', mira_plaza: 'Mirar á praza', mira_campus: 'Mirar ao campus', mira_arco: 'Mirar ao arco',
       buscador: 'Buscar no campus', buscador_ph: 'Unha aplicación, un tema ou quen a fixo', buscador_que: 'Que buscas', cerrar: 'Pechar',
@@ -208,7 +208,7 @@
       completa: 'Pantaila osoan ikusi', sal_completa: 'Irten pantaila osotik',
       sec_plaza: 'Campuseko sarrera eta plaza', sec_calle: 'Campuseko kalea', sec_pasillo: 'Eraikineko korridorea',
       gira_izq: 'Ezkerrera biratu', gira_der: 'Eskuinera biratu', acercarse: 'Hurbildu', alejarse: 'Urrundu',
-      plano: 'Planoa', plano_titulo: 'Campuseko planoa', ver_todo: 'Dena ikusi', aqui: 'Hemen zaude', lista: 'Zerrenda', plano_leyenda: 'Ukitu leku bat hara joateko. Arrastatu mugitzeko, eta atximurkatu edo erabili gurpila hurbiltzeko.', alguien: 'Norbait', 
+      plano: 'Planoa', plano_titulo: 'Campuseko planoa', a_calle: 'Itzuli eraikinen kalera', ver_todo: 'Dena ikusi', aqui: 'Hemen zaude', lista: 'Zerrenda', plano_leyenda: 'Ukitu leku bat hara joateko. Arrastatu mugitzeko, eta atximurkatu edo erabili gurpila hurbiltzeko.', alguien: 'Norbait', 
       vuelta: 'Buelta eman',
       mira_poste: 'Zutoinari begiratu', mira_fondo: 'Hondora begiratu', mira_atras: 'Atzera begiratu', mira_salida: 'Irteerari begiratu', mira_plaza: 'Plazari begiratu', mira_campus: 'Campusari begiratu', mira_arco: 'Arkuari begiratu',
       buscador: 'Bilatu campusean', buscador_ph: 'Aplikazio bat, gai bat edo nork egin zuen', buscador_que: 'Zer bilatzen duzu', cerrar: 'Itxi',
@@ -269,7 +269,7 @@
       completa: 'Full screen', sal_completa: 'Exit full screen',
       sec_plaza: 'Campus entrance and square', sec_calle: 'Campus street', sec_pasillo: 'Building corridor',
       gira_izq: 'Turn left', gira_der: 'Turn right', acercarse: 'Move closer', alejarse: 'Move away',
-      plano: 'Map', plano_titulo: 'Campus map', ver_todo: 'See it all', aqui: 'You are here', lista: 'List', plano_leyenda: 'Tap a place to go there. Drag to move, and pinch or use the wheel to zoom.', alguien: 'Someone', 
+      plano: 'Map', plano_titulo: 'Campus map', a_calle: 'Back to the street of buildings', ver_todo: 'See it all', aqui: 'You are here', lista: 'List', plano_leyenda: 'Tap a place to go there. Drag to move, and pinch or use the wheel to zoom.', alguien: 'Someone', 
       vuelta: 'Turn around',
       mira_poste: 'Face the signpost', mira_fondo: 'Face the far end', mira_atras: 'Look back', mira_salida: 'Face the exit', mira_plaza: 'Face the square', mira_campus: 'Face the campus', mira_arco: 'Face the arch',
       buscador: 'Search the campus', buscador_ph: 'An app, a topic or who made it', buscador_que: 'What are you looking for', cerrar: 'Close',
@@ -569,6 +569,7 @@
   const sistema = () => (oscuroSistema.matches ? 'noche' : 'dia');
   let elegido = null;
   try { const g = JSON.parse(sessionStorage.getItem(CLAVE_TEMA) || 'null'); if (g && g.sistema === sistema()) elegido = g.tema; } catch { /* nada */ }
+  if (!elegido) try { elegido = { dark: 'noche', light: 'dia' }[localStorage.getItem('theme')] || null; } catch { /* nada */ }
   const tema = () => elegido || sistema();
   const avisos = [];
   const ponTema = () => {
@@ -578,8 +579,8 @@
     avisos.forEach((f) => f());
   };
   const eligeTema = (t) => {
-    elegido = t === sistema() ? null : t;
-    try { if (elegido) sessionStorage.setItem(CLAVE_TEMA, JSON.stringify({ tema: elegido, sistema: sistema() })); else sessionStorage.removeItem(CLAVE_TEMA); } catch { /* nada */ }
+    elegido = t;
+    try { sessionStorage.setItem(CLAVE_TEMA, JSON.stringify({ tema: t, sistema: sistema() })); } catch { /* nada */ }
     ponTema();
   };
   oscuroSistema.addEventListener('change', () => { elegido = null; try { sessionStorage.removeItem(CLAVE_TEMA); } catch { /* nada */ } ponTema(); });

@@ -20,6 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let activeFavoriteTab = 'General';
     let categoryToDelete = null;
     let allAppKeys = new Set();
+    let lugar = null; // lo que se estaba viendo en la calle o en el 3D (ADR 0009)
 
     // El correo no se publica (ADR 0001 y 0003).
     const REQUIRED_FIELDS = ['nombre_autor', 'titulo_app', 'url_app'];
@@ -437,6 +438,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const val = langSelect.value;
                 currentLang = SUPPORTED_LANGS.includes(val) ? val : 'es';
                 localStorage.setItem('lang', currentLang);
+                window.TEXTOS?.cambiaIdioma(currentLang);
                 applyTranslationsStatic();
                 if (allApps.length > 0) {
                     elements.filtersContainer.innerHTML = '';
@@ -528,13 +530,20 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         // Listeners para los botones
-        themeButtons.light.addEventListener('click', () => applyTheme('light'));
-        themeButtons.dark.addEventListener('click', () => applyTheme('dark'));
-        themeButtons.system.addEventListener('click', () => applyTheme('system'));
+        // Lo que se elige aquí vale también en la calle y en el 3D, que toman esta preferencia si en la visita no hay otra
+        const elige = (tema) => { try { sessionStorage.removeItem('campus-tema'); } catch (_) { /* nada */ } applyTheme(tema); };
+        themeButtons.light.addEventListener('click', () => elige('light'));
+        themeButtons.dark.addEventListener('click', () => elige('dark'));
+        themeButtons.system.addEventListener('click', () => elige('system'));
 
         // Carga inicial del tema
         const savedTheme = localStorage.getItem('theme') || 'system';
         applyTheme(savedTheme);
+        // Y si en esta visita se ha elegido día o noche allí, aquí se ve igual, sin cambiar la preferencia guardada
+        try {
+            const g = JSON.parse(sessionStorage.getItem('campus-tema') || 'null');
+            if (g && g.sistema === (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'noche' : 'dia')) htmlEl.classList.toggle('dark', g.tema === 'noche');
+        } catch (_) { /* nada */ }
     }
 
     function normalizeString(str) { if (!str) return ''; return str.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
@@ -553,6 +562,54 @@ document.addEventListener('DOMContentLoaded', () => {
         return Object.keys(favorites).reduce((sum, category) => sum + getFavoriteCountForCategory(category), 0);
     }
 
+    // ── Dónde se está, igual en las tres vistas (ADR 0009) ── Tras «#», el edificio y el apartado; en la consulta, la búsqueda
+    // (b), los filtros (fv, fp, fs, fi) y los recursos a los que se reducen (solo). Sin nada de eso, la lista es la de siempre
+    const deB36 = (s) => { let n = 0n; for (const c of s) { const v = parseInt(c, 36); if (Number.isNaN(v)) return ''; n = n * 36n + BigInt(v); } return String(n); };
+    async function leeLugar(recursos) {
+        const p = new URLSearchParams(location.search), [ide, ida] = decodeURIComponent(location.hash.slice(1)).split('/'), solo = p.get('solo');
+        if (!ide && !solo) return;
+        const [clas] = await Promise.all([
+            ide ? fetch('campus/clasificacion.json', { cache: 'no-cache' }).then(r => (r.ok ? r.json() : null)) : null,
+            new Promise((ok, mal) => { const s = document.createElement('script'); s.src = 'campus/textos.js?v=1.37.0'; s.onload = ok; s.onerror = mal; document.head.append(s); }),
+        ]);
+        const url = new Map(recursos.map(r => [String(r.fecha || '').replace(/\D/g, ''), textoDeLista(r.url)])), vale = solo ? new Set(solo.split('.').map(deB36)) : null;
+        const e = clas?.edificios?.find(x => x.id === ide);
+        if (!e && !vale) return;
+        const claves = ids => [...new Set(ids)].filter(id => url.has(id) && (!vale || vale.has(id))).map(id => url.get(id)).filter(k => allAppKeys.has(k));
+        const partes = e ? e.aulas.map(a => ({ id: a.id, nombre: a.nombre, claves: claves(a.paredes.flatMap(w => w.apps)) })).filter(a => a.claves.length) : [{ id: '', nombre: '', claves: claves([...vale]) }];
+        lugar = { p, e, ida, partes, claves: new Set(partes.flatMap(a => a.claves)) };
+    }
+    function tituloLugar() {
+        const { p, e } = lugar, { N, T } = window.TEXTOS, filtros = ['fv', 'fp', 'fi'].flatMap(k => (p.get(k) || '').split('|')).filter(Boolean).map(N);
+        const privacidad = (p.get('fs') || '').split('|').filter(Boolean).map(v => t('sem_' + v.replace(' ', '_')));
+        return [e && N(e.nombre), p.get('b') && `«${p.get('b')}»`, p.get('t'), ...filtros, ...privacidad].filter(Boolean).join(' · ');
+    }
+    function pintaLugar(apps) {
+        const porClave = new Map(apps.map(a => [a.key, a])), caja = elements.appsContainer;
+        caja.innerHTML = ''; setupPagination(0);
+        lugar.partes.forEach(parte => {
+            const suyas = parte.claves.filter(k => porClave.has(k));
+            if (!suyas.length) return;
+            if (parte.nombre) { const h = document.createElement('h2'); h.className = 'lugar-apartado'; h.id = 'lugar-' + parte.id; h.textContent = `${window.TEXTOS.N(parte.nombre)} (${suyas.length})`; if (lugar.e) h.style.setProperty('--c', lugar.e.color); caja.appendChild(h); }
+            suyas.forEach(k => caja.appendChild(createAppCard(porClave.get(k))));
+        });
+        elements.customViewMsg.innerHTML = '<strong></strong> <button class="font-bold underline ml-2"></button>';
+        elements.customViewMsg.firstChild.textContent = tituloLugar();
+        const todo = elements.customViewMsg.lastChild; todo.textContent = t('view_all'); todo.addEventListener('click', () => { location.href = location.pathname; });
+        elements.customViewMsg.classList.remove('hidden');
+    }
+    // El botón del campus lleva a lo mismo que se ve aquí
+    function enlaceCampus() {
+        const p = new URLSearchParams(lugar ? lugar.p : ''), b = elements.searchInput.value.trim();
+        let h = lugar?.e ? '#' + lugar.e.id + (lugar.ida ? '/' + lugar.ida : '') : p.get('de') ? '#' + p.get('de') : '';
+        if (b) { p.set('b', b); h = ''; }
+        for (const [k, c] of [['fv', 'nivel_educativo'], ['fp', 'tipo_recurso'], ['fs', 'privacidad'], ['fi', 'idiomas_app']]) {
+            const v = [...new Set([...(p.get(k) || '').split('|').filter(Boolean), ...activeFilters[c]])]; if (v.length) p.set(k, v.join('|'));
+        }
+        for (const k of [...p.keys()]) if (!['b', 'fv', 'fp', 'fs', 'fi'].includes(k)) p.delete(k);
+        const s = p.toString(), a = document.getElementById('campus-link'); if (a) a.href = 'calle/' + (s ? '?' + s : '') + h;
+    }
+
     function displayApps(apps) {
         document.body.classList.toggle('favorites-mode', showingFavoritesOnly);
         const totalFavorites = getTotalFavoritesCount();
@@ -564,8 +621,9 @@ document.addEventListener('DOMContentLoaded', () => {
         } else {
             elements.favoritesTabsContainer.classList.add('hidden');
             elements.appsContainer.className = 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6';
-            renderAppGrid(apps);
+            if (lugar) pintaLugar(apps); else renderAppGrid(apps);
         }
+        enlaceCampus();
         if (!isCustomView) {
             elements.resultsCounter.textContent = t('results_counter', { n: apps.length, total: allApps.length });
         }
@@ -891,7 +949,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function copyToClipboard(text) { if (!text) return; navigator.clipboard.writeText(text).then(() => { const msg = document.getElementById('copy-confirm-msg'); if (msg) msg.textContent = t('copy_confirm'); msg.classList.remove('opacity-0', '-translate-y-5'); setTimeout(() => msg.classList.add('opacity-0', '-translate-y-5'), 2000); }); }
     function applyUrlParams() { const params = new URLSearchParams(window.location.search); const ids = params.get('ids'); const favCategory = params.get('fav_category'); if (ids) { isCustomView = true; const sharedKeys = new Set(ids.split(',')); const sharedApps = allApps.filter(app => sharedKeys.has(app.key)); elements.searchInput.disabled = true; elements.toggleFiltersBtn.disabled = true; elements.toggleFavoritesBtn.disabled = true; elements.filterPanel.classList.add('hidden'); updateFiltersButtonHighlight(); elements.itemsPerPageSelector.disabled = true; const message = favCategory ? `Estás viendo la categoría de favoritos "<strong>${favCategory}</strong>".` : `Estás viendo una colección personalizada de <strong>${sharedApps.length}</strong> recursos.`; elements.customViewMsg.innerHTML = `${message} <button id="exit-custom-view" class="font-bold underline ml-2 hover:text-blue-600 dark:hover:text-blue-400">Ver todas</button>`; elements.customViewMsg.classList.remove('hidden'); document.getElementById('exit-custom-view').addEventListener('click', () => { window.location.href = window.location.pathname; }); elements.appsContainer.className = 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6'; renderAppGrid(sharedApps); elements.resultsCounter.textContent = `Mostrando una colección de ${sharedApps.length} recursos.`; } else { isCustomView = false; applyFiltersFromURL(); applyAndDisplay(); } }
     function applyFiltersFromURL() { const params = new URLSearchParams(window.location.search); params.forEach((value, key) => { const category = paramMapping[key.toLowerCase()]; if (!category) return; const valuesFromUrl = value.split(','); if (category === 'search') { elements.searchInput.value = value; elements.clearSearchBtn.classList.toggle('hidden', !elements.searchInput.value); } else if (activeFilters[category]) { valuesFromUrl.forEach(urlVal => { activeFilters[category].add(urlVal); const normalized = normalizeString(urlVal); document.querySelectorAll(`[data-category="${category}"] .filter-btn`).forEach(btn => { if (normalizeString(btn.dataset.filter).includes(normalized)) btn.classList.add('active'); }); }); } }); }
-    function applyAndDisplay() { const searchText = normalizeString(elements.searchInput.value); let appsToFilter = allApps; if (showingFavoritesOnly) { const favoriteKeys = new Set(Object.values(favorites).flat()); appsToFilter = allApps.filter(app => favoriteKeys.has(app.key)); } const filteredApps = appsToFilter.filter(app => { if (searchText && !normalizeString(Object.values(app).join(' ')).includes(searchText)) { return false; } for (const category in activeFilters) { const selectedFilters = activeFilters[category]; if (selectedFilters.size === 0) continue; const appValuesRaw = app[category] || ''; if (!appValuesRaw) return false; const appValues = appValuesRaw.split(',').map(v => v.trim()); const hasMatch = appValues.some(appVal => [...selectedFilters].some(filterVal => normalizeString(appVal) === normalizeString(filterVal)) ); if (!hasMatch) return false; } return true; }); displayApps(filteredApps); updateControls(); }
+    function applyAndDisplay() { const searchText = normalizeString(elements.searchInput.value); let appsToFilter = allApps; if (showingFavoritesOnly) { const favoriteKeys = new Set(Object.values(favorites).flat()); appsToFilter = allApps.filter(app => favoriteKeys.has(app.key)); } else if (lugar) { appsToFilter = allApps.filter(app => lugar.claves.has(app.key)); } const filteredApps = appsToFilter.filter(app => { if (searchText && !normalizeString(Object.values(app).join(' ')).includes(searchText)) { return false; } for (const category in activeFilters) { const selectedFilters = activeFilters[category]; if (selectedFilters.size === 0) continue; const appValuesRaw = app[category] || ''; if (!appValuesRaw) return false; const appValues = appValuesRaw.split(',').map(v => v.trim()); const hasMatch = appValues.some(appVal => [...selectedFilters].some(filterVal => normalizeString(appVal) === normalizeString(filterVal)) ); if (!hasMatch) return false; } return true; }); displayApps(filteredApps); updateControls(); }
     function openCategoryModal(appKey) { currentAppKeyForModal = appKey; const app = allApps.find(a => a.key === appKey); if (!app) return; elements.categoryModalTitle.textContent = `Gestionar "${app.titulo_app}"`; elements.newCategoryInput.value = ''; elements.categoryModalError.classList.add('hidden'); elements.categorySelect.innerHTML = ''; const sortedCategories = Object.keys(favorites).sort((a,b) => a.localeCompare(b)); sortedCategories.forEach(cat => { const option = document.createElement('option'); option.value = cat; option.textContent = cat; elements.categorySelect.appendChild(option); }); const currentCategory = findCategoryForApp(appKey); if (currentCategory) { elements.categorySelect.value = currentCategory; elements.removeFavoriteBtn.classList.remove('hidden'); } else { elements.categorySelect.value = "General"; elements.removeFavoriteBtn.classList.add('hidden'); } elements.categoryModal.classList.remove('hidden'); }
     function closeCategoryModal() { elements.categoryModal.classList.add('hidden'); currentAppKeyForModal = null; }
     function saveFavoriteToCategory() { const newCategoryName = elements.newCategoryInput.value.trim(); let targetCategory = elements.categorySelect.value; if (newCategoryName) { const existingCategory = Object.keys(favorites).find(cat => cat.toLowerCase() === newCategoryName.toLowerCase()); if(existingCategory && existingCategory !== newCategoryName) { elements.categoryModalError.textContent = `La categoría "${existingCategory}" ya existe.`; elements.categoryModalError.classList.remove('hidden'); return; } targetCategory = newCategoryName; } if (!targetCategory) { elements.categoryModalError.textContent = 'Por favor, elige o crea un nombre de categoría válido.'; elements.categoryModalError.classList.remove('hidden'); return; } removeFavorite(currentAppKeyForModal, false); if (!favorites[targetCategory]) { favorites[targetCategory] = []; } if (!favorites[targetCategory].includes(currentAppKeyForModal)) { favorites[targetCategory].push(currentAppKeyForModal); } finishFavoriteUpdate(); }
@@ -992,10 +1050,11 @@ document.addEventListener('DOMContentLoaded', () => {
     setupLanguageManager();
 
     cargarRecursos()
-        .then((recursos) => {
+        .then(async (recursos) => {
             elements.loadingMsg.style.display = 'none';
             allApps = processData(recursos);
             allAppKeys = new Set(allApps.map(app => app.key));
+            await leeLugar(recursos).catch(e => console.error(e)); // si falla, la lista entera
             if(allApps.length > 0) {
                 const savedItemsPerPage = localStorage.getItem('itemsPerPagePref') || '25';
                 itemsPerPage = savedItemsPerPage === 'all' ? 'all' : parseInt(savedItemsPerPage, 10);
@@ -1003,6 +1062,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 setupFiltersI18n(allApps);
                 setupEventListeners();
                 applyUrlParamsI18n();
+                if (lugar?.ida) document.getElementById('lugar-' + lugar.ida)?.scrollIntoView();
             } else {
                 elements.noResultsMsg.classList.remove('hidden');
             }

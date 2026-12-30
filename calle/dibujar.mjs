@@ -154,3 +154,6 @@ for(const [k,[w,e,lam]] of Object.entries(MED)){const c=S[k].match(/fill="(#[0-9
 
 import fs from 'node:fs';
 fs.writeFileSync(new URL('dibujos.js', import.meta.url), '// Lo escribe dibujar.mjs: no se edita a mano.\nconst DIBUJOS=' + JSON.stringify({ esc: ESC, edi: EDI, cosas: COSAS, gente: GENTE }).replace(/<\//g, '<\\/') + ';\n');
+// La miniatura, suelta y con los colores puestos, para volver desde el campus en 3D
+const tono = { dia: { cielo2: '#e6f5fd', col1: '#a9d6a5', hierba: '#79ba68', tierra: '#dcc394', astro: '#ffc62e' }, noche: { cielo2: '#26305f', col1: '#234160', hierba: '#24523f', tierra: '#5d5650', astro: '#f3ebc8' } };
+for (const [n, c] of Object.entries(tono)) fs.writeFileSync(new URL(`mini-${n}.svg`, import.meta.url), COSAS.mini.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="132" height="46" ').replace(/var\(--(\w+)\)/g, (_, v) => c[v]) + '\n');

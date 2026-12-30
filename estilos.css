@@ -416,3 +416,6 @@ html.dark .semaforo-leyenda { color: #d1d5db; }
 /* En una tableta comparte fila con la búsqueda y los demás botones: sin el subtítulo, con el dibujo más pequeño y Favoritos solo con su corazón, como en el móvil, para que la búsqueda no se quede sin sitio */
 @media (min-width: 640px) and (max-width: 1150px) { #btn-favorites-text { display: none; } .campus-3d .txt small { display: none; } .campus-3d .mini { width: 44px; height: 29px; } .campus-3d { padding-block: 5px; } }
 @media (max-width: 360px) { .campus-3d .txt small { font-size: .66rem; white-space: nowrap; } }
+
+/* Los apartados del edificio que se estaba viendo en la calle o en el 3D (ADR 0009) */
+.lugar-apartado { grid-column: 1 / -1; margin-top: .5rem; padding-left: .7rem; border-left: 6px solid var(--c, #5aa3dc); font-size: 1.25rem; font-weight: 700; scroll-margin-top: 1rem; }

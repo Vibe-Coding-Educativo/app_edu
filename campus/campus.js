@@ -33,11 +33,17 @@
     return t.length <= 46 ? t : t.slice(0, 44).replace(/\s+\S*$/, '') + '…';
   };
   const pide = async (ruta) => { const r = await fetch(ruta, { cache: 'no-cache' }); if (!r.ok) throw new Error(`${ruta}: ${r.status}`); return r.json(); };
+  // Lo que se traía de la calle o de la lista (ADR 0009): la búsqueda, los filtros y los recursos a los que se reducen («solo»).
+  // Se mantiene en la dirección mientras se anda por el campus, para volver a lo mismo
+  const TRAIDO = ['b', 'fv', 'fp', 'fs', 'fi', 'de', 't', 'solo'], pedida = new URLSearchParams(location.search), traido = new URLSearchParams(TRAIDO.filter((k) => pedida.get(k)).map((k) => [k, pedida.get(k)]));
+  const deB36 = (s) => { let n = 0n; for (const c of s) { const v = parseInt(c, 36); if (Number.isNaN(v)) return ''; n = n * 36n + BigInt(v); } return String(n); };
+  const SOLO = traido.get('solo') ? new Set(traido.get('solo').split('.').map(deB36)) : null;
+  const conTraido = (q) => { const s = traido.toString(); return !s ? q : q ? `${q}&${s}` : '?' + s; };
   const junta = (datos, clas) => {
     const recursos = {}, puestos = new Set(), nombres = clas.nombres || {}, sinCaptura = clas.sin_captura || {};
     for (const r of datos.recursos || []) {
       const id = String(r.fecha || '').replace(/\D/g, ''), url = limpio(r.url);
-      if (!id || !/^https?:\/\//i.test(url)) continue;
+      if (!id || !/^https?:\/\//i.test(url) || (SOLO && !SOLO.has(id))) continue;
       recursos[id] = { nombre: nombres[id] || nombreCorto(r.titulo), titulo: limpio(r.titulo), url, autor: limpio(r.autor), texto: corta(limpio(r.descripcion), 230),
         niveles: lista(r.niveles).map((n) => NIVEL[n] || n), tipos: lista(r.tipo).map((t) => TIPO[t] || t), idiomas: lista(r.idiomas), licencia: limpio(r.licencia),
         semaforo: limpio(r.semaforo), motivo: limpio(r.motivo_semaforo), fsem: limpio(r.fecha_semaforo), img: false,
@@ -727,8 +733,8 @@
   };
   const ponDireccion = (recurso, sustituye) => {
     const h = edificio ? '#' + edificio.id + (dentro ? '/' + dentro.id + (recurso ? '/' + recurso : '') : '') : '', q = plaza || edificio?.bib ? '' : cruce ? '?calle=niveles-' + cruce : '?nivel=' + (nivel ? clave(nivel) : 'todos');
-    if (location.hash === h && location.search === q) return;
-    history[sustituye ? 'replaceState' : 'pushState'](null, '', location.pathname + q + h);
+    if (location.hash === h && location.search === conTraido(q)) return;
+    history[sustituye ? 'replaceState' : 'pushState'](null, '', location.pathname + conTraido(q) + h);
   };
   // Lo que ocupa la barra de abajo, para que el aviso quede siempre encima de ella
   new ResizeObserver(() => lienzo.style.setProperty('--pie', guia.offsetHeight + 'px')).observe(guia);
@@ -2168,7 +2174,7 @@
     if (ide && !ida && REC[ide] && !TODO.some((x) => x.id === ide)) {
       const e = TODO.find((x) => x.aulas.some((a) => a.paredes.some((p) => p.apps.includes(ide))));
       const a = e?.aulas.find((x) => x.paredes.some((p) => p.apps.includes(ide)));
-      if (e && a) { history.replaceState(null, '', location.pathname + `#${e.id}/${a.id}/${ide}`); return segunDireccion(); }
+      if (e && a) { history.replaceState(null, '', location.pathname + conTraido('') + `#${e.id}/${a.id}/${ide}`); return segunDireccion(); }
     }
     // «#biblioteca-digital», con su aula y, si se está leyendo, «/sala»: la Biblioteca digital, que se abre desde la plaza
     if (ide !== BIB.id || idr !== 'sala') await cierraSala(true);
@@ -2484,21 +2490,21 @@
     if (arrastrePlano.movido) return;
     dlgPlano.close();
     if (que === 'plaza' || que === 'entrada') {
-      if (!plaza) { history.pushState(null, '', location.pathname); await vuelvePlaza(false, true); }
+      if (!plaza) { history.pushState(null, '', location.pathname + conTraido('')); await vuelvePlaza(false, true); }
       Object.assign(pcam, que === 'plaza' ? INICIO_P : ENTRADA_P); acotaP(); pintaP('suelta'); antesFuera = fueraP(); ponTitulo();
       return;
     }
     const t = sitiosPlano.t;
-    if (que === 'biblioteca') { history.pushState(null, '', location.pathname + '#' + BIB.id); await segunDireccion(); return; }
+    if (que === 'biblioteca') { history.pushState(null, '', location.pathname + conTraido('') + '#' + BIB.id); await segunDireccion(); return; }
     if (que === 'cruce') {
-      history.pushState(null, '', location.pathname + '?calle=niveles-' + b.lado); await segunDireccion();
+      history.pushState(null, '', location.pathname + conTraido('?calle=niveles-' + b.lado)); await segunDireccion();
       // Al sitio tocado: a lo largo de la calle de los niveles, la bocacalle «j» está en X(j)
       const cr = t?.cruces[b.lado];
       if (b.p && cr && cruce === b.lado) calle.anda(calle.zDe(0) + (b.p.x - cr.X(0)) / (cr.X(1) - cr.X(0)) * calle.PASO, 'suelta');
       return;
     }
     const q = '?nivel=' + (b.n ? clave(b.n) : 'todos');
-    history.pushState(null, '', location.pathname + q + (que === 'edificio' ? '#' + b.e.id : ''));
+    history.pushState(null, '', location.pathname + conTraido(q) + (que === 'edificio' ? '#' + b.e.id : ''));
     await segunDireccion();
     // Al sitio tocado de la calle, como lo sitúa «enCalle» al revés
     const f = t?.filas[b.n ?? ''];
@@ -2566,13 +2572,29 @@
   let vuelta = null;
   try { vuelta = JSON.parse(sessionStorage.getItem('campus-sitio') || 'null'); sessionStorage.removeItem('campus-sitio'); } catch { /* nada */ }
   muestraEscena(plazaSec); montaPlaza();
-  if (!location.hash && !location.search) { Object.assign(pcam, vuelta || ENTRADA_P); acotaP(); pintaP('suelta'); }
+  const aSitio = location.hash || pedida.get('nivel') || pedida.get('calle');
+  if (!aSitio) { Object.assign(pcam, vuelta || ENTRADA_P); acotaP(); pintaP('suelta'); }
   antesFuera = fueraP(); ponTitulo(); guiaCorredor();
   // Las mismas elecciones, en la ventana de información, para cambiarlas desde cualquier sitio
   $('#opciones-idioma').replaceChildren(...window.TEXTOS.IDIOMAS.map((l) => { const b = crea('button', { type: 'button', lang: l }, window.TEXTOS.NOMBRE_IDIOMA[l]); b.setAttribute('aria-pressed', String(l === window.TEXTOS.idioma)); b.addEventListener('click', () => eligeIdioma(l)); return b; }));
   $('#opciones-tema').replaceChildren(...['dia', 'noche'].map((t) => { const b = crea('button', { type: 'button' }, T(t)); b.dataset.tema = t; b.addEventListener('click', () => window.TEXTOS.eligeTema(t)); return b; }));
   window.TEXTOS.ponTema();
-  if (location.hash || location.search) segunDireccion();
+  // A la calle o a la lista, al mismo sitio y con lo mismo: el edificio, el aula, la búsqueda, los filtros o la lista
+  const deVuelta = (lista) => {
+    const p = new URLSearchParams(traido), [ide, ida] = location.hash.slice(1).split('/'), e = E.find((x) => x.id === ide && ide !== 'novedades');
+    if (nivel && !p.get('fv')) p.set('fv', nivel);
+    let h = e ? '#' + ide + (ida ? '/' + ida : '') : ide === 'novedades' ? '#todo' : '';
+    if (lista) { if (nivel && !SOLO) p.set('solo', Object.keys(REC).filter((id) => REC[id].niveles.includes(nivel)).sort().reverse().map((id) => BigInt(id).toString(36)).join('.')); if (h === '#todo') h = ''; }
+    else { if (p.get('de') && !h) h = '#' + p.get('de'); for (const k of ['de', 't', 'solo']) p.delete(k); if (h) p.delete('b'); }
+    const s = p.toString(); return (lista ? '../' : '../calle/') + (s ? '?' + s : '') + h;
+  };
+  for (const [a, lista] of [[$('#acalle'), false], [$('#alista'), true]]) for (const ev of ['pointerdown', 'focus', 'click']) a.addEventListener(ev, () => { a.href = deVuelta(lista); });
+  if (SOLO) {
+    const b = $('#solo'), que = [traido.get('b') && `«${traido.get('b')}»`, traido.get('t'), ...['fv', 'fp', 'fs', 'fi'].flatMap((k) => (traido.get(k) || '').split('|')).filter(Boolean).map((v) => (k => (k === 'sem_' + v ? Tn(v) : k))(T('sem_' + v)))].filter(Boolean).join(' · ');
+    $('span', b).textContent = `${que} (${Object.keys(REC).length})`; b.title = `${que}. ${T('ver_todo')}`; b.setAttribute('aria-label', b.title); b.hidden = false;
+    b.addEventListener('click', () => { const q = new URLSearchParams(location.search); for (const k of TRAIDO) q.delete(k); const s = q.toString(); location.href = location.pathname + (s ? '?' + s : '') + location.hash; if (!s) location.reload(); });
+  }
+  if (aSitio) segunDireccion();
   else if (!vuelta) diPista('entrada', T(PL.alLado ? (tactil ? 'pista_entrada_t' : 'pista_entrada_r') : 'pista_entrada_lado_t'));
 })();
 

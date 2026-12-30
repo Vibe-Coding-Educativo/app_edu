@@ -687,3 +687,12 @@ body.con-sala .marco-sala { visibility: visible; opacity: 1; pointer-events: aut
 .tabla.bib > span { border-radius: 5px; background: color-mix(in srgb, var(--color) 22%, #fffdf4); box-shadow: inset 0 .4em 0 var(--color); padding-top: .75em; text-align: center; }
 .tabla.bib b { justify-content: center; }
 .tabla.bib:hover > span, .tabla.bib:focus-visible > span { background: #ffe08a; }
+
+/* Volver a la calle: la calle en pequeño, con la flecha (ADR 0009). A su lado, si se ha llegado con una búsqueda o un filtro, cuál es */
+#acalle { position: relative; flex: none; width: 126px; height: 48px; border: 2px solid var(--borde); border-radius: 12px; background: url(../calle/mini-dia.svg) center / cover; box-shadow: 0 4px 12px #0003; }
+.noche #acalle { background-image: url(../calle/mini-noche.svg); }
+#acalle::before { content: ""; position: absolute; left: 6px; top: 50%; width: 28px; height: 28px; margin-top: -14px; border-radius: 50%; background: #fffaf0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231d2b4a' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 12H5m6-6-6 6 6 6'/%3E%3C/svg%3E") center / 19px no-repeat; }
+#acalle:hover { filter: brightness(1.08); outline: 3px solid #ffe08a; }
+#solo { flex: 0 1 auto; min-width: 0; display: flex; align-items: center; gap: 7px; min-height: 48px; padding: 0 10px; border: 2px solid var(--borde); border-radius: 12px; background: #ffe08a; color: #1d2b4a; font-weight: 600; cursor: pointer; box-shadow: 0 4px 12px #0003; }
+#solo[hidden] { display: none; } #solo span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 24ch; } #solo svg { flex: none; width: 19px; height: 19px; }
+@media (max-width: 640px) { #acalle { width: 78px; min-height: 44px; height: 44px; background-position: 62% 50%; } #acalle::before { left: 3px; width: 24px; height: 24px; margin-top: -12px; background-size: 16px; } #solo { min-height: 44px; order: 2; } }

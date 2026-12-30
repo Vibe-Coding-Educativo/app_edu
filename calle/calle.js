@@ -56,7 +56,7 @@ const VOL=()=>`<a class="volver" href="#" title="${T('volver')}" aria-label="${T
 function sala(t,barra,cuerpo,frase){return `<div class="tema" style="${est(t.c)}"><div class="franja"><div><h1>${h(t.n)}</h1><p>${h(frase??t.f)}</p></div><div class="dib">${dib(t.id)}</div></div><nav class="barra">${VOL()}${barra}${t.sinC?'':`<span class="fin">${temas.includes(t)?`<a class="tri" href="${CAMPUS}#${t.id}" title="${T('edificio_3d')}" aria-label="${T('edificio_3d')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500 20.500 7v10L12 21.500 3.500 17V7zM3.500 7 12 11.500 20.500 7M12 11.500v10"/></svg></a>`:''}<button class="bc" data-comp="vista" title="${T('compartir_pag')}" aria-label="${T('compartir_pag')}">${IC.comp}</button></span>`}</nav>${cuerpo}</div>`}
 const lista=l=>l.length?`<section class="ap"><div class="rej">${l.map(a=>tarj(a,1)).join('')}</div></section>`:`<p class="nada">${T('nada')}</p>`;
 const c36=k=>BigInt(k).toString(36),d36=s=>{let n=0n;for(const c of s.toLowerCase()){const v=parseInt(c,36);if(Number.isNaN(v))return'';n=n*36n+BigInt(v)}return String(n)};
-const raiz=()=>location.href.split('#')[0],enlaceLista=l=>raiz()+'#lista/'+encodeURIComponent(l.t||'').replace(/%20/g,'_')+'/'+l.k.map(c36).join('.');
+const raiz=()=>location.origin+location.pathname,enlaceLista=l=>raiz()+'#lista/'+encodeURIComponent(l.t||'').replace(/%20/g,'_')+'/'+l.k.map(c36).join('.');
 let ajena=null;
 function verLista(){const [,t,ks]=location.hash.slice(1).split('/');ajena=null;
  if(ks){let tt='';try{tt=decodeURIComponent((t||'').replace(/_/g,' '))}catch{}ajena={t:tt.slice(0,90),k:[...new Set(ks.split('.').map(d36))].filter(k=>A.has(k))}}
@@ -71,11 +71,22 @@ const cuantos=n=>n===1?T('rec_1'):T('rec_n',{n});
 function busca(q){const fr=[...q.matchAll(/"([^"]+)"/g)].map(m=>lim(m[1])),ps=[...fr,...lim(q.replace(/"[^"]*"?/g,' ')).split(/\s+/).filter(Boolean)];
  return apps.filter(a=>pasa(a)&&ps.every(p=>a.b.includes(p))).map(a=>[ps.filter(p=>a.b1.includes(p)).length,a]).sort((x,y)=>y[0]-x[0]).map(x=>x[1])}
 let vista='';
+// ── Dónde se está, igual en las tres vistas (ADR 0009) ── El sitio va tras «#»; la búsqueda (b) y los filtros (fv, fp, fs, fi), en la consulta
+const consulta=()=>{const p=new URLSearchParams,q=$('#q').value.trim();if(q)p.set('b',q);for(const f in F)if(F[f].size)p.set('f'+f,[...F[f]].join('|'));return p};
+const conQ=(p,hs)=>{const s=p.toString();return location.pathname+(s?'?'+s:'')+hs};
+function leeURL(){const p=new URLSearchParams(location.search);$('#q').value=p.get('b')||'';for(const f in F){F[f].clear();for(let v of (p.get('f'+f)||'').split('|').filter(Boolean)){v=f==='v'?NIVEL[v]||v:f==='p'?TIPO[v]||v:f==='s'?v.replace('_',' '):v;if(apps.some(a=>val(a,f).includes(v)))F[f].add(v)}}}
+// Los enlaces a la lista y al 3D llevan a lo mismo que se ve aquí. «solo»: los recursos a los que se reduce, si se ha buscado, filtrado o es una lista
+function enlaces(){const p=consulta(),[id]=ruta(),t=temas.find(x=>x.id===id),q=p.get('b'),l=!q&&id==='lista'?(ajena||mia):null;
+ const ks=q?busca(q).map(a=>a.k):l?l.k:[...p].length?[...apps].sort((a,b)=>b.k.localeCompare(a.k)).filter(a=>pasa(a)).map(a=>a.k):null;
+ if(l){p.set('de',location.hash.slice(1));p.set('t',l.t||T(ajena?'compartida':'mi_lista'))}if(ks&&ks.length)p.set('solo',ks.map(c36).join('.'));
+ const ap=t&&!q&&scrollY>40&&$('.barra a.aqui')?.hash.split('/')[1],hs=t&&!q?'#'+t.id+(ap?'/'+ap:''):'',s=p.toString();
+ $('#alista').href='../'+(s?'?'+s:'')+hs;p.set('nivel','todos');const d=CAMPUS+'?'+p+hs;$('#a3d').href=d;const tri=$('.tri');if(tri)tri.href=d}
 const ruta=()=>{try{return decodeURIComponent(location.hash.slice(1)).split('/')}catch{return ['']}};
 function pinta(){document.body.classList.toggle('portada',!location.hash.slice(1)&&!$('#q').value.trim());const q=$('#q').value.trim(),r=A.get(ruta()[0]);
  // «#<número>»: la dirección corta de un recurso, la misma que en el campus en 3D; lleva a su sitio esté donde esté
  if(r&&!q)history.replaceState(null,'',`#${r.te.id}/${r.ap.id}/${r.k}`);
- const [id,ap,k]=ruta(),t=temas.find(x=>x.id===id);let s;$('#a3d').href=CAMPUS+(t&&!q?'#'+t.id:'');$('#a3d').textContent=T(t&&!q?'edificio_3d':'en_3d');
+ const aq=conQ(consulta(),location.hash);if(aq!==location.pathname+location.search+location.hash)history.replaceState(null,'',aq);
+ const [id,ap,k]=ruta(),t=temas.find(x=>x.id===id);let s;$('#a3d').textContent=T(t&&!q?'edificio_3d':'en_3d');
  const nuevos=[...apps].sort((a,b)=>b.k.localeCompare(a.k));
  if(q){const l=busca(q);s=sala({...TODO,n:`«${q}»`},'',lista(l),cuantos(l.length))}
  else if(id==='todo'){const l=nuevos.filter(a=>pasa(a));s=sala(TODO,'',lista(l),cuantos(l.length)+'. '+T('todos_que'))}
@@ -86,9 +97,9 @@ function pinta(){document.body.classList.toggle('portada',!location.hash.slice(1
  const clave=q?'q'+q:id,misma=vista===clave;if(s!==pinta.s){$('#vista').innerHTML=s;pinta.s=s;Movimiento.monta()}vista=clave;
  const b=$('.barra');if(b)document.documentElement.style.setProperty('--tope',b.offsetHeight+4+'px');
  if(!misma)scrollTo(0,0);if(!q&&ap&&!k)document.getElementById('ap-'+ap)?.scrollIntoView({behavior:misma&&!matchMedia('(prefers-reduced-motion:reduce)').matches?'smooth':'auto'});
- marca();if(!q&&k&&A.has(k))ficha(A.get(k));else if($('#ficha').open)$('#ficha').close()}
-function marca(){const s=[...document.querySelectorAll('.ap[id]')];if(!s.length)return;const y=$('.barra').offsetHeight+60,act=s.filter(x=>x.getBoundingClientRect().top<y).pop()||s[0];document.querySelectorAll('.barra a:not(.volver)').forEach(a=>a.classList.toggle('aqui',a.hash&&a.hash.endsWith('/'+act.id.slice(3))));const b=$('.barra'),q=b.querySelector('.aqui');if(q&&q!==marca.u){marca.u=q;b.scrollTo({left:q.previousElementSibling?.matches('.volver')?0:q.offsetLeft-60,behavior:'smooth'})}}
-addEventListener('scroll',marca,{passive:true});
+ marca();enlaces();if(!q&&k&&A.has(k))ficha(A.get(k));else if($('#ficha').open)$('#ficha').close()}
+function marca(){const s=[...document.querySelectorAll('.ap[id]')];if(!s.length)return;const y=$('.barra').offsetHeight+60,fin=innerHeight+scrollY>=document.documentElement.scrollHeight-4,pe=fin&&s.find(x=>x.id==='ap-'+ruta()[1]&&x.getBoundingClientRect().top<innerHeight-60),act=pe||s.filter(x=>x.getBoundingClientRect().top<y).pop()||s[0];document.querySelectorAll('.barra a:not(.volver)').forEach(a=>a.classList.toggle('aqui',a.hash&&a.hash.endsWith('/'+act.id.slice(3))));const b=$('.barra'),q=b.querySelector('.aqui');if(q&&q!==marca.u){marca.u=q;b.scrollTo({left:q.previousElementSibling?.matches('.volver')?0:q.offsetLeft-60,behavior:'smooth'})}}
+addEventListener('scroll',()=>{marca();if($('.barra a.aqui'))enlaces()},{passive:true});
 function ficha(a){const d=$('#ficha'),u=/^https?:/.test(a.u)?a.u:'';d.style=est(a.te.c);
  d.innerHTML=`<div class="fc"><div><h2>${h(a.t)}</h2><span class="autor">${h(a.a)}</span></div><button data-cerrar aria-label="${T('cerrar')}">✕</button></div><div class="fm"><div>${cap(a)}<dl><dt>${T('niveles')}</dt><dd>${h(a.v.map(N).join(', '))}</dd><dt>${T('idiomas')}</dt><dd>${h(a.i.join(', '))}</dd>${a.l?`<dt>${T('licencia')}</dt><dd>${h(a.l)}</dd>`:''}</dl></div><div><p>${h(a.d)}</p><p><strong>${T('privacidad')}:</strong> ${sem(a)}. ${a.s.map(s=>T('q_'+(s==='PENDIENTE'||!SEM[s]?'SIN EVALUAR':s))).join(' ')}</p>${a.m?`<details><summary>${T('por_que')}</summary><p>${h(a.m)}</p></details>`:''}</div></div><div class="fb">${u?`<a href="${h(u)}" target="_blank" rel="noopener">${T('abrir')}</a>`:''}<button data-comp="${a.k}">${T('compartir')}</button><button data-fav="${a.k}" class="apu">${T(en(a.k)?'quitar':'poner')}</button></div>`;
  if(!d.open)d.showModal()}
@@ -109,7 +120,7 @@ document.addEventListener('click',e=>{const x=e.target,f=x.closest('[data-fav]')
  if(z){e.preventDefault();if(!$('#q').value&&location.hash!=='#todo'&&!location.hash.startsWith('#lista'))history.replaceState(null,'',z.getAttribute('href'));ficha(A.get(z.dataset.ficha));return}
  if(x===$('#ficha')||x.closest('[data-cerrar]'))return cierra();
  if(b=y('[data-copia]')){const u=b.dataset.copia,i=$('#comp input');const ok=()=>b.textContent=T('copiado');navigator.clipboard?.writeText?navigator.clipboard.writeText(u).then(ok,()=>{i.select();document.execCommand('copy')&&ok()}):(i.select(),document.execCommand('copy')&&ok());return}
- if(x.closest('a[href^="#"]')){$('#q').value='';if(x.closest('a').hash===location.hash||x.closest('a').getAttribute('href')==='#')setTimeout(pinta)}
+ const an=x.closest('a[href^="#"]');if(an&&!(e.ctrlKey||e.metaKey||e.shiftKey)){if($('#q').value){e.preventDefault();$('#q').value='';history.pushState(null,'',conQ(consulta(),an.getAttribute('href').replace(/^#$/,'')));pinta();abre(false);return}if(x.closest('a').hash===location.hash||x.closest('a').getAttribute('href')==='#')setTimeout(pinta)}
  if(!x.closest('#filtros,#bf'))abre(false)});
 document.addEventListener('error',e=>{const i=e.target;if(i.matches?.('.cap img'))i.outerHTML=dib(i.dataset.t)},true);
 const abre=v=>{$('#filtros').hidden=!v;$('#bf').setAttribute('aria-expanded',v)};
@@ -132,4 +143,4 @@ document.addEventListener('input',e=>{if(e.target.id==='tl'){mia.t=e.target.valu
 const mide=()=>document.documentElement.style.setProperty('--hc',$('.cab').offsetHeight+'px');addEventListener('resize',mide);mide();
 ponTextos();$('#vista').innerHTML=`<p class="nada">${T('cargando')}</p>`;
 const pide=async u=>{const r=await fetch(u,{cache:'no-cache'});if(!r.ok)throw Error(u+': '+r.status);return r.json()};
-Promise.all([pide('../datos/recursos.json'),pide(CAMPUS+'clasificacion.json')]).then(([d,c])=>{junta(d,c);if(!apps.length||!temas.length)throw Error('sin recursos');indexa();recupera();filtros();guarda();addEventListener('hashchange',pinta);pinta()}).catch(e=>{console.error(e);$('#vista').innerHTML=`<p class="nada">${T('fallo')} <a href="../">${T('en_lista')}</a></p>`});
+Promise.all([pide('../datos/recursos.json'),pide(CAMPUS+'clasificacion.json')]).then(([d,c])=>{junta(d,c);if(!apps.length||!temas.length)throw Error('sin recursos');indexa();recupera();leeURL();filtros();guarda();addEventListener('hashchange',pinta);addEventListener('popstate',()=>{leeURL();filtros();pinta()});pinta()}).catch(e=>{console.error(e);$('#vista').innerHTML=`<p class="nada">${T('fallo')} <a href="../">${T('en_lista')}</a></p>`});
