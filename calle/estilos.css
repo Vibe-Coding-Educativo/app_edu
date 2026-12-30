@@ -169,3 +169,5 @@ footer{--w:150px;position:relative;z-index:0;display:flex;flex-wrap:wrap;gap:22p
 .banda a{display:flex;align-items:center;gap:9px;flex:1;min-width:0;text-decoration:none}.banda a:hover span{text-decoration:underline}.banda span{min-width:0;overflow-wrap:break-word}.banda svg{flex:none;width:62px;height:36px;border:1.5px solid #fff9;border-radius:4px;transition:border-color .2s}.banda a:hover svg{border-color:#fff}
 .banda .otro{flex:none}.banda .otro svg{width:41px;height:24px}.aula{font-size:.82rem;color:var(--suave)}
 @media(max-width:640px){.app.mez{display:grid;grid-template-columns:33% 1fr;grid-template-rows:auto 1fr}.mez .banda{grid-area:1/1/2/3}.mez .cap{grid-area:2/1;width:auto}.mez .txt{grid-area:2/2}}
+/* En la ficha abierta, el + conserva su color (y el verde si ya está apuntado) */
+.fb .fav:not(.com){background:#f4c542;color:#3a2614}.fb .fav:not(.com):hover{background:#ffdb6e}.fb .fav[aria-pressed=true]{background:#2f6650;color:#fff}
