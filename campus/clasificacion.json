@@ -186,7 +186,7 @@
     {"rotulo": "Trabajo", "apps": ["20260118182034538", "20260128170115692", "20260131172647373", "20251102182901053"]}
    ]},
    {"id": "valores", "nombre": "Sociedad y valores", "paredes": [
-    {"rotulo": "Sociedad y valores", "apps": ["20250629040632097", "20250711063942763", "20260307172039136", "20251029104859132"]}
+    {"rotulo": "Sociedad y valores", "apps": ["20250629040632097", "20250711063942763", "20260307172039136", "20251029104859132", "20261230114424478"]}
    ]}
   ]},
   {"id": "artes", "nombre": "Música y arte", "zona": "Materias", "color": "#b0553f", "frase": "Lenguaje musical, instrumentos, escucha, pintura e imagen.", "aulas": [
@@ -334,7 +334,8 @@
   "20261212174255332": "Google Forms a Moodle (GIFT) por lotes",
   "20261223173004649": "Ritmes de família · Caixa de ritmes",
   "20261228182301070": "Ditados · Dictados",
-  "20261230081720378": "Megamapa Europa con nomes (91 follas)"
+  "20261230081720378": "Megamapa Europa con nomes (91 follas)",
+  "20261230114424478": "Organización político-territorial"
  },
  "sin_captura": {
   "20250628060423700": "revisada",
@@ -376,6 +377,7 @@
   "20260626215423585": "revisada",
   "20260721210926520": "revisada",
   "20261210185436254": "pendiente",
-  "20261210191532589": "pendiente"
+  "20261210191532589": "pendiente",
+  "20261230114424478": "pendiente"
  }
 }
