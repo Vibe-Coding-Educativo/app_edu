@@ -14509,6 +14509,41 @@
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com).",
    "fecha_semaforo": "2026-12-30"
+  },
+  {
+   "fecha": "2026-12-30T11:47:48.461Z",
+   "autor": "Luis Vilela Acuña",
+   "titulo": "Cargolino y el Pensamiento Computacional · Análisis EDUmind",
+   "url": "https://edumind.es/contenido/htmls/cargolino_analisis_docente.html",
+   "descripcion": "Guía docente para trabajar el pensamiento computacional en Primaria con el juego de mesa Cargolino Valentino, en especial los árboles de decisión, los condicionales y la inferencia con información oculta. El alumnado aprende a comparar opciones, justificar sus decisiones, escribir reglas del tipo SI/ENTONCES y trasladarlas a Scratch. El profesorado consulta por pestañas la mecánica del juego, una secuencia de cinco sesiones, adaptaciones DUA, la relación con la LOMLOE y criterios de evaluación. Para las partidas hace falta el juego físico.",
+   "plataforma": "",
+   "tipo": [
+    "Tutorial / Guía paso a paso"
+   ],
+   "niveles": [
+    "Primaria",
+    "Formación del profesorado"
+   ],
+   "areas": [
+    "Pensamiento Lógico-Matemático",
+    "Ciencia y Tecnología",
+    "Recursos para la docencia y la organización"
+   ],
+   "idiomas": [
+    "Español"
+   ],
+   "palabras_clave": [
+    "pensamiento computacional",
+    "árboles de decisión",
+    "juegos de mesa",
+    "lógica condicional",
+    "secuencia didáctica",
+    "DUA"
+   ],
+   "licencia": "AGPL v3",
+   "semaforo": "VERDE",
+   "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com).",
+   "fecha_semaforo": "2026-12-30"
   }
  ]
 }
