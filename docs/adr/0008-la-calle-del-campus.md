@@ -41,6 +41,8 @@ práctico, es llamativo pero con poca usabilidad».
    catorce a la vez distraen. Ese edificio, además, enciende sus luces.
 9. **Se puede parar.** Con «reducir el movimiento» en el sistema, la gente sale quieta. En un equipo lento (más del 40 %
    de los cuadros por debajo de 40 por segundo) se paran solas las nubes, los árboles y las estrellas.
+10. **Iconos antes que texto en los botones** (1.36.1), con su nombre al señalarlos y para el lector de pantalla. El de
+   volver es una miniatura de la calle con una flecha.
 
 ## Consecuencias
 
