@@ -107,6 +107,10 @@ práctico, es llamativo pero con poca usabilidad».
    carpetas sobre los dos brazos; con 25 o más, un carrito lleno de papeles del que tira (1.48.0, idea de Juanjo). Por la
    escalinata, en la bici y con el crío no va nadie con carrito: ese autor le toca a otro paseante. Cuenta los mismos que dice el bocadillo, con los filtros puestos. Se descartó decirlo con la
    edad del paseante: no se entendería, él no es el autor y habría menos variedad.
+24. **Diez paseantes en todos los tamaños** (1.49.0, a petición de Juanjo; antes, ocho, y cuatro en la tableta). En el
+   ordenador, los dos nuevos miran edificios, uno por cada camino. En la tableta y el móvil se reparten por los caminos, en
+   sentido contrario al que ya pasea y con las paradas en otro tramo, para que no se junten.
+25. **La accesibilidad la abre un globo en el cielo**, junto al sol. Qué ofrece y por qué, en el ADR 0010.
 
 ## Consecuencias
 

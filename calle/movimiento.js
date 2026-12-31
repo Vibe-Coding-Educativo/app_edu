@@ -3,7 +3,7 @@
 // del edificio que se señala. Las medidas de una persona son las de los dibujos: 102 de alto, la cadera a 42, el hombro a 68.
 // Con «reducir el movimiento» en el sistema, la gente sale quieta y dentro no se mueve nada.
 const Movimiento=(()=>{
-const NS='http://www.w3.org/2000/svg',quieto=matchMedia('(prefers-reduced-motion:reduce)'),sinRaton=matchMedia('(hover:none)');
+const NS='http://www.w3.org/2000/svg',quieto=ACCESIBLE.CALMA,sinRaton=matchMedia('(hover:none)');
 const {sin,cos,PI,min,max,abs,hypot,atan2,acos}=Math,mezcla=(a,b,u)=>a+(b-a)*u,suave=u=>.5-.5*cos(PI*min(1,max(0,u))),f1=n=>n.toFixed(1);
 const osc=(c,f)=>'#'+[1,3,5].map(i=>min(255,Math.round(parseInt(c.slice(i,i+2),16)*f)).toString(16).padStart(2,'0')).join('');
 // La articulación (rodilla o codo) entre dos puntos, con lo que miden las dos partes y hacia dónde dobla
@@ -133,13 +133,21 @@ function calle(c,r){const A=r('.c1 .camino'),B=r('.c2 .camino'),w=A.h/.25,k=.27*
  pon(c,k,function*(){yield{pon:[cita+.16*w,a]};for(;;){yield*espera(0,-1);yield pausa(34,'lado',-1,'habla');aqui[1]=0;yield*lee(a,1);yield{x:W+m,y:a};yield pausa(azar(5,10));yield*lee(a,-1);yield{x:cita+.16*w,y:a};aqui[1]=1;yield pausa(1,'lado',-1)}},0);
  // Una persona adulta con una niña, al mismo paso
  const van=(dx)=>function*(){yield{pon:[W+m+dx,b2]};for(;;){yield{x:-m*2+dx,y:b2};yield pausa(10);yield{x:W+m+dx,y:b2};yield pausa(10)}},ad=pon(c,k,van(0),58,{sinCarro:true}),ni=pon(c,k,van(.2*w),58,{crio:true});ni.compas(ad);ni.par=ad;
+ // Otros dos miran edificios, uno por cada camino y en sentido contrario al de arriba, en sitios donde no se para nadie más
+ const uno=(...i)=>ed[i[Math.floor(Math.random()*i.length)]].cx,ar=[...campus.querySelectorAll('.c1 .ed')].map(r),b3=B.y+.235*w,a3=A.y+.222*w;
+ pon(c,k,function*(){yield{pon:[W+m,b3]};for(;;){yield{x:uno(ed.length-1,ed.length-2),y:b3};yield pausa(azar(4,7),'espalda');yield{x:uno(0,3),y:b3};yield pausa(azar(4,7),'espalda');yield{x:-m,y:b3};yield pausa(azar(4,10));yield{x:W+m,y:b3};yield pausa(azar(4,10))}},30);
+ pon(c,k,function*(){yield{pon:[-m,a3]};for(;;){yield{x:ar[1+Math.floor(Math.random()*3)].cx,y:a3};yield pausa(azar(4,7),'espalda');yield*lee(a3,1);yield{x:W+m,y:a3};yield pausa(azar(4,10));yield{x:-m,y:a3};yield pausa(azar(4,10))}},9);
  pon(c,k,function*(){yield{pon:[-m,b]};for(;;){yield pausa(azar(9,16));yield{x:W+m,y:b};yield pausa(azar(18,30));yield{x:-m,y:b}}},0,{bici:true})}
 // La niña da pasos más cortos y más seguidos para ir a la par
 Persona.prototype.compas=function(o){const f=o.k/this.k,av=this.avanza;this.avanza=function(dt){av.call(this,this.o.x===undefined||this.vuelta||this.llamado||this.espera||this.antesDe?dt:dt*f);if(this.o.x===undefined)this.t=min(this.t,this.o.t)}};
 // En el móvil y la tableta, un camino al pie de cada fila de edificios, y alguien en uno de cada dos
 function filas(c,r){const y=[...new Set([...campus.querySelectorAll('.ed,.tablon')].map(e=>Math.round(r(e).b)))].sort((a,b)=>a-b).filter((v,i,l)=>!i||v-l[i-1]>20),W=ancho,k=.355/1,G=r('.tablon'),hojas=mira3(G);
+ // Uno que va y viene por un camino; se para delante del tablón si está ahí y, si no, en su tramo, para no juntarse con otro
+ const paseo=(v,z,[d,h],s,antes)=>pon(c,k,function*(){const X=[-30,W+30],hay=abs(G.b-v)<21;yield{pon:[X[z>0?0:1],s]};for(;;){if(hay)yield*hojas(s,z);else{yield{x:W*azar(d,h),y:s};yield{t:azar(2,5),v:'espalda'}}yield{x:X[z>0?1:0],y:s};yield pausaL(azar(3,9));if(hay)yield*hojas(s,-z);yield{x:X[z>0?0:1],y:s};yield pausaL(azar(3,9))}},antes);
  y.forEach((v,i)=>{campus.insertAdjacentHTML('beforeend',COSAS.camino);campus.lastElementChild.style.top=v-1+'px';const s=v+33;if(i===y.length-1&&i>1)pon(c,k,function*(){yield{pon:[-40,s]};for(;;){yield{x:W+40,y:s};yield pausaL(azar(5,9));yield{x:-40,y:s};yield pausaL(azar(5,9))}},3,{bici:true});
-  else pon(c,k,function*(){const z=i%2?-1:1,X=[-30,W+30],hay=abs(G.b-v)<21;yield{pon:[X[z>0?0:1],s]};for(;;){if(hay)yield*hojas(s,z);else{yield{x:W*azar(.3,.7),y:s};yield{t:azar(2,5),v:'espalda'}}yield{x:X[z>0?1:0],y:s};yield pausaL(azar(3,9));if(hay)yield*hojas(s,-z);yield{x:X[z>0?0:1],y:s};yield pausaL(azar(3,9))}},6+i*5)});
+  else paseo(v,i%2?-1:1,[.36,.64],s,6+i*5)});
+ // Hasta diez, los demás se reparten por los caminos y van al revés que el primero
+ const n=y.length,faltan=max(0,10-n);for(let j=0;j<faltan;j++){const vuelta=Math.floor(j/n),resto=min(n,faltan-vuelta*n),i=Math.floor((j%n)*n/resto)%n;paseo(y[i],(i%2?1:-1)*(vuelta%2?-1:1),vuelta%2?[.76,.9]:[.1,.24],y[i]+33+(vuelta%2?-3:3),14+j*6)}
  c.remove();campus.append(c)}
 const pausaL=t=>({t});
 
@@ -178,10 +186,12 @@ addEventListener('scroll',()=>{clearTimeout(esp);esp=setTimeout(enMedio,160)},{p
 // ── La marcha ──
 // En un equipo que va justo (menos de 40 cuadros por segundo) se paran las nubes, los árboles y las estrellas, y la gente sigue
 let lentos=0,vistos=0;const mide=ms=>{if(ms>250||document.documentElement.classList.contains('sobrio'))return;vistos++;if(ms>25)lentos++;if(vistos===60){if(lentos>24)document.documentElement.classList.add('sobrio');vistos=lentos=0}};
-function cuadro(ahora){mide(ahora-ultimo);const dt=min(.05,(ahora-ultimo)/1000);ultimo=ahora;reloj+=dt;
+function cuadro(ahora){if(quieto.matches){marcha=false;return}mide(ahora-ultimo);const dt=min(.05,(ahora-ultimo)/1000);ultimo=ahora;reloj+=dt;
  if(campus?.isConnected&&!document.body.matches(':has(dialog[open])')){const R=campus.getBoundingClientRect();for(const a of actores){a.avanza(dt);const y=a.y+R.top;if(y>-60&&y<innerHeight+130)a.dibuja(ancho,reloj)}}
  for(const [svg,e] of escenas){if(!svg.isConnected){escenas.delete(svg);continue}e.t+=dt;e.q.dt=dt;e.q.a=max(0,min(1,e.q.a+(e.activa?dt*1.8:-dt*2.6)));ESCENA[e.id](e.q,e.t);if(!e.activa&&e.q.a===0)escenas.delete(svg)}
- if((campus?.isConnected&&actores.length)||escenas.size)requestAnimationFrame(cuadro);else marcha=false}
+ if(!quieto.matches&&((campus?.isConnected&&actores.length)||escenas.size))requestAnimationFrame(cuadro);else marcha=false}
 function arranca(){if(marcha||quieto.matches)return;marcha=true;ultimo=performance.now();requestAnimationFrame(cuadro)}
-let re,anchoV=innerWidth;const remonta=()=>{clearTimeout(re);re=setTimeout(()=>{if(campus?.isConnected)monta(true)},180)};addEventListener('resize',()=>{if(innerWidth!==anchoV||innerWidth>1100){anchoV=innerWidth;remonta()}});document.fonts?.ready.then(remonta);quieto.addEventListener('change',remonta);
-return {monta(){senalado=null;monta();enMedio()},get gente(){return actores},senala}})();
+let re,anchoV=innerWidth;const remonta=()=>{clearTimeout(re);re=setTimeout(()=>{if(campus?.isConnected)monta(true)},180)};addEventListener('resize',()=>{if(innerWidth!==anchoV||innerWidth>1100){anchoV=innerWidth;remonta()}});document.fonts?.ready.then(remonta);
+// Al pedir que nada se mueva, cada cual se queda donde está, sin dejar un giro a medias; al quitarlo, sigue desde ahí
+quieto.addEventListener('change',()=>{if(quieto.matches)for(const a of actores){if(a.vuelta){a.vuelta=null;a.ensena(a.vista)}a.de=null;a.dibuja(ancho,reloj)}else if(campus?.isConnected&&actores.length)arranca();else monta(true)});
+return {monta(){senalado=null;monta();enMedio()},remonta,get gente(){return actores},senala}})();

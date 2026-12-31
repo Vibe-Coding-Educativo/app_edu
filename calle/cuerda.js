@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // La cuerda corta: la tela de buscar, las etiquetas de los filtros y la mochila de «Mi lista»
-const Cuerda=(()=>{const $=s=>document.querySelector(s),quieto=matchMedia('(prefers-reduced-motion:reduce)');
+const Cuerda=(()=>{const $=s=>document.querySelector(s),quieto=ACCESIBLE.CALMA;
 const TIPOS=['v','p','s','i'],GIRO=[27,9,-9,-27];
 const etiqueta=(f,i)=>`<g class="et e-${f}" transform="rotate(${GIRO[i]} 32 7)"><path class="hilo" d="M32 7V19"/><path class="carton" d="M27 17H37L41 22V49Q41 51 39 51H25Q23 51 23 49V22z"/><circle class="agu" cx="32" cy="22.500" r="2"/><path class="raya" d="M27.500 31H36.500M27.500 36.500H36.500M27.500 42H33"/></g>`;
 $('#bf').insertAdjacentHTML('afterbegin',`<svg class="manojo" viewBox="0 0 64 60" aria-hidden="true"><path class="gancho" d="M32 0V4"/>${TIPOS.map(etiqueta).join('')}<circle class="aro" cx="32" cy="7" r="4"/></svg>`);
