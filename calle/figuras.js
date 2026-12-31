@@ -25,11 +25,15 @@ const GORRA={lado:c=>P('M-12-94C-13-110 12-112 13-96z',c)+P('M9-98.500Q20-99 23-
 const ala=c=>P('M-20-96Q0-91.500 20-96Q21-98.500 17-98.500H-17Q-21-98.500-20-96z',osc(c,.88)),SOMBRERO=c=>P('M-11.500-97C-12-111-5-113 0-110.500C5-113 12-111 11.500-97z',c)+R(-11.500,-100,23,3.500,osc(c,.6))+ala(c);
 const BUFANDA={lado:c=>P('M-6-73L-15-56L-9-53L-1-72z',osc(c,.82))+R(-8,-80,17,8,c,4),espalda:c=>R(-10.500,-80.500,21,8.500,c,4),frente:c=>P('M2-75L3-53H10L9-75z',osc(c,.82))+R(-10.500,-80,21,8.500,c,4)};
 const CARPETA=['#f0c04f','#e8785f','#6db3dc','#8cc98f','#c9a2e0'];
-// Lo que lleva, según los recursos del autor: una hoja (1), una carpeta (de 2 a 9) o una pila de carpetas (10 o más)
+// Lo que lleva, según los recursos del autor: una hoja (1), una carpeta (de 2 a 9), una pila de carpetas (de 10 a 50) o
+// un carrito lleno de papeles (más de 50), que mira a la derecha y rueda detrás
 const LLEVA=[()=>P('M-7 1H3L8 6V20H-7z','#fffdf5','stroke="#7f8ba3" stroke-width="1"')+P('M3 1V6H8z','#c3ccdc')+L('M-4 9H5M-4 12.500H5M-4 16H2','#7f8ba3',1.3),
  c=>P('M-10 3Q-10 1-8 1H-3L-1 3H8Q10 3 10 5V17H-10z',osc(c,.82))+P('M-10 6H10V18Q10 19 9 19H-9Q-10 19-10 18z',c)+L('M-6 10H6M-6 13.500H2','#fff',1.6),
- c=>[c,...CARPETA.filter(x=>x!==c)].slice(0,4).reverse().map((x,i)=>{const y=-4.500-i*5.2,q=[0,1.500,-1.200,.5][i];return R(-12.500+q,y,25,5.2,osc(x,.78),1.5)+R(-12.500+q,y+1.300,23.500,1.500,'#fffdf5')+R(-12.500+q,y,25,1.500,x,.7)}).join('')];
-const carga=n=>n>9?2:n>1?1:0;
+ c=>[c,...CARPETA.filter(x=>x!==c)].slice(0,4).reverse().map((x,i)=>{const y=-4.500-i*5.2,q=[0,1.500,-1.200,.5][i];return R(-12.500+q,y,25,5.2,osc(x,.78),1.5)+R(-12.500+q,y+1.300,23.500,1.500,'#fffdf5')+R(-12.500+q,y,25,1.500,x,.7)}).join(''),
+ c=>[[-11,-29,-14,'#fffdf5'],[9,-30,16,'#fffdf5'],[-2,-33,5,c],[-13,-24,-24,'#dfe6f0'],[12,-24,22,osc(c,.86)],[3,-28,-8,'#fffdf5']].map(([x,y,g,f])=>`<g transform="translate(${x} ${y}) rotate(${g})">${R(-6,-9,12,17,f,1,'stroke="#7f8ba3" stroke-width=".8"')+(f==='#fffdf5'?L('M-3.500-5H3.500M-3.500-2H3.500M-3.500 1H1','#9aa5ba',1):'')}</g>`).join('')+
+  R(-18,-27,36,17,'#b5793f',2)+R(-18,-27,36,3.500,'#d29a5c',1.5)+R(-18,-18.500,36,1.600,'#8a5a2c')+R(-14,-25,2.500,15,'#8a5a2c')+R(11.500,-25,2.500,15,'#8a5a2c')+
+  [-10.500,10.500].map(x=>`<g class="rueda" data-x="${x}">${C(0,0,6,'#2a2f45')+C(0,0,3.700,'#c9ced9')+L('M-3.500 0H3.500M0-3.500V3.500','#5b6485',1.1)}</g>`).join('')];
+const carga=n=>n>50?3:n>9?2:n>1?1:0;
 function dibuja({piel=PIEL[0],pelo='#3b2a25',corte='corto',ropa='#d8604c',pant='#38456b',carpeta='#f0c04f',carga=1,gafas=0,barba=0,mochila=0,bolsa=0,gorra=0,sombrero=0,bufanda=0}){
  const q={piel,pelo,corte,gafas,barba},largo=corte==='largo'||corte==='velo',media=corte==='media',afro=corte==='afro';
  const t2=R(-4,-81,8,9,osc(piel,.88))+P('M-13-38C-15-56-16-75-6-77H6C16-75 15-56 13-38z',ropa),oreja=TAPA.includes(corte)?'':C(-11,-88,2.4,piel)+C(11,-88,2.4,piel);

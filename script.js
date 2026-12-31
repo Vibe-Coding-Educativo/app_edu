@@ -570,7 +570,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!ide && !solo) return;
         const [clas] = await Promise.all([
             ide ? fetch('campus/clasificacion.json', { cache: 'no-cache' }).then(r => (r.ok ? r.json() : null)) : null,
-            new Promise((ok, mal) => { const s = document.createElement('script'); s.src = 'campus/textos.js?v=1.47.0'; s.onload = ok; s.onerror = mal; document.head.append(s); }),
+            new Promise((ok, mal) => { const s = document.createElement('script'); s.src = 'campus/textos.js?v=1.48.0'; s.onload = ok; s.onerror = mal; document.head.append(s); }),
         ]);
         const url = new Map(recursos.map(r => [String(r.fecha || '').replace(/\D/g, ''), textoDeLista(r.url)])), vale = solo ? new Set(solo.split('.').map(deB36)) : null;
         const e = clas?.edificios?.find(x => x.id === ide);

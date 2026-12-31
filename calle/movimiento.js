@@ -19,15 +19,15 @@ const junta=(l1,b1,l2,b2,z,bob,d=1)=>{const P=[];for(const [l,b] of [[l1,b1],[l2
 
 class Persona{
  // Su aspecto lo recibe al entrar en la pantalla, y es otro la próxima vez: sale un autor y entra otro
- constructor(capa,k,ruta,{crio,bici}){Object.assign(this,{crio,k:k*(crio?.7:1),d:1,x:0,y:0,p:Math.random(),vista:'',ver:'',vuelta:null,t:0,ve:false,ruta:ruta(),bici});
-  this.svg=nuevo('svg',{viewBox:'-60 -120 120 125',width:120*this.k,height:125*this.k,'aria-hidden':'true'},capa);this.aspecto(FIGURAS.dibuja({}));this.sigue()}
+ constructor(capa,k,ruta,{crio,bici,sinCarro}){Object.assign(this,{crio,sinCarro:sinCarro||crio||bici,k:k*(crio?.7:1),d:1,x:0,y:0,p:Math.random(),vista:'',ver:'',vuelta:null,t:0,ve:false,ruta:ruta(),bici});
+  this.svg=nuevo('svg',{viewBox:'-78 -120 156 125',width:156*this.k,height:125*this.k,'aria-hidden':'true'},capa);this.aspecto(FIGURAS.dibuja({}));this.sigue()}
  aspecto(q){const s=this.svg,pierna=c=>[nuevo('path',{fill:'none',stroke:c,'stroke-width':9.5,'stroke-linecap':'round','stroke-linejoin':'round'},s),nuevo('path',{fill:'#2a2f45'},s)],brazo=c=>[nuevo('path',{fill:'none',stroke:c,'stroke-width':8,'stroke-linecap':'round','stroke-linejoin':'round'},s),nuevo('circle',{r:4.2,fill:q.piel},s)];
-  s.replaceChildren();this.lista=this.bob=null;this.ver='';this.sx=0;this.b2=brazo(osc(q.ropa,.7));this.l2=pierna(osc(q.pant,.78));if(this.bici)this.ponBici(s);this.l1=pierna(q.pant);this.c={};for(const v of ['lado','espalda','frente']){const g=nuevo('g',{},s);g.innerHTML=q[v];g.style.display='none';this.c[v]=g}this.b1=brazo(osc(q.ropa,.86));this.carga=q.carga;
-  this.carp=nuevo('g',{},s);this.carp.innerHTML=q.lleva;if(this.bici)this.carp.setAttribute('transform',`translate(-34 ${q.carga===2?-35:-46})`);
+  s.replaceChildren();const carro=q.carga===3;if(carro){this.carp=nuevo('g',{},s);this.vara=nuevo('path',{fill:'none',stroke:'#5b4a3a','stroke-width':2.6,'stroke-linecap':'round'},s)}this.lista=this.bob=this.ult=this.de=null;this.ver='';this.sx=0;this.b2=brazo(osc(q.ropa,.7));this.l2=pierna(osc(q.pant,.78));if(this.bici)this.ponBici(s);this.l1=pierna(q.pant);this.c={};for(const v of ['lado','espalda','frente']){const g=nuevo('g',{},s);g.innerHTML=q[v];g.style.display='none';this.c[v]=g}this.b1=brazo(osc(q.ropa,.86));this.carga=q.carga;
+  if(!carro)this.carp=nuevo('g',{},s);this.carp.innerHTML=q.lleva;this.giran=[...this.carp.querySelectorAll('.rueda')];if(carro)nuevo('rect',{class:'toca',x:-20,y:-46,width:40,height:48},this.carp).quien=this;if(this.bici)this.carp.setAttribute('transform',`translate(-34 ${q.carga===2?-35:-46})`);
   const m=max(20,19/this.k);this.toca=nuevo('rect',{class:'toca',x:-m,y:-112,width:2*m,height:122},s);this.toca.quien=this;if(this.vista&&!this.vuelta)this.ensena(this.vista)}
- entra(){if(this.autor)return;const hay=actores.filter(b=>b!==this&&b.ve===1&&b.q).map(b=>b.q),a=this.autor=carpeta(hay.map(q=>q.ropa)),id=a?a.id:String(Math.random());
+ entra(){if(this.autor)return;const hay=actores.filter(b=>b!==this&&b.ve===1&&b.q).map(b=>b.q),a=this.autor=carpeta(hay.map(q=>q.ropa),this.sinCarro),id=a?a.id:String(Math.random());
   // Que no se parezca a los que ya están: otro peinado y, si se puede, otra piel o al menos otro color de pelo
-  for(let i=0;i<12;i++){this.q={...FIGURAS.aspecto(id,this.crio),carga:FIGURAS.carga(a?a.k:1)};if(!hay.some(q=>q.corte===this.q.corte||(q.piel===this.q.piel&&q.pelo===this.q.pelo)))break}this.aspecto(FIGURAS.dibuja(this.q))}
+  for(let i=0;i<12;i++){this.q={...FIGURAS.aspecto(id,this.crio),carga:min(this.sinCarro?2:3,FIGURAS.carga(a?a.k:1))};if(!hay.some(q=>q.corte===this.q.corte||(q.piel===this.q.piel&&q.pelo===this.q.pelo)))break}this.aspecto(FIGURAS.dibuja(this.q))}
  ponBici(s){const g=nuevo('g',{fill:'none','stroke-linecap':'round','stroke-linejoin':'round'},s),radios=Array.from({length:8},(_,i)=>`M0 0L${f1(16*cos(i*PI/4))} ${f1(16*sin(i*PI/4))}`).join('');
   this.ruedas=[-27,28].map(x=>{const r=nuevo('g',{},g);r.innerHTML=`<circle r="17" stroke="#2a2f45" stroke-width="2.600"/><path d="${radios}" stroke="#9aa3b5" stroke-width=".7"/><circle r="2" fill="#2a2f45"/>`;r.cx=x;return r});
   nuevo('path',{d:'M-27-18L-1-18L22-46L-10-44zM-1-18L-11-49M28-18L20-53L25-55',stroke:'#d8483e','stroke-width':3},g);nuevo('path',{d:'M-17-50H-5',stroke:'#2a2f45','stroke-width':4},g);this.biela=nuevo('path',{stroke:'#5b6485','stroke-width':2.4},g)}
@@ -50,12 +50,16 @@ class Persona{
  pon([a,b],hx,hy,x,y,cod){a.setAttribute('d',linea([hx,hy],cod,[x,y]));b.setAttribute('cx',f1(x));b.setAttribute('cy',f1(y))}
  pie(l,x,y,ang,z=ZAPATO.lado){const n=z.map(f1);l[1].setAttribute('d',`M${n[0]} ${n[1]}Q${n[2]} ${n[3]} ${n[4]} ${n[5]}L${n[6]} ${n[7]}Q${n[8]} ${n[9]} ${n[10]} ${n[11]}L${n[12]} ${n[13]}z`);l[1].setAttribute('transform',`translate(${f1(x)} ${f1(y)}) rotate(${f1(ang)})`)}
  // Al final de la postura va dónde está lo que lleva: en la mano o, si es una pila, sobre los dos brazos; de espaldas la tapa el cuerpo
- postura(v,d,anda,t){const P=v!=='lado'?this.sube(v,anda,t):anda?this.camina(d):this.parado(t,d),l=v==='lado';if(this.carga!==2)return[...P,P[LADO-2],P[LADO-1]];
+ postura(v,d,anda,t){const P=v!=='lado'?this.sube(v,anda,t):anda?this.camina(d):this.parado(t,d),l=v==='lado';
+  // El carrito rueda detrás, y un brazo tira de la vara. Si se para a mirar, el carrito se queda donde estaba
+  if(this.carga===3){const j=l||d<0?0:1,y=P[j*LADO+22],m=[-d*(l?16:20),y+25];P.splice(j*LADO+21,6,...(l?[-d,y,-d*9,y+13]:[-d*11,y,-d*18,y+12]),...m);P[2*LADO+1]=d;return[...P,-d*48,0,...m]}
+  if(this.carga!==2)return[...P,P[LADO-2],P[LADO-1]];
   const y=P[22];[1,-1].forEach((s,j)=>P.splice(j*LADO+21,6,...(l?[-d,y,d*(j?1:-3),y+15,d*(j?15:12),y+20]:v==='frente'?[s*11,y,s*17,y+13,s*9,y+20]:[s*11,y,s*16.5,y+13,s*15,y+16])));
   P[2*LADO+1]=l?.8:v==='frente'?1:0;return[...P,l?d*14:v==='frente'?0:d*13,y+19]}
- viste(P){[[this.l1,this.b1],[this.l2,this.b2]].forEach(([l,b],i)=>{const q=P.slice(i*LADO,(i+1)*LADO),z=q.slice(7,21),[sx,sy,ex,ey,mx,my]=q.slice(21);l[0].setAttribute('d',linea([q[0],q[1]],[q[2],q[3]],[q[4],q[5]]));this.pie(l,q[4],q[5],q[6],z);this.pon(b,sx,sy,mx,my,[ex,ey])});let [w,e,x,y]=P.slice(2*LADO+1);if(this.carga===2){const o=min(1,w*2);this.b1[1].style.opacity=this.b2[1].style.opacity=o;if(w<.15)w=0}this.carp.setAttribute('transform',`translate(${f1(mezcla(x,0,e))} ${f1(mezcla(y,-66,e))}) scale(${(w*(1+.12*e)).toFixed(2)} ${(1+.12*e).toFixed(2)})`)}
- dibuja(ancho,t){const fuera=this.x<-60*this.k||this.x>ancho+60*this.k||(this.o.oculto);if(fuera){if(this.ve!==0){this.autor=null;this.svg.style.display='none';this.ve=0}return}if(this.ve!==1){this.entra();this.svg.style.display='';this.ve=1}
-  this.svg.style.transform=`translate(${f1(this.x-60*this.k)}px,${f1(this.y-120*this.k)}px)`;
+ viste(P){[[this.l1,this.b1],[this.l2,this.b2]].forEach(([l,b],i)=>{const q=P.slice(i*LADO,(i+1)*LADO),z=q.slice(7,21),[sx,sy,ex,ey,mx,my]=q.slice(21);l[0].setAttribute('d',linea([q[0],q[1]],[q[2],q[3]],[q[4],q[5]]));this.pie(l,q[4],q[5],q[6],z);this.pon(b,sx,sy,mx,my,[ex,ey])});let [w,e,x,y,hx,hy]=P.slice(2*LADO+1);if(this.carga===2){const o=min(1,w*2);this.b1[1].style.opacity=this.b2[1].style.opacity=o;if(w<.15)w=0}
+  if(this.carga===3){this.vara.setAttribute('d',linea([hx,hy],[x+18*w,-15]));for(const r of this.giran)r.setAttribute('transform',`translate(${r.dataset.x} -6) rotate(${f1((this.x*(w<0?-1:1)/this.k/6*180/PI)%360)})`)}this.carp.setAttribute('transform',`translate(${f1(mezcla(x,0,e))} ${f1(mezcla(y,-66,e))}) scale(${(w*(1+.12*e)).toFixed(2)} ${(1+.12*e).toFixed(2)})`)}
+ dibuja(ancho,t){const fuera=this.x<-72*this.k||this.x>ancho+72*this.k||(this.o.oculto);if(fuera){if(this.ve!==0){this.autor=null;this.svg.style.display='none';this.ve=0}return}if(this.ve!==1){this.entra();this.svg.style.display='';this.ve=1}
+  this.svg.style.transform=`translate(${f1(this.x-78*this.k)}px,${f1(this.y-120*this.k)}px)`;
   if(this.bici){this.ensena('lado');this.pedalea();if(this.d!==this.sx){this.sx=this.d;for(const e of this.svg.children)e.style.scale=`${this.d} 1`}return}
   const en=this.llamado&&!this.vuelta,anda=this.o.x!==undefined&&!this.llamado&&!this.espera&&!this.antesDe,q=this.vuelta;let P;
   if(q){const n=q.p.length-1,g=suave(q.u)*n,i=min(n-1,Math.floor(g)),u=g-i,[a,b]=[q.p[i],q.p[i+1]],A=this.postura(...a,false,t),B=this.postura(...b,false,t);
@@ -64,7 +68,7 @@ class Persona{
    for(const v in this.c){const e=this.c[v].style,o=v===a[0]?max(0,min(1,(.72-u)/.2)):v===b[0]?max(0,min(1,(u-.3)/.2)):0;e.display=o>0?'':'none';e.opacity=o;e.scale=`${v==='lado'?(a[0]==='lado'?a:b)[1]:1} 1`}this.ver='';
    // La cara cruza hacia donde gira: la vista que sale y la que entra se corren a la vez y coinciden en medio
    const la=a[0]==='lado',D=(la?a:b)[1],e=la?u:1-u;this.dx={lado:f1(-3.5*D*e),[la?b[0]:a[0]]:f1(3.5*D*(1-e))}}
-  else{this.dx=null;P=this.postura(this.vista,this.d,anda,t);if(en&&this.carga!==2)[[1,0],[-1,LADO]].forEach(([s,i])=>P.splice(i+21,6,s*11,-70,s*17,-57,s*10,-50)),P[2*LADO+1]=P[2*LADO+2]=1;if(this.ver!==this.vista||this.sx!==this.d){for(const v in this.c){const e=this.c[v].style;e.display=v===this.vista?'':'none';e.opacity=1;e.scale=`${v==='lado'?this.d:1} 1`}this.ver=this.vista;this.sx=this.d}}
+  else{this.dx=null;P=this.postura(this.vista,this.d,anda,t);if(en&&this.carga<2)[[1,0],[-1,LADO]].forEach(([s,i])=>P.splice(i+21,6,s*11,-70,s*17,-57,s*10,-50)),P[2*LADO+1]=P[2*LADO+2]=1;if(this.ver!==this.vista||this.sx!==this.d){for(const v in this.c){const e=this.c[v].style;e.display=v===this.vista?'':'none';e.opacity=1;e.scale=`${v==='lado'?this.d:1} 1`}this.ver=this.vista;this.sx=this.d}}
   // Al pasar de andar a pararse o a girar, y al revés, la postura sale de la que tenía
   const modo=q?'gira':en?'ensena':anda?'anda':'quieto';if(modo!==this.modo){this.de=this.ult&&!quieto.matches?this.ult:null;this.desde=t;this.modo=modo}
   if(this.de){const u=(t-this.desde)/.32;if(u>=1||u<0)this.de=null;else P=P.map((x,i)=>mezcla(this.de[i],x,suave(u)))}
@@ -120,15 +124,15 @@ function calle(c,r){const A=r('.c1 .camino'),B=r('.c2 .camino'),w=A.h/.25,k=.27*
  // Quien pasa por delante del tablón se para a leer una hoja, o dos, si queda sitio delante de alguna
  const lee=mira3(G);
  // Sube del camino de abajo al de arriba por la escalinata, lee las novedades y sigue
- pon(c,k,function*(){yield{pon:[W+m,b2]};for(;;){yield{x:gx,y:b2};yield{x:gx,y:a};yield*lee(a,1);yield{x:W+m,y:a};yield pausa(azar(8,16));yield{pon:[W+m,b2]}}},38);
- pon(c,k,function*(){yield{pon:[W+m,a2]};for(;;){yield*lee(a2,-1);yield{x:gx,y:a2};yield{x:gx,y:b};yield{x:-m,y:b};yield pausa(azar(8,16));yield{pon:[W+m,a2]}}},30);
+ pon(c,k,function*(){yield{pon:[W+m,b2]};for(;;){yield{x:gx,y:b2};yield{x:gx,y:a};yield*lee(a,1);yield{x:W+m,y:a};yield pausa(azar(8,16));yield{pon:[W+m,b2]}}},38,{sinCarro:true});
+ pon(c,k,function*(){yield{pon:[W+m,a2]};for(;;){yield*lee(a2,-1);yield{x:gx,y:a2};yield{x:gx,y:b};yield{x:-m,y:b};yield pausa(azar(8,16));yield{pon:[W+m,a2]}}},30,{sinCarro:true});
  // Se para a mirar un edificio y sigue
  pon(c,k,function*(){yield{pon:[-m,b]};for(;;){const v=ed[1+Math.floor(Math.random()*2)].cx;yield{x:v,y:b};yield pausa(azar(4,7),'espalda');yield{x:W+m,y:b};yield pausa(azar(4,10));yield{x:ed[5].cx,y:b};yield pausa(azar(4,7),'espalda');yield{x:-m,y:b};yield pausa(azar(4,10))}},16);
  // Dos que se encuentran, hablan y se despiden
  const cita=W*.055,aqui=[1,1],espera=function*(q,d){while(!aqui[q])yield pausa(.4,'lado',d)};pon(c,k,function*(){yield{pon:[cita-.14*w,a]};for(;;){yield*espera(1,1);yield pausa(34,'lado',1,'habla');aqui[0]=0;yield{x:-m,y:a};yield pausa(12);yield*espera(1,1);yield{x:cita-.14*w,y:a};aqui[0]=1}},0);
  pon(c,k,function*(){yield{pon:[cita+.16*w,a]};for(;;){yield*espera(0,-1);yield pausa(34,'lado',-1,'habla');aqui[1]=0;yield*lee(a,1);yield{x:W+m,y:a};yield pausa(azar(5,10));yield*lee(a,-1);yield{x:cita+.16*w,y:a};aqui[1]=1;yield pausa(1,'lado',-1)}},0);
  // Una persona adulta con una niña, al mismo paso
- const van=(dx)=>function*(){yield{pon:[W+m+dx,b2]};for(;;){yield{x:-m*2+dx,y:b2};yield pausa(10);yield{x:W+m+dx,y:b2};yield pausa(10)}},ad=pon(c,k,van(0),58),ni=pon(c,k,van(.2*w),58,{crio:true});ni.compas(ad);ni.par=ad;
+ const van=(dx)=>function*(){yield{pon:[W+m+dx,b2]};for(;;){yield{x:-m*2+dx,y:b2};yield pausa(10);yield{x:W+m+dx,y:b2};yield pausa(10)}},ad=pon(c,k,van(0),58,{sinCarro:true}),ni=pon(c,k,van(.2*w),58,{crio:true});ni.compas(ad);ni.par=ad;
  pon(c,k,function*(){yield{pon:[-m,b]};for(;;){yield pausa(azar(9,16));yield{x:W+m,y:b};yield pausa(azar(18,30));yield{x:-m,y:b}}},0,{bici:true})}
 // La niña da pasos más cortos y más seguidos para ir a la par
 Persona.prototype.compas=function(o){const f=o.k/this.k,av=this.avanza;this.avanza=function(dt){av.call(this,this.o.x===undefined||this.vuelta||this.llamado||this.espera||this.antesDe?dt:dt*f);if(this.o.x===undefined)this.t=min(this.t,this.o.t)}};

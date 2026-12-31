@@ -19,11 +19,13 @@ function firmas(){AU=new Map;for(const a of apps){a.as=[...new Map(a.a.split(/\s
 const firma=a=>a.as.length?`<span class="autor">${a.as.map(([id,n])=>`<a href="#autor/${id}" title="${T('autor_que')}">${h(n)}</a>`).join(', ')}</span>`:`<span class="autor">${h(a.a)}</span>`;
 // Las carpetas que llevan los paseantes: van saliendo todos los autores, al azar y sin que pese más quien tiene más recursos, y no
 // se repite ninguno hasta que han salido los demás. Los que ya han salido se apuntan en el navegador, para seguir en la próxima visita
-const carpeta=(puestas=[])=>{const vale=u=>u.l.filter(a=>pasa(a)).length,l=[...AU.values()].filter(vale);if(!l.length)return;let ya=[];try{ya=JSON.parse(localStorage.calleAutores||'[]')}catch{}if(!Array.isArray(ya))ya=[];
+const carpeta=(puestas=[],sinCarro)=>{const vale=u=>u.l.filter(a=>pasa(a)).length,l=[...AU.values()].filter(vale);if(!l.length)return;let ya=[];try{ya=JSON.parse(localStorage.calleAutores||'[]')}catch{}if(!Array.isArray(ya))ya=[];
  let faltan=l.filter(u=>!ya.includes(u.id));if(!faltan.length){const v=new Set(l.map(u=>u.id));ya=ya.filter(id=>!v.has(id)).concat(ya.filter(id=>v.has(id)).slice(-Math.min(10,l.length>>1)||ya.length));faltan=l.filter(u=>!ya.includes(u.id))}
+ // Por la escalinata, en la bici o con el crío no va nadie con carrito: ese autor espera a otro paseante
+ if(sinCarro){const cabe=u=>FIGURAS.carga(vale(u))<3,f=faltan.filter(cabe),r=f.length?f:l.filter(cabe);if(r.length)faltan=r}
  // Si se puede, uno con una chaqueta que no lleve ya nadie de los que se ven
  const otra=faltan.filter(u=>!puestas.includes(FIGURAS.ropa(u.id).ropa));if(otra.length)faltan=otra;
- const u=faltan[Math.floor(Math.random()*faltan.length)];try{localStorage.calleAutores=JSON.stringify([...ya,u.id])}catch{}const n=vale(u);
+ const u=faltan[Math.floor(Math.random()*faltan.length)];try{localStorage.calleAutores=JSON.stringify([...ya.filter(x=>x!==u.id),u.id])}catch{}const n=vale(u);
  // Lo que dice el paseante, que es fan del autor, no el autor. En catalán, «de» se apostrofa delante de vocal
  return {id:u.id,k:n,h:'#autor/'+u.id,n:u.n,d:T('fan',{de:/^[aeiouh]/.test(lim(u.n))?'d’':'de ',a:'{a}'}).split('{a}'),c:T(n===1?'fan_1':'fan_n',{n})}};
 // Junta los recursos con su sitio. Lo que el bot aún no ha colocado sale igualmente en «Todos los recursos» y al buscar
