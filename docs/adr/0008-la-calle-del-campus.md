@@ -99,10 +99,12 @@ práctico, es llamativo pero con poca usabilidad».
    han salido se guardan en el navegador (`calleAutores`), para seguir en la próxima visita. Quien
    entra evita la chaqueta, el peinado y la mezcla de piel y pelo de los que ya se ven. Hay los mismos paseantes a la vez que antes. El nombre sale solo al señalar o tocar: siempre a la vista, la calle se llenaría de letreros en movimiento.
 
-22. **Quien pasea es un fan** (1.46.0, idea de Juanjo). Al señalarlo o tocarlo dice en un bocadillo «Soy fan de X. ¿Quieres ver sus
+22. **Quien pasea aprende con el autor** (1.46.0; hasta la 1.49.1 decía «Soy fan de X», idea de Juanjo). Al señalarlo o tocarlo dice en un bocadillo «Aprendo con X. ¿Quieres ver sus
    N recursos?», en lugar de enseñar solo el nombre. Así su aspecto no se confunde con el del autor, y no hay que adivinar el
    sexo por el nombre ni quitar del sorteo la barba o el velo. Se descartó asignar el sexo por el nombre: muchos no lo dicen y
    un fallo recae en una persona real.
+   «Aprendo con» (1.50.0) es más propio de un campus que «fan». Se descartaron «alumno» y «discípulo», que obligan a elegir
+   el sexo de cada figura, y «voy a clase de», que da por hecho que todos los autores dan clase.
 23. **Cuantos más recursos, más carga** (1.47.0). Con un recurso lleva una hoja; de 2 a 9, una carpeta; de 10 a 24, una pila de
    carpetas sobre los dos brazos; con 25 o más, un carrito lleno de papeles del que tira (1.48.0, idea de Juanjo). Por la
    escalinata, en la bici y con el crío no va nadie con carrito: ese autor le toca a otro paseante. Cuenta los mismos que dice el bocadillo, con los filtros puestos. Se descartó decirlo con la
