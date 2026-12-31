@@ -14689,6 +14689,42 @@
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com).",
    "fecha_semaforo": "2026-12-31"
+  },
+  {
+   "fecha": "2026-12-31T08:50:30.929Z",
+   "autor": "Felip Sarroca i Gil",
+   "titulo": "Sociograma",
+   "url": "https://ja.cat/sociograma",
+   "descripcion": "Ayuda al profesorado a conocer las relaciones dentro de un grupo mediante sociogramas, sin cuentas ni base de datos. Se prepara la clase y las preguntas, se recogen las respuestas (por ejemplo, desde cada ordenador con un código de sala o por turnos en un mismo equipo protegido con PIN) y se consultan los resultados en un gráfico, con una lectura del grupo y una ficha de cada persona. Los sociogramas se guardan en el navegador, se pueden copiar a otro ordenador y repetir más adelante para ver qué cambia.",
+   "plataforma": "",
+   "tipo": [
+    "Herramienta de creación",
+    "Visualización de datos / Mapa interactivo"
+   ],
+   "niveles": [
+    "Primaria",
+    "Secundaria",
+    "Bachillerato",
+    "Formación Profesional"
+   ],
+   "areas": [
+    "Recursos para la docencia y la organización",
+    "Desarrollo Personal y Social"
+   ],
+   "idiomas": [
+    "Català"
+   ],
+   "palabras_clave": [
+    "sociograma",
+    "tutoría",
+    "convivencia",
+    "relaciones de grupo",
+    "cohesión de aula"
+   ],
+   "licencia": "AGPL v3 (código) · CC BY-NC-SA 4.0 (contenidos)",
+   "semaforo": "VERDE",
+   "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga recursos estáticos de terceros (ja.cat).",
+   "fecha_semaforo": "2026-12-31"
   }
  ]
 }
