@@ -119,6 +119,10 @@ práctico, es llamativo pero con poca usabilidad».
 28. **La gente ocupa el ancho del camino** (1.51.0, a petición de Juanjo: antes iban todos por el borde de abajo). Cada uno
    anda a una altura que cambia poco a poco, y quien está más cerca pasa por delante. No llegan a la orilla de arriba, y donde
    se paran van por el lado de fuera, para no tapar los rótulos más que de paso.
+29. **Siete frases para hablar del autor** (1.52.0, idea de Juanjo): aprendo con, conoces a, me gusta lo que hace, acabo de
+   descubrir a, me han hablado muy bien de, vengo de probar algo de y te recomiendo a. Quien entra toma la que menos digan los
+   demás y la mantiene mientras se le ve. La pregunta es siempre la misma, para saber qué pasa al pulsar. Todas valen para un
+   autor con un solo recurso, no dicen su sexo ni dan por hecho que dé clase.
 
 ## Consecuencias
 

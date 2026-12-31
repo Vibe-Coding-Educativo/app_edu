@@ -19,15 +19,18 @@ function firmas(){AU=new Map;for(const a of apps){a.as=[...new Map(a.a.split(/\s
 const firma=a=>a.as.length?`<span class="autor">${a.as.map(([id,n])=>`<a href="#autor/${id}" title="${T('autor_que')}">${h(n)}</a>`).join(', ')}</span>`:`<span class="autor">${h(a.a)}</span>`;
 // Las carpetas que llevan los paseantes: van saliendo todos los autores, al azar y sin que pese más quien tiene más recursos, y no
 // se repite ninguno hasta que han salido los demás. Los que ya han salido se apuntan en el navegador, para seguir en la próxima visita
-const carpeta=(puestas=[],sinCarro)=>{const vale=u=>u.l.filter(a=>pasa(a)).length,l=[...AU.values()].filter(vale);if(!l.length)return;let ya=[];try{ya=JSON.parse(localStorage.calleAutores||'[]')}catch{}if(!Array.isArray(ya))ya=[];
+const carpeta=(puestas=[],sinCarro,dichas=[])=>{const vale=u=>u.l.filter(a=>pasa(a)).length,l=[...AU.values()].filter(vale);if(!l.length)return;let ya=[];try{ya=JSON.parse(localStorage.calleAutores||'[]')}catch{}if(!Array.isArray(ya))ya=[];
  let faltan=l.filter(u=>!ya.includes(u.id));if(!faltan.length){const v=new Set(l.map(u=>u.id));ya=ya.filter(id=>!v.has(id)).concat(ya.filter(id=>v.has(id)).slice(-Math.min(10,l.length>>1)||ya.length));faltan=l.filter(u=>!ya.includes(u.id))}
  // Por la escalinata, en la bici o con el crío no va nadie con carrito: ese autor espera a otro paseante
  if(sinCarro){const cabe=u=>FIGURAS.carga(vale(u))<3,f=faltan.filter(cabe),r=f.length?f:l.filter(cabe);if(r.length)faltan=r}
  // Si se puede, uno con una chaqueta que no lleve ya nadie de los que se ven
  const otra=faltan.filter(u=>!puestas.includes(FIGURAS.ropa(u.id).ropa));if(otra.length)faltan=otra;
  const u=faltan[Math.floor(Math.random()*faltan.length)];try{localStorage.calleAutores=JSON.stringify([...ya.filter(x=>x!==u.id),u.id])}catch{}const n=vale(u);
- // Lo que dice el paseante, que aprende con el autor, no que lo sea. En euskera, «con» va pegado al nombre: «-rekin» tras vocal y tras erre, «-ekin» tras otra consonante
- return {id:u.id,k:n,h:'#autor/'+u.id,n:u.n,d:T('aprende',{ekin:/[aeiouyr]$/.test(lim(u.n).trim())?'rekin':'ekin',a:'{a}'}).split('{a}'),c:T(n===1?'aprende_1':'aprende_n',{n})}};
+ // Lo que dice el paseante, que habla del autor y no es él: una de siete frases, la que menos estén diciendo los que se ven. Se
+ // declina en catalán («de» o «d’» ante vocal) y en euskera, donde va pegado al nombre: «-rekin» tras vocal o erre, «-ekin» si no
+ const veces=i=>dichas.filter(x=>x===i).length,todas=[0,1,2,3,4,5,6],menos=Math.min(...todas.map(veces)),libres=todas.filter(i=>veces(i)===menos),f=libres[Math.floor(Math.random()*libres.length)];
+ return {id:u.id,k:n,h:'#autor/'+u.id,n:u.n,f,d:dice(f,u.n).split('{a}'),c:T(n===1?'dice_1':'dice_n',{n})}};
+const dice=(f,n)=>{const l=lim(n).trim(),v=/[aeiouy]$/.test(l),r=/r$/.test(l);return T('dice'+f,{a:'{a}',de:/^[aeiouh]/.test(l)?'d’':'de ',r:v||r?'r':'',k:v?'k':r?'rek':'ek'})};
 // Junta los recursos con su sitio. Lo que el bot aún no ha colocado sale igualmente en «Todos los recursos» y al buscar
 function junta(datos,clas){const nombres=clas.nombres||{},sin=clas.sin_captura||{};
  apps=(datos.recursos||[]).map(r=>{const k=String(r.fecha||'').replace(/\D/g,''),t=limpio(r.titulo);return {k,n:nombres[k]||corto(t),t,a:limpio(r.autor),u:limpio(r.url),d:limpio(r.descripcion),v:varios(r.niveles).map(v=>NIVEL[v]||v),p:varios(r.tipo).map(v=>TIPO[v]||v),i:varios(r.idiomas),l:limpio(r.licencia),s:(limpio(r.semaforo)||'PENDIENTE').split('/').map(limpio),m:limpio(r.motivo_semaforo),q:[r.palabras_clave,r.areas,r.tipo,r.niveles].flat().join(' '),x:!(k in sin)}}).filter(a=>a.k&&/^https?:\/\//i.test(a.u));
