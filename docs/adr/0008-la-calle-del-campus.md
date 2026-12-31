@@ -93,6 +93,12 @@ práctico, es llamativo pero con poca usabilidad».
    llega por las fichas, también con el teclado. Con el dedo se sigue el toque (`pointerdown` y `pointerup`), porque la
    figura se mueve y el `click` cae en lo de detrás. Se descartaron un recurso al azar, que hicieran de guías y que cada
    uno fuera un visitante real, que obligaría a registrar visitas.
+21. **Cada autor, con su aspecto** (1.45.0). La gente se dibuja por piezas en el navegador (`figuras.js`): diez peinados, la piel, la
+   chaqueta, el pantalón y un complemento. La ropa, el complemento y la carpeta salen del nombre del autor y no cambian; el pelo
+   y la piel se sortean cada vez que entra, para no inventarle un aspecto a una persona real. Si alguien pide el suyo, se pone en
+   `PROPIO` y queda fijo. Al salir uno de la pantalla entra otro autor, y no se repite ninguno hasta que han salido todos; los que ya
+   han salido se guardan en el navegador (`calleAutores`), para seguir en la próxima visita. Quien
+   entra evita la chaqueta, el peinado y la mezcla de piel y pelo de los que ya se ven. Hay los mismos paseantes a la vez que antes. El nombre sale solo al señalar o tocar: siempre a la vista, la calle se llenaría de letreros en movimiento.
 
 ## Consecuencias
 

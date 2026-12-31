@@ -17,8 +17,13 @@ const UNE=new Map([['Antonio González García','Antonio González'],['Magda Dia
 const autor=id=>AU.get(UNE.has(id)?slug(UNE.get(id)):id);
 function firmas(){AU=new Map;for(const a of apps){a.as=[...new Map(a.a.split(/\s*,\s*/).filter(slug).map(n=>[slug(UNE.get(slug(n))||n),n]))];for(const [id,n] of a.as){const u=AU.get(id)||{id,n:UNE.get(slug(n))||n,l:[]};u.l.push(a);AU.set(id,u)}}}
 const firma=a=>a.as.length?`<span class="autor">${a.as.map(([id,n])=>`<a href="#autor/${id}" title="${T('autor_que')}">${h(n)}</a>`).join(', ')}</span>`:`<span class="autor">${h(a.a)}</span>`;
-// Las carpetas que llevan los paseantes: un autor distinto cada vez, en un orden al azar, sin que pese más quien tiene más recursos
-let baraja=[];const carpeta=()=>{const vale=u=>u.l.filter(a=>pasa(a)).length;baraja=baraja.filter(u=>AU.get(u.id)===u&&vale(u));if(!baraja.length){baraja=[...AU.values()].filter(vale);for(let i=baraja.length;i>1;){const j=Math.floor(Math.random()*i--);[baraja[i],baraja[j]]=[baraja[j],baraja[i]]}}const u=baraja.pop();return u&&{h:'#autor/'+u.id,n:u.n,c:cuantos(vale(u))}};
+// Las carpetas que llevan los paseantes: van saliendo todos los autores, al azar y sin que pese más quien tiene más recursos, y no
+// se repite ninguno hasta que han salido los demás. Los que ya han salido se apuntan en el navegador, para seguir en la próxima visita
+const carpeta=(puestas=[])=>{const vale=u=>u.l.filter(a=>pasa(a)).length,l=[...AU.values()].filter(vale);if(!l.length)return;let ya=[];try{ya=JSON.parse(localStorage.calleAutores||'[]')}catch{}if(!Array.isArray(ya))ya=[];
+ let faltan=l.filter(u=>!ya.includes(u.id));if(!faltan.length){const v=new Set(l.map(u=>u.id));ya=ya.filter(id=>!v.has(id)).concat(ya.filter(id=>v.has(id)).slice(-Math.min(10,l.length>>1)||ya.length));faltan=l.filter(u=>!ya.includes(u.id))}
+ // Si se puede, uno con una chaqueta que no lleve ya nadie de los que se ven
+ const otra=faltan.filter(u=>!puestas.includes(FIGURAS.ropa(u.id).ropa));if(otra.length)faltan=otra;
+ const u=faltan[Math.floor(Math.random()*faltan.length)];try{localStorage.calleAutores=JSON.stringify([...ya,u.id])}catch{}return {id:u.id,h:'#autor/'+u.id,n:u.n,c:cuantos(vale(u))}};
 // Junta los recursos con su sitio. Lo que el bot aún no ha colocado sale igualmente en «Todos los recursos» y al buscar
 function junta(datos,clas){const nombres=clas.nombres||{},sin=clas.sin_captura||{};
  apps=(datos.recursos||[]).map(r=>{const k=String(r.fecha||'').replace(/\D/g,''),t=limpio(r.titulo);return {k,n:nombres[k]||corto(t),t,a:limpio(r.autor),u:limpio(r.url),d:limpio(r.descripcion),v:varios(r.niveles).map(v=>NIVEL[v]||v),p:varios(r.tipo).map(v=>TIPO[v]||v),i:varios(r.idiomas),l:limpio(r.licencia),s:(limpio(r.semaforo)||'PENDIENTE').split('/').map(limpio),m:limpio(r.motivo_semaforo),q:[r.palabras_clave,r.areas,r.tipo,r.niveles].flat().join(' '),x:!(k in sin)}}).filter(a=>a.k&&/^https?:\/\//i.test(a.u));

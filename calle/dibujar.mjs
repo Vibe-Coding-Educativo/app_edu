@@ -1,37 +1,18 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Los dibujos de la calle (ADR 0008). «node calle/dibujar.mjs» escribe calle/dibujos.js.
 // Dibujos propios del campus de frente. Interiores de 320 × 180 (suelo en y=160); fachadas de 200 de ancho.
-const R=(x,y,w,h,f,rx=0,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"${rx?` rx="${rx}"`:''} ${o}/>`;
-const C=(x,y,r,f,o='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${o}/>`;
+import FIGURAS from './figuras.js';
+const {R,C,P,L,osc,PIEL:[p1,p2,p3,p4],tronco,cabeza}=FIGURAS;
 const E=(x,y,a,b,f,o='')=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" ${o}/>`;
-const P=(d,f,o='')=>`<path d="${d}" fill="${f}" ${o}/>`;
-const L=(d,s,w=2,o='')=>`<path d="${d}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${o}/>`;
 const X=(x,y,s,t,f,o='')=>`<text x="${x}" y="${y}" font-size="${s}" fill="${f}" font-family="Lexend, sans-serif" font-weight="700" ${o}>${t}</text>`;
 const G=(t,d)=>`<g transform="${t}">${d}</g>`,N=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
 // Lo que se mueve lleva una clase (o1, o2…), que busca movimiento.js
 const M=(k,d)=>`<g class="${k}">${d}</g>`;
-const osc=(c,f=.8)=>'#'+[1,3,5].map(i=>Math.min(255,Math.round(parseInt(c.slice(i,i+2),16)*f)).toString(16).padStart(2,'0')).join('');
-const p1='#f3c7a2',p2='#c98d62',p3='#8a573a',p4='#e2ab82';
 // Figura de perfil, mira a la derecha (d=1) o a la izquierda (d=-1); mide 102. m: mano; m2: la otra
 export function fig({x,y=160,s=1,d=1,piel=p1,pelo='#3b2a25',corte='corto',ropa='#d8604c',pant='#38456b',m=[14,-46],m2,sent=0,gafas=0,barba=0,mas=''}){
  const brazo=(q,c,k)=>{const [a,b]=q,cx=a*.42-3,cy=(b-68)/2+7;return `<g class="${k}" data-m="${a},${b}">${L(`M0-68Q${cx} ${cy} ${a} ${b}`,c,8)+C(a,b,4.2,piel)}</g>`};
  const pierna=sent?L('M-1-40H23V-5',osc(pant),10)+L('M-1-39H20V-5',pant,10)+R(15,-6,17,6,'#2a2f45',3):L('M-3-42L-8-5',osc(pant),9.5)+L('M2-42L6-5',pant,9.5)+R(-13,-6,15,6,'#2a2f45',3)+R(1,-6,16,6,'#2a2f45',3);
  return `<g class="fig" data-d="${s*d}" transform="translate(${x} ${y}) scale(${s*d} ${s})">${m2?brazo(m2,osc(ropa,.7),'b2'):''}${pierna}${tronco(piel,ropa)}${M('cz',cabeza({piel,pelo,corte,gafas,barba}))}${mas}${brazo(m,osc(ropa,.86),'b1')}</g>`}
-const tronco=(piel,ropa)=>R(-3,-81,8,9,osc(piel,.88))+P('M-11-38C-14-56-13-76-1-77C10-77 12-60 11-38z',ropa);
-const cabeza=({piel,pelo,corte,gafas,barba})=>{const cor0=P('M13-95C10-106-8-107-11-94C-12-87-10-83-7-81C-7-88-3-92 3-93C8-94 10-96 13-95z',pelo);
- const pel={corto:cor0,largo:P('M13-95C10-107-9-107-12-94C-14-82-15-72-12-64C-6-62-3-66-4-74C-6-84-3-92 3-93C8-94 10-96 13-95z',pelo),moño:C(-10,-102,6,pelo)+cor0,
-  rizo:[[-9,-86],[-11,-94],[-7,-101],[1,-104],[8,-101],[-4,-95]].map(q=>C(...q,6.5,pelo)).join(''),coleta:P('M-9-96C-22-97-23-82-19-74C-15-78-14-86-8-89z',pelo)+cor0,
-  velo:P('M12-98C6-109-11-107-13-93C-14-80-16-70-13-62H9C8-70 3-76 3-82C1-90 4-95 12-98z',pelo)}[corte];
- return C(2,-89,11,piel)+P('M12-91L16-86L11-85z',piel)+C(8,-90,1.4,'#2a2f45')+L('M7-83.5q2 1.6 4 .4','#9c4a3c',1.4)+(barba?P('M12-85C13-76 2-75-4-81L-2-86C3-82 7-85 12-85z',pelo):'')+pel+(corte==='velo'||corte==='largo'?'':C(-2,-88,2.4,osc(piel,.88)))+
-  (gafas?`<g fill="none" stroke="#2a2f45" stroke-width="1.2"><circle cx="8" cy="-90" r="3.8"/><path d="M4-90H-2"/></g>`:'')};
-// La gente que pasea: el cuerpo y la cabeza en las tres vistas. Las piernas y los brazos los pone movimiento.js en cada paso
-const pasea=({piel=p1,pelo='#3b2a25',corte='corto',ropa,pant='#38456b',gafas=0,barba=0,mochila=0,bolsa=0,s=1})=>{const q={piel,pelo,corte,ropa,pant,gafas,barba};
- const t2=R(-4,-81,8,9,osc(piel,.88))+P('M-13-38C-15-56-16-75-6-77H6C16-75 15-56 13-38z',ropa),largo=corte==='largo'||corte==='velo';
- const pe=C(0,-91,11.5,pelo)+R(-10,-91,20,8,pelo,4),deEsp={moño:C(0,-104,6,pelo),rizo:[-9,-3,4,10].map((v,i)=>C(v,-97-(i%2)*5,6,pelo)).join('')+C(-10,-88,5,pelo)+C(10,-88,5,pelo),coleta:P('M-4-95Q-7-74 0-68Q7-74 4-95z',osc(pelo,.8))}[corte]||'';
- const cara=C(0,-89,11,piel)+C(-4,-89,1.4,'#2a2f45')+C(4,-89,1.4,'#2a2f45')+L('M-3-83q3 2.400 6 0','#9c4a3c',1.4)+(barba?P('M-10-87C-10-74 10-74 10-87C6-81-6-81-10-87z',pelo):'')+(gafas?`<g fill="none" stroke="#2a2f45" stroke-width="1.2"><circle cx="-4" cy="-89" r="3.600"/><circle cx="4" cy="-89" r="3.600"/></g>`:'')+P('M-12-88C-14-106 14-106 12-88C9-96 3-98-2-97C-7-96-10-94-12-88z',pelo)+(corte==='moño'?C(0,-105,5.5,pelo):'')+(corte==='rizo'?[-10,-4,4,10].map((v,i)=>C(v,-97-(i%3?5:0),5.5,pelo)).join(''):'');
- return {piel,ropa,pant,s,lado:(mochila?R(-21,-74,12,28,mochila,4)+R(-19,-60,7,12,osc(mochila,.85),2):'')+tronco(piel,ropa)+(mochila?L('M-7-76Q2-66-5-52',osc(mochila,.75),3):'')+cabeza(q)+(bolsa?L('M4-77L-9-46',osc(bolsa,.7),2)+R(-16,-48,15,13,bolsa,2):''),
-  espalda:(largo?P('M-12-92V-64Q0-58 12-64V-92z',pelo):'')+t2+(mochila?R(-11,-75,22,30,mochila,5)+R(-8,-60,16,12,osc(mochila,.85),3):'')+C(-11,-88,2.4,piel)+C(11,-88,2.4,piel)+pe+(largo?P('M-12-92V-66Q0-60 12-66V-92z',pelo):'')+deEsp,
-  frente:(largo?P('M-13-92V-64Q0-58 13-64V-92z',pelo):'')+t2+(mochila?L('M-8-76V-54M8-76V-54',mochila,3.5):'')+C(-11,-88,2.4,piel)+C(11,-88,2.4,piel)+cara}};
 const sala=(a,b,s)=>R(0,0,320,180,a)+R(0,118,320,42,b)+R(0,117,320,2,'#ffffff66')+R(0,160,320,20,s);
 const colg=(x,h)=>L(`M${x} 0V${h}`,'#4b4f63',1.5)+P(`M${x-13} ${h+9}A13 11 0 0 1 ${x+13} ${h+9}z`,'#f4a63a')+C(x,h+10,3.5,'#fff6d0')+`<path class="haz" d="M${x-12} ${h+10}L${x-60} 160H${x+60}L${x+12} ${h+10}z" fill="#ffeeb0"/>`;
 const tabla=(x,y,w,c='#d7a46c')=>L(`M${x+10} ${y+4}L${x+3} 160M${x+w-10} ${y+4}L${x+w-3} 160`,osc(c,.7),4)+R(x,y,w,6,c,2);
@@ -133,7 +114,6 @@ export const ESC=Object.fromEntries(Object.entries(S).map(([k,v])=>[k,v]));
 export const EDI=Object.fromEntries(Object.entries(F).map(([k,[h,a,p,t,f]])=>[k,{a:arr(h,a()),p,t,f}]));
 EDI.todo={a:arr(56,P('M-2 56L22 22Q100 2 178 22L202 56z',T)+N(5,i=>P(`M${8+i*40} 56L${34+i*28} 17h12L${28+i*40} 56z`,'#ffffff30'))+C(100,16,15,'#fffaf0',`stroke="${T}" stroke-width="4"`)+R(97.500,14,5,11,'#1d2b4a',1)+C(100,9.500,2.8,'#1d2b4a')),p:'#8d5a3c',t:'#2f5d8a',f:'0'};
 const arbol=(a,b,k)=>`<svg class="arbol" viewBox="0 0 100 150" aria-hidden="true">${P('M45 150L47 88H53L56 150z','#7a5540')}${L('M50 104L34 84M51 98L66 78','#7a5540',4)}<g class="mece">${k?P('M50 2C78 20 88 62 78 96C68 112 32 112 22 96C12 62 22 20 50 2z',a)+P('M50 2C62 22 66 60 56 106C34 110 26 104 22 96C12 62 22 20 50 2z',b):P('M22 92C2 88 2 60 20 56C14 30 40 14 56 24C78 14 96 36 86 54C104 66 94 92 74 92C62 102 34 102 22 92z',a)+P('M30 82C14 78 18 60 32 60C28 42 46 32 58 40C52 52 60 60 48 68C46 78 38 84 30 82z',b)}</g></svg>`;
-export const GENTE=[{ropa:'#d1568a',corte:'coleta',pelo:'#241d1e',piel:p2,mochila:'#2f7f8f'},{ropa:'#5cae7c',pelo:'#cfcac2',gafas:1,barba:1},{ropa:'#f4a63a',corte:'largo',pelo:'#5d2f22',bolsa:'#8d5a3c'},{ropa:'#3f7fb0',piel:p3,pelo:'#241d1e',pant:'#4a4038'},{ropa:'#7a5a96',corte:'velo',pelo:'#2f7f8f',piel:p4,bolsa:'#d98a5a'},{ropa:'#ef6f61',corte:'rizo',pelo:'#a4552d',s:.7,mochila:'#f4c33a',pant:'#3f7fb0'},{ropa:'#46628f',corte:'moño',pelo:'#8f8a88',gafas:1},{ropa:'#2f9c8c',corte:'corto',pelo:'#a4552d',pant:'#2f3550'}].map(pasea);
 export const COSAS={
 // El atril con la relación de recursos (lleva a la lista) y el catalejo de mirador (lleva al campus en 3D)
 atril:'<svg viewBox="0 0 80 84" aria-hidden="true"><ellipse cx="40" cy="80" rx="21" ry="3.500" fill="var(--mata)"/><path d="M36.500 38h7v42h-7z" fill="#6d4a2f"/><path d="M41 38h2.500v42H41z" fill="#573a24"/><path d="M12 6h56l9 40H3z" fill="#8d5a34"/><path d="M3 46h74v5H3z" fill="#6d4a2f"/><path d="M16 10h48l7 32H9z" fill="#fff6df"/>'+[[16,'#c9503c'],[22.500,'#e0a22e'],[29,'#2f7f8f'],[35.500,'#5a58c0']].map(([y,c])=>{const k=(y-10)/32*7;return `<circle cx="${21-k}" cy="${y}" r="2.300" fill="${c}"/><path d="M${27-k} ${y}H${58+k*.6}" stroke="#7d6a55" stroke-width="2.400" stroke-linecap="round"/>`}).join('')+'</svg>',
@@ -159,7 +139,7 @@ for(const [k,[w,e,lam]] of Object.entries(MED)){const c=S[k].match(/fill="(#[0-9
  EDI[k].w=w;EDI[k].e=e;EDI[k].x=e?R(0,-e,320,e+1,c)+R(0,-e,320,7,osc(c,.86))+(lam||[]).map(q=>G(`translate(0 ${-e+7})`,colg(q,16))).join('')+(k==='matematicas'?L(`M196 ${-e+7}V0M232 ${-e+7}V0M266 ${-e+7}V0`,'#5b6b86',1.2):'')+(k==='biblioteca'?R(16,-e+14,172,e-5,'#8a5a3a',2)+R(22,-e+19,160,e-16,'#5f3a26')+lom(24,3,17,6):''):''}
 
 import fs from 'node:fs';
-fs.writeFileSync(new URL('dibujos.js', import.meta.url), '// Lo escribe dibujar.mjs: no se edita a mano.\nconst DIBUJOS=' + JSON.stringify({ esc: ESC, edi: EDI, cosas: COSAS, gente: GENTE }).replace(/<\//g, '<\\/') + ';\n');
+fs.writeFileSync(new URL('dibujos.js', import.meta.url), '// Lo escribe dibujar.mjs: no se edita a mano.\nconst DIBUJOS=' + JSON.stringify({ esc: ESC, edi: EDI, cosas: COSAS }).replace(/<\//g, '<\\/') + ';\n');
 // La miniatura, suelta y con los colores puestos, para volver desde el campus en 3D
 const tono = { dia: { cielo2: '#e6f5fd', col1: '#a9d6a5', hierba: '#79ba68', tierra: '#dcc394', astro: '#ffc62e' }, noche: { cielo2: '#26305f', col1: '#234160', hierba: '#24523f', tierra: '#5d5650', astro: '#f3ebc8' } };
 for (const [n, c] of Object.entries(tono)) fs.writeFileSync(new URL(`mini-${n}.svg`, import.meta.url), COSAS.mini.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="132" height="46" ').replace(/var\(--(\w+)\)/g, (_, v) => c[v]) + '\n');
