@@ -14655,6 +14655,40 @@
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
    "fecha_semaforo": "2026-12-31"
+  },
+  {
+   "fecha": "2026-12-31T08:35:04.681Z",
+   "autor": "Luis Vilela Acuña",
+   "titulo": "Ley 5/2026 de educación digital de Galicia: síntesis, evidencia y guía práctica",
+   "url": "https://edumind.es/contenido/htmls/lei-5-2026-educacion-digital-es.html",
+   "descripcion": "Guía para que el profesorado, los equipos directivos y las familias entiendan cómo afecta la Ley 5/2026 de educación digital de Galicia al día a día de los centros: móviles, dispositivos según la etapa, inteligencia artificial, imagen y datos. Resume la ley, la contrasta con estudios de investigación e indica qué documentos del centro revisar y con qué calendario. Se consulta por secciones, con 34 dudas que se pueden filtrar por perfil y tema o buscar, además de casos prácticos y modelos de texto para copiar. Es divulgativa y no constituye asesoramiento jurídico.",
+   "plataforma": "",
+   "tipo": [
+    "Tutorial / Guía paso a paso"
+   ],
+   "niveles": [
+    "Formación del profesorado"
+   ],
+   "areas": [
+    "Recursos para la docencia y la organización",
+    "Ciencias Sociales y Cívicas"
+   ],
+   "idiomas": [
+    "Español",
+    "Galego"
+   ],
+   "palabras_clave": [
+    "educación digital",
+    "normativa educativa",
+    "Galicia",
+    "uso del móvil",
+    "inteligencia artificial",
+    "protección de datos"
+   ],
+   "licencia": "AGPL v3",
+   "semaforo": "VERDE",
+   "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com).",
+   "fecha_semaforo": "2026-12-31"
   }
  ]
 }
