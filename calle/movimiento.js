@@ -95,20 +95,20 @@ function monta(sigue){suelta();const antes=sigue?actores.map(a=>a.ve===1&&a.auto
   actores.forEach((a,i)=>{if(antes[i]){[a.autor,a.q]=antes[i];a.aspecto(FIGURAS.dibuja(a.q))}});
   for(const a of actores){for(let s=a.antes??0;s>0;s-=.1)a.avanza(.1);a.dibuja(ancho,0)}}
  if(!quieto.matches)arranca()}
-// ── Los paseantes se pulsan ── Con el ratón basta señalarlos; con el dedo, un toque enseña la carpeta y otro la abre
+// ── Los paseantes se pulsan ── Con el ratón basta señalarlos; con el dedo, un toque lo hace hablar y otro abre la página del autor
 let quien=null,ficha=null,adios;
 function llama(a){clearTimeout(adios);if(quien===a)return;suelta();if(!a.autor)return;quien=a;a.llamado=true;a.svg.classList.add('llamado');for(const b of actores)if(b!==a&&(b.par===a||a.par===b||(a.o.g==='habla'&&b.o.g==='habla')))b.espera=a;
- const e=ficha=document.createElement('a'),{h,n,c}=a.autor;e.className='carpeta';e.href=h;e.tabIndex=-1;const x=document.createElement('b'),y=document.createElement('span');x.textContent=n;y.textContent=c;e.append(x,y);a.svg.parentNode.append(e);
+ const e=ficha=document.createElement('a'),{h,n,d,c}=a.autor;e.className='bocadillo';e.href=h;e.tabIndex=-1;const p=document.createElement('p'),x=document.createElement('b'),y=document.createElement('span');x.textContent=n;y.textContent=c;p.append(d[0],x,d[1]);e.append(p,y);a.svg.parentNode.append(e);
  const w=e.offsetWidth,l=max(6,min(ancho-w-6,a.x-w/2));e.style.left=l+'px';e.style.top=a.y-116*a.k-e.offsetHeight-6+'px';e.style.setProperty('--pico',max(12,min(w-12,a.x-l))+'px');fija(a)}
 function suelta(){clearTimeout(adios);const a=quien;if(!a)return;quien=null;a.llamado=false;a.svg.classList.remove('llamado');ficha.remove();for(const b of actores)if(b.espera===a)b.espera=null;fija(a)}
 const fija=a=>{if(quieto.matches){a.avanza(0);a.dibuja(ancho,0)}};
 const deja=ms=>{clearTimeout(adios);adios=setTimeout(suelta,ms)};
-document.addEventListener('pointerover',e=>{if(e.pointerType==='touch')return;const a=e.target.quien;if(a)llama(a);else if(e.target.closest?.('.carpeta'))clearTimeout(adios);else if(quien)deja(450)});
-const abreCarpeta=a=>{if(a.autor)location.hash=a.autor.h};
+document.addEventListener('pointerover',e=>{if(e.pointerType==='touch')return;const a=e.target.quien;if(a)llama(a);else if(e.target.closest?.('.bocadillo'))clearTimeout(adios);else if(quien)deja(450)});
+const abreAutor=a=>{if(a.autor)location.hash=a.autor.h};
 // El dedo se sigue de cuando toca a cuando se levanta: el paseante se mueve y el «click» puede caer ya en lo que hay detrás
 let toque=null;document.addEventListener('pointerdown',e=>{const a=e.target.quien;toque=e.pointerType==='touch'&&a?{a,x:e.clientX,y:e.clientY,ya:quien===a}:null});document.addEventListener('pointercancel',()=>toque=null);
-document.addEventListener('pointerup',e=>{const q=toque;if(!q||q.hecho)return;if(hypot(e.clientX-q.x,e.clientY-q.y)>12){toque=null;return}q.hecho=true;if(q.ya)abreCarpeta(q.a);else{llama(q.a);deja(9000)}});
-document.addEventListener('click',e=>{if(toque?.hecho){toque=null;e.preventDefault();e.stopPropagation();return}const a=e.target.quien;if(a){llama(a);abreCarpeta(a)}else if(!e.target.closest?.('.carpeta'))suelta()},true);
+document.addEventListener('pointerup',e=>{const q=toque;if(!q||q.hecho)return;if(hypot(e.clientX-q.x,e.clientY-q.y)>12){toque=null;return}q.hecho=true;if(q.ya)abreAutor(q.a);else{llama(q.a);deja(9000)}});
+document.addEventListener('click',e=>{if(toque?.hecho){toque=null;e.preventDefault();e.stopPropagation();return}const a=e.target.quien;if(a){llama(a);abreAutor(a)}else if(!e.target.closest?.('.bocadillo'))suelta()},true);
 function pon(capa,k,ruta,antes,como={}){const a=new Persona(capa,k,ruta,como);a.antes=antes;actores.push(a);return a}
 // Los sitios delante de las tres hojas del tablón: uno por persona, para que nadie tape a nadie
 // Van en un sentido (1, a la derecha; -1, a la izquierda), y después de leer siguen hacia donde iban

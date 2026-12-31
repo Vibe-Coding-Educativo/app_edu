@@ -23,7 +23,9 @@ const carpeta=(puestas=[])=>{const vale=u=>u.l.filter(a=>pasa(a)).length,l=[...A
  let faltan=l.filter(u=>!ya.includes(u.id));if(!faltan.length){const v=new Set(l.map(u=>u.id));ya=ya.filter(id=>!v.has(id)).concat(ya.filter(id=>v.has(id)).slice(-Math.min(10,l.length>>1)||ya.length));faltan=l.filter(u=>!ya.includes(u.id))}
  // Si se puede, uno con una chaqueta que no lleve ya nadie de los que se ven
  const otra=faltan.filter(u=>!puestas.includes(FIGURAS.ropa(u.id).ropa));if(otra.length)faltan=otra;
- const u=faltan[Math.floor(Math.random()*faltan.length)];try{localStorage.calleAutores=JSON.stringify([...ya,u.id])}catch{}return {id:u.id,h:'#autor/'+u.id,n:u.n,c:cuantos(vale(u))}};
+ const u=faltan[Math.floor(Math.random()*faltan.length)];try{localStorage.calleAutores=JSON.stringify([...ya,u.id])}catch{}const n=vale(u);
+ // Lo que dice el paseante, que es fan del autor, no el autor. En catalán, «de» se apostrofa delante de vocal
+ return {id:u.id,h:'#autor/'+u.id,n:u.n,d:T('fan',{de:/^[aeiouh]/.test(lim(u.n))?'d’':'de ',a:'{a}'}).split('{a}'),c:T(n===1?'fan_1':'fan_n',{n})}};
 // Junta los recursos con su sitio. Lo que el bot aún no ha colocado sale igualmente en «Todos los recursos» y al buscar
 function junta(datos,clas){const nombres=clas.nombres||{},sin=clas.sin_captura||{};
  apps=(datos.recursos||[]).map(r=>{const k=String(r.fecha||'').replace(/\D/g,''),t=limpio(r.titulo);return {k,n:nombres[k]||corto(t),t,a:limpio(r.autor),u:limpio(r.url),d:limpio(r.descripcion),v:varios(r.niveles).map(v=>NIVEL[v]||v),p:varios(r.tipo).map(v=>TIPO[v]||v),i:varios(r.idiomas),l:limpio(r.licencia),s:(limpio(r.semaforo)||'PENDIENTE').split('/').map(limpio),m:limpio(r.motivo_semaforo),q:[r.palabras_clave,r.areas,r.tipo,r.niveles].flat().join(' '),x:!(k in sin)}}).filter(a=>a.k&&/^https?:\/\//i.test(a.u));

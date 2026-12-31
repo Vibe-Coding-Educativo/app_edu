@@ -87,7 +87,7 @@ práctico, es llamativo pero con poca usabilidad».
    persona se unen a mano en `UNE` (`calle.js`), con el visto bueno de Juanjo, y sus direcciones llevan a la página unida. En
    las fichas no cambia la firma. Un recurso de varios autores está en la de cada uno.
 20. **Los paseantes llevan la carpeta de un autor** (1.44.0). Casi todo en la escena se pulsa, y ellos parecían incompletos.
-   Al señalar a uno, o tocarlo, se para, mira de frente y enseña el nombre y cuántos recursos tiene; al pulsar se abre la
+   Al señalar a uno, o tocarlo, se para, mira de frente y dice de quién son los recursos que lleva y cuántos (punto 22); al pulsar se abre la
    página del autor. Se sortean sin dar más peso a quien tiene más, y cambian al salir de la pantalla. El paseante lleva la
    carpeta, no es el autor: no se le pone una cara inventada a una persona real. Es un adorno con función: a lo mismo se
    llega por las fichas, también con el teclado. Con el dedo se sigue el toque (`pointerdown` y `pointerup`), porque la
@@ -95,10 +95,14 @@ práctico, es llamativo pero con poca usabilidad».
    uno fuera un visitante real, que obligaría a registrar visitas.
 21. **Cada autor, con su aspecto** (1.45.0). La gente se dibuja por piezas en el navegador (`figuras.js`): diez peinados, la piel, la
    chaqueta, el pantalón y un complemento. La ropa, el complemento y la carpeta salen del nombre del autor y no cambian; el pelo
-   y la piel se sortean cada vez que entra, para no inventarle un aspecto a una persona real. Si alguien pide el suyo, se pone en
-   `PROPIO` y queda fijo. Al salir uno de la pantalla entra otro autor, y no se repite ninguno hasta que han salido todos; los que ya
+   y la piel se sortean cada vez que entra, porque quien pasea no es el autor (punto 22). Al salir uno de la pantalla entra otro autor, y no se repite ninguno hasta que han salido todos; los que ya
    han salido se guardan en el navegador (`calleAutores`), para seguir en la próxima visita. Quien
    entra evita la chaqueta, el peinado y la mezcla de piel y pelo de los que ya se ven. Hay los mismos paseantes a la vez que antes. El nombre sale solo al señalar o tocar: siempre a la vista, la calle se llenaría de letreros en movimiento.
+
+22. **Quien pasea es un fan** (1.46.0, idea de Juanjo). Al señalarlo o tocarlo dice en un bocadillo «Soy fan de X. ¿Quieres ver sus
+   N recursos?», en lugar de enseñar solo el nombre. Así su aspecto no se confunde con el del autor, y no hay que adivinar el
+   sexo por el nombre ni quitar del sorteo la barba o el velo. Se descartó asignar el sexo por el nombre: muchos no lo dicen y
+   un fallo recae en una persona real.
 
 ## Consecuencias
 

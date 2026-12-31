@@ -35,14 +35,13 @@ function dibuja({piel=PIEL[0],pelo='#3b2a25',corte='corto',ropa='#d8604c',pant='
   espalda:(largo?P('M-12-92V-64Q0-58 12-64V-92z',pelo):'')+t2+(bolsa?L('M8-76L-11-46',osc(bolsa,.7),2)+R(-18,-48,13,13,bolsa,2):'')+(mochila?R(-11,-75,22,30,mochila,5)+R(-8,-60,16,12,osc(mochila,.85),3):'')+oreja+C(0,-91,11.5,pelo)+R(-10,-91,20,8,pelo,4)+(largo?P('M-12-92V-66Q0-60 12-66V-92z',pelo):media?P('M-9-99C-16-92-15-84-14-76Q0-70 14-76C15-84 16-92 9-99z',pelo):'')+(bufanda&&/coleta|trenza/.test(corte)?pone('espalda')+deEsp:deEsp+pone('espalda')),
   frente:(largo?P('M-9-99C-14-93-13-80-13-64Q0-58 13-64C13-80 14-93 9-99z',pelo):media?P('M-9-99C-16-92-15-84-14-76Q0-70 14-76C15-84 16-92 9-99z',pelo):afro?C(0,-95,16.5,pelo):'')+t2+(bolsa?L('M-8-76L11-46',osc(bolsa,.7),2)+R(5,-48,13,13,bolsa,2):'')+(mochila?L('M-8-76V-54M8-76V-54',mochila,3.5):'')+oreja+cara+(corte==='velo'?P('M-12.500-90C-11-75 11-75 12.500-90L13-66Q0-59-13-66z',pelo):'')+pone('frente')}}
 // ── El aspecto ── La ropa, el complemento y la carpeta salen del nombre del autor y son siempre los mismos; el pelo y la piel, al
-// azar cada vez que entra, para no ponerle a una persona real un aspecto inventado. Quien pida el suyo, en PROPIO: se le deja fijo
-const PROPIO={}; // 'direccion-del-autor':{corte:'rizo',pelo:'#5d2f22',piel:PIEL[1],gafas:1}
+// azar cada vez que entra. Quien pasea es un fan del autor, no el autor: su aspecto no dice nada de una persona real
 const ROPA=['#d1568a','#5cae7c','#f4a63a','#3f7fb0','#7a5a96','#ef6f61','#46628f','#2f9c8c','#a8453a','#e6dcc6'],PANT=['#38456b','#4a4038','#3f7fb0','#6b6f7d','#7a5a3a'],COSA=['','mochila','bolsa','gorra','bufanda','sombrero','gafas'],TELA=['#2f7f8f','#f4c33a','#d8483e','#8d5a3c','#5a58c0','#e9e4d8'],CARPETA=['#f0c04f','#e8785f','#6db3dc','#8cc98f','#c9a2e0'];
 const PELO=['#241d1e','#3b2a25','#5d2f22','#a4552d','#d0a052','#cfcac2','#8f8a88'],VELO=['#2f7f8f','#8a4a6b','#d9c7a8','#3b4a78'],CORTES=['corto','largo','moño','rizo','coleta','velo','media','afro','rapado','trenza'],CON_GORRA=['corto','largo','coleta','media','rapado','trenza'];
 const toma=l=>l[Math.floor(Math.random()*l.length)];
 const huella=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(),16777619)>>>0;return ()=>{h=(h+0x6d2b79f5)>>>0;let t=Math.imul(h^h>>>15,h|1);t^=t+Math.imul(t^t>>>7,t|61);return (t^t>>>14)>>>0}};
 function ropa(id){const n=huella(id),de=l=>l[n()%l.length],o={ropa:de(ROPA),pant:de(PANT),carpeta:de(CARPETA)},cosa=de(COSA),tela=de(TELA);if(cosa)o[cosa]=cosa==='gafas'?1:tela;return o}
 function aspecto(id,crio){const o=ropa(id),corte=toma(o.gorra||o.sombrero?CON_GORRA:crio?CORTES.filter(c=>c!=='velo'):CORTES);
- return {...o,corte,piel:toma(PIEL),pelo:toma(corte==='velo'?VELO:crio?PELO.slice(0,5):PELO),barba:!crio&&['corto','rapado','rizo'].includes(corte)&&Math.random()<.4?1:0,...PROPIO[id]}}
+ return {...o,corte,piel:toma(PIEL),pelo:toma(corte==='velo'?VELO:crio?PELO.slice(0,5):PELO),barba:!crio&&['corto','rapado','rizo'].includes(corte)&&Math.random()<.4?1:0}}
 return {R,C,P,L,osc,PIEL,tronco,cabeza,dibuja,ropa,aspecto,CORTES,PELO}})();
 if(typeof module!=='undefined')module.exports=FIGURAS;
