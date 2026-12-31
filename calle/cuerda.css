@@ -64,3 +64,5 @@ body.portada .cab{display:block;padding:12px 12px 6px;background:linear-gradient
 .sobrio .cuerda :is(.busca,.manojo,.mochila){animation:none}
 /* El ejemplo se va al entrar en el buscador, no al empezar a escribir */
 .cuerda .busca input:focus::placeholder{opacity:0}
+/* Los postes están clavados detrás del camino: la gente y sus bocadillos pasan por delante. Con los filtros abiertos, el panel va encima */
+.en-tejado .cab:not(:has(#filtros:not([hidden]))){z-index:2}
