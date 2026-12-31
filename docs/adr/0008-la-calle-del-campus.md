@@ -103,6 +103,9 @@ práctico, es llamativo pero con poca usabilidad».
    N recursos?», en lugar de enseñar solo el nombre. Así su aspecto no se confunde con el del autor, y no hay que adivinar el
    sexo por el nombre ni quitar del sorteo la barba o el velo. Se descartó asignar el sexo por el nombre: muchos no lo dicen y
    un fallo recae en una persona real.
+23. **Cuantos más recursos, más carga** (1.47.0). Con un recurso lleva una hoja; de 2 a 9, una carpeta; con 10 o más, una pila de
+   carpetas sobre los dos brazos. Cuenta los mismos que dice el bocadillo, con los filtros puestos. Se descartó decirlo con la
+   edad del paseante: no se entendería, él no es el autor y habría menos variedad. También un carrito, que no sube la escalinata.
 
 ## Consecuencias
 
