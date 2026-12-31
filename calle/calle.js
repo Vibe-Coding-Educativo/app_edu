@@ -12,7 +12,10 @@ const TODO={id:'todo',get n(){return T('todos')},get f(){return T('todos_que')},
 let apps=[],temas=[],A=new Map,AU=new Map;
 // Los autores, por su dirección (#autor/<nombre>), que no distingue mayúsculas ni tildes. Un recurso de varios está en la página de cada uno
 const slug=s=>lim(s).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-function firmas(){AU=new Map;for(const a of apps){a.as=[...new Map(a.a.split(/\s*,\s*/).filter(slug).map(n=>[slug(n),n]))];for(const [id,n] of a.as){const u=AU.get(id)||{id,n,l:[]};u.l.push(a);AU.set(id,u)}}}
+// Quien firma de varias formas tiene una sola página, con el primer nombre. En las fichas sigue saliendo como firmó cada una
+const UNE=new Map([['Antonio González García','Antonio González'],['Magda Diaz','Ing.Magda Diaz','Magda Diaz-G','Magda Y. Diaz G','Generador de Prompts para tu Chatbot Educativo con Poe'],['Felip Sarroca','Felip Sarroca i Gil']].flatMap(([n,...l])=>l.map(x=>[slug(x),n])));
+const autor=id=>AU.get(UNE.has(id)?slug(UNE.get(id)):id);
+function firmas(){AU=new Map;for(const a of apps){a.as=[...new Map(a.a.split(/\s*,\s*/).filter(slug).map(n=>[slug(UNE.get(slug(n))||n),n]))];for(const [id,n] of a.as){const u=AU.get(id)||{id,n:UNE.get(slug(n))||n,l:[]};u.l.push(a);AU.set(id,u)}}}
 const firma=a=>a.as.length?`<span class="autor">${a.as.map(([id,n])=>`<a href="#autor/${id}" title="${T('autor_que')}">${h(n)}</a>`).join(', ')}</span>`:`<span class="autor">${h(a.a)}</span>`;
 // Las carpetas que llevan los paseantes: un autor distinto cada vez, en un orden al azar, sin que pese más quien tiene más recursos
 let baraja=[];const carpeta=()=>{const vale=u=>u.l.filter(a=>pasa(a)).length;baraja=baraja.filter(u=>AU.get(u.id)===u&&vale(u));if(!baraja.length){baraja=[...AU.values()].filter(vale);for(let i=baraja.length;i>1;){const j=Math.floor(Math.random()*i--);[baraja[i],baraja[j]]=[baraja[j],baraja[i]]}}const u=baraja.pop();return u&&{h:'#autor/'+u.id,n:u.n,c:cuantos(vale(u))}};
@@ -98,7 +101,7 @@ function leeURL(){const p=new URLSearchParams(location.search);$('#q').value=p.g
 // Los enlaces a la lista y al 3D llevan a lo mismo que se ve aquí. «solo»: los recursos a los que se reduce, si se ha buscado, filtrado o es una lista
 const deAutor=u=>u.l.filter(a=>pasa(a)).sort((a,b)=>b.k.localeCompare(a.k));
 function enlaces(){const p=consulta(),[id]=ruta(),t=temas.find(x=>x.id===id),q=p.get('b'),l=!q&&id==='lista'?(ajena||mia):null;
- const nv=!q&&id==='novedades',au=!q&&id==='autor'?AU.get(ruta()[1]):null,ks=q?busca(q).map(a=>a.k):l?l.k:au?deAutor(au).map(a=>a.k):nv?novedades().map(a=>a.k):[...p].length?[...apps].sort((a,b)=>b.k.localeCompare(a.k)).filter(a=>pasa(a)).map(a=>a.k):null;
+ const nv=!q&&id==='novedades',au=!q&&id==='autor'?autor(ruta()[1]):null,ks=q?busca(q).map(a=>a.k):l?l.k:au?deAutor(au).map(a=>a.k):nv?novedades().map(a=>a.k):[...p].length?[...apps].sort((a,b)=>b.k.localeCompare(a.k)).filter(a=>pasa(a)).map(a=>a.k):null;
  if(l){p.set('de',location.hash.slice(1));p.set('t',l.t||T(ajena?'compartida':'mi_lista'))}if(nv){p.set('de','novedades');p.set('t',T('novedades'))}if(au){p.set('de','autor/'+au.id);p.set('t',au.n)}if(ks&&ks.length)p.set('solo',ks.map(c36).join('.'));
  const ap=t&&!q&&scrollY>40&&$('.barra a.aqui')?.hash.split('/')[1],hs=t&&!q?'#'+t.id+(ap?'/'+ap:''):'',s=p.toString();
  for(const e of document.querySelectorAll('.atril'))e.href='../'+(s?'?'+s:'')+hs;p.set('nivel','todos');const d=CAMPUS+'?'+p+hs;for(const e of document.querySelectorAll('.mirador')){e.href=d;const n=T(t&&!q?'edificio_3d':'en_3d');e.title=n;e.setAttribute('aria-label',n)}const tri=$('.tri');if(tri)tri.href=d}
@@ -112,7 +115,7 @@ function pinta(){document.body.classList.toggle('portada',!location.hash.slice(1
  if(q){const l=busca(q);s=sala({...TODO,n:`«${q}»`},'',lista(l),cuantos(l.length))}
  else if(id==='todo'){const l=nuevos.filter(a=>pasa(a));s=sala(TODO,'',lista(l),cuantos(l.length)+'. '+T('todos_que'))}
  else if(id==='novedades'){const l=novedades();s=sala({...TODO,n:T('novedades'),c:'#a8493a'},'',lista(l),cuantos(l.length)+'. '+T('novedades_que'))}
- else if(id==='autor'){const u=AU.get(ap),l=u?deAutor(u):[];s=sala({...TODO,n:u?u.n:T('nada'),c:'#8a5a1f'},'',lista(l),cuantos(l.length)+'. '+T('todos_que'))}
+ else if(id==='autor'){const u=autor(ap),l=u?deAutor(u):[];s=sala({...TODO,n:u?u.n:T('nada'),c:'#8a5a1f'},'',lista(l),cuantos(l.length)+'. '+T('todos_que'))}
  else if(id==='lista')s=verLista()
  else if(t){const us=t.a.map(u=>[u,u.k.map(x=>A.get(x)).filter(a=>a&&pasa(a))]).filter(x=>x[1].length);
   s=sala(t,us.map(([u])=>`<a href="#${t.id}/${u.id}">${h(u.n)}</a>`).join(''),us.map(([u,l])=>`<section class="ap" id="ap-${u.id}"><h2>${h(u.n)}<small>${l.length}</small></h2><div class="rej">${l.map(a=>tarj(a)).join('')}</div></section>`).join('')||lista([]))}

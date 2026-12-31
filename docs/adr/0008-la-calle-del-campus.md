@@ -83,7 +83,9 @@ práctico, es llamativo pero con poca usabilidad».
 
 19. **La página de cada autor** (1.44.0), `#autor/<nombre>`: todos sus recursos, con los filtros puestos, para compartirla
    con un enlace o un QR. Se llega pulsando su nombre en cualquier ficha. La dirección sale del nombre sin mayúsculas ni
-   tildes, así que un nombre escrito de otra forma es otra página. Un recurso de varios autores está en la de cada uno.
+   tildes, así que un nombre escrito de otra forma sería otra página: las firmas distintas de una misma
+   persona se unen a mano en `UNE` (`calle.js`), con el visto bueno de Juanjo, y sus direcciones llevan a la página unida. En
+   las fichas no cambia la firma. Un recurso de varios autores está en la de cada uno.
 20. **Los paseantes llevan la carpeta de un autor** (1.44.0). Casi todo en la escena se pulsa, y ellos parecían incompletos.
    Al señalar a uno, o tocarlo, se para, mira de frente y enseña el nombre y cuántos recursos tiene; al pulsar se abre la
    página del autor. Se sortean sin dar más peso a quien tiene más, y cambian al salir de la pantalla. El paseante lleva la
