@@ -65,7 +65,7 @@
   ]},
   {"id": "biblioteca", "nombre": "Biblioteca", "zona": "Para dar clase", "color": "#8c5733", "frase": "Guías, boletines, colecciones y buscadores de artículos.", "aulas": [
    {"id": "guias", "nombre": "Guías y boletines", "paredes": [
-    {"rotulo": "Guías", "apps": ["20261230185629417", "20261027093936853", "20261123170843928", "20260626215423585", "20260601224635245"]},
+    {"rotulo": "Guías", "apps": ["20261230185629417", "20261027093936853", "20261123170843928", "20260626215423585", "20260601224635245", "20261231083504681"]},
     {"rotulo": "Boletines y colecciones", "apps": ["20250704095716485", "20250706052058643", "20250928100631148", "20261208045626728", "20261227201733438"]}
    ]},
    {"id": "investigar", "nombre": "Investigar", "paredes": [
@@ -336,7 +336,8 @@
   "20261228182301070": "Ditados · Dictados",
   "20261230081720378": "Megamapa Europa con nomes (91 follas)",
   "20261230114424478": "Organización político-territorial",
-  "20261230114630899": "EDUmind · Unidade 6: A Economía"
+  "20261230114630899": "EDUmind · Unidade 6: A Economía",
+  "20261231083504681": "Ley 5/2026 de educación digital"
  },
  "sin_captura": {
   "20250628060423700": "revisada",
@@ -378,6 +379,7 @@
   "20260626215423585": "revisada",
   "20260721210926520": "revisada",
   "20261210185436254": "pendiente",
-  "20261210191532589": "pendiente"
+  "20261210191532589": "pendiente",
+  "20261231083504681": "pendiente"
  }
 }
