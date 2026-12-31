@@ -114,6 +114,11 @@ práctico, es llamativo pero con poca usabilidad».
    sentido contrario al que ya pasea y con las paradas en otro tramo, para que no se junten.
 25. **La accesibilidad la abre un globo en el cielo**, junto al sol. Qué ofrece y por qué, en el ADR 0010.
 26. **En la escalinata, cada uno por su derecha** (1.49.1): quien sube y quien baja se cruzan sin atravesarse.
+27. **El panel son dos tablas en los mismos postes** (1.51.0): la de los idiomas, crema, y la de la información, azul, con
+   la «i». En una sola parecían nueve botones iguales. En vertical no caben entre el camino y los tejados.
+28. **La gente ocupa el ancho del camino** (1.51.0, a petición de Juanjo: antes iban todos por el borde de abajo). Cada uno
+   anda a una altura que cambia poco a poco, y quien está más cerca pasa por delante. No llegan a la orilla de arriba, y donde
+   se paran van por el lado de fuera, para no tapar los rótulos más que de paso.
 
 ## Consecuencias
 

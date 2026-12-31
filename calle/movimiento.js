@@ -36,7 +36,12 @@ class Persona{
  mira(v,d=this.d){if(v===this.vista&&(d===this.d||v!=='lado')){this.d=d;return}const a=[this.vista,this.d],b=[v,d],opuestas=a[0]&&(a[0]===v||(a[0]!=='lado'&&v!=='lado'));
   this.vuelta=!a[0]||this.bici||quieto.matches?null:{p:opuestas?[a,v==='lado'?['frente',1]:['lado',this.d],b]:[a,b],u:0};this.vista=v;this.d=d;if(this.vuelta){this.vel=0;this.vuelta.T=opuestas?.95:.55}else this.ensena(v)}
  ensena(v){if(v===this.ver)return;if(this.ver)this.c[this.ver].style.display='none';this.c[v].style.display='';this.ver=v;this.bob=null}
- sigue(){const o=this.o=this.ruta.next().value;this.t=0;if(o.pon){[this.x,this.y]=o.pon;return this.sigue()}if(o.x!==undefined){if(abs(o.x-this.x)>1)this.mira('lado',o.x>this.x?1:-1);else this.mira(o.y<this.y?'espalda':'frente')}else this.mira(o.v||'lado',o.d||this.d)}
+ sigue(){const o=this.o=this.ruta.next().value;this.t=0;if(o.pon){[this.x,this.y]=o.pon;this.z=this.x>0&&this.x<ancho?.9:Math.random();return this.sigue()}if(o.x!==undefined){if(abs(o.x-this.x)>1)this.mira('lado',o.x>this.x?1:-1);else this.mira(o.y<this.y?'espalda':'frente')}else this.mira(o.v||'lado',o.d||this.d)}
+ // Por el camino nadie va en línea recta por el borde: «z» dice a qué altura del ancho va (1, el lado de quien mira; 0, hacia
+ // los edificios) y cambia poco a poco mientras anda. Donde se para va por el lado de fuera, para no tapar el rótulo
+ vaga(m,D){if(!(this.queda>0)||this.queda>D){const l=azar(9,22)*fondo;this.queda=D<l+9*fondo?D:l;this.zf=this.queda===D&&this.o.x>0&&this.o.x<ancho?azar(.75,1):Math.random()}
+  const t=.16*m/fondo;this.z+=max(-t,min(t,(this.zf-this.z)*min(1,m/this.queda)));this.queda-=m}
+ get py(){return this.y-(1-this.z)*fondo}
  // Cuando lo llaman se para y mira de frente; al soltarlo, vuelve a la postura que tenía y sigue. Quien va con él lo espera
  avanza(dt){const o=this.o,q=this.vuelta;if(q){q.u+=dt/q.T;if(q.u>=1)this.vuelta=null;else return}
   if(this.llamado||this.espera){this.vel=0;if(this.llamado&&!this.antesDe&&!this.bici){this.antesDe=[this.vista,this.d];this.mira('frente')}return}
@@ -45,7 +50,7 @@ class Persona{
   if(o.x===undefined){this.vel=0;if(this.t>=o.t)this.sigue();return}
   const lado=this.vista==='lado',v=(this.bici?205:lado?ANDA:SUBE)*this.k,dx=o.x-this.x,dy=o.y-this.y,D=hypot(dx,dy);
   // Arranca y frena poco a poco; el paso va con la velocidad, así que el pie no resbala. Fuera de la pantalla no hace falta
-  this.vel=this.bici||this.x<0||this.x>ancho?1:min(1,(this.vel||0)+dt/.45,max(.28,D/(v*.45)));dt*=this.vel;const m=v*dt;this.p=(this.p+dt/(this.bici?1.37:lado?CICLO:CICLO_E))%1;
+  this.vel=this.bici||this.x<0||this.x>ancho?1:min(1,(this.vel||0)+dt/.45,max(.28,D/(v*.45)));dt*=this.vel;const m=v*dt;if(lado&&abs(dy)<1)this.vaga(m,D);this.p=(this.p+dt/(this.bici?1.37:lado?CICLO:CICLO_E))%1;
   if(D<=m){this.x=o.x;this.y=o.y;this.sigue()}else{this.x+=dx/D*m;this.y+=dy/D*m}}
  pon([a,b],hx,hy,x,y,cod){a.setAttribute('d',linea([hx,hy],cod,[x,y]));b.setAttribute('cx',f1(x));b.setAttribute('cy',f1(y))}
  pie(l,x,y,ang,z=ZAPATO.lado){const n=z.map(f1);l[1].setAttribute('d',`M${n[0]} ${n[1]}Q${n[2]} ${n[3]} ${n[4]} ${n[5]}L${n[6]} ${n[7]}Q${n[8]} ${n[9]} ${n[10]} ${n[11]}L${n[12]} ${n[13]}z`);l[1].setAttribute('transform',`translate(${f1(x)} ${f1(y)}) rotate(${f1(ang)})`)}
@@ -59,7 +64,8 @@ class Persona{
  viste(P){[[this.l1,this.b1],[this.l2,this.b2]].forEach(([l,b],i)=>{const q=P.slice(i*LADO,(i+1)*LADO),z=q.slice(7,21),[sx,sy,ex,ey,mx,my]=q.slice(21);l[0].setAttribute('d',linea([q[0],q[1]],[q[2],q[3]],[q[4],q[5]]));this.pie(l,q[4],q[5],q[6],z);this.pon(b,sx,sy,mx,my,[ex,ey])});let [w,e,x,y,hx,hy]=P.slice(2*LADO+1);if(this.carga===2){const o=min(1,w*2);this.b1[1].style.opacity=this.b2[1].style.opacity=o;if(w<.15)w=0}
   if(this.carga===3){this.vara.setAttribute('d',linea([hx,hy],[x+18*w,-15]));for(const r of this.giran)r.setAttribute('transform',`translate(${r.dataset.x} -6) rotate(${f1((this.x*(w<0?-1:1)/this.k/6*180/PI)%360)})`)}this.carp.setAttribute('transform',`translate(${f1(mezcla(x,0,e))} ${f1(mezcla(y,-66,e))}) scale(${(w*(1+.12*e)).toFixed(2)} ${(1+.12*e).toFixed(2)})`)}
  dibuja(ancho,t){const fuera=this.x<-72*this.k||this.x>ancho+72*this.k||(this.o.oculto);if(fuera){if(this.ve!==0){this.autor=null;this.svg.style.display='none';this.ve=0}return}if(this.ve!==1){this.entra();this.svg.style.display='';this.ve=1}
-  this.svg.style.transform=`translate(${f1(this.x-78*this.k)}px,${f1(this.y-120*this.k)}px)`;
+  this.svg.style.transform=`translate(${f1(this.x-78*this.k)}px,${f1(this.py-120*this.k)}px)`;const orden=Math.round(this.py);if(orden!==this.orden)this.svg.style.zIndex=this.orden=orden; // quien está más cerca, delante
+ 
   if(this.bici){this.ensena('lado');this.pedalea();if(this.d!==this.sx){this.sx=this.d;for(const e of this.svg.children)e.style.scale=`${this.d} 1`}return}
   const en=this.llamado&&!this.vuelta,anda=this.o.x!==undefined&&!this.llamado&&!this.espera&&!this.antesDe,q=this.vuelta;let P;
   if(q){const n=q.p.length-1,g=suave(q.u)*n,i=min(n-1,Math.floor(g)),u=g-i,[a,b]=[q.p[i],q.p[i+1]],A=this.postura(...a,false,t),B=this.postura(...b,false,t);
@@ -91,7 +97,7 @@ class Persona{
 }
 
 // ── Los recorridos ──
-let actores=[],escenas=new Map,campus=null,ancho=0,reloj=0,ultimo=0,marcha=false;
+let fondo=0,actores=[],escenas=new Map,campus=null,ancho=0,reloj=0,ultimo=0,marcha=false;
 const azar=(a,b)=>a+Math.random()*(b-a);
 // Al recolocar la escena (otro tamaño de ventana, la letra ya cargada) sigue la misma gente; al volver a la calle, otra
 function monta(sigue){suelta();const antes=sigue?actores.map(a=>a.ve===1&&a.autor&&[a.autor,a.q]):[];actores=[];campus=document.querySelector('.campus');for(const [s] of escenas)if(!s.isConnected)escenas.delete(s);
@@ -106,7 +112,7 @@ function monta(sigue){suelta();const antes=sigue?actores.map(a=>a.ve===1&&a.auto
 let quien=null,ficha=null,adios;
 function llama(a){clearTimeout(adios);if(quien===a)return;suelta();if(!a.autor)return;quien=a;a.llamado=true;a.svg.classList.add('llamado');for(const b of actores)if(b!==a&&(b.par===a||a.par===b||(a.o.g==='habla'&&b.o.g==='habla')))b.espera=a;
  const e=ficha=document.createElement('a'),{h,n,d,c}=a.autor;e.className='bocadillo';e.href=h;e.tabIndex=-1;const p=document.createElement('p'),x=document.createElement('b'),y=document.createElement('span');x.textContent=n;y.textContent=c;p.append(d[0],x,d[1]);e.append(p,y);a.svg.parentNode.append(e);
- const w=e.offsetWidth,l=max(6,min(ancho-w-6,a.x-w/2));e.style.left=l+'px';e.style.top=a.y-116*a.k-e.offsetHeight-6+'px';e.style.setProperty('--pico',max(12,min(w-12,a.x-l))+'px');fija(a)}
+ const w=e.offsetWidth,l=max(6,min(ancho-w-6,a.x-w/2));e.style.left=l+'px';e.style.top=a.py-116*a.k-e.offsetHeight-6+'px';e.style.setProperty('--pico',max(12,min(w-12,a.x-l))+'px');fija(a)}
 function suelta(){clearTimeout(adios);const a=quien;if(!a)return;quien=null;a.llamado=false;a.svg.classList.remove('llamado');ficha.remove();for(const b of actores)if(b.espera===a)b.espera=null;fija(a)}
 const fija=a=>{if(quieto.matches){a.avanza(0);a.dibuja(ancho,0)}};
 const deja=ms=>{clearTimeout(adios);adios=setTimeout(suelta,ms)};
@@ -125,7 +131,7 @@ function calle(c,r){const A=r('.c1 .camino'),B=r('.c2 .camino'),w=A.h/.25,k=.27*
  const lee=mira3(G);
  // Sube del camino de abajo al de arriba por la escalinata, lee las novedades y sigue. Quien sube y quien baja van cada uno
  // por su derecha, para no atravesarse
- const sube=gx+.07*w,baja=gx-.07*w;
+ const sube=gx+.07*w,baja=gx-.07*w;fondo=.12*w;
  pon(c,k,function*(){yield{pon:[W+m,b2]};for(;;){yield{x:sube,y:b2};yield{x:sube,y:a};yield*lee(a,1);yield{x:W+m,y:a};yield pausa(azar(8,16));yield{pon:[W+m,b2]}}},38,{sinCarro:true});
  pon(c,k,function*(){yield{pon:[W+m,a2]};for(;;){yield*lee(a2,-1);yield{x:baja,y:a2};yield{x:baja,y:b};yield{x:-m,y:b};yield pausa(azar(8,16));yield{pon:[W+m,a2]}}},30,{sinCarro:true});
  // Se para a mirar un edificio y sigue
@@ -141,9 +147,9 @@ function calle(c,r){const A=r('.c1 .camino'),B=r('.c2 .camino'),w=A.h/.25,k=.27*
  pon(c,k,function*(){yield{pon:[-m,a3]};for(;;){yield{x:ar[1+Math.floor(Math.random()*3)].cx,y:a3};yield pausa(azar(4,7),'espalda');yield*lee(a3,1);yield{x:W+m,y:a3};yield pausa(azar(4,10));yield{x:-m,y:a3};yield pausa(azar(4,10))}},9);
  pon(c,k,function*(){yield{pon:[-m,b]};for(;;){yield pausa(azar(9,16));yield{x:W+m,y:b};yield pausa(azar(18,30));yield{x:-m,y:b}}},0,{bici:true})}
 // La niña da pasos más cortos y más seguidos para ir a la par
-Persona.prototype.compas=function(o){const f=o.k/this.k,av=this.avanza;this.avanza=function(dt){av.call(this,this.o.x===undefined||this.vuelta||this.llamado||this.espera||this.antesDe?dt:dt*f);if(this.o.x===undefined)this.t=min(this.t,this.o.t)}};
+Persona.prototype.compas=function(o){const f=o.k/this.k,av=this.avanza;this.avanza=function(dt){av.call(this,this.o.x===undefined||this.vuelta||this.llamado||this.espera||this.antesDe?dt:dt*f);if(this.o.x===undefined)this.t=min(this.t,this.o.t);this.z=o.z}};
 // En el móvil y la tableta, un camino al pie de cada fila de edificios, y alguien en uno de cada dos
-function filas(c,r){const y=[...new Set([...campus.querySelectorAll('.ed,.tablon')].map(e=>Math.round(r(e).b)))].sort((a,b)=>a-b).filter((v,i,l)=>!i||v-l[i-1]>20),W=ancho,k=.355/1,G=r('.tablon'),hojas=mira3(G);
+function filas(c,r){const y=[...new Set([...campus.querySelectorAll('.ed,.tablon')].map(e=>Math.round(r(e).b)))].sort((a,b)=>a-b).filter((v,i,l)=>!i||v-l[i-1]>20),W=ancho,k=.355/1,G=r('.tablon'),hojas=mira3(G);fondo=16;
  // Uno que va y viene por un camino; se para delante del tablón si está ahí y, si no, en su tramo, para no juntarse con otro
  const paseo=(v,z,[d,h],s,antes)=>pon(c,k,function*(){const X=[-30,W+30],hay=abs(G.b-v)<21;yield{pon:[X[z>0?0:1],s]};for(;;){if(hay)yield*hojas(s,z);else{yield{x:W*azar(d,h),y:s};yield{t:azar(2,5),v:'espalda'}}yield{x:X[z>0?1:0],y:s};yield pausaL(azar(3,9));if(hay)yield*hojas(s,-z);yield{x:X[z>0?0:1],y:s};yield pausaL(azar(3,9))}},antes);
  y.forEach((v,i)=>{campus.insertAdjacentHTML('beforeend',COSAS.camino);campus.lastElementChild.style.top=v-1+'px';const s=v+33;if(i===y.length-1&&i>1)pon(c,k,function*(){yield{pon:[-40,s]};for(;;){yield{x:W+40,y:s};yield pausaL(azar(5,9));yield{x:-40,y:s};yield pausaL(azar(5,9))}},3,{bici:true});
