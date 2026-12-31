@@ -59,7 +59,7 @@ práctico, es llamativo pero con poca usabilidad».
    color, el dibujo y el nombre de su edificio, y el apartado, aparte. El color solo no basta: hay edificios de tonos
    parecidos. Si el recurso está en otro edificio más, a la derecha va el dibujo del segundo, que lleva a él.
 14. **Sin pie: lo que decía está en el prado** (1.42.0; agrupado en la 1.43.0). Un mirador, una tarima con un atril que
-   lleva a la lista y un catalejo que lleva al 3D; y un panel con los cinco idiomas arriba y, debajo, la autoría, la
+   lleva a la lista y una maqueta que lleva al 3D (desde la 1.55.0; antes, un catalejo); y un panel con los cinco idiomas arriba y, debajo, la autoría, la
    privacidad, la versión y las licencias, que abren los detalles. En la portada están en la ladera; dentro de un edificio
    y en el móvil, en una franja de prado al final. Antes eran cuatro objetos sueltos (con un poste para los idiomas) y
    había demasiados, sobre todo en el centro. Lo que se pierde: en el móvil hay que bajar hasta el final para cambiar de
@@ -127,6 +127,10 @@ práctico, es llamativo pero con poca usabilidad».
    jefatura, el tablón y los postes dejaban a este último como si fuera de otra calle.
 31. **El cartel dice «Campus del Repositorio de recursos educativos digitales»** (1.54.0, a petición de Juanjo), con «Campus»
    en grande y el resto algo más pequeño, para que quepa y se entienda de un vistazo dónde se está.
+32. **Una maqueta para el 3D y la palabra «Catálogo» en el atril** (1.55.0, a petición de Juanjo). El catalejo que llevaba al 3D
+   hacía pensar en mirar de lejos. La maqueta es el mismo campus en volumen, y sus edificios se levantan al señalarla. Se
+   descartaron las gafas de dos colores y el visor, que parecen exigir un aparato, y el cubo, ajeno a la escena. El atril dice
+   «Catálogo» y no «Lista», que no se entendía y se confundía con «Mi lista».
 
 ## Consecuencias
 

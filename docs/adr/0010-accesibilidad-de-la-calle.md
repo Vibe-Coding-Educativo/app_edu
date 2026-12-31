@@ -17,7 +17,7 @@ aumentar el tamaño del texto, parar las animaciones, etc.».
 3. **Más espacio en el texto**: entre líneas, letras y palabras.
 4. **Sin movimiento**: cada paseante se queda donde está, y al quitarlo sigue desde ahí. Hace lo mismo que la preferencia
    del sistema; si el sistema ya lo pide, la opción no sale. El código mira `ACCESIBLE.CALMA`, que une las dos cosas.
-5. **Ver en forma de lista** (idea de Juanjo): la versión más sencilla de leer, que abre lo mismo que se está viendo (ADR 0009).
+5. **Ver como catálogo** (la lista; idea de Juanjo): la versión más sencilla de leer, que abre lo mismo que se está viendo (ADR 0009).
 6. **Se guarda en el navegador** (`calleAccesible`), solo lo que no es lo normal, y se aplica antes de pintar. Lo dice el
    apartado de privacidad.
 
