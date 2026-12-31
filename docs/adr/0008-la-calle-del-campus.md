@@ -69,6 +69,8 @@ práctico, es llamativo pero con poca usabilidad».
    iba con el buscador en una pancarta que cruzaba la pantalla: medida con la gente que pasea, tenía unos 45 metros, y
    parecía una barra de menús disfrazada. Se descartaron partirla en dos y un arco de entrada en la colina, que no
    llevaría a ningún camino. En el móvil el cartel va al principio de la página.
+   Son dos enlaces (1.43.1): de la línea hacia arriba, al grupo de Telegram; hacia abajo, a todos los recursos. Al señalar
+   uno se ilumina solo esa parte.
 16. **Las personas se giran sin saltos** (1.42.0 y 1.43.0). Estrechar el dibujo hasta voltearlo dejaba ver que es plano, y
    cambiar de una postura a otra de golpe tampoco era natural. Una postura es una lista de números (`postura()`), y al
    girar, al pararse y al arrancar se pasa de una a otra poco a poco: cada pie da su paso, el cuerpo se funde de una vista a

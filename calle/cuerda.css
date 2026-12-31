@@ -46,10 +46,13 @@ body:not(.portada) .cab{border-bottom:5px solid var(--hierba)}
 @media(min-width:1101px){.en-tejado .cuerda::before,.en-tejado .cuerda::after{content:"";position:absolute;top:calc(var(--suelo) - 4px);left:-5px;width:24px;height:8px;border-radius:50% 50% 40% 40%;background:#4b8f49;filter:brightness(calc(1 - var(--luz)*.35))}.en-tejado .cuerda::after{left:auto;right:-5px}}
 /* El cartel de la entrada: el escudo, el nombre y cuántos recursos hay */
 .total{--u:var(--w);left:calc(50% - var(--w)*3.48);top:calc(var(--w)*.05);width:calc(var(--w)*1.72)}
-.muro{align-items:stretch;padding:calc(var(--u)*.05) calc(var(--u)*.06) calc(var(--u)*.1);border:calc(var(--u)*.035) solid var(--esc1);border-bottom:0;border-radius:calc(var(--u)*.06) calc(var(--u)*.06) 0 0}.total>svg{stroke:none;bottom:calc(var(--u)*-.045)}
-.muro .nombre{display:flex;align-items:center;gap:calc(var(--u)*.06);text-align:left;font-size:inherit}.muro img{flex:none;width:calc(var(--u)*.32);height:auto;aspect-ratio:1;border-radius:50%}
+.muro{align-items:stretch;padding:0;overflow:hidden;border:calc(var(--u)*.035) solid var(--esc1);border-bottom:0;border-radius:calc(var(--u)*.06) calc(var(--u)*.06) 0 0}.total>svg{stroke:none;bottom:calc(var(--u)*-.045)}
+.muro .nombre{padding:calc(var(--u)*.05) calc(var(--u)*.06) calc(var(--u)*.035);display:flex;align-items:center;gap:calc(var(--u)*.06);text-align:left;font-size:inherit}.muro img{flex:none;width:calc(var(--u)*.32);height:auto;aspect-ratio:1;border-radius:50%}
 .muro .nombre>span{font-size:inherit;text-align:left}.muro strong{display:block;font-size:calc(var(--u)*.108);line-height:1.13;font-weight:700;text-wrap:balance}.muro small{display:block;margin-top:.25em;font-size:max(9.5px,calc(var(--u)*.062));font-weight:500;color:#d5e6ee}
-.muro .cuenta{margin-top:calc(var(--u)*.035);padding-top:calc(var(--u)*.025);border-top:1px solid #ffffff40;font-size:max(11px,calc(var(--u)*.09))}.muro .cuenta b{font-size:1.75em;line-height:1;vertical-align:-.08em}
+.muro .cuenta{position:relative;padding:calc(var(--u)*.025) calc(var(--u)*.06) calc(var(--u)*.1);text-align:center;font-weight:600;line-height:1.15;font-size:max(11px,calc(var(--u)*.09))}.muro .cuenta b{font-size:1.75em;line-height:1;vertical-align:-.08em}
+/* Son dos enlaces, y se ilumina solo el que se señala */
+.muro .cuenta::before{content:"";position:absolute;top:0;left:calc(var(--u)*.06);right:calc(var(--u)*.06);height:1px;background:#ffffff40}.muro a{color:#fff;text-decoration:none;transition:background .25s,text-shadow .25s}.total>svg{pointer-events:none}.total{transition:none}
+.muro a:is(:hover,:focus-visible){background:radial-gradient(closest-side,#5fa3c4,#3b7da0);text-shadow:0 0 10px #ffe58a99}.muro a:focus-visible{outline-offset:-3px}.muro .nombre img{transition:box-shadow .25s}.muro .nombre:is(:hover,:focus-visible) img{box-shadow:0 0 12px #ffe58a}
 /* En el móvil y la tableta: el cartel en su prado y, debajo, la cuerda */
 @media(max-width:1100px){.cab,body:not(.portada) .cab{padding:6px 12px 0}#filtros{right:8px}.campus .total{display:none}.mandos{right:10px;top:12px}
 body:not(.portada) .cab{gap:8px;padding-right:62px}body:not(.portada) .cuerda{margin:0;flex:1;max-width:640px;gap:9px;padding:0 15px}.cuerda .marca{position:static;order:-1}.cab .marca{margin:10px 0 0}.marca img{width:42px;height:42px}
