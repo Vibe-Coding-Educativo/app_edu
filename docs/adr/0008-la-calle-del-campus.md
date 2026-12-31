@@ -125,6 +125,8 @@ práctico, es llamativo pero con poca usabilidad».
    autor con un solo recurso, no dicen su sexo ni dan por hecho que dé clase.
 30. **Los edificios de arriba van seguidos y el tablón, al final** (1.53.0, idea de Juanjo). Entre la Biblioteca y Dirección y
    jefatura, el tablón y los postes dejaban a este último como si fuera de otra calle.
+31. **El cartel dice «Campus del Repositorio de recursos educativos digitales»** (1.54.0, a petición de Juanjo), con «Campus»
+   en grande y el resto algo más pequeño, para que quepa y se entienda de un vistazo dónde se está.
 
 ## Consecuencias
 

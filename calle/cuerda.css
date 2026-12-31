@@ -66,3 +66,6 @@ body.portada .cab{display:block;padding:12px 12px 6px;background:linear-gradient
 .cuerda .busca input:focus::placeholder{opacity:0}
 /* Los postes están clavados detrás del camino: la gente y sus bocadillos pasan por delante. Con un panel abierto, el panel va encima */
 .en-tejado .cab:not(:has(:is(#filtros,#acc):not([hidden]))){z-index:2}
+/* En el cartel, «Campus» en grande y el resto del nombre, más pequeño */
+.muro .nombre strong{font-size:calc(max(11.5px,calc(var(--u)*.083))*var(--tam-e));line-height:1.16}.muro em{display:block;font-style:normal;font-size:1.75em;line-height:1.05}
+@media(min-width:1101px) and (max-width:1300px){.total{width:calc(var(--w)*1.92)}.muro .nombre strong{font-size:11px}.muro .nombre{gap:7px;padding-top:4px;padding-bottom:3px}}
