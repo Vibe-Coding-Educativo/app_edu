@@ -217,3 +217,8 @@ dialog :is(h2,p,dd,h3),.app .txt{overflow-wrap:anywhere}[data-letra] footer .pan
 @media(min-width:1101px){.campus .panel{top:calc(var(--w)*-.54)}}
 @media(max-width:640px){.datos button{padding-left:14px!important}}@media(min-width:1101px) and (max-width:1300px){.campus .panel{top:calc(var(--w)*-.6)!important}}
 .atril b{top:65%}
+/* El letrero de la tarima dice para qué son los dos objetos; sus palos bajan hasta la barandilla */
+.balcon{isolation:isolate}.balcon .dice{position:absolute;z-index:-1;left:2%;right:2%;bottom:calc(100% + 1px);margin:0;padding:.3em .5em;border:2px solid #573a24;border-radius:5px;background:#8d5a34;color:#fff6df;font-size:calc(max(11px,calc(var(--w)*.078))*var(--tam-e));font-weight:600;line-height:1.2;text-align:center;text-wrap:balance;box-shadow:0 2px 2px #0003}
+.balcon .dice::before,.balcon .dice::after{content:"";position:absolute;z-index:-1;top:100%;width:3.4%;height:calc(var(--w)*.27);background:linear-gradient(90deg,#7d5636 65%,#5f4029 0)}.dice::before{left:1.5%}.dice::after{right:2%}
+[data-tema=oscuro] .dice{filter:brightness(.88)}
+footer .balcon{margin-top:46px}

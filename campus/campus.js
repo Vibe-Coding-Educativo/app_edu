@@ -2129,9 +2129,9 @@
   $('.gira.izq').addEventListener('click', () => mira(cara - 1));
   $('.gira.der').addEventListener('click', () => mira(cara + 1));
   // Volver atrás: del aula al pasillo, del pasillo a la calle, de la calle a la plaza, de la plaza a la entrada (andando) y
-  // de la entrada a la lista, de donde se viene
+  // de la entrada a la calle del campus, de donde se viene
   $('#volver').addEventListener('click', () => {
-    if (plaza) { if (ocupado) return; if (fueraP()) location.href = '../'; else saleACampo(); return; }
+    if (plaza) { if (ocupado) return; if (fueraP()) $('#acalle').click(); else saleACampo(); return; }
     return dentro ? sal() : edificio ? salEdificio() : ocupado ? null : calle.alSalir();
   });
   addEventListener('keydown', (e) => {
@@ -2586,7 +2586,7 @@
     let h = e ? '#' + ide + (ida ? '/' + ida : '') : ide === 'novedades' ? '#todo' : '';
     if (lista) { if (nivel && !SOLO) p.set('solo', Object.keys(REC).filter((id) => REC[id].niveles.includes(nivel)).sort().reverse().map((id) => BigInt(id).toString(36)).join('.')); if (h === '#todo') h = ''; }
     else { if (p.get('de') && !h) h = '#' + p.get('de'); for (const k of ['de', 't', 'solo']) p.delete(k); if (h) p.delete('b'); }
-    const s = p.toString(); return (lista ? '../' : '../calle/') + (s ? '?' + s : '') + h;
+    const s = p.toString(); return (lista ? '../' : '../calle/') + (s ? '?' + s : lista && !h ? '?vista=catalogo' : '') + h;
   };
   for (const [a, lista] of [[$('#acalle'), false], [$('#alista'), true]]) for (const ev of ['pointerdown', 'focus', 'click']) a.addEventListener(ev, () => { a.href = deVuelta(lista); });
   if (SOLO) {

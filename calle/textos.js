@@ -25,6 +25,7 @@ const FILAS = [
 ['de_noche','Ver de noche','Mode nit','Ver de noite','Gaueko ikuspegia','Night view'],
 ['de_dia','Ver de día','Mode dia','Ver de día','Eguneko ikuspegia','Day view'],
 ['en_lista','Ver como catálogo, sin el campus','Veure com a catàleg, sense el campus','Ver como catálogo, sen o campus','Katalogo gisa ikusi, campusik gabe','View as a catalogue, without the campus'],
+['vistas','Otras formas de ver el repositorio','Altres maneres de veure el repositori','Outras formas de ver o repositorio','Biltegia ikusteko beste modu batzuk','Other ways to view the repository'],
 ['catalogo','Catálogo','Catàleg','Catálogo','Katalogoa','Catalogue'],
 ['en_3d','Pasear por el campus en 3D','Passejar pel campus en 3D','Pasear polo campus en 3D','3D campusean ibili','Walk around the 3D campus'],
 ['edificio_3d','Ver este edificio en 3D','Veure aquest edifici en 3D','Ver este edificio en 3D','Ikusi eraikin hau 3Dn','See this building in 3D'],
