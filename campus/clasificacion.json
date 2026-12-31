@@ -14,7 +14,7 @@
     {"rotulo": "Exámenes, notas y seguimiento", "apps": ["20250930164039756", "20251003133700371", "20260611095048813", "20261129105901352", "20250628060423700", "20261210184807725", "20261223091741980"]}
    ]},
    {"id": "planificar", "nombre": "Planificar", "paredes": [
-    {"rotulo": "Programación y currículo", "apps": ["20251216190727807", "20250925121533216", "20260624115043218", "20260601080946010", "20250629040632097"]},
+    {"rotulo": "Programación y currículo", "apps": ["20251216190727807", "20250925121533216", "20260624115043218", "20260601080946010", "20250629040632097", "20261231144128327"]},
     {"rotulo": "Competencia digital docente", "apps": ["20250731041107996", "20260202183538363"]}
    ]}
   ]},
@@ -337,7 +337,8 @@
   "20261230081720378": "Megamapa Europa con nomes (91 follas)",
   "20261230114424478": "Organización político-territorial",
   "20261230114630899": "EDUmind · Unidade 6: A Economía",
-  "20261231083504681": "Ley 5/2026 de educación digital"
+  "20261231083504681": "Ley 5/2026 de educación digital",
+  "20261231144128327": "Niveles de pensamiento y taxonomía"
  },
  "sin_captura": {
   "20250628060423700": "revisada",
@@ -379,6 +380,7 @@
   "20260626215423585": "revisada",
   "20260721210926520": "revisada",
   "20261210185436254": "pendiente",
-  "20261210191532589": "pendiente"
+  "20261210191532589": "pendiente",
+  "20261231144128327": "pendiente"
  }
 }
