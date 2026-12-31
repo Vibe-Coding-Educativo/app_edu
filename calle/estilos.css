@@ -184,4 +184,5 @@ dialog::before{content:"";position:absolute;z-index:3;left:50%;top:var(--chin,70
 .gentio .toca{fill:#0000;pointer-events:all;cursor:pointer}.gentio svg.llamado{z-index:2;filter:drop-shadow(0 0 5px #ffe58a)}
 .bocadillo{position:absolute;z-index:3;left:0;top:0;display:block;width:max-content;max-width:min(280px,calc(100vw - 24px));padding:9px 15px 11px;border:2px solid #2a2f45;border-radius:18px;background:#fffdf6;color:#1d2b4a;text-decoration:none;line-height:1.3;box-shadow:0 3px 9px #0005;pointer-events:auto;animation:entra .18s}
 .bocadillo::before,.bocadillo::after{content:"";position:absolute;left:var(--pico,50%);top:100%;width:20px;height:15px;margin:-1px 0 0 -10px;background:#2a2f45;clip-path:polygon(0 0,100% 0,42% 100%)}.bocadillo::after{width:14px;height:11px;margin:-1px 0 0 -7px;background:#fffdf6}
-.bocadillo p,.bocadillo span{display:block;margin:0;text-wrap:balance}.bocadillo b{font-weight:600}.bocadillo span{color:#1f5f8b;font-weight:600;text-decoration:underline;text-underline-offset:3px}.bocadillo:hover span,.bocadillo:focus-visible span{color:#a8361f}
+.bocadillo p,.bocadillo span{display:block;margin:0;text-wrap:balance}.bocadillo b{font-weight:600}/* Se pulsa entero: se ilumina todo, sin nada subrayado que parezca el único sitio */
+.bocadillo:is(:hover,:focus-visible),.bocadillo:is(:hover,:focus-visible)::after{background:#ffe9a8}
