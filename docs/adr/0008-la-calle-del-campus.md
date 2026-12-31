@@ -28,12 +28,10 @@ práctico, es llamativo pero con poca usabilidad».
    favoritos de la vista de lista.
 6. **Los dibujos son propios**, no los de la Escuela Bilateria. Son SVG hechos con programa: `calle/dibujar.mjs` escribe
    `calle/dibujos.js`. Lo que se decidió al verlos: el interior a la vista, sin puertas ni ventanas ni objetos al pie;
-   alturas y anchos distintos; los carteles, a la escala de las personas; el nombre de cada calle, en un indicador
-   junto a la escalinata. En el móvil y la tableta, cada grupo empieza con su cartel.
+   alturas y anchos distintos; los carteles, a la escala de las personas (hubo un indicador con el nombre de cada calle y se quitó en la 1.43.0: no hacía falta). En el móvil y la tableta, cada grupo empieza con su cartel.
 7. **Un sitio, no una página con dibujos.** Lo que se maneja o se ve en la portada es un objeto creíble de ese lugar y a
    su escala. Entre los edificios hay caminos de tierra, a la medida de las personas: hubo una calzada, y se quitó porque
-   no cabía un coche. El idioma se elige en un poste con cinco tablas sin punta (no señalan ningún sitio), junto a la escalinata (son botones); dentro de un
-   edificio y en el móvil está también al pie. Los enlaces a la lista y al 3D son también objetos del prado (punto 14).
+   no cabía un coche. El idioma se elige en el panel de información (punto 14). Los enlaces a la lista y al 3D son también objetos del prado (punto 14).
 8. **Movimiento realista, y con medida.** Lo hace `calle/movimiento.js`. Fuera, la gente pasea por los caminos, sube y
    baja la escalinata, se para, conversa, y a veces pasa una bici. Las piernas se calculan a partir del pie, que mientras
    apoya no se desliza por el suelo, y los pies van por la parte baja del camino para no tapar los nombres. Dentro solo se
@@ -44,10 +42,12 @@ práctico, es llamativo pero con poca usabilidad».
 10. **Iconos antes que texto en los botones** (1.36.1), con su nombre al señalarlos y para el lector de pantalla. El de
    volver es una miniatura de la calle con una flecha. Desde la 1.39.0, también los de la ficha y los de compartir, y cada
    recurso se puede compartir desde fuera, sin abrirlo.
-11. **La cuerda** (1.38.0, `calle/cuerda.js` y `cuerda.css`). Arriba, entre dos postes clavados en el prado, cuelgan una
-   pancarta, donde se busca; cuatro etiquetas, una por tipo de filtro, que se quedan de color si hay uno puesto; y la
-   mochila de «Mi lista», que se llena al apuntar recursos. Son el campo y los botones de antes, en el mismo sitio en
-   toda la página. Se descartaron un quiosco al que preguntar, que no estaría dentro de los edificios, y un globo.
+11. **La cuerda** (1.38.0; corta desde la 1.43.0; `calle/cuerda.js` y `cuerda.css`). Cuelgan de ella una tela, donde se
+   busca; cuatro etiquetas, una por tipo de filtro, que se quedan de color si hay uno puesto; y la mochila de «Mi lista»,
+   que se llena al apuntar recursos. En la portada ancha va sobre el tablón de novedades, entre dos postes clavados en el
+   suelo, en los huecos que lo separan de los edificios; en lo demás, en la cabecera. Es siempre el mismo campo, que
+   `tiende()` coloca: al escribir en la portada se pasa a los resultados sin perder el cursor. Se descartaron un quiosco
+   al que preguntar, que no estaría dentro de los edificios, y un globo.
 12. **El tablón de novedades y el cartel del total** (1.40.0). El tablón enseña tres recursos recientes, uno por autor (un
    solo autor puede dar de alta muchos el mismo día), y lleva a `#novedades`: lo de los últimos 30 días o, si son menos de
    nueve, los nueve últimos. En la lista y en el 3D se ven los mismos (`de=novedades` y `solo`, ADR 0009). El cartel del
@@ -58,15 +58,26 @@ práctico, es llamativo pero con poca usabilidad».
    recursos de varios edificios, y una etiqueta de texto por ficha costaba de leer. Cada una lleva una franja con el
    color, el dibujo y el nombre de su edificio, y el apartado, aparte. El color solo no basta: hay edificios de tonos
    parecidos. Si el recurso está en otro edificio más, a la derecha va el dibujo del segundo, que lleva a él.
-14. **Sin pie: lo que decía está en el prado** (1.42.0). Un atril con una relación lleva a la lista; un catalejo de
-   mirador, al 3D; y un panel dice la autoría, la privacidad, la versión y las licencias, y abre los detalles. En la
-   portada están en la ladera; dentro de un edificio y en el móvil, en una franja de prado al final. Lo que dice de
-   privacidad distingue las tres vistas, porque no tratan los mismos datos: si una cambia, se cambia ese texto
-   (`inf_priv_t`, en `calle/textos.js`). La versión sale del `?v=` de `calle.js`.
-15. **La pancarta lleva también el título** (1.42.0). Es una sola tela, con el escudo y el título impresos y el buscador
-   en un parche cosido. En pantallas estrechas no cabe y son dos, cada una en su cuerda.
-16. **Al girarse, las personas no se ponen de canto** (1.42.0). Estrechar el dibujo hasta voltearlo dejaba ver que es
-   plano. Ahora pasan por la postura intermedia: de perfil, de frente y de perfil hacia el otro lado, sin avanzar.
+14. **Sin pie: lo que decía está en el prado** (1.42.0; agrupado en la 1.43.0). Un mirador, una tarima con un atril que
+   lleva a la lista y un catalejo que lleva al 3D; y un panel con los cinco idiomas arriba y, debajo, la autoría, la
+   privacidad, la versión y las licencias, que abren los detalles. En la portada están en la ladera; dentro de un edificio
+   y en el móvil, en una franja de prado al final. Antes eran cuatro objetos sueltos (con un poste para los idiomas) y
+   había demasiados, sobre todo en el centro. Lo que se pierde: en el móvil hay que bajar hasta el final para cambiar de
+   idioma. Lo que dice de privacidad distingue las tres vistas, porque no tratan los mismos datos: si una cambia, se cambia
+   ese texto (`inf_priv_t`, en `calle/textos.js`). La versión sale del `?v=` de `calle.js`.
+15. **El título, en el cartel de la entrada** (1.43.0), con el escudo, la comunidad y el total de recursos. En la 1.42.0
+   iba con el buscador en una pancarta que cruzaba la pantalla: medida con la gente que pasea, tenía unos 45 metros, y
+   parecía una barra de menús disfrazada. Se descartaron partirla en dos y un arco de entrada en la colina, que no
+   llevaría a ningún camino. En el móvil el cartel va al principio de la página.
+16. **Las personas se giran sin saltos** (1.42.0 y 1.43.0). Estrechar el dibujo hasta voltearlo dejaba ver que es plano, y
+   cambiar de una postura a otra de golpe tampoco era natural. Una postura es una lista de números (`postura()`), y al
+   girar, al pararse y al arrancar se pasa de una a otra poco a poco: cada pie da su paso, el cuerpo se funde de una vista a
+   la siguiente y la velocidad sube y baja, con el paso a la par para que el pie no resbale.
+17. **La gente lee el tablón** (1.43.0). Quien pasa por delante se para ante una hoja, o dos, en un sitio libre, y sigue
+   hacia donde iba. En el móvil hay un camino al pie del tablón para eso.
+18. **Las fichas son objetos del campus** (1.43.0). La información es el panel del prado visto de cerca; la ficha de un
+   recurso y la de compartir, un tablón con tejadillo del color del edificio y una hoja clavada, de papel claro también de
+   noche. Lo que se desplaza es la hoja: los botones, en el corcho, quedan siempre a la vista.
 
 ## Consecuencias
 
@@ -84,3 +95,8 @@ corta y paso al mismo edificio en 3D. Sin desborde horizontal a 1920, 1366, 810 
 La versión 1.36.0 se probó el mismo día en los tres navegadores: lo anterior, fotogramas de la marcha y de los catorce
 interiores, el poste de idiomas, que ninguna cabeza tape un nombre y que nada se mueva con el movimiento reducido. En
 Firefox sin tarjeta gráfica iba a 20-37 cuadros por segundo; con el modo para equipos lentos, a 59-61.
+
+La versión 1.43.0 se probó el 31-12-2026 en los tres navegadores, a 1840, 1366, 810, 412 y 317 píxeles: sin desborde
+horizontal, búsqueda desde la portada, filtros, los cinco idiomas y las fichas. En 25 minutos simulados de paseo por cada
+tamaño (1840, 810 y 412), todos los que se pararon en el tablón siguieron en su sentido y nadie ocupó el sitio de otro. En un
+giro, ninguna parte del cuerpo se mueve más de 3,2 unidades (de 102 que mide una persona) entre dos cuadros.
