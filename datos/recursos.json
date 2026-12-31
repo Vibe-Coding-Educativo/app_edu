@@ -14758,6 +14758,40 @@
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com); bibliotecas desde CDN (cdnjs.cloudflare.com).",
    "fecha_semaforo": "2026-12-31"
+  },
+  {
+   "fecha": "2026-12-31T21:05:53.895Z",
+   "autor": "Eboixader",
+   "titulo": "CSI Flors: casos de MRU",
+   "url": "https://eboixader.github.io/mapaMRU/",
+   "descripcion": "Juego de detectives sobre un mapa interactivo de Vila-real y sus alrededores para practicar el cálculo de velocidades en el movimiento rectilíneo uniforme (MRU) y los cambios de unidades. El alumnado abre los marcadores del mapa, resuelve el problema de cada prueba (en m/s, km/h, m/min, km/min o nudos) y anota sus respuestas en la hoja de informe. Al terminar, puede descargar el informe en PDF con su nombre; la página no corrige las respuestas.",
+   "plataforma": "",
+   "tipo": [
+    "Juego / Gamificación",
+    "Visualización de datos / Mapa interactivo"
+   ],
+   "niveles": [
+    "Secundaria"
+   ],
+   "areas": [
+    "Ciencia y Tecnología",
+    "Pensamiento Lógico-Matemático"
+   ],
+   "idiomas": [
+    "Español"
+   ],
+   "palabras_clave": [
+    "MRU",
+    "velocidad",
+    "cambio de unidades",
+    "cinemática",
+    "mapa interactivo",
+    "Vila-real"
+   ],
+   "licencia": "CC BY-SA 4.0",
+   "semaforo": "VERDE",
+   "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com); bibliotecas desde CDN (cdn.tailwindcss.com, cdnjs.cloudflare.com, unpkg.com); medios o mapas externos (a.tile.openstreetmap.org, b.tile.openstreetmap.o",
+   "fecha_semaforo": "2026-12-31"
   }
  ]
 }
