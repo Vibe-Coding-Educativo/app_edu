@@ -123,6 +123,8 @@ práctico, es llamativo pero con poca usabilidad».
    descubrir a, me han hablado muy bien de, vengo de probar algo de y te recomiendo a. Quien entra toma la que menos digan los
    demás y la mantiene mientras se le ve. La pregunta es siempre la misma, para saber qué pasa al pulsar. Todas valen para un
    autor con un solo recurso, no dicen su sexo ni dan por hecho que dé clase.
+30. **Los edificios de arriba van seguidos y el tablón, al final** (1.53.0, idea de Juanjo). Entre la Biblioteca y Dirección y
+   jefatura, el tablón y los postes dejaban a este último como si fuera de otra calle.
 
 ## Consecuencias
 
