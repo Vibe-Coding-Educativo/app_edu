@@ -123,9 +123,11 @@ function mira3(G){const libre=[1,1,1];return function*(y,sen){for(let n=0,ya=sen
 function calle(c,r){const A=r('.c1 .camino'),B=r('.c2 .camino'),w=A.h/.25,k=.27*w/102,W=ancho,m=.35*w,a=A.y+.232*w,a2=A.y+.212*w,b=B.y+.246*w,b2=B.y+.224*w,gx=r('.paso').cx,G=r('.tablon'),ed=[...campus.querySelectorAll('.c2 .ed')].map(r),pausa=(n,v,d,g)=>({t:n,v,d,g});
  // Quien pasa por delante del tablón se para a leer una hoja, o dos, si queda sitio delante de alguna
  const lee=mira3(G);
- // Sube del camino de abajo al de arriba por la escalinata, lee las novedades y sigue
- pon(c,k,function*(){yield{pon:[W+m,b2]};for(;;){yield{x:gx,y:b2};yield{x:gx,y:a};yield*lee(a,1);yield{x:W+m,y:a};yield pausa(azar(8,16));yield{pon:[W+m,b2]}}},38,{sinCarro:true});
- pon(c,k,function*(){yield{pon:[W+m,a2]};for(;;){yield*lee(a2,-1);yield{x:gx,y:a2};yield{x:gx,y:b};yield{x:-m,y:b};yield pausa(azar(8,16));yield{pon:[W+m,a2]}}},30,{sinCarro:true});
+ // Sube del camino de abajo al de arriba por la escalinata, lee las novedades y sigue. Quien sube y quien baja van cada uno
+ // por su derecha, para no atravesarse
+ const sube=gx+.07*w,baja=gx-.07*w;
+ pon(c,k,function*(){yield{pon:[W+m,b2]};for(;;){yield{x:sube,y:b2};yield{x:sube,y:a};yield*lee(a,1);yield{x:W+m,y:a};yield pausa(azar(8,16));yield{pon:[W+m,b2]}}},38,{sinCarro:true});
+ pon(c,k,function*(){yield{pon:[W+m,a2]};for(;;){yield*lee(a2,-1);yield{x:baja,y:a2};yield{x:baja,y:b};yield{x:-m,y:b};yield pausa(azar(8,16));yield{pon:[W+m,a2]}}},30,{sinCarro:true});
  // Se para a mirar un edificio y sigue
  pon(c,k,function*(){yield{pon:[-m,b]};for(;;){const v=ed[1+Math.floor(Math.random()*2)].cx;yield{x:v,y:b};yield pausa(azar(4,7),'espalda');yield{x:W+m,y:b};yield pausa(azar(4,10));yield{x:ed[5].cx,y:b};yield pausa(azar(4,7),'espalda');yield{x:-m,y:b};yield pausa(azar(4,10))}},16);
  // Dos que se encuentran, hablan y se despiden

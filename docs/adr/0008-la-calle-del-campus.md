@@ -111,6 +111,7 @@ práctico, es llamativo pero con poca usabilidad».
    ordenador, los dos nuevos miran edificios, uno por cada camino. En la tableta y el móvil se reparten por los caminos, en
    sentido contrario al que ya pasea y con las paradas en otro tramo, para que no se junten.
 25. **La accesibilidad la abre un globo en el cielo**, junto al sol. Qué ofrece y por qué, en el ADR 0010.
+26. **En la escalinata, cada uno por su derecha** (1.49.1): quien sube y quien baja se cruzan sin atravesarse.
 
 ## Consecuencias
 
