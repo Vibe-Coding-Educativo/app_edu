@@ -34,7 +34,7 @@ body.portada .cab{background:none}
 .fila{position:relative;z-index:1;display:flex;align-items:end;justify-content:center;gap:calc(var(--w)*.085)}.c1{--k:.94}.c2{--k:1}
 .camino{position:relative;display:block;width:100%;flex:none}.c1 .camino{height:calc(var(--w)*.25);z-index:1}.c2 .camino{height:calc(var(--w)*.27)}
 .ladera{position:absolute;inset:calc(var(--w)*-.03) 0 0;background:linear-gradient(var(--hierba2),var(--hierba) 70%)}
-.paso{align-self:stretch;position:relative;flex:none;width:calc(var(--w)*.1)}.escalera{position:absolute;z-index:-1;left:50%;top:calc(var(--w)*-.45);width:calc(var(--w)*1.5);height:calc(100% + var(--w)*.5);transform:translateX(-50%)}
+.paso{align-self:stretch;position:relative;flex:none;width:calc(var(--w)*1.1)}.escalera{position:absolute;z-index:-1;left:50%;top:calc(var(--w)*-.45);width:calc(var(--w)*1.36);height:calc(100% + var(--w)*.5);transform:translateX(-50%)}
 .hueco{position:relative;width:0;margin:0 calc(var(--w)*-.0425);align-self:end}.hueco svg{position:absolute;bottom:calc(var(--w)*-.06);left:0;transform:translateX(-50%);height:calc(var(--w)*.46);width:auto}
 .gentio{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}.gentio svg{position:absolute;left:0;top:0;will-change:transform;overflow:visible}
 .cosa{position:absolute;pointer-events:none;height:calc(var(--w)*var(--h))}.cosa svg{height:100%;width:auto}.foco{filter:brightness(calc(1 + var(--luz)*.2))}
@@ -45,7 +45,6 @@ flex:none;width:calc(var(--w)*var(--k)*var(--a,1));display:block;text-decoration
 .ed:hover{transform:scale(1.035);z-index:2}.ed.cero{opacity:.45}.ed>svg{width:100%;height:auto;overflow:visible}.techo{margin-bottom:-1px}
 .cuerpo{background:var(--pared);padding:3px 6px 0}.escena{border:3px solid var(--marco);border-bottom-width:4px;overflow:hidden;background:#fff}.escena svg{width:100%;height:auto}
 .rot{padding:5px clamp(5px,calc(var(--w)*.045),9px);min-height:calc(var(--w)*.27);display:flex;align-items:center;gap:4px;justify-content:space-between;background:var(--c);color:var(--sobre);font-weight:600;font-size:calc(clamp(.7rem,calc(var(--w)*.0875),1.1rem)*var(--tam-e));line-height:1.13;box-shadow:0 2px 0 #0003}.rot b{font-weight:500}
-.quio{--k:.84}.quio .cuerpo{padding:0 3%}.quio .escena{border-width:0 4px}.quio .rot{margin:0 -2px;border-radius:3px}
 .haz,.de-noche{opacity:var(--luz)}.haz{opacity:calc(var(--luz)*.2)}
 /* Dentro de un tema */
 .tema{--suelo:color-mix(in srgb,var(--c) 9%,var(--mez));background:var(--suelo);flex:1;animation:entra .3s}
@@ -70,7 +69,7 @@ dialog{width:min(860px,calc(100vw - 24px));max-height:calc(100dvh - 32px);paddin
 .fb{display:flex;gap:10px;padding:12px 20px;border-top:1px solid #8886}.fb a,.fb button{flex:0 1 auto;padding:10px 18px;border:2px solid var(--tinta);border-radius:9px;background:none;text-decoration:none;font-weight:600;cursor:pointer}.fb a,.fb .p,.lb .p{background:var(--tinta);color:var(--papel)}
 /* Los objetos del prado: el atril (lista), la maqueta (3D) y el panel de información. En la portada, dentro de la escena */
 .obj{position:absolute;z-index:-1;transform:translateX(-50%);text-decoration:none;color:#fff;transition:filter .2s}.obj>svg{display:block;width:100%;height:auto;overflow:visible}:is(.atril,.mirador):is(:hover,:focus-visible){filter:brightness(1.12) drop-shadow(0 0 7px #ffe58a)}
-.balcon{left:calc(50% - var(--w)*1.72);top:calc(var(--w)*-.4);width:calc(var(--w)*1.22)}.balcon a{position:absolute;color:#fff;transition:filter .2s}.balcon a svg{display:block;width:100%;height:auto;overflow:visible}.balcon a ellipse[ry="3.500"]{display:none}
+.balcon{left:calc(50% - var(--w)*1.77);top:calc(var(--w)*-.4);width:calc(var(--w)*1.22)}.balcon a{position:absolute;color:#fff;transition:filter .2s}.balcon a svg{display:block;width:100%;height:auto;overflow:visible}.balcon a ellipse[ry="3.500"]{display:none}
 .atril{left:9%;bottom:15%;width:35%}.mirador{right:3%;bottom:14%;width:54%}
 .mirador .mq{transform-box:fill-box;transform-origin:50% 100%;transition:transform .35s}.mirador .mq:nth-of-type(2n){transition-delay:.07s}.mirador .mq:nth-of-type(3n){transition-delay:.14s}.mirador:is(:hover,:focus-visible) .mq{transform:scaleY(1.22)}
 :is(.atril,.mirador) b{position:absolute;white-space:nowrap;left:50%;top:70%;translate:-50%;padding:0 .4em;border-radius:3px;background:#f4cf6a;color:#27324a;font-size:calc(max(10.5px,calc(var(--w)*.075))*var(--tam-e));line-height:1.35;box-shadow:0 1px 1px #0004}
@@ -89,7 +88,7 @@ footer{--w:150px;position:relative;z-index:0;display:flex;flex-wrap:wrap;gap:22p
 @media(max-width:1100px){.cab{grid-template-columns:1fr auto}.busca{grid-row:2;grid-column:1/-1}
 .campus{--w:calc((100vw - 74px)/4);display:grid;grid-template-columns:repeat(4,1fr);align-items:end;padding:10px 14px 0;gap:42px 0;background:linear-gradient(#0000 calc(var(--w)*1.35),var(--hierba) 0)}.calle,.fila{display:contents}.ladera,.paso,.cosa,.hueco,.calle>.camino{display:none}.campus>.camino{position:absolute;left:0;height:40px}
 .ed{--k:1!important;width:auto;padding:0 6px;position:relative;z-index:1}
-.c1 .ed{order:2}.c2 .ed{order:4}.c2 .quio{order:5}
+.c1 .ed{order:2}.c2 .ed{order:4}
 .letrero{display:block;grid-column:1/-1;order:1;justify-self:start;position:relative;z-index:1;margin:0 0 -4px 6px;padding:6px 14px;font-size:calc(1rem*var(--tam-e));font-weight:600;color:#fff;background:#2f6650;border-radius:4px}.c2 .letrero{order:3;margin-top:18px;background:#8a4b2c}}
 @media(max-width:640px){.cab{padding:10px 14px;gap:10px}.marca strong{font-size:calc(1.02rem*var(--tam-e))}.marca span,.mandos span{display:none}.mandos{gap:6px}.mandos button,.bot{padding:0 10px;height:42px}#filtros{right:12px}
 .campus{--w:calc((100vw - 42px)/2);grid-template-columns:1fr 1fr;padding:6px 8px 0}.ed .rot{font-size:calc(.9rem*var(--tam-e))}.c1 .ed{order:2}
@@ -124,7 +123,7 @@ footer{--w:150px;position:relative;z-index:0;display:flex;flex-wrap:wrap;gap:22p
 .ed .techo,.ed .cuerpo,.ed .rot{transition:filter .3s}.ed .haz{transition:opacity .3s}
 @media(hover:hover){.ed:hover{--luz:0}.ed:hover::before{opacity:.95}.ed:hover .haz{opacity:.75}.ed:hover .techo,.ed:hover .cuerpo,.ed:hover .rot{filter:brightness(1.1) saturate(1.12)}}
 .ed:focus-visible{--luz:0;z-index:2}.ed:focus-visible::before{opacity:.95}.ed:focus-visible .haz{opacity:.75}.ed:focus-visible .techo,.ed:focus-visible .cuerpo,.ed:focus-visible .rot{filter:brightness(1.1) saturate(1.12)}
-@media(max-width:1100px){.c2 .letrero{order:4!important}.c2 .ed{order:5!important}.c2 .quio{order:6!important}}
+@media(max-width:1100px){.c2 .letrero{order:4!important}.c2 .ed{order:5!important}}
 /* Lo que se mueve siempre va en su propia capa, para que el navegador no repinte la escena entera en cada cuadro */
 .nube,.arbol{will-change:transform}.estrellas{will-change:opacity}.mece{animation:none}.arbol{transform-origin:50% 100%;animation:mece 7s ease-in-out infinite alternate}
 .sobrio :is(.nube,.arbol,.estrellas){animation:none;will-change:auto}
@@ -222,3 +221,4 @@ dialog :is(h2,p,dd,h3),.app .txt{overflow-wrap:anywhere}[data-letra] footer .pan
 .balcon .dice::before,.balcon .dice::after{content:"";position:absolute;z-index:-1;top:100%;width:3.4%;height:calc(var(--w)*.27);background:linear-gradient(90deg,#7d5636 65%,#5f4029 0)}.dice::before{left:1.5%}.dice::after{right:2%}
 [data-tema=oscuro] .dice{filter:brightness(.88)}
 footer .balcon{margin-top:46px}
+@media(min-width:641px) and (max-width:1100px){.ed.tres{left:calc((100vw - 28px)/8)}}@media(max-width:640px){.ed.solo{grid-column:1/-1;justify-self:center;width:50%}}

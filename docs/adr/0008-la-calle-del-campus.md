@@ -131,6 +131,11 @@ práctico, es llamativo pero con poca usabilidad».
    hacía pensar en mirar de lejos. La maqueta es el mismo campus en volumen, y sus edificios se levantan al señalarla. Se
    descartaron las gafas de dos colores y el visor, que parecen exigir un aparato, y el cubo, ajeno a la escena. El atril dice
    «Catálogo» y no «Lista», que no se entendía y se confundía con «Mi lista».
+33. **Las etiquetas y la mochila dicen qué son, y se quita el quiosco** (1.57.0, a petición de Juanjo). De cada objeto cuelga
+   un cartoncillo, «Filtros» y «Mi lista»; en catalán, gallego y euskera la palabra es más corta que en el resto de la
+   página, para que quepa. No se dice «Favoritos», que en el catálogo son otra cosa. El edificio «Todos los recursos»
+   repetía lo que ya abre el cartel de la entrada: en su sitio va la escalinata, que así no toca los edificios. En el móvil
+   y la tableta, los edificios que quedan solos en la última fila van centrados.
 
 ## Consecuencias
 

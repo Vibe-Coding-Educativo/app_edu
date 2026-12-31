@@ -20,6 +20,8 @@ const FILAS = [
 ['buscar_que','Buscar recursos','Cerca recursos','Buscar recursos','Bilatu baliabideak','Search resources'],
 ['filtros','Filtros','Filtres','Filtros','Iragazkiak','Filters'],
 ['mi_lista','Mi lista','La meva llista','A miña lista','Nire zerrenda','My list'],
+['etiquetas','Filtros','Filtres','Filtros','Iragazi','Filters'],
+['mochila','Mi lista','Llista','Lista','Zerrenda','My list'],
 ['mi_lista_que','Los recursos que apuntas para una clase o una formación','Els recursos que apuntes per a una classe o una formació','Os recursos que apuntas para unha clase ou unha formación','Klase edo prestakuntza baterako gordetzen dituzun baliabideak','The resources you save for a lesson or a training session'],
 ['idioma','Idioma','Idioma','Idioma','Hizkuntza','Language'],
 ['de_noche','Ver de noche','Mode nit','Ver de noite','Gaueko ikuspegia','Night view'],
