@@ -14725,6 +14725,39 @@
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga recursos estáticos de terceros (ja.cat).",
    "fecha_semaforo": "2026-12-31"
+  },
+  {
+   "fecha": "2026-12-31T14:41:28.327Z",
+   "autor": "Luis Vilela Acuña",
+   "titulo": "Niveles de Pensamiento y Taxonomía",
+   "url": "https://edumind.es/es/recursos/niveles-de-pensamiento",
+   "descripcion": "Guía visual para que el profesorado gradúe la exigencia cognitiva de sus actividades, a partir de los niveles de profundidad del conocimiento (DOK) de Webb y con referencia a la taxonomía de Bloom revisada. Explica cuatro niveles (memorístico, procesual, estratégico y extendido) con verbos de acción, el papel del docente y del alumnado, y ejemplos de productos, relacionándolos con el marco de Los Mundos Edufis. Se consulta como una página de lectura al planificar tareas, proyectos o la evaluación.",
+   "plataforma": "",
+   "tipo": [
+    "Presentación / Infografía interactiva",
+    "Tutorial / Guía paso a paso"
+   ],
+   "niveles": [
+    "Formación del profesorado"
+   ],
+   "areas": [
+    "Recursos para la docencia y la organización"
+   ],
+   "idiomas": [
+    "Español"
+   ],
+   "palabras_clave": [
+    "taxonomía",
+    "niveles de pensamiento",
+    "DOK de Webb",
+    "Bloom",
+    "diseño de actividades",
+    "rigor cognitivo"
+   ],
+   "licencia": "AGPL v3",
+   "semaforo": "VERDE",
+   "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com); bibliotecas desde CDN (cdnjs.cloudflare.com).",
+   "fecha_semaforo": "2026-12-31"
   }
  ]
 }
