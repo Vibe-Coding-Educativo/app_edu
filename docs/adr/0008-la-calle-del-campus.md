@@ -81,6 +81,17 @@ práctico, es llamativo pero con poca usabilidad».
    recurso y la de compartir, un tablón con tejadillo del color del edificio y una hoja clavada, de papel claro también de
    noche. Lo que se desplaza es la hoja: los botones, en el corcho, quedan siempre a la vista.
 
+19. **La página de cada autor** (1.44.0), `#autor/<nombre>`: todos sus recursos, con los filtros puestos, para compartirla
+   con un enlace o un QR. Se llega pulsando su nombre en cualquier ficha. La dirección sale del nombre sin mayúsculas ni
+   tildes, así que un nombre escrito de otra forma es otra página. Un recurso de varios autores está en la de cada uno.
+20. **Los paseantes llevan la carpeta de un autor** (1.44.0). Casi todo en la escena se pulsa, y ellos parecían incompletos.
+   Al señalar a uno, o tocarlo, se para, mira de frente y enseña el nombre y cuántos recursos tiene; al pulsar se abre la
+   página del autor. Se sortean sin dar más peso a quien tiene más, y cambian al salir de la pantalla. El paseante lleva la
+   carpeta, no es el autor: no se le pone una cara inventada a una persona real. Es un adorno con función: a lo mismo se
+   llega por las fichas, también con el teclado. Con el dedo se sigue el toque (`pointerdown` y `pointerup`), porque la
+   figura se mueve y el `click` cae en lo de detrás. Se descartaron un recurso al azar, que hicieran de guías y que cada
+   uno fuera un visitante real, que obligaría a registrar visitas.
+
 ## Consecuencias
 
 - Un edificio nuevo en `clasificacion.json` aparece con un dibujo de reserva hasta que tenga el suyo en `dibujar.mjs`

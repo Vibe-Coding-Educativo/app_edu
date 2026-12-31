@@ -32,6 +32,7 @@ const FILAS = [
 ['calle_2','Por materias','Per matèries','Por materias','Ikasgaika','By subject'],
 ['todos','Todos los recursos','Tots els recursos','Todos os recursos','Baliabide guztiak','All resources'],
 ['todos_que','Los más nuevos, primero.','Els més nous, primer.','Os máis novos, primeiro.','Berrienak, lehenengo.','Newest first.'],
+['autor_que','Ver todos sus recursos','Veure tots els seus recursos','Ver todos os seus recursos','Ikusi haren baliabide guztiak','See all their resources'],
 ['novedades','Novedades','Novetats','Novidades','Berritasunak','New arrivals'],
 ['novedades_que','Lo último que ha llegado, empezando por lo más nuevo.','L’últim que ha arribat, començant pel més nou.','O último que chegou, comezando polo máis novo.','Iritsi den azkena, berrienetik hasita.','The latest arrivals, newest first.'],
 ['rec_edu','recursos educativos','recursos educatius','recursos educativos','hezkuntza-baliabide','educational resources'],

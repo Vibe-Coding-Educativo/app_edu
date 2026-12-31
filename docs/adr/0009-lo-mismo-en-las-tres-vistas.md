@@ -13,7 +13,7 @@ pasar de una a otra se perdía lo que se estaba viendo, y desde el 3D no había 
 1. **Las tres entienden la misma dirección.** Tras «#», el sitio: `#<edificio>/<aula>`. En la consulta, `b` (la
    búsqueda) y `fv`, `fp`, `fs`, `fi` (nivel, tipo, semáforo e idioma, separados por «|»).
 2. **`solo` lleva los recursos a los que se reduce lo que se ve** (sus números en base 36), cuando hay búsqueda, filtros o
-   es «Mi lista» (`de` y `t`, de qué lista viene y su nombre). Las tres buscan de forma distinta; con esto enseñan
+   es «Mi lista», la página de un autor (`de` y `t`, de qué lista viene y su nombre). Las tres buscan de forma distinta; con esto enseñan
    exactamente los mismos sin tener que copiar la búsqueda de una en otra.
 3. **El 3D** no monta lo que no está en `solo`, dice en la cabecera qué filtro hay y deja quitarlo, y lo mantiene en la
    dirección mientras se anda. Desde la portada de la calle se llega a la calle del 3D (`?nivel=todos`), no a la entrada.

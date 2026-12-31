@@ -178,3 +178,10 @@ dialog::before{content:"";position:absolute;z-index:3;left:50%;top:var(--chin,70
 .inf{padding:0;display:grid;gap:4px;background:#e6dcc6;border-top:4px solid #e6dcc6}.inf section{border-radius:0;padding:13px 20px;background:#24506b}.inf section.es{background:#f4cf6a;color:#1d2b4a}
 @media(max-width:640px){dialog{width:calc(100vw - 34px)!important}dialog>.fc{padding:9px 24px 9px 28px}dialog .fc h2{font-size:1.1rem}dialog>:is(.fm,.cm){padding:20px 13px 14px;border-width:12px 12px 0;outline-width:5px;outline-offset:-5px}dialog>.fb{border-width:0 5px 5px}.inf section{padding:12px 14px}}
 @media(max-width:370px){footer .lenguas{flex-wrap:wrap}footer .panel .lenguas button{flex-basis:30%;font-size:.86rem}}
+/* El nombre del autor lleva a todo lo suyo */
+.autor a{position:relative;z-index:1;text-decoration:none}.app .autor{align-self:start}.autor a:hover,.autor a:focus-visible{text-decoration:underline}.fc .autor a{text-decoration:underline;text-underline-offset:3px}
+/* Los paseantes: se señalan o se tocan, y enseñan la carpeta de un autor */
+.gentio .toca{fill:#0000;pointer-events:all;cursor:pointer}.gentio svg.llamado{z-index:2;filter:drop-shadow(0 0 5px #ffe58a)}
+.carpeta{position:absolute;z-index:3;left:0;top:0;display:grid;gap:1px;width:max-content;max-width:min(270px,calc(100vw - 24px));padding:9px 15px 10px;border-radius:0 7px 7px 7px;background:linear-gradient(#0000 calc(100% - 3px),#0002 0),#f3cc74;color:#3a2614;text-decoration:none;line-height:1.2;box-shadow:0 3px 9px #0006;pointer-events:auto;animation:entra .18s}
+.carpeta::before{content:"";position:absolute;left:0;bottom:100%;width:44%;height:9px;margin-bottom:-1px;border-radius:6px 9px 0 0;background:#e0b04e}.carpeta::after{content:"";position:absolute;left:var(--pico,50%);top:100%;width:14px;height:8px;margin:-1px 0 0 -7px;background:#e3bd68;clip-path:polygon(0 0,100% 0,50% 100%)}
+.carpeta b{font-weight:600;font-size:1rem}.carpeta span{font-size:.86rem;text-decoration:underline;text-underline-offset:2px}.carpeta:hover,.carpeta:focus-visible{background-color:#ffdf93}
