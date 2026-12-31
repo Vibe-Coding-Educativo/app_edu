@@ -103,8 +103,8 @@ práctico, es llamativo pero con poca usabilidad».
    N recursos?», en lugar de enseñar solo el nombre. Así su aspecto no se confunde con el del autor, y no hay que adivinar el
    sexo por el nombre ni quitar del sorteo la barba o el velo. Se descartó asignar el sexo por el nombre: muchos no lo dicen y
    un fallo recae en una persona real.
-23. **Cuantos más recursos, más carga** (1.47.0). Con un recurso lleva una hoja; de 2 a 9, una carpeta; de 10 a 50, una pila de
-   carpetas sobre los dos brazos; con más de 50, un carrito lleno de papeles del que tira (1.48.0, idea de Juanjo). Por la
+23. **Cuantos más recursos, más carga** (1.47.0). Con un recurso lleva una hoja; de 2 a 9, una carpeta; de 10 a 24, una pila de
+   carpetas sobre los dos brazos; con 25 o más, un carrito lleno de papeles del que tira (1.48.0, idea de Juanjo). Por la
    escalinata, en la bici y con el crío no va nadie con carrito: ese autor le toca a otro paseante. Cuenta los mismos que dice el bocadillo, con los filtros puestos. Se descartó decirlo con la
    edad del paseante: no se entendería, él no es el autor y habría menos variedad.
 
