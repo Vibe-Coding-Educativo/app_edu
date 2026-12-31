@@ -62,3 +62,5 @@ body.portada .cab{display:block;padding:12px 12px 6px;background:linear-gradient
 @media(max-width:640px){#entrada .total{margin-left:4px}.cuerda #bf,.cuerda .bot{width:46px;height:52px}.cuerda{gap:9px}.cuerda .busca{padding:3px 9px 0}.cuerda .busca input{font-size:.92rem}#tema svg{width:42px;height:42px}}
 @media(max-width:370px){body:not(.portada) .marca{display:none}#entrada .total{--u:44vw}}
 .sobrio .cuerda :is(.busca,.manojo,.mochila){animation:none}
+/* El ejemplo se va al entrar en el buscador, no al empezar a escribir */
+.cuerda .busca input:focus::placeholder{opacity:0}
