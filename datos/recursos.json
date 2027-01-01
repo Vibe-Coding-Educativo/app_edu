@@ -14792,6 +14792,44 @@
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com); bibliotecas desde CDN (cdn.tailwindcss.com, cdnjs.cloudflare.com, unpkg.com); medios o mapas externos (a.tile.openstreetmap.org, b.tile.openstreetmap.o",
    "fecha_semaforo": "2027-01-01"
+  },
+  {
+   "fecha": "2027-01-01T11:18:04.660Z",
+   "autor": "Eboixader",
+   "titulo": "Sala de Juegos Educativos",
+   "url": "https://eboixader.github.io/webjuegos/",
+   "descripcion": "Reúne en una sola página trece juegos para repasar en grupo, entre ellos sopa de letras, ahorcado, pasapalabra, emparejados, ordenar conceptos, el intruso y concursos de preguntas. Sirve para practicar vocabulario, conceptos, asociación, secuencias, lógica y cálculo mental de forma lúdica. El docente o el alumnado elige un juego en su tarjeta, que se abre en una pestaña nueva alojado en Gemini o en Websim.",
+   "plataforma": "",
+   "tipo": [
+    "Juego / Gamificación",
+    "Colección / Repositorio / Biblioteca"
+   ],
+   "niveles": [
+    "Primaria",
+    "Secundaria",
+    "Bachillerato",
+    "Formación para Adultos / Autoaprendizaje"
+   ],
+   "areas": [
+    "Lenguaje y Comunicación",
+    "Pensamiento Lógico-Matemático",
+    "Recursos para la docencia y la organización"
+   ],
+   "idiomas": [
+    "Español"
+   ],
+   "palabras_clave": [
+    "juegos educativos",
+    "repaso",
+    "gamificación",
+    "trabajo en grupo",
+    "vocabulario",
+    "concursos de preguntas"
+   ],
+   "licencia": "CC BY-NC-SA 4.0",
+   "semaforo": "VERDE",
+   "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com); bibliotecas desde CDN (cdn.tailwindcss.com).",
+   "fecha_semaforo": "2027-01-01"
   }
  ]
 }
