@@ -14864,6 +14864,41 @@
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
    "fecha_semaforo": "2027-01-01"
+  },
+  {
+   "fecha": "2027-01-01T18:55:44.989Z",
+   "autor": "Eboixader",
+   "titulo": "La botica de Avogadro",
+   "url": "https://eboixader-del.github.io/visualizadormol/",
+   "descripcion": "Juego de Química para practicar el concepto de mol, la masa molar y el número de Avogadro. El alumnado atiende una botica ilustrada donde los clientes piden moles, átomos o moléculas, y debe calcular los gramos y echarlos en una balanza. Incluye un banco de pruebas para comparar dos sustancias y un reto para imaginar lo grande que es un mol. Se entra con un código de agente y genera un informe en PDF.",
+   "plataforma": "",
+   "tipo": [
+    "Juego / Gamificación",
+    "Simulador / Laboratorio virtual"
+   ],
+   "niveles": [
+    "Secundaria",
+    "Bachillerato"
+   ],
+   "areas": [
+    "Ciencia y Tecnología",
+    "Pensamiento Lógico-Matemático"
+   ],
+   "idiomas": [
+    "Español"
+   ],
+   "palabras_clave": [
+    "mol",
+    "masa molar",
+    "número de Avogadro",
+    "química",
+    "estequiometría",
+    "balanza virtual"
+   ],
+   "licencia": "CC BY-SA 4.0",
+   "semaforo": "VERDE",
+   "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
+   "fecha_semaforo": "2027-01-01"
   }
  ]
 }
