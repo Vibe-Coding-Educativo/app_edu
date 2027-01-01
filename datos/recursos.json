@@ -14933,6 +14933,41 @@
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
    "fecha_semaforo": "2027-01-01"
+  },
+  {
+   "fecha": "2027-01-01T22:54:13.051Z",
+   "autor": "Juan",
+   "titulo": "SintaxIA",
+   "url": "https://rucejuan.github.io/SintaxIA/",
+   "descripcion": "Aplicación para practicar sintaxis del español con ejercicios de opción múltiple, identificación de funciones y comparación de pares de oraciones, organizados en módulos. Trabaja, entre otros contenidos, los complementos verbales, los tipos de sujeto, la coordinación, la subordinación y los valores de «que», y cada respuesta incluye una explicación apoyada en referencias gramaticales como la NGLE. Suma puntos y rachas, tiene un modo estudio para repasar e imprimir todos los ejercicios con sus soluciones y puede instalarse en el móvil.",
+   "plataforma": "",
+   "tipo": [
+    "Cuestionario / Test / Evaluación",
+    "Juego / Gamificación"
+   ],
+   "niveles": [
+    "Bachillerato",
+    "Universidad",
+    "Formación del profesorado"
+   ],
+   "areas": [
+    "Lenguaje y Comunicación"
+   ],
+   "idiomas": [
+    "Español"
+   ],
+   "palabras_clave": [
+    "sintaxis",
+    "análisis sintáctico",
+    "gramática",
+    "funciones sintácticas",
+    "oraciones subordinadas",
+    "lengua española"
+   ],
+   "licencia": "GPL v3",
+   "semaforo": "VERDE",
+   "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com).",
+   "fecha_semaforo": "2027-01-01"
   }
  ]
 }
