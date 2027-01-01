@@ -14899,6 +14899,40 @@
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
    "fecha_semaforo": "2027-01-01"
+  },
+  {
+   "fecha": "2027-01-01T19:21:31.426Z",
+   "autor": "Eboixader",
+   "titulo": "Desafío de tiro parabólico",
+   "url": "https://eboixader-del.github.io/tiroparabolico/",
+   "descripcion": "Juego de baloncesto para practicar el tiro parabólico: el alumnado calcula la velocidad o el ángulo de lanzamiento y un jugador animado tira a canasta para comprobar el resultado. Permite jugar solo, competir por turnos entre dos, lanzar tiros de 2 y 3 puntos o entrenar libremente. Incluye pistas, calculadora e informe en PDF.",
+   "plataforma": "",
+   "tipo": [
+    "Juego / Gamificación",
+    "Simulador / Laboratorio virtual"
+   ],
+   "niveles": [
+    "Secundaria",
+    "Bachillerato"
+   ],
+   "areas": [
+    "Ciencia y Tecnología",
+    "Pensamiento Lógico-Matemático"
+   ],
+   "idiomas": [
+    "Español"
+   ],
+   "palabras_clave": [
+    "tiro parabólico",
+    "cinemática",
+    "física",
+    "baloncesto",
+    "velocidad y ángulo"
+   ],
+   "licencia": "CC BY-SA 4.0",
+   "semaforo": "VERDE",
+   "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
+   "fecha_semaforo": "2027-01-01"
   }
  ]
 }
