@@ -14830,6 +14830,40 @@
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com); bibliotecas desde CDN (cdn.tailwindcss.com).",
    "fecha_semaforo": "2027-01-01"
+  },
+  {
+   "fecha": "2027-01-01T16:32:33.947Z",
+   "autor": "Eboixader",
+   "titulo": "CSI Flors: La caja que bajó sola",
+   "url": "https://eboixader.github.io/planoinclinado/",
+   "descripcion": "Juego de Física que convierte el estudio del plano inclinado y el rozamiento en la investigación de un caso forense ficticio en un museo. El alumnado calcula el ángulo crítico, la fuerza mínima y la aceleración en tres misiones, analiza a cuatro sospechosos y formula una acusación final. Incluye un simulador libre, entrenamiento con datos aleatorios e informe en PDF.",
+   "plataforma": "",
+   "tipo": [
+    "Juego / Gamificación",
+    "Simulador / Laboratorio virtual"
+   ],
+   "niveles": [
+    "Secundaria",
+    "Bachillerato"
+   ],
+   "areas": [
+    "Ciencia y Tecnología"
+   ],
+   "idiomas": [
+    "Español"
+   ],
+   "palabras_clave": [
+    "plano inclinado",
+    "rozamiento",
+    "dinámica",
+    "fuerzas",
+    "física",
+    "investigación forense"
+   ],
+   "licencia": "CC BY-SA 4.0",
+   "semaforo": "VERDE",
+   "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
+   "fecha_semaforo": "2027-01-01"
   }
  ]
 }
