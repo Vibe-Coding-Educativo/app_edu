@@ -15004,6 +15004,39 @@
    "semaforo": "VERDE",
    "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
    "fecha_semaforo": "2027-01-02"
+  },
+  {
+   "fecha": "2027-01-02T10:11:58.794Z",
+   "autor": "Joaquín Mesa",
+   "titulo": "Taller de la oración simple",
+   "url": "https://jmesa65.github.io/taller-oracion-simple/",
+   "descripcion": "Ayuda al alumnado a analizar sintácticamente la oración simple con apoyo en cada paso: núcleo verbal, sujeto y valores de «se», funciones e interior de los sintagmas, de donde se deduce la clasificación. Se elige una oración del banco, que la herramienta corrige, o se escribe una propia, en la que guía el análisis y comprueba su coherencia. Ofrece pruebas de reconocimiento, ayuda teórica y listas de comprobación, guarda el progreso en el navegador, permite descargar el análisis y ayuda a preparar una consulta para un tutor de IA.",
+   "plataforma": "",
+   "tipo": [
+    "Tutorial / Guía paso a paso",
+    "Cuestionario / Test / Evaluación"
+   ],
+   "niveles": [
+    "Secundaria",
+    "Bachillerato"
+   ],
+   "areas": [
+    "Lenguaje y Comunicación"
+   ],
+   "idiomas": [
+    "Español"
+   ],
+   "palabras_clave": [
+    "sintaxis",
+    "oración simple",
+    "análisis sintáctico",
+    "gramática",
+    "lengua castellana"
+   ],
+   "licencia": "AGPL v3",
+   "semaforo": "VERDE",
+   "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
+   "fecha_semaforo": "2027-01-02"
   }
  ]
 }
