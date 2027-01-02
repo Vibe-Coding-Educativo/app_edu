@@ -14968,6 +14968,42 @@
    "semaforo": "VERDE",
    "motivo_semaforo": "Aplicación estática en el navegador sin registro ni envío de datos personales; carga tipografías externas (fonts.googleapis.com, fonts.gstatic.com).",
    "fecha_semaforo": "2027-01-02"
+  },
+  {
+   "fecha": "2027-01-02T09:03:14.208Z",
+   "autor": "Eboixader",
+   "titulo": "Tres segundos antes",
+   "url": "https://eboixader-del.github.io/tressegundosantes/",
+   "descripcion": "Juego en 3D para aprender el movimiento rectilíneo uniformemente acelerado (MRUA) reconstruyendo accidentes de tráfico ficticios. El alumnado recoge pruebas en la escena, calcula velocidades, tiempos y frenadas, comprueba sus resultados rebobinando el accidente y busca qué habría que haber cambiado para evitarlo. Incluye seis casos, un laboratorio de movimiento, gráficas posición-tiempo y velocidad-tiempo, pistas, calculadora e informe en PDF.",
+   "plataforma": "",
+   "tipo": [
+    "Juego / Gamificación",
+    "Simulador / Laboratorio virtual"
+   ],
+   "niveles": [
+    "Secundaria",
+    "Bachillerato",
+    "Formación Profesional"
+   ],
+   "areas": [
+    "Ciencia y Tecnología",
+    "Pensamiento Lógico-Matemático"
+   ],
+   "idiomas": [
+    "Español"
+   ],
+   "palabras_clave": [
+    "MRUA",
+    "cinemática",
+    "física",
+    "accidentes de tráfico",
+    "frenada",
+    "gráficas de movimiento"
+   ],
+   "licencia": "CC BY-SA 4.0",
+   "semaforo": "VERDE",
+   "motivo_semaforo": "Web estática autocontenida: sin registro, sin analítica ni peticiones a servidores externos.",
+   "fecha_semaforo": "2027-01-02"
   }
  ]
 }
